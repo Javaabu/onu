@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin } from "vite"
 
 import { buildLlms, collectDocs } from "../scripts/llms.mjs"
-import { sectionTitles } from "./src/components/section-source"
+import { sectionTitles } from "./src/components/section-source.ts"
 
 const onuSrc = resolve(import.meta.dirname, "../packages/onu/src")
 
