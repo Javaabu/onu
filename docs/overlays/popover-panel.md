@@ -8,7 +8,7 @@ A non-modal panel anchored to a trigger, for small forms, filters and extra deta
 ```tsx
 import { Button, PopoverPanel } from "@javaabu/onu"
 
-;<PopoverPanel
+<PopoverPanel
   trigger={<Button variant="outline">Set budget</Button>}
   title="Monthly budget"
   closeButton

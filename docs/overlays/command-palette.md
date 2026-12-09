@@ -22,7 +22,7 @@ const groups: CommandPaletteGroup[] = [
   },
 ]
 
-;<CommandPalette
+<CommandPalette
   groups={groups}
   search={(query, { signal }) =>
     fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal })

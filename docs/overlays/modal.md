@@ -8,7 +8,7 @@ A dialog with a simple `title` / `description` / `footer` API, built on shadcn's
 ```tsx
 import { Button, Modal, ModalClose } from "@javaabu/onu"
 
-;<Modal
+<Modal
   trigger={<Button>Edit staff member</Button>}
   title="Edit staff member"
   description="Changes are visible to the HR team straight away."
@@ -68,7 +68,7 @@ import {
   ModalClose,
 } from "@javaabu/onu"
 
-;<ModalRoot>
+<ModalRoot>
   <ModalTrigger asChild>
     <Button>Transfer</Button>
   </ModalTrigger>

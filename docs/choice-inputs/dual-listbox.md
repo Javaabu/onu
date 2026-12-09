@@ -8,7 +8,7 @@ Two lists, "Available" and "Selected", with buttons to move items between them. 
 ```tsx
 import { DualListbox } from "@javaabu/onu"
 
-;<DualListbox
+<DualListbox
   options={permissions}
   value={granted}
   onValueChange={setGranted}

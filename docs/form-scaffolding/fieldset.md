@@ -8,7 +8,7 @@ A titled section of a form: a real `<fieldset>` with a `<legend>`, an optional d
 ```tsx
 import { Fieldset, FormField, TextInput } from "@javaabu/onu"
 
-;<Fieldset legend="Permanent address" description="As registered with the Department of National Registration.">
+<Fieldset legend="Permanent address" description="As registered with the Department of National Registration.">
   <FormField label="Island" name="island">
     <TextInput />
   </FormField>

@@ -9,7 +9,7 @@ Short notifications, using [sonner](https://sonner.emilkowal.ski) (shadcn's toas
 import { Toaster, toast } from "@javaabu/onu"
 
 // Once, inside OnuProvider:
-;<Toaster />
+<Toaster />
 
 toast("Draft saved")
 toast.success("User saved", { description: "Aishath Shiuna" })

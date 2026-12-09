@@ -12,7 +12,7 @@ import dv from "@javaabu/onu/locales/dv"
 
 load(dv, { locale: "dv" }) // the scoped locale's Onu lines must be in the translator
 
-;<form>
+<form>
   <FormField label="Name in English">
     <TextInput name="name_en" />
   </FormField>

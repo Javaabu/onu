@@ -29,7 +29,7 @@ const items: MenuItem[] = [
   },
 ]
 
-;<ActionMenu items={items} />
+<ActionMenu items={items} />
 ```
 
 Without a `trigger`, a ⋯ icon button labelled "More actions" opens the menu (44px on touch screens). Pass `name` for a record's menu: the button becomes "Actions for Aishath Ali" and confirmations default to "Delete Aishath Ali?" (see [Row actions](#row-actions)), or `label` to name the button yourself. The menu renders nothing when no item is visible, e.g. when no action is `permitted`.

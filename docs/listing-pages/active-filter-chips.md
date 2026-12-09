@@ -8,7 +8,7 @@ One pill per applied filter under the toolbar (REQUIREMENTS §25.7): "Status: Ac
 ```tsx
 import { ActiveFilterChips } from "@javaabu/onu"
 
-;<ActiveFilterChips
+<ActiveFilterChips
   filters={filters}
   value={state.filters}
   onRemove={state.removeFilter}

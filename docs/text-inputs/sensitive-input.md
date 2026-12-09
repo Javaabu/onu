@@ -8,7 +8,7 @@ A read-only display for a secret such as an API key or client secret. It shows o
 ```tsx
 import { SensitiveInput } from "@javaabu/onu"
 
-;<FormField label="Live secret key">
+<FormField label="Live secret key">
   <SensitiveInput value="sk_live_51Hx9aBcDeFgHiJkLmN0pQ7342" />
 </FormField>
 ```
@@ -22,7 +22,7 @@ With `masked={false}` the value is shown as is, with only the copy button: share
 It stays monospace unless you pass `mono={false}` (for links and other prose-like values).
 
 ```tsx
-;<FormField label="Share link">
+<FormField label="Share link">
   <SensitiveInput masked={false} mono={false} value="https://portal.gov.mv/track/REF-2026-00451" />
 </FormField>
 

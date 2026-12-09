@@ -8,7 +8,7 @@ Link-based tabs for record pages ([§25.8](../requirements)): "Profile", "Edit",
 ```tsx
 import { NavTabs } from "@javaabu/onu"
 
-;<NavTabs
+<NavTabs
   currentHref={url}
   items={[
     { label: "Profile", href: `/users/${id}` },

@@ -8,7 +8,7 @@ Structured Maldivian address fields: **atoll**, **island**, **road** and **house
 ```tsx
 import { AddressInput } from "@javaabu/onu/maps"
 
-;<AddressInput name="address" islands={islands} pin required />
+<AddressInput name="address" islands={islands} pin required />
 ```
 
 Submits `address[atoll]`, `address[island]`, `address[road]`, `address[house]` and, with `pin`, `address[location][lat]` / `address[location][lng]`. Pass a field-error map to `FormErrorsProvider` using dot-separated keys such as `address.atoll`.

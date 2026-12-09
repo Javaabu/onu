@@ -14,7 +14,7 @@ pnpm add react-easy-crop signature_pad yet-another-react-lightbox media-chrome
 ```tsx
 import { AvatarUpload } from "@javaabu/onu/media"
 
-;<FormField label="Profile photo" name="avatar">
+<FormField label="Profile photo" name="avatar">
   <AvatarUpload personName="Aishath Shifa" defaultValue={user.avatarUrl} maxSize={5 * 1024 * 1024} />
 </FormField>
 ```

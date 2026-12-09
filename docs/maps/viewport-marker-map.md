@@ -8,7 +8,7 @@ Loads markers for the visible area through your fetcher and clusters them (`@goo
 ```tsx
 import { ViewportMarkerMap } from "@javaabu/onu/maps"
 
-;<ViewportMarkerMap
+<ViewportMarkerMap
   minZoom={9}
   fetcher={async (b, { zoom, signal }) => {
     const res = await fetch(

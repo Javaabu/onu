@@ -16,7 +16,7 @@ const columns: DataTableColumn<User>[] = [
 ]
 
 const state = useListingState()
-;<DataTable
+<DataTable
   columns={columns}
   data={page.data}
   total={page.meta.total}

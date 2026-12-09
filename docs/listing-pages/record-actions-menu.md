@@ -8,7 +8,7 @@ Actions in a record page header (e.g. Logs, Approve, Delete — REQUIREMENTS §2
 ```tsx
 import { RecordActionsMenu } from "@javaabu/onu"
 
-;<RecordActionsMenu
+<RecordActionsMenu
   name="Jane Doe"
   actions={[
     { id: "logs", label: "Logs", icon: "history", href: "/users/1/logs" },

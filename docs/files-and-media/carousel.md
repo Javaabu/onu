@@ -16,7 +16,7 @@ import {
   CarouselPrevious,
 } from "@javaabu/onu"
 
-;<Carousel label="Featured islands" autoplay={{ delay: 4000 }} loop>
+<Carousel label="Featured islands" autoplay={{ delay: 4000 }} loop>
   <CarouselContent>
     {photos.map((p) => (
       <CarouselItem key={p.src}>

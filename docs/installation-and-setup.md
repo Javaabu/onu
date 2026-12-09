@@ -103,7 +103,7 @@ English-only apps load nothing: each component brings its own English text, so n
 ```tsx
 import { Link } from "@inertiajs/react"
 
-;<OnuProvider linkComponent={Link}>…</OnuProvider>
+<OnuProvider linkComponent={Link}>…</OnuProvider>
 ```
 
 Pass a field-error map to `Form` to show validation messages. See [Displaying form errors](./guides/forms-and-laravel).
@@ -115,5 +115,5 @@ Add `themeScript()` to `<head>` so the stored theme applies before the first pai
 ```tsx
 import { themeScript } from "@javaabu/onu"
 
-;<script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+<script dangerouslySetInnerHTML={{ __html: themeScript() }} />
 ```

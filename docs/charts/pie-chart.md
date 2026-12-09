@@ -12,7 +12,7 @@ Charts live in the `@javaabu/onu/charts` entry and need the optional peer depend
 ```tsx
 import { PieChart } from "@javaabu/onu/charts"
 
-;<PieChart
+<PieChart
   title="Applications by channel"
   variant="donut"
   data={[

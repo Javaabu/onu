@@ -9,7 +9,7 @@ A link that looks like a [`Button`](./button). It renders through the `linkCompo
 import { LinkButton, OnuProvider } from "@javaabu/onu"
 import { Link } from "@inertiajs/react"
 
-;<OnuProvider linkComponent={Link}>
+<OnuProvider linkComponent={Link}>
   <LinkButton href="/users/create" startIcon="add">
     New user
   </LinkButton>

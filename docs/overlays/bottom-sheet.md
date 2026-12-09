@@ -8,7 +8,7 @@ A pull-up panel anchored to the bottom of the screen. Drag it down to dismiss, d
 ```tsx
 import { BottomSheet, BottomSheetClose, Button } from "@javaabu/onu"
 
-;<BottomSheet
+<BottomSheet
   trigger={<Button>Filter by island</Button>}
   title="Filter by island"
   footer={

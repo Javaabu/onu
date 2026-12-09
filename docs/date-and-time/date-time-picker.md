@@ -8,7 +8,7 @@ A calendar with a **time chip** underneath (REQUIREMENTS §25.3). Clicking the c
 ```tsx
 import { DateTimePicker } from "@javaabu/onu"
 
-;<FormField label="Meeting starts" name="starts_at">
+<FormField label="Meeting starts" name="starts_at">
   <DateTimePicker />
 </FormField>
 ```

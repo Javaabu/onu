@@ -7,7 +7,7 @@ Label–value pairs for record views ("Email: jane@example.com"). Missing values
 
 ```tsx
 import { DescriptionList, DescriptionListItem } from "@javaabu/onu"
-;<DescriptionList
+<DescriptionList
   items={[
     { label: "Full name", value: "Aishath Shiuna" },
     { label: "ID card", value: "A123456", copyable: true },

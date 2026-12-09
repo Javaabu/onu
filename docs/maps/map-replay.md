@@ -8,7 +8,7 @@ Plays back a timestamped track (a vessel trip, a delivery run): play/pause, spee
 ```tsx
 import { MapReplay } from "@javaabu/onu/maps"
 
-;<MapReplay track={points} title="Ferry Raajje" />
+<MapReplay track={points} title="Ferry Raajje" />
 ```
 
 `track` is either `{ lat, lng, time }[]` (epoch ms) or a GeoJSON `LineString` feature with `properties.timestamps` (ms or ISO strings):

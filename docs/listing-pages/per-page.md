@@ -8,7 +8,7 @@ A rows-per-page select (shadcn `Select`), used by [`Pagination`](pagination). Ch
 ```tsx
 import { PerPage } from "@javaabu/onu"
 
-;<PerPage value={state.perPage} onValueChange={state.setPerPage} />
+<PerPage value={state.perPage} onValueChange={state.setPerPage} />
 <PerPage value={24} onValueChange={setSize} options={[12, 24, 48]} label="Cards per page" />
 ```
 

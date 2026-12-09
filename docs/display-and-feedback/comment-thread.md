@@ -7,7 +7,7 @@ A discussion with nested replies. People can edit and delete their own comments,
 
 ```tsx
 import { CommentThread } from "@javaabu/onu"
-;<CommentThread
+<CommentThread
   comments={comments}
   currentUserId={user.id}
   thaana
@@ -25,7 +25,7 @@ With `variant="list"` the thread is a flat, bordered list: internal notes on a r
 
 ```tsx
 import { CommentThread } from "@javaabu/onu"
-;<CommentThread
+<CommentThread
   variant="list"
   comments={record.notes}
   currentUserId={user.id}

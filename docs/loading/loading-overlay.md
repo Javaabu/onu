@@ -8,7 +8,7 @@ Covers a container (a card, table or form) while it loads or saves. The containe
 ```tsx
 import { LoadingOverlay } from "@javaabu/onu"
 
-;<LoadingOverlay loading={isFetching} message="Refreshing payments…" className="rounded-xl">
+<LoadingOverlay loading={isFetching} message="Refreshing payments…" className="rounded-xl">
   <PaymentsCard />
 </LoadingOverlay>
 ```

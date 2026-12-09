@@ -8,7 +8,7 @@ A floating "Back to top" button that appears after scrolling. It scrolls smoothl
 ```tsx
 import { BackToTop } from "@javaabu/onu"
 
-;<BackToTop focusTargetId="main-content" />
+<BackToTop focusTargetId="main-content" />
 
 // In a scroll container
 const ref = React.useRef<HTMLDivElement>(null)

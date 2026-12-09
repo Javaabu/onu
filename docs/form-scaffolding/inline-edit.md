@@ -8,7 +8,7 @@ Text that turns into an input when clicked, for quick edits on detail pages and 
 ```tsx
 import { InlineEdit } from "@javaabu/onu"
 
-;<InlineEdit label="Name" defaultValue="Aishath Shifa" onSave={(name) => api.patch(`/users/${id}`, { name })} />
+<InlineEdit label="Name" defaultValue="Aishath Shifa" onSave={(name) => api.patch(`/users/${id}`, { name })} />
 ```
 
 ## Thaana

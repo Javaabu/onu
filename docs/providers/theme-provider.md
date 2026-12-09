@@ -16,7 +16,7 @@ Use `ThemeProvider` on its own only when the theme must sit above `OnuProvider` 
 ```tsx
 import { ThemeProvider, useTheme } from "@javaabu/onu"
 
-;<ThemeProvider defaultTheme="system">
+<ThemeProvider defaultTheme="system">
   <OnuProvider>
     <App />
   </OnuProvider>

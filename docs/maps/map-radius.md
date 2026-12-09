@@ -8,7 +8,7 @@ A centre and a radius in metres: click to place the centre, drag the handles, or
 ```tsx
 import { MapRadius } from "@javaabu/onu/maps"
 
-;<FormField label="Delivery area" name="area">
+<FormField label="Delivery area" name="area">
   <MapRadius min={100} max={5000} step={50} defaultRadius={800} />
 </FormField>
 ```

@@ -8,7 +8,7 @@ A page section with a heading, description and actions. It is a `<section>` labe
 ```tsx
 import { Button, Section } from "@javaabu/onu"
 
-;<Section
+<Section
   title="Contact details"
   description="How we reach this member."
   actions={<Button variant="outline">Edit</Button>}

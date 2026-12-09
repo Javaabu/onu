@@ -8,7 +8,7 @@ Phone bottom navigation: three to five destinations with icons and short labels,
 ```tsx
 import { BottomNav } from "@javaabu/onu"
 
-;<BottomNav
+<BottomNav
   currentHref={url}
   items={[
     { label: "Home", href: "/", icon: "home" },

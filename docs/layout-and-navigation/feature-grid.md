@@ -8,7 +8,7 @@ A responsive grid of features or services (R3.7): each item has an icon, a title
 ```tsx
 import { FeatureGrid, Section } from "@javaabu/onu"
 
-;<Section title="Popular services">
+<Section title="Popular services">
   <FeatureGrid
     items={[
       { icon: "file-text", title: "Passports", description: "Apply or renew online.", href: "/passports" },

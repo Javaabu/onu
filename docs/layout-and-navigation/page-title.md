@@ -9,7 +9,7 @@ The page header of index, view and edit pages ([§25.6](../requirements), [§25.
 import { Breadcrumbs, Button, PageTitle } from "@javaabu/onu"
 
 // Index page
-;<PageTitle
+<PageTitle
   title="Users"
   action={<Button>New user</Button>}
   links={[{ label: "Trash", href: "/users/trash", icon: "trash", dot: trashCount > 0 }]}

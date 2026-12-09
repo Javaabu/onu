@@ -20,7 +20,7 @@ const actions: BulkAction<unknown>[] = [
   { id: "delete", label: "Delete", destructive: true, run: (ids) => api.delete(ids) },
 ]
 
-;<BulkActionBar selected={state.selection} actions={actions} noun={noun} onClearSelection={state.clearSelection} />
+<BulkActionBar selected={state.selection} actions={actions} noun={noun} onClearSelection={state.clearSelection} />
 ```
 
 ## Behaviour

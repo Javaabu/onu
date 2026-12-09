@@ -8,7 +8,7 @@ Horizontal main navigation for headers, built on shadcn's `navigation-menu`. Ite
 ```tsx
 import { TopNav } from "@javaabu/onu"
 
-;<TopNav
+<TopNav
   currentHref={url}
   items={[
     { label: "Home", href: "/" },
@@ -38,7 +38,7 @@ An item with `columns` opens a wide panel with several columns of links (each wi
 ```tsx
 import { Card, TopNav } from "@javaabu/onu"
 
-;<TopNav
+<TopNav
   currentHref={url}
   items={[
     {

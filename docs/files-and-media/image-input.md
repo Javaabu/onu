@@ -8,7 +8,7 @@ Picks one image with a preview, and Replace / Remove buttons. The value can be a
 ```tsx
 import { ImageInput } from "@javaabu/onu"
 
-;<FormField label="Guest house photo" name="photo">
+<FormField label="Guest house photo" name="photo">
   <ImageInput
     alt="Guest house in Maafushi"
     defaultValue={guestHouse.photoUrl}

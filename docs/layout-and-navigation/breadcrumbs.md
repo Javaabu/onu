@@ -8,7 +8,7 @@ A breadcrumb trail built on shadcn's `breadcrumb` ([§25.8](../requirements)): e
 ```tsx
 import { Breadcrumbs } from "@javaabu/onu"
 
-;<Breadcrumbs
+<Breadcrumbs
   items={[{ label: "Home", href: "/", icon: "home" }, { label: "Users", href: "/users" }, { label: "Jane Doe" }]}
 />
 ```

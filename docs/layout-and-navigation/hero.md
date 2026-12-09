@@ -8,7 +8,7 @@ The opening block of a portal or content page (R3.7): a heading, lead text, call
 ```tsx
 import { Button, Hero, SearchBox } from "@javaabu/onu"
 
-;<Hero
+<Hero
   tone="muted"
   align="center"
   eyebrow="National portal"

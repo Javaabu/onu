@@ -12,7 +12,7 @@ Charts live in the `@javaabu/onu/charts` entry and need the optional peer depend
 ```tsx
 import { StatTile, StatTiles } from "@javaabu/onu/charts"
 
-;<StatTiles>
+<StatTiles>
   <StatTile label="Applications" value={1284} previousValue={1102} icon="file-text" sparkline={[80, 92, 88, 104]} />
   <StatTile label="Revenue" value={2481500} previousValue={2610200} valueFormat="currency" icon="credit-card" />
   <StatTile label="Average wait" value="3.4 days" delta={-0.18} positiveIsGood={false} deltaContext="vs last month" />

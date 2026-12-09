@@ -7,7 +7,7 @@ A card for news articles, services and events: image, title, excerpt, date, cate
 
 ```tsx
 import { ContentCard } from "@javaabu/onu"
-;<ContentCard
+<ContentCard
   title="New ferry routes connect Hulhumalé and Villimalé"
   excerpt="The new routes run every 30 minutes…"
   image={{ src: "/img/ferry.jpg", alt: "Ferry at the Hulhumalé jetty" }}

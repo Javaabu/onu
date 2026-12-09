@@ -8,7 +8,7 @@ Switch between your own account and accounts you act for: organisations and dele
 ```tsx
 import { AccountSwitcher } from "@javaabu/onu"
 
-;<AccountSwitcher
+<AccountSwitcher
   accounts={[
     { id: "me", name: "Aishath Shifa", description: "A123456" },
     { id: "javaabu", name: "Javaabu Pvt Ltd", type: "organisation" },

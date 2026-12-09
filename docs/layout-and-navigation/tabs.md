@@ -8,7 +8,7 @@ shadcn's `Tabs` (Radix, WAI-ARIA tabs), extended with an `items` API, icons, cou
 ```tsx
 import { Tabs } from "@javaabu/onu"
 
-;<Tabs
+<Tabs
   label="Member"
   items={[
     { value: "details", label: "Details", icon: "info", content: <Details /> },

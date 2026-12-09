@@ -8,7 +8,7 @@ A "Skip to content" link (R14.4). Render it as the first focusable element on th
 ```tsx
 import { SkipLink } from "@javaabu/onu"
 
-;<>
+<>
   <SkipLink />
   <Header />
   <main id="main-content">…</main>

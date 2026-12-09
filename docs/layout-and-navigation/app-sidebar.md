@@ -8,7 +8,7 @@ The app's main sidebar with a simple `items` / `groups` API: icons, badges, nest
 ```tsx
 import { AppSidebar, Logo, UserProfile } from "@javaabu/onu"
 
-;<AppSidebar
+<AppSidebar
   currentHref={url}
   header={<Logo src="/logo.svg" alt="Onu" text="Onu" />}
   footer={<UserProfile name="Aishath Shifa" subtitle="Admin" onSignOut={signOut} side="top" />}

@@ -8,7 +8,7 @@ Configures the map engine for every map inside it. Onu maps default to **Google 
 ```tsx
 import { OnuProvider } from "@javaabu/onu"
 
-;<OnuProvider maps={{ googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY, mapId: "…", darkMapId: "…" }}>
+<OnuProvider maps={{ googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY, mapId: "…", darkMapId: "…" }}>
   <App />
 </OnuProvider>
 ```
@@ -18,7 +18,7 @@ Every map component reads `useOnu().maps` and adds a `MapProvider` itself when t
 ```tsx
 import { MapProvider } from "@javaabu/onu/maps"
 
-;<MapProvider apiKey="…" mapId="…" region="MV">
+<MapProvider apiKey="…" mapId="…" region="MV">
   <MapPicker />
   <LiveMap markers={vessels} />
 </MapProvider>

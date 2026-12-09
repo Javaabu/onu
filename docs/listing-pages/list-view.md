@@ -8,7 +8,7 @@ Records as a vertical list: media (avatar, icon), title, description and details
 ```tsx
 import { ListView } from "@javaabu/onu"
 
-;<ListView
+<ListView
   aria-label="Users"
   items={rows}
   title={(u) => u.name}

@@ -8,7 +8,7 @@ Pick a point: click the map, drag the pin, search a place, use the device locati
 ```tsx
 import { MapPicker } from "@javaabu/onu/maps"
 
-;<FormField label="Business location" name="location" required>
+<FormField label="Business location" name="location" required>
   <MapPicker />
 </FormField>
 ```

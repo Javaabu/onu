@@ -8,7 +8,7 @@ A **Load more** button for lists and grids, with "Showing 1–20 of 312" and an 
 ```tsx
 import { LoadMore } from "@javaabu/onu"
 
-;<LoadMore
+<LoadMore
   loaded={items.length}
   total={meta.total}
   onLoadMore={fetchNextPage}

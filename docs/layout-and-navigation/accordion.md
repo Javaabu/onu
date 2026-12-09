@@ -8,7 +8,7 @@ shadcn's `Accordion` (Radix, WAI-ARIA accordion), extended with an `items` API a
 ```tsx
 import { Accordion } from "@javaabu/onu"
 
-;<Accordion
+<Accordion
   items={[
     { value: "fees", title: "What are the fees?", icon: "credit-card", content: "MVR 50 per application." },
     { value: "time", title: "How long does it take?", content: "Up to 5 working days." },

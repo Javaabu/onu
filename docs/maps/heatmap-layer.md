@@ -8,7 +8,7 @@ A density heatmap inside a `MapView`. On Google Maps it is deck.gl's `HeatmapLay
 ```tsx
 import { HeatmapLayer, MapView, MapLegend, HEATMAP_TONES, toneVar } from "@javaabu/onu/maps"
 
-;<MapView
+<MapView
   overlay={<MapLegend items={[{ label: "Low → high", shape: "gradient", colors: HEATMAP_TONES.map(toneVar) }]} />}
 >
   <HeatmapLayer points={incidents.map((i) => ({ position: i.position, weight: i.severity }))} />

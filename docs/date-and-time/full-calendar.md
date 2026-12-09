@@ -17,7 +17,7 @@ const events: CalendarEvent[] = [
   { id: "2", title: "Independence Day", start: "2026-07-26", allDay: true, color: "success" },
 ]
 
-;<FullCalendar
+<FullCalendar
   events={events}
   editable
   selectable

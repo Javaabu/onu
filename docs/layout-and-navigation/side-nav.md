@@ -8,7 +8,7 @@ A vertical navigation list that works on its own (settings pages, documentation,
 ```tsx
 import { SideNav } from "@javaabu/onu"
 
-;<SideNav
+<SideNav
   aria-label="Settings"
   currentHref={url}
   groups={[

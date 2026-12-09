@@ -8,7 +8,7 @@ A vertical timeline for status trackers, activity histories and who-did-what fee
 ```tsx
 import { Timeline } from "@javaabu/onu"
 
-;<Timeline
+<Timeline
   items={[
     { title: "Application submitted", time: submittedAt, status: "success" },
     { title: "Documents under review", time: reviewAt, status: "current" },

@@ -9,7 +9,7 @@ A time field that opens large hour and minute steppers with ▲/▼, an AM/PM sw
 ```tsx
 import { TimePicker } from "@javaabu/onu"
 
-;<FormField label="Opens at" name="opens_at">
+<FormField label="Opens at" name="opens_at">
   <TimePicker />
 </FormField>
 ```

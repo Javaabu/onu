@@ -8,7 +8,7 @@ A `<form>` that handles the boring parts: label layout for every field, disablin
 ```tsx
 import { Form, FormField, SubmitButton, TextInput } from "@javaabu/onu"
 
-;<Form onSubmit={(values) => api.post("/users", values)} labelLayout="inline">
+<Form onSubmit={(values) => api.post("/users", values)} labelLayout="inline">
   <FormField label="Name" name="name" required>
     <TextInput />
   </FormField>

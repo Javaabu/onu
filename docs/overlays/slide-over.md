@@ -8,7 +8,7 @@ A panel that slides in from the side, for detail views, quick edits and filters.
 ```tsx
 import { Button, SlideOver, SlideOverClose } from "@javaabu/onu"
 
-;<SlideOver
+<SlideOver
   trigger={<Button>Edit vessel</Button>}
   title="Edit vessel"
   description="MV Hithadhoo Express, registration P-2041"

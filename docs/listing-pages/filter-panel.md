@@ -33,7 +33,7 @@ const filters: FilterDefinition[] = [
   { type: "trashed", key: "trashed", label: "Deleted records" },
 ]
 
-;<FilterPanel filters={filters} value={state.filters} onApply={state.setFilters} />
+<FilterPanel filters={filters} value={state.filters} onApply={state.setFilters} />
 ```
 
 ## Query form

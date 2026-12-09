@@ -17,7 +17,7 @@ const config = {
   expenses: { label: "Expenses" },
 } satisfies ChartConfig
 
-;<CategoryChart
+<CategoryChart
   variant="bar"
   title="Council revenue and expenses"
   description="In Maldivian Rufiyaa"
@@ -56,7 +56,7 @@ const config = {
 ```tsx
 import { CategoryChart } from "@javaabu/onu/charts"
 
-;<CategoryChart
+<CategoryChart
   title="Tourist arrivals against target"
   data={[
     { month: "Jan", arrivals: 212400, target: 200000 },

@@ -10,7 +10,7 @@ Mount it once, e.g. in your layout:
 ```tsx
 import { PageProgress } from "@javaabu/onu"
 
-;<PageProgress />
+<PageProgress />
 ```
 
 ## Hooking up a router

@@ -10,7 +10,7 @@ Asks the user to confirm an action, built on shadcn's `AlertDialog`. Use it as a
 ```tsx
 import { Button, ConfirmDialog } from "@javaabu/onu"
 
-;<ConfirmDialog
+<ConfirmDialog
   trigger={<Button variant="destructive">Delete</Button>}
   variant="destructive"
   title="Delete 3 selected users?"
@@ -28,7 +28,7 @@ Mount a `ConfirmProvider` once, near the root of your app:
 ```tsx
 import { ConfirmProvider } from "@javaabu/onu"
 
-;<OnuProvider>
+<OnuProvider>
   <ConfirmProvider>
     <App />
   </ConfirmProvider>

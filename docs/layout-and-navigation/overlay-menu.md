@@ -8,7 +8,7 @@ A full-screen overlay menu for portals, learning sites and kiosks. It renders in
 ```tsx
 import { Button, LanguageSwitcher, Logo, OverlayMenu } from "@javaabu/onu"
 
-;<OverlayMenu
+<OverlayMenu
   currentHref={url}
   logo={<Logo src="/logo.svg" alt="Academy" />}
   items={[

@@ -8,7 +8,7 @@ A file field built on a native `<input type="file">` that covers its trigger, so
 ```tsx
 import { FileInput } from "@javaabu/onu"
 
-;<FileInput aria-label="Passport copy" accept=".pdf,image/*" maxSize={2 * 1024 * 1024} />
+<FileInput aria-label="Passport copy" accept=".pdf,image/*" maxSize={2 * 1024 * 1024} />
 ```
 
 Inside a [`FormField`](../form-scaffolding/form-field) the input gets its `id`, `name`, `aria-describedby`, `aria-invalid`, `aria-required` and `disabled` from the field:

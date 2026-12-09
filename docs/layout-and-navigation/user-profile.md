@@ -8,7 +8,7 @@ The signed-in user's avatar, name and role (or email), opening a menu with Profi
 ```tsx
 import { UserProfile } from "@javaabu/onu"
 
-;<UserProfile
+<UserProfile
   name="Aishath Shifa"
   subtitle="Administrator"
   avatarSrc={user.avatar}

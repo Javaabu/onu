@@ -8,7 +8,7 @@ A single-line text input with optional addons and [Thaana keyboard](../guides/dh
 ```tsx
 import { TextInput } from "@javaabu/onu"
 
-;<TextInput placeholder="Full name" />
+<TextInput placeholder="Full name" />
 ```
 
 Inside a [`FormField`](../form-scaffolding/form-field) the input gets its `id`, `name`, `aria-describedby`, `aria-invalid`, `aria-required` and `disabled` from the field:

@@ -12,7 +12,7 @@ Sets the label layout and disabled state for a group of fields. Nested providers
 ```tsx
 import { FormLayoutProvider } from "@javaabu/onu"
 
-;<FormLayoutProvider labelLayout="inline" disabled={processing}>
+<FormLayoutProvider labelLayout="inline" disabled={processing}>
   …
 </FormLayoutProvider>
 ```
@@ -34,7 +34,7 @@ Provides server-side validation errors by field name. Accepts a field-error map:
 ```tsx
 import { FormErrorsProvider } from "@javaabu/onu"
 
-;<FormErrorsProvider errors={{ email: ["The email has already been taken."] }}>
+<FormErrorsProvider errors={{ email: ["The email has already been taken."] }}>
   <FormField label="Email" name="email">
     <TextInput />
   </FormField>

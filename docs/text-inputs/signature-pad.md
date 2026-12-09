@@ -16,7 +16,7 @@ pnpm add react-easy-crop signature_pad yet-another-react-lightbox media-chrome
 ```tsx
 import { SignaturePad } from "@javaabu/onu/media"
 
-;<SignaturePad label="Applicant signature" onValueChange={setSignature} name="signature" />
+<SignaturePad label="Applicant signature" onValueChange={setSignature} name="signature" />
 ```
 
 ## Props

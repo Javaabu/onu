@@ -8,7 +8,7 @@ A password input with a show/hide button, a Caps Lock warning and an optional st
 ```tsx
 import { PasswordInput } from "@javaabu/onu"
 
-;<PasswordInput />
+<PasswordInput />
 ```
 
 ## Strength meter

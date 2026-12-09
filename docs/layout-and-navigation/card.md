@@ -8,7 +8,7 @@ shadcn's `Card`, extended. Without the new props it renders exactly like the sha
 ```tsx
 import { Button, Card } from "@javaabu/onu"
 
-;<Card
+<Card
   title="Payments received"
   description="Last 30 days"
   actions={

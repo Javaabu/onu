@@ -8,7 +8,7 @@ A board of columns with cards that move between them, on [`@dnd-kit/react`](http
 ```tsx
 import { KanbanBoard } from "@javaabu/onu"
 
-;<KanbanBoard
+<KanbanBoard
   columns={[
     { id: "submitted", title: "Submitted", accentClassName: "bg-chart-1" },
     { id: "review", title: "In review" },

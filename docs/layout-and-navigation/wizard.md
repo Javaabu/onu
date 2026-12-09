@@ -8,7 +8,7 @@ A multi-step flow (application wizards, onboarding): a step list with each step'
 ```tsx
 import { Wizard } from "@javaabu/onu"
 
-;<Wizard
+<Wizard
   steps={[
     {
       id: "applicant",

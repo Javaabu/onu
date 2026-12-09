@@ -8,7 +8,7 @@ The product or organisation logo with separate light and dark images, an optiona
 ```tsx
 import { Logo } from "@javaabu/onu"
 
-;<Logo src="/logo.svg" darkSrc="/logo-dark.svg" alt="Javaabu" text="Javaabu" />
+<Logo src="/logo.svg" darkSrc="/logo-dark.svg" alt="Javaabu" text="Javaabu" />
 
 // Inline SVG mark, no link
 <Logo alt="Onu" href={null}>

@@ -8,7 +8,7 @@ Details of the selected marker: a side panel over the map on desktop and a botto
 ```tsx
 import { MapInfoPanel, MapView, MapMarker } from "@javaabu/onu/maps"
 
-;<MapView
+<MapView
   overlay={
     <MapInfoPanel
       open={!!place}

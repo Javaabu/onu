@@ -8,7 +8,7 @@ A bell button with the unread count that opens the notification list: a popover 
 ```tsx
 import { NotificationCenter } from "@javaabu/onu"
 
-;<NotificationCenter
+<NotificationCenter
   notifications={notifications}
   onMarkRead={(id) => markRead(id)}
   onMarkAllRead={markAllRead}

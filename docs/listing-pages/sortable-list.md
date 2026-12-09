@@ -8,7 +8,7 @@ A list, or a table, the user can put in order (menu items, steps, route stops, p
 ```tsx
 import { SortableList } from "@javaabu/onu"
 
-;<SortableList
+<SortableList
   aria-label="Menu items"
   items={items}
   getName={(i) => i.title}

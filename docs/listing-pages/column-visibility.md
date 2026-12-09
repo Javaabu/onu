@@ -8,7 +8,7 @@ A "Columns" menu with a checkbox per column, to show or hide table columns. The 
 ```tsx
 import { ColumnVisibility } from "@javaabu/onu"
 
-;<ColumnVisibility columns={columns} value={state.columnVisibility} onValueChange={state.setColumnVisibility} />
+<ColumnVisibility columns={columns} value={state.columnVisibility} onValueChange={state.setColumnVisibility} />
 ```
 
 [`DataTable`](data-table) hides columns set to `false` in `state.columnVisibility` (TanStack's column visibility).

@@ -14,7 +14,7 @@ pnpm add react-easy-crop signature_pad yet-another-react-lightbox media-chrome
 ```tsx
 import { Gallery } from "@javaabu/onu/media"
 
-;<Gallery
+<Gallery
   images={[
     { src: "/photos/maafushi.jpg", thumbnail: "/photos/maafushi-sm.jpg", alt: "Maafushi beach", title: "Maafushi" },
     { src: "/photos/fuvahmulah.jpg", alt: "Sunset over Fuvahmulah", width: 900, height: 1200 },

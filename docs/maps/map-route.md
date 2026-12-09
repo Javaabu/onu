@@ -8,7 +8,7 @@ Draw a route as a line (patrol path, ferry line, delivery route). The value is a
 ```tsx
 import { MapRoute } from "@javaabu/onu/maps"
 
-;<FormField label="Patrol route" name="route">
+<FormField label="Patrol route" name="route">
   <MapRoute onDistanceChange={(m) => setMeters(m)} />
 </FormField>
 ```

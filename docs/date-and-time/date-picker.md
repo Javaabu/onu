@@ -8,7 +8,7 @@ A date field that opens a calendar. Built on shadcn's `Calendar` (react-day-pick
 ```tsx
 import { DatePicker } from "@javaabu/onu"
 
-;<DatePicker aria-label="Date of birth" />
+<DatePicker aria-label="Date of birth" />
 ```
 
 `mode` sets what the field holds: one date (the default), [several dates](#several-dates), a [week](#weeks), or a [month or year](#months-and-years).

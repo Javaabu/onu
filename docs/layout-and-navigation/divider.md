@@ -8,7 +8,7 @@ A separator line built on shadcn's `Separator`, optionally with a label in the m
 ```tsx
 import { Divider } from "@javaabu/onu"
 
-;<Divider />
+<Divider />
 <Divider label="or" />
 <Divider label="Today" align="start" variant="dashed" />
 <Divider orientation="vertical" />

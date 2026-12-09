@@ -12,7 +12,7 @@ Charts live in the `@javaabu/onu/charts` entry and need the optional peer depend
 ```tsx
 import { DeltaIndicator } from "@javaabu/onu/charts"
 
-;<DeltaIndicator value={0.124} />                          // ↑ +12.4%
+<DeltaIndicator value={0.124} />                          // ↑ +12.4%
 <DeltaIndicator current={182000} previous={171500} />      // computed
 <DeltaIndicator value={0.08} positiveIsGood={false} variant="badge" context="vs last month" />
 ```

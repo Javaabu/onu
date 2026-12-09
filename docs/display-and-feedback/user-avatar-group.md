@@ -7,7 +7,7 @@ Overlapping avatars with a "+N" button that lists everyone else. Named `UserAvat
 
 ```tsx
 import { UserAvatarGroup } from "@javaabu/onu"
-;<UserAvatarGroup
+<UserAvatarGroup
   users={[
     { id: 1, name: "Aishath Shiuna", status: "online" },
     { id: 2, name: "Ahmed Ali" },

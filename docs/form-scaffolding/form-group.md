@@ -8,7 +8,7 @@ Lays out related fields in a responsive grid and sets their label layout. Column
 ```tsx
 import { FormGroup, FormField, TextInput } from "@javaabu/onu"
 
-;<FormGroup columns={2}>
+<FormGroup columns={2}>
   <FormField label="First name">
     <TextInput />
   </FormField>

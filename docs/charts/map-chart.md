@@ -13,7 +13,7 @@ Needs the optional peers `@vis.gl/react-google-maps`, `@deck.gl/core`, `@deck.gl
 import { OnuProvider } from "@javaabu/onu"
 import { MapChart } from "@javaabu/onu/charts"
 
-;<OnuProvider maps={{ googleMapsApiKey: "…", mapId: "…", darkMapId: "…" }}>
+<OnuProvider maps={{ googleMapsApiKey: "…", mapId: "…", darkMapId: "…" }}>
   <MapChart
     title="Resident population by atoll"
     geojson={atolls}

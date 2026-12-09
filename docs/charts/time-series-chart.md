@@ -12,7 +12,7 @@ Charts live in the `@javaabu/onu/charts` entry and need the optional peer depend
 ```tsx
 import { TimeSeriesChart } from "@javaabu/onu/charts"
 
-;<TimeSeriesChart
+<TimeSeriesChart
   title="Velana International Airport, daily passengers"
   data={[
     { date: "2026-09-01", arrivals: 5120, departures: 4980 },

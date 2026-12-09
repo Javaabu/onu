@@ -9,7 +9,7 @@ The footer for portals and public pages: brand and description, link columns, so
 import { setLocale } from "@javaabu/i18n"
 import { LanguageSwitcher, Logo, SiteFooter } from "@javaabu/onu"
 
-;<SiteFooter
+<SiteFooter
   logo={<Logo src="/logo.svg" alt="Javaabu" text="Javaabu" />}
   description="Software for government and businesses in the Maldives."
   name="Javaabu Pvt Ltd"

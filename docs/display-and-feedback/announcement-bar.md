@@ -7,7 +7,7 @@ A full-width bar at the top of the page for site-wide news. Dismissible, and whe
 
 ```tsx
 import { AnnouncementBar } from "@javaabu/onu"
-;<AnnouncementBar id="housing-2026" icon="megaphone" href="/housing" linkText="Apply now">
+<AnnouncementBar id="housing-2026" icon="megaphone" href="/housing" linkText="Apply now">
   Housing scheme applications close on 30 June.
 </AnnouncementBar>
 ```

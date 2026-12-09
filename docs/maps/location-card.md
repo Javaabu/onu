@@ -8,7 +8,7 @@ A place at a glance: a static map thumbnail, the address, coordinates and an **O
 ```tsx
 import { LocationCard } from "@javaabu/onu/maps"
 
-;<LocationCard
+<LocationCard
   position={{ lat: 4.1771, lng: 73.5123 }}
   title="Ministry of Finance"
   address="Ameenee Magu, Malé 20379"

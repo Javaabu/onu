@@ -12,7 +12,7 @@ Charts live in the `@javaabu/onu/charts` entry and need the optional peer depend
 ```tsx
 import { Sparkline } from "@javaabu/onu/charts"
 
-;<Sparkline label="Daily sign-ups" data={[12, 14, 13, null, 18, 21, 19, 24]} />
+<Sparkline label="Daily sign-ups" data={[12, 14, 13, null, 18, 21, 19, 24]} />
 <Sparkline label="Revenue" variant="area" color="var(--chart-2)" height={48} data={values} />
 ```
 

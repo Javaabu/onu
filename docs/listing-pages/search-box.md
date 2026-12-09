@@ -8,7 +8,7 @@ The search box of an index page. Typing does nothing until the user presses <kbd
 ```tsx
 import { SearchBox } from "@javaabu/onu"
 
-;<SearchBox value={state.search} onSearch={state.setSearch} placeholder="Search users…" />
+<SearchBox value={state.search} onSearch={state.setSearch} placeholder="Search users…" />
 <SearchBox thaana onSearch={setQuery} />
 ```
 

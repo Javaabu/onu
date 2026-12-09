@@ -12,7 +12,7 @@ Maps live in the `@javaabu/onu/maps` entry; install its packages from [Peer depe
 ```tsx
 import { MapView, MapMarker, MapPolygonShape } from "@javaabu/onu/maps"
 
-;<MapView center={{ lat: 4.1755, lng: 73.5093 }} zoom={13} onMapClick={(p) => console.log(p)}>
+<MapView center={{ lat: 4.1755, lng: 73.5093 }} zoom={13} onMapClick={(p) => console.log(p)}>
   <MapMarker position={{ lat: 4.1755, lng: 73.5093 }} title="Malé" onClick={() => select("male")} />
   <MapPolygonShape path={ward} tone="chart-2" />
 </MapView>

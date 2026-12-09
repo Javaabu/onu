@@ -8,7 +8,7 @@ The top bar of an app or portal: an optional sidebar toggle, a logo, the main co
 ```tsx
 import { AppHeader, Logo, NotificationCenter, ThemeToggle, UserProfile } from "@javaabu/onu"
 
-;<AppHeader
+<AppHeader
   sidebarTrigger
   logo={<Logo src="/logo.svg" alt="Onu" />}
   actions={

@@ -8,7 +8,7 @@ The application shell: a **Skip to content** link, the sidebar, a header, the ma
 ```tsx
 import { AppHeader, AppLayout, AppSidebar, BottomNav, Logo, UserProfile } from "@javaabu/onu"
 
-;<AppLayout
+<AppLayout
   sidebar={
     <AppSidebar
       groups={groups}

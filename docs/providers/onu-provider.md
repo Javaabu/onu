@@ -9,7 +9,7 @@ The one root provider: light and dark theme, density, label layout, links, icons
 import { Link } from "@inertiajs/react"
 import { OnuProvider } from "@javaabu/onu"
 
-;<OnuProvider linkComponent={Link} defaultTheme="system">
+<OnuProvider linkComponent={Link} defaultTheme="system">
   <App />
 </OnuProvider>
 ```

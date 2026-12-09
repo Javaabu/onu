@@ -9,7 +9,7 @@ A label, a control, help text and error messages, laid out **stacked** (label ab
 ```tsx
 import { FormField, TextInput } from "@javaabu/onu"
 
-;<FormField label="Email" name="email" help="We'll send the receipt here." required>
+<FormField label="Email" name="email" help="We'll send the receipt here." required>
   <TextInput type="email" />
 </FormField>
 ```

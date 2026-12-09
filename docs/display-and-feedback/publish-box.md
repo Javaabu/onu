@@ -7,7 +7,7 @@ The "Publish" panel of a content editor: status, visibility and publish date, wi
 
 ```tsx
 import { PublishBox } from "@javaabu/onu"
-;<PublishBox
+<PublishBox
   status={post.status}
   onStatusChange={setStatus}
   visibility={post.visibility}

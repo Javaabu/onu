@@ -8,7 +8,7 @@ Light / dark / system switch using `useTheme()` from [`OnuProvider`](../provider
 ```tsx
 import { OnuProvider, ThemeToggle } from "@javaabu/onu"
 
-;<OnuProvider>
+<OnuProvider>
   <ThemeToggle />
 </OnuProvider>
 ```
