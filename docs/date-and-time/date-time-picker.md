@@ -13,7 +13,7 @@ import { DateTimePicker } from "@javaabu/onu"
 </FormField>
 ```
 
-The field shows both parts, e.g. `12/03/2026 2:30 PM`. With `name`, a hidden input posts a local ISO date-time, `yyyy-MM-ddTHH:mm:ss` (Laravel's `date` rule accepts it). The panel stays open after picking a day so the time can still be set; **Done** closes it.
+The field shows both parts, e.g. `12/03/2026 2:30 PM`. With `name`, a hidden input posts a local ISO date-time, `yyyy-MM-ddTHH:mm:ss`. The panel stays open after picking a day so the time can still be set; **Done** closes it.
 
 ## Props
 

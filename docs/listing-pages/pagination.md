@@ -17,10 +17,12 @@ import { Pagination } from "@javaabu/onu"
 
 `Pagination` is exported from `@javaabu/onu` (it replaces the shadcn primitive of the same name there; the primitive stays in `@javaabu/onu/primitives`).
 
+For Laravel paginator responses, use `paginatorProps(response)` from `@javaabu/forms` to supply the pagination props.
+
 ## Behaviour
 
 - Previous is disabled on the first page and Next on the last (or when `hasNextPage` is false for an unknown total).
-- With numbered pages the previous and next buttons are icon-only (their accessible names stay "Go to previous page" / "Go to next page"). Without a total (simple paginators) or with `numbered={false}` they show their labels.
+- With numbered pages the previous and next buttons are icon-only (their accessible names stay "Go to previous page" / "Go to next page"). Without a total or with `numbered={false}` they show their labels.
 - With `getPageHref`, pages are links rendered with `OnuProvider linkComponent` (Inertia, Next). Plain clicks still call `onPageChange` when given.
 
 ## Props

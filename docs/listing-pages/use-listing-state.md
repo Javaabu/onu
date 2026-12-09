@@ -25,7 +25,7 @@ URL synchronization and API query encoding moved to `@javaabu/forms`.
 | `value` | `ListingState` | | Controlled listing data |
 | `defaultState`            | `Partial<ListingState>`      |         | Initial uncontrolled state                               |
 | `onValueChange`                | `(state) => void`            |         | Called after each change (not on mount)                      |
-| `defaultSelection`        | `string[]`                   | `[]`    | Selected row ids (never in the URL)                          |
+| `defaultSelection`        | `string[]`                   | `[]`    | Initially selected row ids                          |
 | `defaultColumnVisibility` | `Record<string, boolean>`    | `{}`    | `{ email: false }` hides a column                            |
 
 ## Returned controller
@@ -52,7 +52,7 @@ URL synchronization and API query encoding moved to `@javaabu/forms`.
 - `applyListingState(rows, state, { searchFields?, filterFns?, sortValue?, locale? })` searches, filters, sorts (with `Intl.Collator`, so Thaana sorts correctly) and pages an in-memory array. Returns `{ rows, total }`.
 - `isFilterValueEmpty(value)` and `cleanFilters(filters)`.
 
-Filter values are strings, string arrays (multi-select) or `{ field?, from?, to? }` date ranges with `yyyy-MM-dd` dates. Yes/No filters use `"1"` / `"0"`; the deleted-records filter uses `"with"` / `"only"` (absent means hide), like Laravel's `withTrashed` / `onlyTrashed`.
+Filter values are strings, string arrays (multi-select) or `{ field?, from?, to? }` date ranges with `yyyy-MM-dd` dates. Yes/No filters use `"1"` / `"0"`; the deleted-records filter uses `"with"` / `"only"` (absent means hide).
 
 ## Accessibility
 

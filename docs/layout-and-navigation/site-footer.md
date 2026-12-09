@@ -6,6 +6,7 @@ sidebar_position: 9
 The footer for portals and public pages: brand and description, link columns, social links, a copyright line, legal links and a slot for a [`LanguageSwitcher`](./language-switcher). Columns reflow by the footer's own width (container queries): two columns on phones, four on wide screens.
 
 ```tsx
+import { setLocale } from "@javaabu/i18n"
 import { LanguageSwitcher, Logo, SiteFooter } from "@javaabu/onu"
 
 ;<SiteFooter
@@ -22,7 +23,7 @@ import { LanguageSwitcher, Logo, SiteFooter } from "@javaabu/onu"
 />
 ```
 
-The default copyright line is "© {year} {name}. All rights reserved." in the active language.
+The default copyright line is "© 2026 Javaabu Pvt Ltd. All rights reserved." in the active language.
 
 ## Props
 

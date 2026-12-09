@@ -28,7 +28,7 @@ function Payments() {
 }
 ```
 
-`exportRows(options)` works outside React too; pass `locale: "dv"` (or an Onu locale object) and, if needed, `dir`. Export **every row that matches the current search and filters**, not just the visible page: with [`applyListingState`](use-listing-state) that is `applyListingState(all, { ...state, page: 1, perPage: Infinity }, options).rows`.
+`exportRows(options)` works outside React too; pass `locale: "dv"` and, if needed, `dir`. Export **every row that matches the current search and filters**, not just the visible page: with [`applyListingState`](use-listing-state) that is `applyListingState(all, { ...state, page: 1, perPage: Infinity }, options).rows`.
 
 ## Formats
 

@@ -50,4 +50,4 @@ Other `<input>` props go to the (visually hidden) file input; `ref` points at it
 
 ## RTL and Dhivehi
 
-Buttons follow the reading direction; strings come from the `file` namespace.
+Buttons follow the reading direction; strings come from `onu::file` lines.

@@ -85,12 +85,13 @@ import { ActionMenu, onuTranslate, trashActions } from "@javaabu/onu"
   ]}
 />
 
-// Trash view: Restore, and Delete permanently (confirms first)
-const t = onuTranslate(useTranslation().translator) // Onu's `t`, for its helpers
-<ActionMenu name={user.name} items={trashActions(t, { onRestore, onForceDelete })} />
+// Inside the trash row component
+const { translator } = useTranslation()
+const items = trashActions(onuTranslate(translator), { onRestore, onForceDelete })
+return <ActionMenu name={user.name} items={items} />
 ```
 
-A destructive action (or `confirm: true`) asks "Delete Jane Doe?" for `id: "delete"`, "Permanently delete Jane Doe?" for `id: "force-delete"`, and "{label} Jane Doe?" otherwise, with "This can't be undone." below; `confirm` options replace any part of that. The dialog is styled even without a `ConfirmProvider`.
+A destructive action (or `confirm: true`) asks "Delete Jane Doe?" for `id: "delete"`, "Permanently delete Jane Doe?" for `id: "force-delete"`, and uses the action label for other actions (e.g. "Archive Jane Doe?"), with "This can't be undone." below; `confirm` options replace any part of that. The dialog is styled even without a `ConfirmProvider`.
 
 ### `RecordAction`
 

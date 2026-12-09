@@ -38,7 +38,7 @@ const [date, setDate] = React.useState<Date | null>(null)
 <DatePicker defaultValue={new Date(2026, 2, 12)} />
 ```
 
-With a `name` (directly or from the `FormField`), a hidden input posts `yyyy-MM-dd`, so plain HTML and Laravel forms work without JavaScript glue. `parseISODate("2026-03-12")` turns a server value back into a `Date`.
+With a `name` (directly or from the `FormField`), a hidden input posts `yyyy-MM-dd`. `parseISODate("2026-03-12")` turns a server value back into a `Date`.
 
 ## Limits and formats
 

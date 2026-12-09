@@ -51,4 +51,4 @@ The days view is an in-house APG grid (react-day-picker has no Hijri support). D
 
 ## RTL and Dhivehi
 
-Hijri month names are translated (ރަމަޟާން 1447), weekdays use the Dhivehi date-fns locale, and the grid mirrors in RTL.
+Hijri month names are translated (ރަމަޟާން 1447), weekday labels follow the active locale, and the grid mirrors in RTL.

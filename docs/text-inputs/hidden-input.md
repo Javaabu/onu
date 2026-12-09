@@ -22,7 +22,7 @@ import { HiddenInput } from "@javaabu/onu"
 | Value                | Submitted as                         |
 | -------------------- | ------------------------------------ |
 | `string` / `number`  | As text                              |
-| `true` / `false`     | `"1"` / `"0"` (what Laravel expects) |
+| `true` / `false`     | `"1"` / `"0"` |
 | `null` / `undefined` | `""`                                 |
 | `string[]`           | One input per item, named `name[]`   |
 

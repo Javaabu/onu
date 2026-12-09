@@ -53,7 +53,7 @@ const { fields, append, remove, move } = useFieldArray({ control: form.control, 
 </RepeatingGroup>
 ```
 
-`name("qty")` gives `items[0][qty]` (`nameFormat="bracket"`, the Laravel form style) or `items.0.qty` (`"dot"`, react-hook-form). Server errors for `items.0.qty` reach the field either way.
+`name("qty")` gives `items[0][qty]` (`nameFormat="bracket"`) or `items.0.qty` (`"dot"`, react-hook-form). Server errors for `items.0.qty` reach the field either way.
 
 ## Props
 

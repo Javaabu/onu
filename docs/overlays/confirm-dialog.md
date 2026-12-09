@@ -102,4 +102,4 @@ The confirm button stays disabled until the text matches. If `confirmText` conta
 
 ## RTL and Dhivehi
 
-All built-in strings come from the `overlay` and `common` locale namespaces. Buttons and the icon swap sides in RTL.
+Built-in labels use the `onu::overlay` and `onu::common` lines from @javaabu/i18n (see [Dhivehi & locales](../guides/dhivehi-and-locales)). Buttons and the icon swap sides in RTL.

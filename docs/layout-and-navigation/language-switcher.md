@@ -18,7 +18,7 @@ function App() {
 }
 ```
 
-`setLocale` switches the [`@javaabu/i18n`](https://github.com/Javaabu/i18n) translator, which Onu's components follow (load the new locale's lines first, or through a loader). With Laravel, call your locale route in `onValueChange` too (e.g. `router.post('/locale', { locale: code })`).
+`setLocale` updates the active language in @javaabu/i18n. See [Dhivehi & locales](../guides/dhivehi-and-locales) for setup.
 
 ## Props
 

@@ -69,7 +69,7 @@ Compose items yourself when values are rich:
 
 - Uses `<dl>`, `<dt>` and `<dd>`, so screen readers announce term/definition pairs.
 - "—" is hidden from screen readers and replaced by "Not set" (translated).
-- The copy button is labelled "Copy {label}" and "Copied" is announced in a polite live region.
+- The copy button names the field, e.g. "Copy Email" and "Copied" is announced in a polite live region.
 
 | Key                                 | Action                |
 | ----------------------------------- | --------------------- |

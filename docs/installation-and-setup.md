@@ -9,13 +9,13 @@ Install Onu and its required peers, add its stylesheet to your CSS, and wrap you
 
 - [React](https://react.dev) 19 (`react` and `react-dom`).
 - [Tailwind CSS](https://tailwindcss.com) 4, with `@import "tailwindcss"` and `@import "@javaabu/onu/tailwind.css"` in your CSS (see [Styles](#styles)).
-- [React Hook Form](https://react-hook-form.com) 7 and [TanStack Query](https://tanstack.com/query) 5. They are required peers because the core entry imports them, and Onu shares their React context with your app.
+- [React Hook Form](https://react-hook-form.com) 7. It is a required peer because the core entry imports it, and Onu shares its React context with your app.
 - [`@javaabu/i18n`](https://github.com/Javaabu/i18n), Javaabu's Laravel-compatible translator. Onu's built-in strings, the locale, the direction and date and number formatting come from it (see [Dhivehi & locales](./guides/dhivehi-and-locales)).
 
 ## Installation
 
 ```bash
-npm install @javaabu/onu @javaabu/i18n react-hook-form @tanstack/react-query --save
+npm install @javaabu/onu @javaabu/i18n react-hook-form --save
 ```
 
 ## Peer dependencies per entry
@@ -106,7 +106,7 @@ import { Link } from "@inertiajs/react"
 ;<OnuProvider linkComponent={Link}>…</OnuProvider>
 ```
 
-Pass Inertia's `errors` to forms with `FormErrorsProvider` so every field shows its validation errors. See [Forms & Laravel validation](./guides/forms-and-laravel).
+Pass a field-error map to `Form` to show validation messages. See [Displaying form errors](./guides/forms-and-laravel).
 
 ## Avoiding a theme flash (SSR)
 

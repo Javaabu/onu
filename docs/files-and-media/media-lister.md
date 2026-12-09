@@ -23,7 +23,7 @@ const { data, fetchNextPage, hasNextPage, isFetching } = useInfiniteQuery(...)
 />
 ```
 
-Without `onSearchChange`, `items` are filtered by name locally. For paged APIs pass `page`, `pageCount` and `onPageChange` instead of `hasMore`/`onLoadMore` (Laravel paginator `meta.current_page` / `meta.last_page`).
+Without `onSearchChange`, `items` are filtered by name locally. For paged APIs pass `page`, `pageCount` and `onPageChange` instead of `hasMore`/`onLoadMore`.
 
 ## Props
 

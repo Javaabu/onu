@@ -61,4 +61,4 @@ The crop area is focusable, named "Crop area for {alt}" and described with the k
 
 ## RTL and Dhivehi
 
-Sliders follow the reading direction; labels come from the `file` namespace.
+Sliders follow the reading direction; labels come from `onu::file` lines.

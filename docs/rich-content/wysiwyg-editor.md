@@ -32,7 +32,7 @@ const [html, setHtml] = useState('<p>Hello</p>');
 <WysiwygEditor format="json" onValueChange={(json) => save(json)} />
 ```
 
-An empty document is `""` in HTML. With `name` (or inside a `FormField` with a `name`), a hidden input carries the value for plain form posts; JSON is posted as a string, and an empty document posts `""`, so Laravel's `required` rule works.
+An empty document is `""` in HTML. With `name` (or inside a `FormField` with a `name`), a hidden input carries the value for plain form posts; JSON is posted as a string, and an empty document posts `""`.
 
 ## Thaana
 

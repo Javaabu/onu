@@ -59,7 +59,7 @@ const withMap = [...useListingViewOptions(['list', 'grid']), { value: 'map', lab
 <SegmentedControl size="sm" aria-label={__('onu::listing.view')} options={withMap} />
 ```
 
-Store the view in [`useListingState`](../listing-pages/use-listing-state) (`state.view`) to keep it in the URL.
+Store the view in [`useListingState`](../listing-pages/use-listing-state) (`state.view`). To keep it in the URL, use `useListingState` from `@javaabu/forms`.
 
 | Parameter | Type            | Default                               | Description                                                  |
 | --------- | --------------- | ------------------------------------- | ------------------------------------------------------------ |

@@ -61,7 +61,7 @@ A screen reader reads a live region when its text changes. A new message is set 
 
 ## Accessibility
 
-- Announce what happened, not what is happening, and keep it short: "Jane Doe moved to Approved", "3 files added". Translate it with `t()`.
+- Announce what happened, not what is happening, and keep it short: "Jane Doe moved to Approved", "3 files added". Translate the message with `@javaabu/i18n`.
 - Use announcements for changes the user cannot see from where their focus is. When focus moves to the change (a dialog opens, an error field is focused), the screen reader already reads it; announcing too would read it twice.
 - Prefer `useAnnouncer` inside components: the region is part of the component, so it inherits the component's `lang` and `dir` and is removed with it. Use `announce()` from non-React code, or from handlers that run as a component unmounts (after "Delete", for example).
 - Use `politeness: "assertive"` only for messages that must interrupt, such as a lost connection.

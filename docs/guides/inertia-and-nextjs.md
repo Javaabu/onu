@@ -108,16 +108,6 @@ export default async function RootLayout({ children }) {
 }
 ```
 
-# Inertia validation errors
+# Form errors
 
-Inertia puts Laravel's validation errors in `usePage().props.errors`. Pass them to `FormErrorsProvider` (or `Form`'s `errors`) and every field with a matching `name` shows its message:
-
-```tsx
-const { errors } = usePage().props;
-
-<FormErrorsProvider errors={errors}>
-    <FormField label="Email" name="email">
-        <TextInput />
-    </FormField>
-</FormErrorsProvider>
-```
+Pass a field-error map to Onu to [display form errors](./forms-and-laravel). For Inertia request handling, see [`@javaabu/forms`](https://github.com/Javaabu/react-forms).

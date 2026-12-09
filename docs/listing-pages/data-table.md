@@ -48,7 +48,7 @@ The table always shows the rows it is given (it never sorts or pages by itself):
 | `getRowName`                         | `(row) => string`                                               | primary column        | Name used in "Select …" and "Delete …?"               |
 | `value` | ListingState | | Controlled search, sort, page, perPage, filters and view |
 | `onValueChange` | (value: ListingState) => void | | Proposed state after interaction. A supplied controller takes precedence. |
-| `state`                              | `ListingController`                                             | internal (no URL)     | From `useListingState()`                              |
+| `state`                              | `ListingController`                                             | internal     | From `useListingState()`                              |
 | `total`                              | `number`                                                        |                       | Total rows; shows the pagination footer               |
 | `pagination`                         | `boolean`                                                       | `total !== undefined` | Show the footer                                       |
 | `perPageOptions`                     | `number[]`                                                      | `[10, 25, 50, 100]`   | Rows-per-page choices                                 |

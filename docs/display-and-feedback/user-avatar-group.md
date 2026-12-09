@@ -32,7 +32,7 @@ When there are more than `max` people, `max - 1` avatars are shown followed by "
 
 ## Accessibility
 
-- The group is a `role="group"` named "{count} people".
+- The group is a `role="group"` named for the number of people, such as "3 people".
 - "+N" is a button named "Show N more people"; focus returns to it when the list closes.
 
 | Key                                 | Action                         |

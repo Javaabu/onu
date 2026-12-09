@@ -36,7 +36,7 @@ const events: CalendarEvent[] = [
 
 ## Locales
 
-`fullCalendarLocale(locale?, { weekStartsOn, hourCycle, translator })` builds a FullCalendar locale for a locale code (default: the `@javaabu/i18n` translator's): texts from Onu's `onu::date` lines, direction, week start, and date formats through date-fns, since browsers have no Dhivehi date data. `fullCalendarLocale("dv")` is the Dhivehi one (load Onu's Dhivehi lines first). `FullCalendar` applies the active locale automatically.
+`FullCalendar` follows the active locale from `@javaabu/i18n`. For a custom FullCalendar instance, `fullCalendarLocale(locale?, { weekStartsOn, hourCycle, translator })` builds the corresponding FullCalendar locale. See [Dhivehi & locales](../guides/dhivehi-and-locales).
 
 ## Props
 

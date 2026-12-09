@@ -45,7 +45,7 @@ The tile is Ant Design Pro's **ChartCard**: a muted label row, a 30px regular-we
 
 The child element becomes the tile and the tile content is placed inside it.
 
-## StatTile props
+## Props
 
 | Prop               | Type                                               | Default              | Description                                |
 | ------------------ | -------------------------------------------------- | -------------------- | ------------------------------------------ |

@@ -44,4 +44,4 @@ Every other `<span>` prop (`id`, `lang`, …) is passed through. The element has
 - Hidden text is part of the accessible name of whatever contains it: a button with only an icon and `VisuallyHidden` text is named by that text. Mark the icon `aria-hidden` (Onu's `Icon` does this when it has no `label`).
 - Prefer `aria-label` when the whole name is hidden and the element supports it; use `VisuallyHidden` when you add to visible text ("Read more" + " about passport fees") or need real content such as a heading.
 - Never hide focusable content without `focusable`: a keyboard user would land on something they cannot see (WCAG 2.4.7). With `focusable`, the content shows while it has focus.
-- Hidden text is translated like any other text: pass the string from `t()` and add `lang` when it differs from the page.
+- Pass translated text to `VisuallyHidden`. Set `lang` when its language differs from the page.

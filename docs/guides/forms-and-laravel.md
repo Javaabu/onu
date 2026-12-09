@@ -18,4 +18,4 @@ For example, `{ "contacts.0.email": ["Enter a valid address."] }` marks the inpu
 
 Apps can also call `useOnuForm().setErrors(map)` inside a form, or pass a react-hook-form instance. For a standalone field use `FormField error`; for a standalone summary use `ValidationSummary errors={errors}`.
 
-Use `@javaabu/forms` for Laravel 422 validation responses, axios, fetch and Inertia integration. If you handle requests yourself, catch the failure in your application and pass the field map to Onu. A rejected submit ends processing and reaches `onError(error)` unchanged.
+A rejected submit ends processing and reaches `onError(error)` unchanged. For Laravel validation and request handling, see [`@javaabu/forms`](https://github.com/Javaabu/react-forms).

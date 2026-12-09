@@ -32,7 +32,7 @@ import { Tag } from "@javaabu/onu"
 | `href`        | `string`                              |             | Makes the label a link                            |
 | `selected`    | `boolean`                             |             | Selected state (`aria-pressed` on clickable tags) |
 | `onRemove`    | `() => void`                          |             | Shows a × button                                  |
-| `removeLabel` | `string`                              |             | Accessible name for × (default "Remove {label}")  |
+| `removeLabel` | `string`                              |             | Accessible name for × (e.g. "Remove Finance")  |
 | `disabled`    | `boolean`                             |             | Disables the tag and its × button                 |
 | `classNames`  | `{ label, remove, icon }`             |             | Classes for each part                             |
 

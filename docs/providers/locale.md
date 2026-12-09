@@ -34,28 +34,7 @@ Inside a `<Locale>`:
 - **Dialogs, popovers, selects, menus, tooltips and date pickers** opened from inside it get its `lang` and `dir` on their content, even though they render in a portal at the end of `<body>`. Overlays opened from outside it keep the page's.
 - **Nothing is written to `<html>`**, and the translator's locale doesn't change, so the rest of the page and your own `__()` calls stay in the app's language.
 
-## Loading the scoped locale's lines
-
-`<Locale>` passes its locale to the translator per call (`__(key, replace, "dv")`), so the translator needs Onu's lines for it: `load(dv, { locale: "dv" })` with `import dv from "@javaabu/onu/locales/dv"`. With an i18n loader (`configure({ loader })`), `<Locale>` asks the loader for the locale when it mounts, and the section switches from English once the lines arrive. Lines missing in the locale fall back to the translator's fallback (English).
-
-## Your own text
-
-Your own `__()` and `useFormatDate()` calls read the translator's locale, not the `<Locale>`'s. Pass the scoped locale per call with `useLocaleCode()`:
-
-```tsx
-import { useTranslation } from "@javaabu/i18n/react"
-import { useLocaleCode } from "@javaabu/onu"
-
-function Heading() {
-  const { __ } = useTranslation()
-  const locale = useLocaleCode() // "dv" inside <Locale value="dv">, the app's locale elsewhere
-  return <h2>{__("forms.dhivehi_details", {}, locale)}</h2>
-}
-```
-
-## One way to scope a locale
-
-Use `<Locale>` for a section in another language. A nested `OnuProvider` has no locale prop: it renders no element, so it couldn't carry `lang` and `dir`. A whole subtree with its own translator (another set of lines, or per-request rendering) is `@javaabu/i18n`'s `I18nProvider`; wrap it in a `<Locale>` too if it should differ from the page's language.
+See [Dhivehi & locales](../guides/dhivehi-and-locales) for loading the built-in labels. For your own translated text, pass the scoped locale from `useLocaleCode()` to i18n’s `__()`.
 
 ## Props
 

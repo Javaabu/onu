@@ -25,7 +25,7 @@ Short rules for AI coding assistants (and people) writing UI with Onu. They sit 
 - Components, hooks and helpers come from `@javaabu/onu`. Heavy features have their own entry: `@javaabu/onu/charts`, `/maps`, `/editor`, `/calendar`, `/media`, `/export`, `/thaana`, `/icons/iconify`, `/icons/fontawesome`. The docs page's first code block shows the import.
 - Never import from `@javaabu/onu/dist/...` or `@javaabu/onu/src/...`.
 
-# Forms (Laravel)
+# Forms
 
 - Put every control inside `FormField` with the field's `name` (bracket notation is fine, `items[0][name]`). `FormField` wires the label, help, errors and ARIA. Don't hand-write `<label>`, error text or `aria-describedby`.
 - Pass a field-error map to `Form errors` or `setErrors(map)`. Use `@javaabu/forms` for Laravel request handling.

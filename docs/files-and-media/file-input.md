@@ -102,7 +102,7 @@ Or bring your own uploader (axios, Inertia, S3 pre-signed URLs, …):
 
 ### Built-in uploader
 
-`url` uses `xhrUpload` / `createXhrUploader`: it posts `FormData` with the file under `fieldName` (default `file`) plus `data`, sends `Accept: application/json` and `X-Requested-With: XMLHttpRequest`, and resolves with the parsed JSON. Non-2xx responses reject with an `UploadError` carrying the HTTP status, status text and raw response. The failure message is shown on the file. CSRF and auth are the app's concern (pass headers or `withCredentials`).
+`url` uses `xhrUpload` / `createXhrUploader`: it posts `FormData` with the file under `fieldName` (default `file`) plus `data`, sends `Accept: application/json` and `X-Requested-With: XMLHttpRequest`, and resolves with the parsed JSON. Non-2xx responses reject with an `UploadError` carrying the HTTP status, status text and raw response. The file shows the thrown error’s message, or a translated fallback if the upload throws a value other than an `Error` or its message is empty. For Laravel validation messages on upload, use `@javaabu/forms`. CSRF and auth are the app's concern (pass headers or `withCredentials`).
 
 The hidden input's value comes from `getValue(response)`, or by default from `id`, `uuid` or `data.id` (`defaultUploadValue`, exported). A response without an id is shown as uploaded but not added to the value.
 
@@ -183,4 +183,4 @@ All other `<input>` props are passed to the input, and `ref` points at the `<inp
 
 ## RTL and Dhivehi
 
-The compact trigger's button sits at the inline start, so it moves to the right in RTL; the drop zone is centred, so it reads the same in both directions. File names are isolated with `<bdi>`, so Thaana and Latin names display correctly in either direction, and progress bars fill from the inline start. All strings come from the `file` locale namespace.
+The compact trigger's button sits at the inline start, so it moves to the right in RTL; the drop zone is centred, so it reads the same in both directions. File names are isolated with `<bdi>`, so Thaana and Latin names display correctly in either direction, and progress bars fill from the inline start. Built-in labels use [`onu::file` lines from @javaabu/i18n](../guides/dhivehi-and-locales).

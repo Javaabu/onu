@@ -326,7 +326,7 @@ Recommended font pack. Latin and mono fonts are open-licensed (OFL) and **self-h
 
 ## 12. Dhivehi support
 
-- **R12.1** Dhivehi (`dv`) and English (`en`) are built-in locales. All built-in strings (e.g. "Close", "Next", "No results", "Required", pagination labels, date picker labels, aria-labels) come from a locale dictionary — no hard-coded English.
+- **R12.1** Dhivehi (`dv`) and English (`en`) are built-in locales. All built-in strings (e.g. "Close", "Next", "No results", "Required", pagination labels, date picker labels, aria-labels) come from `onu::` translation lines in `@javaabu/i18n` — no hard-coded English.
 - **R12.2** The locale comes from `@javaabu/i18n` (`setLocale("dv")`, or the page's `<html lang>`), which sets direction (auto RTL for `dv`) and formatting conventions in one place; Onu's components follow it. `<Locale value="dv">` scopes a different locale and direction to a section (e.g. a Dhivehi card in an English form), including overlays opened from it, without changing the app's locale. Built-in strings are `onu::` translation lines, so consumers can override or add locales and individual strings with i18n's `load()` / `addLines()`.
 - **R12.3** Thaana font stack configured via `--onu-font-thaana`. The default is Faruma (MV Faseyha for headings); other Thaana fonts can be plugged in (see §7).
 - **R12.4** Typography tuned for Thaana: adjusted line-height and letter-spacing, no faux italics, correct baseline alignment of Thaana next to Latin text and icons.
@@ -454,7 +454,7 @@ Docs live in `/docs` and follow the exact format used in [`@javaabu/js-utilities
   | `about-us.md` | 1.6 |
   | `contributing-to-docs.md` | 99 |
 
-- **R19.3** Guide pages (in a `docs/guides/` category): design language & density, icons (incl. FontAwesome Pro setup), fonts, theming, dark mode, RTL, Dhivehi & locales, Thaana input, accessibility, style overrides, forms & Laravel validation, Inertia/Next.js integration.
+- **R19.3** Guide pages (in a `docs/guides/` category): design language & density, icons (incl. FontAwesome Pro setup), fonts, theming, dark mode, RTL, Dhivehi & locales, Thaana input, accessibility, style overrides, displaying form errors, Inertia/Next.js integration.
 - **R19.4** One folder per build-list group, each with a `_category_.json` (`position`, `label`, `collapsible`, `collapsed`, `link.type: "generated-index"`, `link.slug: "/onu/_categories/<group>"`, `link.description`), e.g. `docs/form-scaffolding/`, `docs/text-inputs/`, `docs/date-and-time/`, … matching §22.
 - **R19.5** One markdown file per component with front matter, containing: short description, import snippet, basic usage, props table, variants, slots/`classNames`, RTL & Thaana notes, accessibility notes (keyboard interactions table), and examples. Use Docusaurus admonitions (`:::info`, `:::warning`) where helpful.
 - **R19.6** Docs are updated in the same PR as the component change; CI checks every exported component has a docs page.
@@ -521,7 +521,7 @@ A build-list item is ticked only when all of the following are true:
 - [ ] Label
 - [ ] Required marker
 - [ ] Field errors
-- [ ] AJAX validation errors
+- [ ] Field-error map display
 - [ ] Help text
 - ~~Form container~~ *(Folded into Card: `width`, `media`, `centered`, `variant="plain"`.)*
 - [ ] Repeating group
@@ -752,7 +752,7 @@ A build-list item is ticked only when all of the following are true:
 - [ ] `ThemeProvider` / `useTheme` (built into `OnuProvider`, also exported alone)
 - [ ] `<Locale>` (scoped locale and direction)
 - [ ] `DirectionProvider`
-- [ ] Locale dictionaries (`en`, `dv`)
+- [ ] Onu translation lines (`en`, `dv`)
 - [ ] Thaana keyboard engine + `useThaanaInput`
 - [ ] Design tokens & preset themes
 - [ ] Density modes
@@ -895,7 +895,7 @@ To be resolved before (or while) building the affected components:
 
 ## 25. Expected UI behaviour
 
-> Directions in this section (left/right, ‹/›) describe the LTR layout. In RTL they mirror (§11). All visible text comes from the locale dictionaries (§12).
+> Directions in this section (left/right, ‹/›) describe the LTR layout. In RTL they mirror (§11). All visible text comes from the Onu translation lines (§12).
 
 How each component should look and act from the user's point of view: what appears, and what happens when they click, type or press a key.
 

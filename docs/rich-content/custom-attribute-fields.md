@@ -3,7 +3,7 @@ title: Custom attribute fields
 sidebar_position: 6
 ---
 
-Renders form fields from a schema, for custom attributes, settings or product specs, using Onu's inputs. Values go in and out as one object, input names follow Laravel's `attributes[key]` convention, and server errors map back to the right field.
+Renders form fields from a schema, for custom attributes, settings or product specs, using Onu's inputs. Values go in and out as one object, input names use bracket notation such as `attributes[key]`, and fields display errors from the map you supply.
 
 :::info
 Part of the `@javaabu/onu/editor` entry; install its packages from [Peer dependencies per entry](../installation-and-setup#peer-dependencies-per-entry).
@@ -50,8 +50,7 @@ Field keys: `name`, `label`, `type`, `options`, `required`, `help`, `placeholder
 Pass errors keyed by field name, either through a surrounding `FormErrorsProvider` or the `errors` prop:
 
 ```tsx
-<CustomAttributeFields schema={schema} name="attributes" errors={response.errors} />
-// { "attributes.name": ["The name field is required."] }
+<CustomAttributeFields schema={schema} name="attributes" errors={{ "attributes.name": ["The name field is required."] }} />
 ```
 
 ## Props

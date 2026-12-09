@@ -35,7 +35,7 @@ The inline label column is `--onu-label-width` wide (12rem by default). Below ab
 Pass `error` directly, or provide server errors to every field by `name` with `FormErrorsProvider`. Use a map keyed by field name, including array fields:
 
 ```tsx
-<FormErrorsProvider errors={errors /* e.g. Inertia's usePage().props.errors */}>
+<FormErrorsProvider errors={{ "items.0.name": "Enter an item name." }}>
   <FormField label="Item" name="items[0][name]">
     {" "}
     {/* reads errors["items.0.name"] */}

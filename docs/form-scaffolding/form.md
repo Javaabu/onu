@@ -3,7 +3,7 @@ title: Form
 sidebar_position: 1
 ---
 
-A `<form>` that handles the boring parts: label layout for every field, disabling fields while saving, server validation errors under each field, an error summary at the top, and moving focus to the first invalid field. Works on its own, with Inertia, or with [react-hook-form](https://react-hook-form.com).
+A `<form>` that handles the boring parts: label layout for every field, disabling fields while saving, server validation errors under each field, an error summary at the top, and moving focus to the first invalid field. Works on its own or with [react-hook-form](https://react-hook-form.com).
 
 ```tsx
 import { Form, FormField, SubmitButton, TextInput } from "@javaabu/onu"
@@ -36,23 +36,11 @@ When you supply field errors, the form:
 2. moves focus to the first invalid field (opening a collapsed [`Fieldset`](./fieldset) if needed);
 3. shows the [error summary](./validation-summary) at the top, with a link to every field.
 
-A rejected submission reaches `onError(error)` unchanged. Supply the field map through `errors` or `setErrors(map)`.
-
-### Inertia
-
-Pass Inertia's state straight through. New `errors` move focus to the first invalid field.
-
-```tsx
-const form = useForm({ name: "", email: "" })
-
-<Form onSubmit={() => form.post("/users")} errors={form.errors} processing={form.processing}>
-  …
-</Form>
-```
+A rejected submission reaches `onError(error)` unchanged. Use `@javaabu/forms` to read Laravel validation errors, then pass the field map to `errors` or call the `setErrors(map)` method returned by `useOnuForm()` in a child component.
 
 ### react-hook-form
 
-Pass the `useForm()` result as `form`. The form renders `FormProvider`, submits through `handleSubmit`, shows react-hook-form's errors in fields and in the summary, and maps server errors with `setError`.
+Pass the `useForm()` result as `form`. The form renders `FormProvider`, submits through `handleSubmit`, shows react-hook-form's errors in fields and in the summary, and forwards messages supplied through `setErrors(map)` to react-hook-form’s `setError`.
 
 ```tsx
 const form = useForm<Values>({ resolver: zodResolver(schema) })
@@ -71,8 +59,8 @@ const form = useForm<Values>({ resolver: zodResolver(schema) })
 | ------------------------ | ------------------------------------ | --------- | --------------------------------------------------------------------------- |
 | `onSubmit`               | `(values, event) => unknown`         |           | Submit handler; may return a promise. Without it the form submits natively. |
 | `form`                   | `UseFormReturn`                      |           | react-hook-form integration                                                 |
-| `errors`                 | `Record<string, string \| string[]>` |           | Server errors (e.g. Inertia `form.errors`), merged with context and react-hook-form errors  |
-| `processing`             | `boolean`                            |           | Processing state from outside (e.g. Inertia `form.processing`)              |
+| `errors`                 | `Record<string, string \| string[]>` |           | Messages keyed by field name, merged with internal and react-hook-form errors  |
+| `processing`             | `boolean`                            |           | Externally controlled processing state              |
 | `labelLayout`            | `'stacked' \| 'inline'`              | provider  | Label layout for every field                                                |
 | `disabled`               | `boolean`                            | `false`   | Disable every field                                                         |
 | `disableWhileProcessing` | `boolean`                            | `true`    | Disable fields while processing                                             |

@@ -11,7 +11,7 @@ import { AddressInput } from "@javaabu/onu/maps"
 ;<AddressInput name="address" islands={islands} pin required />
 ```
 
-Submits `address[atoll]`, `address[island]`, `address[road]`, `address[house]` and, with `pin`, `address[location][lat]` / `address[location][lng]`. Laravel errors for `address.atoll` etc. are picked up from `FormErrorsProvider`.
+Submits `address[atoll]`, `address[island]`, `address[road]`, `address[house]` and, with `pin`, `address[location][lat]` / `address[location][lng]`. Pass a field-error map to `FormErrorsProvider` using dot-separated keys such as `address.atoll`.
 
 - The atoll list is built in (`MALDIVES_ATOLLS`: the 20 administrative atolls plus Malé City, with codes, Dhivehi names and approximate centres).
 - Pass `islands` (`{ value, label, dvLabel?, atoll, position? }[]`, usually from your API) to choose the island from a list filtered by atoll; picking an island sets its atoll. Without it the island is a text field.

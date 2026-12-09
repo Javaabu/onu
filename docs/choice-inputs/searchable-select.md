@@ -73,7 +73,7 @@ import { SearchableSelect } from '@javaabu/onu';
 | `maxVisibleChips`        | `number`                    |         | Collapse the rest into "+N more"                           |
 | `clearable`              | `boolean`                   | `true`  | Clear all button                                           |
 
-With `name="islands"` it submits `islands[]` (Laravel arrays). Options carry `aria-checked` and the field announces "N selected". Each chip's remove button is labelled "Remove …". **Backspace** on an empty search removes the last value. The list stays open while picking.
+With `name="islands"` it submits `islands[]`. Options carry `aria-checked` and the field announces "N selected". Each chip's remove button is labelled "Remove …". **Backspace** on an empty search removes the last value. The list stays open while picking.
 
 ## Creating options
 

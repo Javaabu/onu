@@ -84,4 +84,4 @@ Also exported for custom rendering: `encodeQrCode(value, level)`, `qrCodePath(mo
 
 ## RTL and Dhivehi
 
-The code itself is never mirrored. Buttons and caption follow the page direction, the value is shown with `dir="auto"`, and all labels come from the `file` namespace (`file.qrCode`, `file.qrDownloadPng`, …) in English and Dhivehi.
+The code itself is never mirrored. Buttons and caption follow the page direction, the value is shown with `dir="auto"`, and all labels come from `onu::file` lines in English and Dhivehi.
