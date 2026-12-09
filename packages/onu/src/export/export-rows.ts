@@ -49,12 +49,11 @@ export async function exportRows<T>({ format, title, sheetName, ...options }: Ex
 }
 
 /**
- * `exportRows` bound to the `@javaabu/i18n` translator's locale and direction, so Dhivehi
+ * `exportRows` bound to the `@javaabu/i18n` translator's locale (or the `<Locale>` it is in) and direction, so Dhivehi
  * pages export right-to-left sheets and Dhivehi dates without extra options.
  */
 export function useExportRows() {
-  const { translator, dir } = useI18n()
-  const locale = translator.getLocale()
+  const { translator, dir, localeCode: locale } = useI18n()
   return React.useCallback(
     <T>(options: ExportRowsOptions<T>) => exportRows<T>({ locale, dir, translator, ...options }),
     [locale, dir, translator],

@@ -309,7 +309,7 @@ Recommended font pack. Latin and mono fonts are open-licensed (OFL) and **self-h
 
 - **R10.1** Every component ships a dark variant. No component may hard-code light-only colours.
 - **R10.2** Dark mode is activated by a `.dark` class or `[data-theme="dark"]` on an ancestor (Tailwind `@custom-variant dark`), so it works with any toggling strategy.
-- **R10.3** Provide `<ThemeProvider>` + `useTheme()` supporting `light`, `dark` and `system`, persisted to `localStorage`, with a no-flash inline script helper for SSR apps.
+- **R10.3** `OnuProvider` manages the theme (`defaultTheme`, `forcedTheme`, `themeStorageKey`; `theme={false}` to opt out) with `useTheme()` supporting `light`, `dark` and `system`, persisted to `localStorage`, with a no-flash inline script helper for SSR apps. `<ThemeProvider>` stays available on its own for advanced setups.
 - **R10.4** Derived primary shades are re-computed for dark mode so the single `--onu-primary` still meets contrast on dark backgrounds.
 - **R10.5** Tests and visual snapshots run in both modes.
 
@@ -327,7 +327,7 @@ Recommended font pack. Latin and mono fonts are open-licensed (OFL) and **self-h
 ## 12. Dhivehi support
 
 - **R12.1** Dhivehi (`dv`) and English (`en`) are built-in locales. All built-in strings (e.g. "Close", "Next", "No results", "Required", pagination labels, date picker labels, aria-labels) come from a locale dictionary — no hard-coded English.
-- **R12.2** The locale comes from `@javaabu/i18n` (`setLocale("dv")`, or the page's `<html lang>`), which sets direction (auto RTL for `dv`) and formatting conventions in one place; Onu's components follow it. Built-in strings are `onu::` translation lines, so consumers can override or add locales and individual strings with i18n's `load()` / `addLines()`.
+- **R12.2** The locale comes from `@javaabu/i18n` (`setLocale("dv")`, or the page's `<html lang>`), which sets direction (auto RTL for `dv`) and formatting conventions in one place; Onu's components follow it. `<Locale value="dv">` scopes a different locale and direction to a section (e.g. a Dhivehi card in an English form), including overlays opened from it, without changing the app's locale. Built-in strings are `onu::` translation lines, so consumers can override or add locales and individual strings with i18n's `load()` / `addLines()`.
 - **R12.3** Thaana font stack configured via `--onu-font-thaana`. The default is Faruma (MV Faseyha for headings); other Thaana fonts can be plugged in (see §7).
 - **R12.4** Typography tuned for Thaana: adjusted line-height and letter-spacing, no faux italics, correct baseline alignment of Thaana next to Latin text and icons.
 - **R12.5** Dates in Dhivehi: Dhivehi month and weekday names, Dhivehi relative-time strings ("2 ދުވަސް ކުރިން"), and optional Hijri display (see Hijri date component).
@@ -759,8 +759,9 @@ A build-list item is ticked only when all of the following are true:
 - [ ] Error pages (403, 404, 500, maintenance)
 
 ### Foundations (implied by the requirements above)
-- [ ] `OnuProvider` (locale, direction, link component, icons, defaults)
-- [ ] `ThemeProvider` / `useTheme`
+- [ ] `OnuProvider` (theme, direction, link component, icons, defaults; nested providers inherit)
+- [ ] `ThemeProvider` / `useTheme` (built into `OnuProvider`, also exported alone)
+- [ ] `<Locale>` (scoped locale and direction)
 - [ ] `DirectionProvider`
 - [ ] Locale dictionaries (`en`, `dv`)
 - [ ] Thaana keyboard engine + `useThaanaInput`

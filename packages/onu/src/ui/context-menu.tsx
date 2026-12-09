@@ -12,6 +12,7 @@ import { ContextMenu as ContextMenuPrimitive } from "radix-ui"
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 function ContextMenu({
   ...props
@@ -71,9 +72,11 @@ function ContextMenuContent({
 }: React.ComponentProps<typeof ContextMenuPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left"
 }) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
+        {...portalLocale}
         data-slot="context-menu-content"
         className={cn(
           "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-border bg-popover text-popover-foreground min-w-36 rounded-xl p-1 shadow-popup ring-1 duration-100 z-50 max-h-(--radix-context-menu-content-available-height) origin-(--radix-context-menu-content-transform-origin) overflow-x-hidden overflow-y-auto",
@@ -137,8 +140,10 @@ function ContextMenuSubContent({
   className,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <ContextMenuPrimitive.SubContent
+      {...portalLocale}
       data-slot="context-menu-sub-content"
       className={cn(
         "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 bg-popover text-popover-foreground min-w-32 rounded-xl border p-1 shadow-popup duration-100 z-50 origin-(--radix-context-menu-content-transform-origin) overflow-hidden",

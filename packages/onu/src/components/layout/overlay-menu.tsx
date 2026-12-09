@@ -11,6 +11,7 @@ import { SideNav } from "./side-nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
 import { useI18n } from "../../i18n/use-i18n"
+import { usePortalLocale } from "../../i18n/locale-scope"
 
 registerEnglish({ layout: en_layout })
 
@@ -55,6 +56,7 @@ export function OverlayMenu({
   classNames,
   ...props
 }: OverlayMenuProps) {
+  const portalLocale = usePortalLocale()
   const { t } = useI18n()
   const [inner, setInner] = React.useState(defaultOpen)
   const open = openProp ?? inner
@@ -85,6 +87,7 @@ export function OverlayMenu({
           )}
         />
         <DialogPrimitive.Content
+          {...portalLocale}
           data-slot="overlay-menu"
           className={cn(
             "inset-0 fixed z-50 flex flex-col overflow-y-auto bg-background outline-none",

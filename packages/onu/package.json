@@ -413,7 +413,7 @@
       "entry": [
         "index"
       ],
-      "limit": "1.5 kB"
+      "limit": "2 kB"
     },
     {
       "name": "core (admin form: OnuProvider + 8 form components)",

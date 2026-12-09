@@ -56,13 +56,13 @@ Without the font pack, leave out the last line. `tailwind.css` already loads Far
 
 ## Providers
 
-Wrap your app in `ThemeProvider` (light, dark and system themes) and `OnuProvider` (density, icons, links and maps). The locale and direction come from `@javaabu/i18n`: it reads the locale from the page (`<html lang="dv">`), or set it with `setLocale()`.
+Wrap your app in `OnuProvider`: light, dark and system themes, density, icons, links and maps in one provider. The locale and direction come from `@javaabu/i18n`: it reads the locale from the page (`<html lang="dv">`), or set it with `setLocale()`.
 
 ```tsx
 // main.tsx
 import { createRoot } from "react-dom/client"
 import { load, subscribe, syncDocument } from "@javaabu/i18n"
-import { OnuProvider, ThemeProvider } from "@javaabu/onu"
+import { OnuProvider } from "@javaabu/onu"
 import dv from "@javaabu/onu/locales/dv"
 
 import { App } from "./App"
@@ -73,15 +73,13 @@ syncDocument() // <html lang dir> from the locale
 subscribe(syncDocument) // and whenever it changes
 
 createRoot(document.getElementById("root")!).render(
-  <ThemeProvider>
-    <OnuProvider>
-      <App />
-    </OnuProvider>
-  </ThemeProvider>,
+  <OnuProvider defaultTheme="system">
+    <App />
+  </OnuProvider>,
 )
 ```
 
-`OnuProvider` sets `data-density` on `<html>`, so dialogs and menus rendered in portals follow it; `syncDocument()` from `@javaabu/i18n` does the same for `lang` and `dir`. Pass `syncDocument={false}` to `OnuProvider` if Onu only controls part of a page.
+`OnuProvider` sets `data-density`, and the theme's `class="dark"` and `data-theme`, on `<html>`, so dialogs and menus rendered in portals follow them; `syncDocument()` from `@javaabu/i18n` does the same for `lang` and `dir`. Pass `syncDocument={false}` to `OnuProvider` if Onu only controls part of a page, and `theme={false}` if something else (next-themes, the server) owns the theme. A nested `OnuProvider` inherits what it doesn't set and never writes to `<html>`; for a section in another language use [`<Locale value="dv">`](./providers/locale). See [OnuProvider](./providers/onu-provider).
 
 English-only apps load nothing: each component brings its own English text, so neither the Dhivehi strings nor the full English set end up in the bundle. Dhivehi can also load on demand, through an i18n loader (see [Dhivehi & locales](./guides/dhivehi-and-locales#loading-dhivehi)).
 
@@ -94,7 +92,11 @@ English-only apps load nothing: each component brings its own English text, so n
 | `icons`         | Lucide      | Map semantic icon names to another set, e.g. FontAwesome Pro (the default Lucide set loads on demand) |
 | `iconSources`   |             | Icon sources for `DynamicIcon` and the icon picker                 |
 | `maps`          |             | `{ googleMapsApiKey, mapId, darkMapId }`                           |
-| `syncDocument`  | `true`      | Set `data-density` on `<html>`; turn off if Onu only controls part of a page |
+| `syncDocument`  | `true`      | Set `data-density` on `<html>`; turn off if Onu only controls part of a page (off in nested providers) |
+| `defaultTheme`  | `"system"`  | Theme when the user hasn't chosen one                                |
+| `forcedTheme`   |             | Fix the theme to `"light"` or `"dark"`                               |
+| `themeStorageKey` | `"onu-theme"` | `localStorage` key for the user's choice                         |
+| `theme`         | `true`      | `false` leaves the theme to the app                                  |
 
 ## Laravel + Inertia
 

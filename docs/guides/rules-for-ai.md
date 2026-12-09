@@ -14,7 +14,8 @@ Short rules for AI coding assistants (and people) writing UI with Onu. They sit 
 # Setup
 
 - One CSS entry: `@import "tailwindcss"; @import "@javaabu/onu/tailwind.css";` and, for the font pack, `@import "@javaabu/onu/fonts.css";`, which needs `npm install @fontsource-variable/inter @fontsource-variable/jetbrains-mono @fontsource-variable/noto-sans-thaana` first.
-- Wrap the app once in `<ThemeProvider><OnuProvider>…</OnuProvider></ThemeProvider>`. `OnuProvider` sets density on `<html>`; it has no `locale` prop.
+- Wrap the app once in `<OnuProvider>…</OnuProvider>`: it manages the light/dark theme too (`defaultTheme`, `forcedTheme`, `themeStorageKey`; `theme={false}` when next-themes or the server owns it), so don't add a separate `ThemeProvider`. It sets density and the theme on `<html>`; it has no `locale` prop. A nested `OnuProvider` inherits every prop it doesn't set and never writes to `<html>`.
+- A section in another language (a Dhivehi card in an English form): wrap it in `<Locale value="dv">`, which puts `lang` and `dir` on its element and makes Onu components and their overlays inside translate, format and lay out in Dhivehi. Don't nest an `OnuProvider` with `dir`, add `dir`/`lang` by hand, or call `setLocale()` for it. In your own code inside it, pass `useLocaleCode()` as the locale to `__()`.
 - Locale, direction and formatting come from `@javaabu/i18n` (a peer dependency). Set the locale there (`setLocale("dv")`, or `<html lang="dv">`), and keep `<html lang dir>` in step with `subscribe(syncDocument)`. For server rendering, give each request its own translator through `I18nProvider` from `@javaabu/i18n/react`.
 - Dhivehi: `load(dv, { locale: "dv" })` with `import dv from "@javaabu/onu/locales/dv"`, or return it from an i18n `loader`. English needs nothing.
 - Inertia or Next.js: pass the router's `Link` as `linkComponent` on `OnuProvider`; Onu's links and `href` props then use it.

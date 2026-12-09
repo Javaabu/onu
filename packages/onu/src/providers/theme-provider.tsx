@@ -2,16 +2,9 @@
 
 import * as React from "react"
 
-export type Theme = "light" | "dark" | "system"
-export type ResolvedTheme = "light" | "dark"
+import { ThemeContext, type ResolvedTheme, type Theme, type ThemeContextValue } from "./theme-context"
 
-interface ThemeContextValue {
-  theme: Theme
-  resolvedTheme: ResolvedTheme
-  setTheme: (theme: Theme) => void
-}
-
-const ThemeContext = React.createContext<ThemeContextValue | null>(null)
+export type { ResolvedTheme, Theme }
 
 const DEFAULT_STORAGE_KEY = "onu-theme"
 
@@ -53,6 +46,9 @@ export interface ThemeProviderProps {
  * Light / dark / system theme with persistence (R10.3). Toggles the `.dark`
  * class and `data-theme` on `<html>`, so overlays rendered in portals follow it.
  * Use `themeScript()` in SSR apps to avoid a flash before hydration.
+ *
+ * `OnuProvider` renders it for you (`defaultTheme`, `forcedTheme`, `themeStorageKey`); use it on
+ * its own only when the theme must live above `OnuProvider` or without it.
  */
 export function ThemeProvider({
   children,

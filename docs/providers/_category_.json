@@ -1,0 +1,11 @@
+{
+  "position": 1.27,
+  "label": "Providers",
+  "collapsible": true,
+  "collapsed": true,
+  "link": {
+    "type": "generated-index",
+    "slug": "/onu/_categories/providers",
+    "description": "OnuProvider, the theme, and scoped locales and densities"
+  }
+}

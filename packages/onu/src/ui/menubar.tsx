@@ -10,6 +10,7 @@ import { Menubar as MenubarPrimitive } from "radix-ui"
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 function Menubar({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.Root>) {
   return (
@@ -57,9 +58,11 @@ function MenubarContent({
   sideOffset = 8,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Content>) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <MenubarPortal>
       <MenubarPrimitive.Content
+        {...portalLocale}
         data-slot="menubar-content"
         align={align}
         alignOffset={alignOffset}
@@ -228,8 +231,10 @@ function MenubarSubTrigger({
 }
 
 function MenubarSubContent({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.SubContent>) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <MenubarPrimitive.SubContent
+      {...portalLocale}
       data-slot="menubar-sub-content"
       className={cn(
         "min-w-32 p-1 shadow-lg z-50 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",

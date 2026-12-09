@@ -66,6 +66,7 @@ const ICONS: Record<string, SidebarItem["icon"]> = {
   "/components/foundations/theme-builder": paintbrush,
   "/components/foundations/visually-hidden": "eye-off",
   "/components/foundations/live-region": "volume",
+  "/components/foundations/locale": "languages",
   // Components
   charts: chart,
   "choice-inputs": "check",

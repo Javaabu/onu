@@ -221,7 +221,7 @@ export function FullCalendar({
   classNames,
   ref,
 }: FullCalendarProps) {
-  const { locale, dir, t, translator } = useDateI18n()
+  const { locale, localeCode, dir, t, translator } = useDateI18n()
   const isMobile = useIsMobile()
   const calendarRef = React.useRef<FullCalendarBase>(null)
   const [view, setView] = useControllableState<FullCalendarView>(
@@ -232,10 +232,10 @@ export function FullCalendar({
   const [range, setRange] = React.useState<{ start: Date; end: Date } | null>(null)
 
   const fcLocale = React.useMemo(
-    () => fullCalendarLocale(translator.getLocale(), { weekStartsOn, hourCycle, translator }),
+    () => fullCalendarLocale(localeCode, { weekStartsOn, hourCycle, translator }),
     // `locale` is new whenever the translator's locale or lines change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [locale, translator, weekStartsOn, hourCycle],
+    [locale, localeCode, translator, weekStartsOn, hourCycle],
   )
   const fcEvents = React.useMemo(() => (events ?? []).map(toEventInput), [events])
 

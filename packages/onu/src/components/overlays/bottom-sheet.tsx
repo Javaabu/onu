@@ -21,6 +21,7 @@ import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
 import { useControllableState } from "../../hooks/use-controllable-state"
 import { useI18n } from "../../i18n/use-i18n"
+import { usePortalLocale } from "../../i18n/locale-scope"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -71,11 +72,13 @@ export function BottomSheetContent({
   onCloseAutoFocus,
   ...props
 }: BottomSheetContentProps) {
+  const portalLocale = usePortalLocale()
   const restore = useRestoreFocus(ref, onCloseAutoFocus)
   return (
     <DrawerPortal>
       <DrawerOverlay className={overlayClassName} />
       <DrawerPrimitive.Content
+        {...portalLocale}
         data-slot="bottom-sheet-content"
         data-size={size ?? "default"}
         data-snapping={snapping || undefined}

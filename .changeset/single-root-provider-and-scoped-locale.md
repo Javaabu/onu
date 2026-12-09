@@ -1,0 +1,9 @@
+---
+"@javaabu/onu": minor
+---
+
+`OnuProvider` is now the one root provider, with the light / dark theme built in, and a new `<Locale>` scopes a locale to part of a page.
+
+- **Theme in `OnuProvider`.** `OnuProvider` takes `defaultTheme`, `forcedTheme` and `themeStorageKey` and renders `ThemeProvider` for you, so `useTheme()`, `ThemeToggle`, `themeScript()` and the stored choice work as before without a separate provider. `theme={false}` leaves the theme to your app (next-themes, a class rendered on the server). `ThemeProvider` stays exported and unchanged; an `OnuProvider` inside one leaves the theme to it, so apps that wrap both keep working. If your app toggles `.dark` itself without `ThemeProvider`, pass `theme={false}`, or `OnuProvider` will start managing the class.
+- **Nested `OnuProvider`s inherit.** A nested provider takes every prop it doesn't set from the one above (`linkComponent`, `density`, `labelLayout`, `dir`, `icons`, `iconSources`, `maps`, and the query client `ApiSelect` falls back to), never writes `data-density` to `<html>` (`syncDocument` is off by default when nested) and never manages the theme a second time.
+- **`<Locale value="dv">`** renders a `div` (or its child, with `asChild`) with `lang` and `dir`, and makes Onu's components inside it translate, format dates, numbers and amounts, and lay out in that locale, while the translator's locale, `<html>` and the rest of the page stay as they are. Dialogs, popovers, selects, menus, tooltips, sheets and date pickers opened from inside it get its `lang` and `dir` on their content, though they render in a portal. The locale's `onu::` lines must be in the translator (`load(dv, { locale: "dv" })`, or an i18n loader, which `<Locale>` asks for them). `useLocaleCode()` returns the locale in effect, to pass per call in your own `__()` and formatting calls. `<Locale>` is the one way to scope a locale: `OnuProvider` has no locale prop.

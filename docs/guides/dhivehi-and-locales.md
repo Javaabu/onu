@@ -30,6 +30,37 @@ Onu components read the translator from `@javaabu/i18n/react`'s `I18nProvider` w
 
 `OnuProvider` has no `locale` prop: the translator is the single source of truth, so your own `__()` calls and Onu's components never disagree. `<html lang dir>` is `@javaabu/i18n`'s job too (`syncDocument()`, or render them on the server); `OnuProvider` only sets `data-density`. `OnuProvider dir` still forces a direction for Onu's components when you need one that differs from the locale's.
 
+# A Dhivehi section in an English page
+
+A multilingual form often has a Dhivehi part next to the English one. Wrap that part in [`<Locale value="dv">`](../providers/locale): Onu's components inside it translate, format dates and numbers, and lay out right to left in Dhivehi, and so do the dialogs, selects and date pickers they open. The translator's locale, `<html lang dir>` and the rest of the page stay English.
+
+```tsx
+import { load } from '@javaabu/i18n';
+import { Card, DatePicker, FormField, Locale, TextInput } from '@javaabu/onu';
+import dv from '@javaabu/onu/locales/dv';
+
+load(dv, { locale: 'dv' }); // the section reads Onu's Dhivehi lines from the translator
+
+<form>
+    <FormField label="Name">
+        <TextInput name="name_en" />
+    </FormField>
+
+    <Locale value="dv" asChild>
+        <Card title="ދިވެހި">
+            <FormField label="ނަން">
+                <TextInput name="name_dv" thaana />
+            </FormField>
+            <FormField label="އުފަން ތާރީޚު">
+                <DatePicker name="dob_dv" /> {/* Dhivehi month names, Dhivehi labels, RTL calendar */}
+            </FormField>
+        </Card>
+    </Locale>
+</form>;
+```
+
+`<Locale>` passes `dv` to the translator per call, so Onu's Dhivehi lines must be loaded (or come from an i18n loader, which `<Locale>` asks for them). For your own text inside it, pass `useLocaleCode()` as the locale: `__('forms.name', {}, useLocaleCode())`. `OnuProvider` has no locale prop, nested or not: `<Locale>` is the one way to scope a locale.
+
 # Loading Dhivehi
 
 Only apps that use Dhivehi download its text (about 15 kB brotli). Onu's Dhivehi lines are in `@javaabu/onu/locales/dv`, in the shape `load()` takes:

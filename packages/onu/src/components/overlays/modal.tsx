@@ -20,6 +20,7 @@ import {
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
 import { useI18n } from "../../i18n/use-i18n"
+import { usePortalLocale } from "../../i18n/locale-scope"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -81,11 +82,13 @@ export function ModalContent({
   onCloseAutoFocus,
   ...props
 }: ModalContentProps) {
+  const portalLocale = usePortalLocale()
   const restore = useRestoreFocus(ref, onCloseAutoFocus)
   return (
     <DialogPortal>
       <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Content
+        {...portalLocale}
         data-slot="modal-content"
         data-size={size ?? "default"}
         data-mobile={mobile ?? "sheet"}

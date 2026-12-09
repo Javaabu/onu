@@ -7,6 +7,7 @@
 import * as React from "react"
 import { cn } from "../lib/utils"
 import { Tooltip as TooltipPrimitive } from "radix-ui"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 function TooltipProvider({
   delayDuration = 0,
@@ -39,9 +40,11 @@ function TooltipContent({
   children,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
+        {...portalLocale}
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(

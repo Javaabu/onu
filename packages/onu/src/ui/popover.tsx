@@ -7,6 +7,7 @@
 import * as React from "react"
 import { cn } from "../lib/utils"
 import { Popover as PopoverPrimitive } from "radix-ui"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 function Popover({
   ...props
@@ -26,9 +27,11 @@ function PopoverContent({
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
+        {...portalLocale}
         data-slot="popover-content"
         align={align}
         sideOffset={sideOffset}

@@ -3,14 +3,14 @@ title: ThemeToggle
 sidebar_position: 22
 ---
 
-Light / dark / system switch using `useTheme()` from [`ThemeProvider`](../guides) (R10.3). The choice is persisted to `localStorage` by the provider and announced to screen readers ("Theme: Dark").
+Light / dark / system switch using `useTheme()` from [`OnuProvider`](../providers/onu-provider)'s theme (R10.3). The choice is persisted to `localStorage` by the provider and announced to screen readers ("Theme: Dark").
 
 ```tsx
-import { ThemeProvider, ThemeToggle } from "@javaabu/onu"
+import { OnuProvider, ThemeToggle } from "@javaabu/onu"
 
-;<ThemeProvider>
+;<OnuProvider>
   <ThemeToggle />
-</ThemeProvider>
+</OnuProvider>
 ```
 
 ## Variants

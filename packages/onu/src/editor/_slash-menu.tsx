@@ -13,6 +13,7 @@ import type { BlockType } from "./_blocks"
 import { registerEnglish } from "../i18n/english"
 import { editor as en_editor } from "../locales/en/editor"
 import { useI18n } from "../i18n/use-i18n"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 registerEnglish({ editor: en_editor })
 
@@ -132,6 +133,7 @@ export function blockTitle(block: BlockType, t: Translate) {
  * the highlighted option is exposed with `aria-activedescendant` on the editor.
  */
 export function SlashMenuPopup({ store, editor }: { store: SlashMenuStore; editor: Editor }) {
+  const portalLocale = usePortalLocale()
   const { t } = useI18n()
   const { open, items, index, props } = useSlashMenu(store)
   const listId = React.useId()
@@ -165,6 +167,7 @@ export function SlashMenuPopup({ store, editor }: { store: SlashMenuStore; edito
   return createPortal(
     <div
       ref={ref}
+      {...portalLocale}
       data-slot="slash-menu"
       style={{ position: "fixed", ...position }}
       className="max-h-80 w-72 p-1 shadow-md z-50 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg bg-popover text-popover-foreground ring-1 ring-foreground/10"

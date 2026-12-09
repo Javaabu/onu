@@ -8,6 +8,8 @@ afterEach(() => {
   document.documentElement.removeAttribute("dir")
   document.documentElement.removeAttribute("lang")
   document.documentElement.className = ""
+  document.documentElement.removeAttribute("data-theme")
+  document.documentElement.style.colorScheme = ""
 })
 
 // jsdom gaps that Radix, cmdk, embla and friends rely on.

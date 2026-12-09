@@ -5,14 +5,14 @@ sidebar_position: 3
 
 Every Onu component has a dark variant. Dark mode turns on when an ancestor has the `dark` class or `data-theme="dark"`, so it works with any toggling approach.
 
-`ThemeProvider` handles it for you: light, dark or following the system, remembered in `localStorage`.
+`OnuProvider` handles it for you: light, dark or following the system, remembered in `localStorage`.
 
 ```tsx
-import { ThemeProvider, ThemeToggle, useTheme } from '@javaabu/onu';
+import { OnuProvider, ThemeToggle, useTheme } from '@javaabu/onu';
 
-<ThemeProvider defaultTheme="system">
+<OnuProvider defaultTheme="system">
     <App />
-</ThemeProvider>
+</OnuProvider>
 
 function MyToggle() {
     const { theme, resolvedTheme, setTheme } = useTheme();
@@ -20,11 +20,14 @@ function MyToggle() {
 }
 ```
 
-| Prop | Default | Description |
+| `OnuProvider` prop | Default | Description |
 |---|---|---|
 | `defaultTheme` | `"system"` | Theme when nothing is stored |
 | `forcedTheme` | | Fix the theme, e.g. `"light"` for print pages |
-| `storageKey` | `"onu-theme"` | `localStorage` key |
+| `themeStorageKey` | `"onu-theme"` | `localStorage` key |
+| `theme` | `true` | `false` leaves the theme to your app (next-themes, a class rendered on the server) |
+
+A nested `OnuProvider` doesn't manage the theme again. [`ThemeProvider`](../providers/theme-provider) is still exported (its key prop is `storageKey`) for the rare app that needs the theme above `OnuProvider`; an `OnuProvider` inside it leaves the theme to it.
 
 The provider sets `class="dark"`, `data-theme` and `color-scheme` on `<html>`, so dialogs and menus in portals follow it.
 

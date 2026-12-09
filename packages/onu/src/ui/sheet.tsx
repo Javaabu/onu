@@ -15,6 +15,7 @@ import { Icon } from "../icons/icon"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { useI18n } from "../i18n/use-i18n"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 registerEnglish({ common: en_common })
 
@@ -66,10 +67,12 @@ function SheetContent({
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Content
+        {...portalLocale}
         data-slot="sheet-content"
         data-side={side}
         className={cn(

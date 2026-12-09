@@ -7,6 +7,7 @@
 import * as React from "react"
 import { cn } from "../lib/utils"
 import { HoverCard as HoverCardPrimitive } from "radix-ui"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 function HoverCard({
   ...props
@@ -28,9 +29,11 @@ function HoverCardContent({
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof HoverCardPrimitive.Content>) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <HoverCardPrimitive.Portal data-slot="hover-card-portal">
       <HoverCardPrimitive.Content
+        {...portalLocale}
         data-slot="hover-card-content"
         align={align}
         sideOffset={sideOffset}

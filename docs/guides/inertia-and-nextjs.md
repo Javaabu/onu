@@ -52,7 +52,7 @@ React.useEffect(() => setLocale(usePage().props.locale), [usePage().props.locale
 
 Every Onu component file is marked `"use client"`, so Server Components can render Onu components directly, as long as every prop is serialisable (strings, numbers, elements). Anything that takes a function (`onSubmit`, `onChange`, `linkComponent`) belongs in a `"use client"` file.
 
-Put `ThemeProvider`, `I18nProvider`, `OnuProvider` and `TooltipProvider` in a client component, and render the layout's `<html lang dir>` on the server so right-to-left pages are correct in the first HTML. On the server, a module-level translator would be shared by every request, so give each render tree its own [`@javaabu/i18n`](https://github.com/Javaabu/i18n) translator, with Onu's Dhivehi lines loaded so the server renders Dhivehi:
+Put `I18nProvider`, `OnuProvider` (which manages the theme too) and `TooltipProvider` in a client component, and render the layout's `<html lang dir>` on the server so right-to-left pages are correct in the first HTML. On the server, a module-level translator would be shared by every request, so give each render tree its own [`@javaabu/i18n`](https://github.com/Javaabu/i18n) translator, with Onu's Dhivehi lines loaded so the server renders Dhivehi:
 
 ```tsx
 // components/providers.tsx
@@ -61,7 +61,7 @@ Put `ThemeProvider`, `I18nProvider`, `OnuProvider` and `TooltipProvider` in a cl
 import * as React from 'react';
 import { createTranslator } from '@javaabu/i18n';
 import { I18nProvider } from '@javaabu/i18n/react';
-import { OnuProvider, ThemeProvider, TooltipProvider } from '@javaabu/onu';
+import { OnuProvider, TooltipProvider } from '@javaabu/onu';
 import dv from '@javaabu/onu/locales/dv';
 import Link from 'next/link';
 
@@ -69,13 +69,11 @@ export function Providers({ locale, children }) {
     const [translator] = React.useState(() => createTranslator({ locale, fallback: 'en' }).load(dv, { locale: 'dv' }));
     React.useEffect(() => translator.setLocale(locale), [translator, locale]);
     return (
-        <ThemeProvider>
-            <I18nProvider translator={translator}>
-                <OnuProvider linkComponent={Link}>
-                    <TooltipProvider>{children}</TooltipProvider>
-                </OnuProvider>
-            </I18nProvider>
-        </ThemeProvider>
+        <I18nProvider translator={translator}>
+            <OnuProvider linkComponent={Link}>
+                <TooltipProvider>{children}</TooltipProvider>
+            </OnuProvider>
+        </I18nProvider>
     );
 }
 ```

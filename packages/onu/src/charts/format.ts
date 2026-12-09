@@ -125,11 +125,11 @@ export function aggregate(values: (number | null | undefined)[], mode: "sum" | "
  * and `"currency"` uses its MVR wording (`formatCurrency`).
  */
 export function useChartFormat(format: ValueFormat = "number") {
-  const { locale, translator } = useI18n()
+  const { locale, localeCode, translator } = useI18n()
   const numberLocale = locale.numberLocale
   return React.useMemo(() => {
     // The amount is wrapped in Unicode isolates so it keeps its order next to Thaana text ("ރ. 1,250.00").
-    const { before, after } = currencyWording(translator, translator.getLocale())
+    const { before, after } = currencyWording(translator, localeCode)
     const currency = (amount: string) => `${before}\u2068${amount}\u2069${after}`
     return {
       numberLocale,
@@ -147,5 +147,5 @@ export function useChartFormat(format: ValueFormat = "number") {
     }
     // `locale` is new whenever the translator's locale or lines change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [format, numberLocale, locale, translator])
+  }, [format, numberLocale, locale, localeCode, translator])
 }

@@ -38,7 +38,7 @@ npm install @fontsource-variable/inter @fontsource-variable/jetbrains-mono @font
 
 ```tsx
 import { load, setLocale } from "@javaabu/i18n"
-import { Button, OnuProvider, ThemeProvider } from "@javaabu/onu"
+import { Button, OnuProvider } from "@javaabu/onu"
 import dv from "@javaabu/onu/locales/dv"
 
 load(dv, { locale: "dv" }) // Onu's Dhivehi lines, for @javaabu/i18n
@@ -46,14 +46,15 @@ setLocale("dv") // or let it read <html lang="dv">
 
 export function App() {
   return (
-    <ThemeProvider>
-      <OnuProvider>
-        <Button>ސޭވްކުރޭ</Button>
-      </OnuProvider>
-    </ThemeProvider>
+    // One provider: theme (light / dark / system), density, links, icons and maps
+    <OnuProvider defaultTheme="system">
+      <Button>ސޭވްކުރޭ</Button>
+    </OnuProvider>
   )
 }
 ```
+
+For a Dhivehi section inside an English page (or the other way round), wrap it in `<Locale value="dv">`: it sets `lang` and `dir` on its element, and Onu's components inside it, including the dialogs and menus they open, read and lay out in Dhivehi while the rest of the page stays English.
 
 Re-theme with one variable:
 

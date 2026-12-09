@@ -9,6 +9,7 @@ import { cn } from "../lib/utils"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { Button } from "./button"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 function AlertDialog({
   ...props
@@ -52,10 +53,12 @@ function AlertDialogContent({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
   size?: "default" | "sm"
 }) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
       <AlertDialogPrimitive.Content
+        {...portalLocale}
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(

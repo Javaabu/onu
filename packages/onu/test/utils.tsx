@@ -51,7 +51,8 @@ export interface RenderWithOnuOptions extends Omit<RenderOptions, "wrapper"> {
 /**
  * Renders inside `I18nProvider` (a fresh translator for `locale`) and `OnuProvider`, with a direction
  * and theme. Sets `lang` and `dir` on `<html>` as an app does with `@javaabu/i18n`'s `syncDocument()`
- * (`dir` wins, as in an app that forces a direction), so portalled overlays follow them.
+ * (`dir` wins, as in an app that forces a direction), so portalled overlays follow them. The theme
+ * is left to the test (`dark` sets the class), unless `provider.theme` turns Onu's on.
  */
 export function renderWithOnu(
   ui: React.ReactElement,
@@ -64,7 +65,7 @@ export function renderWithOnu(
   return render(ui, {
     wrapper: ({ children }) => (
       <I18nProvider translator={i18n}>
-        <OnuProvider dir={dir} {...provider}>
+        <OnuProvider dir={dir} theme={false} {...provider}>
           {children}
         </OnuProvider>
       </I18nProvider>
@@ -79,7 +80,9 @@ export function onuWrapper(locale = "en", provider: Omit<OnuProviderProps, "chil
   return function OnuWrapper({ children }: { children?: React.ReactNode }) {
     return (
       <I18nProvider translator={translator}>
-        <OnuProvider {...provider}>{children}</OnuProvider>
+        <OnuProvider theme={false} {...provider}>
+          {children}
+        </OnuProvider>
       </I18nProvider>
     )
   }

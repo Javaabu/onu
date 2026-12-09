@@ -24,7 +24,7 @@ Set it for the whole app or for part of a page:
 </Density>
 ```
 
-Density scales Tailwind's spacing unit, so every size in a subtree follows: paddings, gaps, heights and icon sizes.
+Density scales Tailwind's spacing unit, so every size in a subtree follows: paddings, gaps, heights and icon sizes. Use `<Density>` for part of a page rather than a nested `OnuProvider density`: `Density` renders the `data-density` attribute the spacing reads, while a nested provider only changes what components read from context (and never writes to `<html>`).
 
 # Responsive
 

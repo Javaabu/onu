@@ -12,6 +12,7 @@ import { Select as SelectPrimitive } from "radix-ui"
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
+import { usePortalLocale } from "../i18n/locale-scope"
 
 function Select({
   ...props
@@ -72,9 +73,11 @@ function SelectContent({
   align = "center",
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+  const portalLocale = usePortalLocale() // onu: follow a <Locale> around the portal
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
+        {...portalLocale}
         data-slot="select-content"
         data-align-trigger={position === "item-aligned"}
         className={cn(

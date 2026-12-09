@@ -8,6 +8,8 @@ import { DirectionOverrideContext } from "../i18n/direction-context"
 import { useI18n } from "../i18n/use-i18n"
 import { IconContext, type IconContextValue, type IconSource } from "../icons/icon-context"
 import type { IconMap } from "../icons/types"
+import { ThemeContext, type ResolvedTheme, type Theme } from "./theme-context"
+import { ThemeProvider } from "./theme-provider"
 
 export type Density = "compact" | "default" | "comfortable" | "touch"
 export type LabelLayout = "stacked" | "inline"
@@ -44,16 +46,23 @@ const fallbackContext: OnuContextValue = {
 
 const OnuContext = React.createContext<OnuContextValue>(fallbackContext)
 
+/**
+ * Props of the root provider. A nested `OnuProvider` inherits every prop it doesn't set from the
+ * one above it, never writes to `<html>` and leaves the theme to the outer provider.
+ */
 export interface OnuProviderProps {
   children?: React.ReactNode
   /**
    * Override the direction for Onu components. Defaults to the `@javaabu/i18n` locale's
-   * (`rtl` for Dhivehi). Set `dir` on an element too, so logical utilities follow.
+   * (`rtl` for Dhivehi). Set `dir` on an element too, so logical utilities follow. For a
+   * subtree in another language, use `<Locale>`.
    */
   dir?: "ltr" | "rtl"
+  /** Default `"default"`. For part of a page, use `<Density>`. */
   density?: Density
-  /** Default label layout for form fields (R3.31). */
+  /** Default label layout for form fields (R3.31). Default `"stacked"`. */
   labelLayout?: LabelLayout
+  /** Default `"a"`. */
   linkComponent?: LinkComponent
   /**
    * Map semantic icon names to another set, e.g. `fontAwesomeIconMap()` (R6.5). Names not
@@ -65,11 +74,24 @@ export interface OnuProviderProps {
   iconSources?: IconSource[]
   maps?: MapsConfig
   /**
-   * Set `data-density` on `<html>` so portalled overlays inherit it. Disable when Onu only
-   * controls part of a page. `lang` and `dir` belong to `@javaabu/i18n`: call its
-   * `syncDocument()` (e.g. `subscribe(syncDocument)`), or render them on the server.
+   * Set `data-density` on `<html>` so portalled overlays inherit it. On by default for the root
+   * provider and off for nested ones. Disable when Onu only controls part of a page. `lang` and
+   * `dir` belong to `@javaabu/i18n`: call its `syncDocument()` (e.g. `subscribe(syncDocument)`),
+   * or render them on the server.
    */
   syncDocument?: boolean
+  /**
+   * Manage the light / dark / system theme (`ThemeProvider` inside). `false` leaves the theme to
+   * the app (next-themes, a fixed `.dark` class). Ignored by a nested provider, or one inside a
+   * `ThemeProvider`: the outer one manages it.
+   */
+  theme?: boolean
+  /** Theme when the user hasn't chosen one. Default `"system"`. */
+  defaultTheme?: Theme
+  /** Fix the theme: no persistence, the user's choice is ignored. */
+  forcedTheme?: ResolvedTheme
+  /** `localStorage` key for the user's choice. Default `"onu-theme"` (match it in `themeScript()`). */
+  themeStorageKey?: string
 }
 
 /** The default Lucide icon set, once loaded. Shared by every provider on the page. */
@@ -82,34 +104,52 @@ function loadLucideDefaults() {
 }
 
 /**
- * Root provider: density, icons, links and map config in one place. Locale and direction come
- * from `@javaabu/i18n` (its `I18nProvider`'s translator, or the shared one); Radix components
- * follow its direction.
+ * Root provider: theme, density, icons, links and map config in one place. Locale and direction
+ * come from `@javaabu/i18n` (its `I18nProvider`'s translator, or the shared one); Radix components
+ * follow its direction. A nested provider inherits what it doesn't set; for a subtree in another
+ * language, use `<Locale>`.
  */
 export function OnuProvider({
   children,
   dir: dirProp,
-  density = "default",
-  labelLayout = "stacked",
-  linkComponent = "a",
-  icons,
-  iconSources,
-  maps,
-  syncDocument = true,
+  density: densityProp,
+  labelLayout: labelLayoutProp,
+  linkComponent: linkComponentProp,
+  icons: iconsProp,
+  iconSources: iconSourcesProp,
+  maps: mapsProp,
+  syncDocument: syncDocumentProp,
+  theme = true,
+  defaultTheme,
+  forcedTheme,
+  themeStorageKey,
 }: OnuProviderProps) {
-  // An outer provider's `dir` carries on into nested ones that don't set their own.
+  const outer = React.useContext(OnuContext)
+  const nested = outer !== fallbackContext
+  const outerIcons = React.useContext(IconContext)
+  const outerTheme = React.useContext(ThemeContext)
+
+  // Whatever a nested provider doesn't set, it takes from the one above it.
+  const density = densityProp ?? outer.density
+  const labelLayout = labelLayoutProp ?? outer.labelLayout
+  const linkComponent = linkComponentProp ?? outer.linkComponent
+  const maps = mapsProp ?? outer.maps
+  const icons = iconsProp ?? outerIcons.icons
+  const iconSources = iconSourcesProp ?? outerIcons.sources
+  const syncDocument = syncDocumentProp ?? !nested
   const outerDir = React.useContext(DirectionOverrideContext)
   const dirOverride = dirProp ?? outerDir
   const { dir: localeDir } = useI18n()
   const dir = dirOverride ?? localeDir
-  const [queryClientStore] = React.useState<{ client?: QueryClient }>({})
+  const [ownQueryClientStore] = React.useState<{ client?: QueryClient }>({})
+  const queryClientStore = (nested && outer.queryClientStore) || ownQueryClientStore
 
   const value = React.useMemo<OnuContextValue>(
     () => ({
       density,
       labelLayout,
       linkComponent,
-      maps: maps ?? {},
+      maps,
       queryClientStore,
     }),
     [density, labelLayout, linkComponent, maps, queryClientStore],
@@ -139,7 +179,7 @@ export function OnuProvider({
     [icons, iconSources, defaults, loadDefaults],
   )
 
-  return (
+  const tree = (
     <OnuContext.Provider value={value}>
       <DirectionOverrideContext.Provider value={dirOverride}>
         <Direction.DirectionProvider dir={dir}>
@@ -147,6 +187,15 @@ export function OnuProvider({
         </Direction.DirectionProvider>
       </DirectionOverrideContext.Provider>
     </OnuContext.Provider>
+  )
+
+  // One theme manager per page: a nested provider, or one inside a ThemeProvider, leaves it alone
+  // (also when the outer provider opted out with theme={false}).
+  if (!theme || nested || outerTheme) return tree
+  return (
+    <ThemeProvider defaultTheme={defaultTheme} forcedTheme={forcedTheme} storageKey={themeStorageKey}>
+      {tree}
+    </ThemeProvider>
   )
 }
 
@@ -161,7 +210,7 @@ export function useOnu() {
   return React.useContext(OnuContext)
 }
 
-/** `"ltr"` or `"rtl"`, from the `@javaabu/i18n` locale. */
+/** `"ltr"` or `"rtl"`: the `@javaabu/i18n` locale's (or a `<Locale>`'s), unless `OnuProvider dir` overrides it. */
 export function useDirection() {
   return useI18n().dir
 }

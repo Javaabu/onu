@@ -8,7 +8,7 @@ Short notifications, using [sonner](https://sonner.emilkowal.ski) (shadcn's toas
 ```tsx
 import { Toaster, toast } from "@javaabu/onu"
 
-// Once, inside OnuProvider (and ThemeProvider):
+// Once, inside OnuProvider:
 ;<Toaster />
 
 toast("Draft saved")

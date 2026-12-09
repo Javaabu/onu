@@ -21,6 +21,30 @@ setLocale('dv'); // Onu's components switch to RTL
 
 `OnuProvider` no longer writes `lang` or `dir` on `<html>`: it only sets `data-density`. A nested `OnuProvider` keeps the outer one's `dir` override unless it sets its own.
 
+# A right-to-left section in a left-to-right page
+
+For a Dhivehi part of an English page (a Dhivehi card in a multilingual form), wrap it in [`<Locale value="dv">`](../providers/locale) rather than changing the page's direction:
+
+```tsx
+import { Card, FormField, Locale, TextInput } from '@javaabu/onu';
+
+<form>
+    <FormField label="Name">
+        <TextInput name="name_en" />
+    </FormField>
+
+    <Locale value="dv" asChild>
+        <Card title="ދިވެހި">
+            <FormField label="ނަން">
+                <TextInput name="name_dv" thaana />
+            </FormField>
+        </Card>
+    </Locale>
+</form>;
+```
+
+`<Locale>` puts `dir="rtl"` and `lang="dv"` on its element, so logical utilities, text and the caret flip inside it, and Radix components inside get the direction for their arrow keys. Dialogs, popovers, selects, menus and date pickers opened from it render in a portal at the end of `<body>`, outside the section, so Onu gives their content the section's `dir` and `lang` too; overlays opened from the rest of the page keep the page's direction. `<html>` is left alone. A nested `OnuProvider dir="rtl"` is not enough on its own: it renders no element, so only Radix's keyboard handling would flip, not the layout.
+
 # What changes in RTL
 
 - Layout uses logical properties: start/end instead of left/right.
@@ -35,4 +59,4 @@ Inputs for Latin-only data (email, URL, phone, numbers, codes, OTP) stay left-to
 
 Use Tailwind's logical utilities: `ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`, `text-start`/`text-end`, `rounded-s-*`/`rounded-e-*`, `border-s`/`border-e`. Onu's ESLint config rejects physical `left`/`right` utilities. For the rare transform that must flip, use the `rtl:` variant: `rtl:-scale-x-100`.
 
-Read the direction with Onu's `useDirection()` (the locale's, or `OnuProvider dir`), or with `useTranslation().direction` from `@javaabu/i18n/react`.
+Read the direction with Onu's `useDirection()` (the locale's, a `<Locale>`'s, or `OnuProvider dir`), or with `useTranslation().direction` from `@javaabu/i18n/react` (the translator's locale, which ignores a `<Locale>`).

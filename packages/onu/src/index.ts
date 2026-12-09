@@ -2,6 +2,7 @@
 export { cn } from "./lib/utils"
 export * from "./icons"
 export * from "./providers/onu-provider"
+export { Locale, useLocaleCode, type LocaleProps } from "./providers/locale"
 export * from "./providers/theme-provider"
 export {
   NAMESPACES,

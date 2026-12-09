@@ -19,7 +19,7 @@ export function useDateI18n(): OnuDateI18n {
   return React.useMemo(
     () => ({
       ...i18n,
-      locale: { ...i18n.locale, dateFns: getDateFnsLocale(i18n.translator.getLocale(), i18n.translator) },
+      locale: { ...i18n.locale, dateFns: getDateFnsLocale(i18n.localeCode, i18n.translator) },
     }),
     [i18n],
   )
