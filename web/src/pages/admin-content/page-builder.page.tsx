@@ -1,8 +1,8 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Card,
   CardContent,
-  Form,
   FormField,
   FormGroup,
   Icon,
@@ -12,7 +12,6 @@ import {
   Select,
   SlugInput,
   TextInput,
-  ValidationError,
   cn,
   describeChanges,
   toast,
@@ -90,7 +89,7 @@ export default function PageBuilderPage() {
           onSubmit={async () => {
             await wait(900)
             if (!values.title.trim()) {
-              throw new ValidationError({ title: tr("The title field is required.", "ސުރުޙީ ލިޔުއްވާ.") })
+              throw new SampleFieldError({ title: tr("The title field is required.", "ސުރުޙީ ލިޔުއްވާ.") })
             }
             setSaved({ ...values, content: doc })
           }}

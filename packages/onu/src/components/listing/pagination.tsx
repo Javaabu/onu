@@ -17,92 +17,6 @@ import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, listing: en_listing })
 
-/** `meta` of a Laravel API resource collection, or the top level of `paginator->toArray()`. */
-export interface LaravelPaginationMeta {
-  current_page: number
-  per_page: number | string
-  total?: number
-  last_page?: number
-  from?: number | null
-  to?: number | null
-  path?: string
-  next_page_url?: string | null
-  prev_page_url?: string | null
-  links?: LaravelPaginatorLink[] | LaravelResourceLinks
-}
-
-export interface LaravelPaginatorLink {
-  url: string | null
-  label: string
-  active: boolean
-  page?: number | null
-}
-
-/** `links` of a Laravel API resource collection. */
-export interface LaravelResourceLinks {
-  first?: string | null
-  last?: string | null
-  prev?: string | null
-  next?: string | null
-}
-
-/** A Laravel API resource collection response: `{ data, meta, links }`. */
-export interface LaravelResourceCollection {
-  data?: unknown[]
-  meta: LaravelPaginationMeta
-  links?: LaravelResourceLinks
-}
-
-/** What the pagination needs, whatever shape the server sent. */
-export interface PaginationInfo {
-  page: number
-  perPage: number
-  /** Total rows. Unknown for Laravel's simple paginator. */
-  total?: number
-  lastPage?: number
-  from?: number
-  to?: number
-  prevUrl?: string | null
-  nextUrl?: string | null
-  /** Builds the URL of any page, when the server gave a `path`. */
-  pageUrl?: (page: number) => string
-}
-
-function isResource(input: LaravelResourceCollection | LaravelPaginationMeta): input is LaravelResourceCollection {
-  return "meta" in input && typeof input.meta === "object" && input.meta !== null
-}
-
-/**
- * Reads a Laravel paginator (`->paginate()` / `->simplePaginate()` as JSON) or an
- * API resource collection (`{ data, meta, links }`) into one shape (R16.4).
- */
-export function normalizePagination(input: LaravelResourceCollection | LaravelPaginationMeta): PaginationInfo {
-  const meta = isResource(input) ? input.meta : input
-  const resourceLinks = isResource(input) ? input.links : Array.isArray(meta.links) ? undefined : meta.links
-  const perPage = Number(meta.per_page)
-  const page = Number(meta.current_page)
-  const lastPage =
-    meta.last_page ?? (meta.total !== undefined ? Math.max(1, Math.ceil(meta.total / perPage)) : undefined)
-  const path = meta.path
-  return {
-    page,
-    perPage,
-    total: meta.total,
-    lastPage,
-    from: meta.from ?? undefined,
-    to: meta.to ?? undefined,
-    prevUrl: resourceLinks?.prev ?? meta.prev_page_url ?? null,
-    nextUrl: resourceLinks?.next ?? meta.next_page_url ?? null,
-    pageUrl: path
-      ? (n: number) => {
-          const url = new URL(path, "http://localhost")
-          url.searchParams.set("page", String(n))
-          return path.startsWith("http") ? url.toString() : `${url.pathname}${url.search}`
-        }
-      : undefined,
-  }
-}
-
 /** Page numbers to show around the current page, with `null` for a gap. Always the same length once gaps appear. */
 export function getPageItems(page: number, lastPage: number, siblings = 1): (number | null)[] {
   const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
@@ -137,8 +51,7 @@ export interface PaginationProps
   total?: number
   /** For paginators that don't count (Laravel `simplePaginate`). */
   hasNextPage?: boolean
-  /** A Laravel paginator or API resource collection (or its `meta`). Overrides the props above. */
-  paginator?: LaravelResourceCollection | LaravelPaginationMeta
+  lastPage?: number
   onPageChange?: (page: number) => void
   /** Show the rows-per-page select. */
   onPerPageChange?: (perPage: number) => void
@@ -158,18 +71,17 @@ export interface PaginationProps
 /**
  * Pagination for listings: a summary ("Showing 26–50 of 312 users"), a
  * rows-per-page select and Previous / Next buttons, with optional numbered pages.
- * Accepts Laravel paginator / API resource shapes directly (R16.4).
  */
 export function Pagination({
-  page: pageProp = 1,
-  perPage: perPageProp = 25,
-  total: totalProp,
+  page = 1,
+  perPage = 25,
+  total,
   hasNextPage,
-  paginator,
+  lastPage: lastPageProp,
   onPageChange,
   onPerPageChange,
   perPageOptions,
-  getPageHref: getPageHrefProp,
+  getPageHref,
   numbered = true,
   showSummary = true,
   noun,
@@ -184,18 +96,12 @@ export function Pagination({
   const nounFor = useNoun(noun)
   const format = new Intl.NumberFormat(locale.numberLocale)
 
-  const info = paginator ? normalizePagination(paginator) : undefined
-  const page = info?.page ?? pageProp
-  const perPage = info?.perPage ?? perPageProp
-  const total = info ? info.total : totalProp
-  const lastPage = info?.lastPage ?? (total !== undefined ? Math.max(1, Math.ceil(total / perPage)) : undefined)
-  const getPageHref = getPageHrefProp ?? info?.pageUrl
-
+  const lastPage = lastPageProp ?? (total !== undefined ? Math.max(1, Math.ceil(total / perPage)) : undefined)
   const isFirst = page <= 1
-  const isLast = lastPage !== undefined ? page >= lastPage : info ? !info.nextUrl : !hasNextPage
+  const isLast = lastPage !== undefined ? page >= lastPage : !hasNextPage
 
-  const from = info?.from ?? (total === 0 ? 0 : (page - 1) * perPage + 1)
-  const to = info?.to ?? (total !== undefined ? Math.min(page * perPage, total) : page * perPage)
+  const from = total === 0 ? 0 : (page - 1) * perPage + 1
+  const to = total !== undefined ? Math.min(page * perPage, total) : page * perPage
 
   let summary: string
   if (total === 0) summary = t("listing.showingNone", { noun: nounFor(0) })
@@ -211,8 +117,6 @@ export function Pagination({
   const hrefFor = (target: number) => {
     if (target === page) return undefined
     if (getPageHref) return getPageHref(target)
-    if (target === page - 1 && info?.prevUrl) return info.prevUrl
-    if (target === page + 1 && info?.nextUrl) return info.nextUrl
     return undefined
   }
 

@@ -125,7 +125,6 @@
     "@googlemaps/markerclusterer": "^2.6.2",
     "@iconify/react": "^6.0.2",
     "@javaabu/i18n": "^0.2.0",
-    "@tanstack/react-query": "^5.104.1",
     "@tiptap/core": "^3.31.4",
     "@tiptap/extension-image": "^3.31.4",
     "@tiptap/extension-placeholder": "^3.31.4",
@@ -180,7 +179,6 @@
     "@javaabu/i18n": "^0.2.0",
     "@size-limit/preset-small-lib": "^14.1.0",
     "@tailwindcss/vite": "^4.3.3",
-    "@tanstack/react-query": "^5.104.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
@@ -376,6 +374,18 @@
     }
   },
   "size-limit": [
+    {
+      "name": "core (AsyncSelect)",
+      "path": "dist/index.js",
+      "import": "{ AsyncSelect }",
+      "limit": "55 kB"
+    },
+    {
+      "name": "core (AuthShell)",
+      "path": "dist/index.js",
+      "import": "{ AuthShell }",
+      "limit": "13 kB"
+    },
     {
       "name": "core (Button)",
       "path": "dist/index.js",

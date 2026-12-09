@@ -7,7 +7,6 @@ import {
   getExtension,
   getFileKind,
   isAbortError,
-  laravelErrorMessage,
   matchesAccept,
   splitFileSize,
   syncInputFiles,
@@ -103,15 +102,6 @@ describe("file helpers", () => {
     vi.unstubAllGlobals()
   })
 
-  it("reads Laravel error messages", () => {
-    expect(laravelErrorMessage({ message: "Invalid", errors: { file: ["Too big"] } })).toBe("Too big")
-    expect(laravelErrorMessage({ message: "Invalid", errors: { other: ["Nope"] } }, "upload")).toBe("Nope")
-    expect(laravelErrorMessage({ message: "Server error" })).toBe("Server error")
-    expect(laravelErrorMessage({ message: "" })).toBeUndefined()
-    expect(laravelErrorMessage("text")).toBeUndefined()
-    expect(laravelErrorMessage(null)).toBeUndefined()
-  })
-
   it("recognises abort errors", () => {
     expect(isAbortError(new DOMException("x", "AbortError"))).toBe(true)
     expect(isAbortError(new Error("x"))).toBe(false)
@@ -205,15 +195,15 @@ describe("xhrUpload", () => {
     await expect(b).resolves.toBeNull()
   })
 
-  it("rejects with Laravel validation errors", async () => {
+  it("rejects with the status text and raw response", async () => {
     vi.stubGlobal("XMLHttpRequest", FakeXhr)
     const promise = xhrUpload(file("a"), { onProgress: vi.fn(), signal: new AbortController().signal }, { url: "/u" })
-    FakeXhr.last.respond(422, JSON.stringify({ message: "Invalid", errors: { file: ["The file is too big."] } }))
+    FakeXhr.last.respond(422, "file rejected", "Invalid file")
     const error = await promise.catch((e: unknown) => e)
     expect(error).toBeInstanceOf(UploadError)
-    expect((error as UploadError).message).toBe("The file is too big.")
+    expect((error as UploadError).message).toBe("Invalid file")
     expect((error as UploadError).status).toBe(422)
-    expect((error as UploadError).errors).toEqual({ file: ["The file is too big."] })
+    expect((error as UploadError).response).toBe("file rejected")
   })
 
   it("falls back to the status text, and handles network errors", async () => {
@@ -221,7 +211,7 @@ describe("xhrUpload", () => {
     const signal = new AbortController().signal
     const a = xhrUpload(file("a"), { onProgress: vi.fn(), signal }, { url: "/u" })
     FakeXhr.last.respond(500, "", "Server Error")
-    await expect(a).rejects.toMatchObject({ message: "Server Error", status: 500, errors: {} })
+    await expect(a).rejects.toMatchObject({ message: "Server Error", status: 500, response: "" })
     const b = xhrUpload(file("a"), { onProgress: vi.fn(), signal }, { url: "/u" })
     FakeXhr.last.onerror?.()
     await expect(b).rejects.toMatchObject({ status: 0 })

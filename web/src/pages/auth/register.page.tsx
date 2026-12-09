@@ -1,6 +1,7 @@
+import { RegisterForm } from "./forms/register-form"
 import * as React from "react"
 import { useNavigate } from "react-router"
-import { FormField, PhoneInput, RegisterForm, TextInput, toast } from "@javaabu/onu"
+import { FormField, PhoneInput, TextInput, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"
@@ -10,6 +11,7 @@ import { TAKEN_EMAILS, Validator, isEmail, wait } from "./_data"
 export const meta = { title: "Register", group: "Auth", layout: "bare", order: 2 }
 
 export default function RegisterPage() {
+  const [errors, setErrors] = React.useState<Record<string, string[]>>({})
   const tr = useTr()
   const navigate = useNavigate()
   const formRef = React.useRef<HTMLFormElement>(null)
@@ -17,6 +19,7 @@ export default function RegisterPage() {
   return (
     <AuthShell>
       <RegisterForm
+        errors={errors}
         headingLevel={1}
         signInHref={routes.auth.signIn}
         termsHref={routes.public.laws}
@@ -68,7 +71,8 @@ export default function RegisterPage() {
               tr("The password confirmation does not match.", "ޕާސްވޯޑު ދެވަނަ ފަހަރު ލިޔުނީ ތަފާތަށް."),
             )
           if (!values.terms) v.add("terms", tr("You must accept the terms.", "ޝަރުތުތަކަށް އެއްބަސްވާން ޖެހޭނެ."))
-          v.throwIfFailed(tr("The given data was invalid.", "ދީފައިވާ މައުލޫމާތު ރަނގަޅެއް ނޫން."))
+          if (v.failed) return setErrors(v.errors)
+          setErrors({})
 
           toast.success(tr("Account created", "އެކައުންޓް ހެދިއްޖެ"), {
             description: tr("Check your email to verify it.", "އީމެއިލް ޗެކްކޮށް ވެރިފައި ކުރައްވާ."),

@@ -1,3 +1,4 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import { useConventions, useTranslation } from "@javaabu/i18n/react"
 import {
@@ -5,7 +6,6 @@ import {
   Button,
   Card,
   EmptyState,
-  Form,
   FormField,
   Icon,
   PageTitle,
@@ -15,7 +15,6 @@ import {
   StatusBadge,
   SubmitButton,
   TextInput,
-  ValidationError,
   cn,
   confirm,
   toast,
@@ -120,11 +119,7 @@ function ZoneEditor({
             ]
           else if (polygonArea(ringToPath(ring)) > 2_000_000)
             errors.boundary = [tr("A zone can't be larger than 2 km².", "ސަރަހައްދެއް 2 ކމ² އަށްވުރެ ބޮޑުނުވާނެ.")]
-          if (Object.keys(errors).length)
-            throw new ValidationError({
-              message: tr("The given data was invalid.", "މައުލޫމާތު ރަނގަޅެއް ނޫން."),
-              errors,
-            })
+          if (Object.keys(errors).length) throw new SampleFieldError(errors)
           onSave({ id: zone?.id ?? `z${Date.now()}`, name, dvName, type, day, ring: ring! })
         }}
       >

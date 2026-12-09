@@ -32,7 +32,7 @@ The inline label column is `--onu-label-width` wide (12rem by default). Below ab
 
 ## Errors
 
-Pass `error` directly, or provide server errors to every field by `name` with `FormErrorsProvider`. Laravel's 422 `errors` object works as is, including array fields:
+Pass `error` directly, or provide server errors to every field by `name` with `FormErrorsProvider`. Use a map keyed by field name, including array fields:
 
 ```tsx
 <FormErrorsProvider errors={errors /* e.g. Inertia's usePage().props.errors */}>

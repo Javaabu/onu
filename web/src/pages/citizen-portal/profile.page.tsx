@@ -1,3 +1,4 @@
+import { SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   AccountSwitcher,
@@ -8,7 +9,6 @@ import {
   FormErrorsProvider,
   FormField,
   FormGroup,
-  Form,
   ListView,
   Modal,
   PageTitle,

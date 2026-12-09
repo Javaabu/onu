@@ -280,7 +280,7 @@ export function Home() {
 
       <div className="max-w-screen-2xl px-4 md:px-6 pb-16 mx-auto">
         <section aria-label="Examples" className="gap-6 md:grid-cols-2 xl:grid-cols-3 grid items-start">
-          <Showcase title="Authentication" href="/components/form-scaffolding/auth-forms">
+          <Showcase title="Authentication" href="/components/form-scaffolding/auth-shell">
             <LoginCard />
           </Showcase>
           <Showcase title="Stat tiles" href="/components/charts/stat-tile" className="xl:col-span-2">

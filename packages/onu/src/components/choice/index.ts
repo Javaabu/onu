@@ -1,5 +1,4 @@
 export * from "./options"
-export * from "./api-options"
 export {
   choiceFieldVariants,
   type ChoiceSize,
@@ -10,7 +9,6 @@ export type { SelectionProps, SingleSelectionProps, MultipleSelectionProps } fro
 export type { RadioVariant, RadioSize, RadioImageAspect } from "./_radio-context"
 export { Select, type SelectProps } from "./select"
 export * from "./searchable-select"
-export * from "./api-select"
 export * from "./dual-listbox"
 export { Checkbox, checkboxVariants, type CheckboxProps } from "./checkbox"
 export * from "./radio"
@@ -20,3 +18,4 @@ export * from "./segmented-control"
 export * from "./range-slider"
 export * from "./rating"
 export * from "./account-switcher"
+export * from "./async-select"

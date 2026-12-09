@@ -1,7 +1,7 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
-  Form,
   FormField,
   Icon,
   ListingPage,
@@ -13,7 +13,6 @@ import {
   SubmitButton,
   TextInput,
   UserAvatar,
-  ValidationError,
   applyListingState,
   toast,
   useListingState,
@@ -40,7 +39,7 @@ export default function UsersPage() {
   const [users, setUsers] = React.useState(adminUsers)
   const [inviteOpen, setInviteOpen] = React.useState(false)
   const [invite, setInvite] = React.useState({ name: "", email: "", role: "officer" })
-  const state = useListingState({ paramPrefix: "users_" })
+  const state = useListingState()
 
   const t = (s: { en: string; dv: string }) => (dv ? s.dv : s.en)
   const roleOptions = (Object.keys(roleNames) as RoleId[]).map((r) => ({ value: r, label: t(roleNames[r]) }))
@@ -191,7 +190,7 @@ export default function UsersPage() {
       errors.email = tr("Enter a valid email address.", "ރަނގަޅު އީމެއިލް އެޑްރެހެއް ޖައްސަވާ.")
     else if (users.some((u) => u.email === invite.email.toLowerCase()))
       errors.email = tr("The email has already been taken.", "މި އީމެއިލް ބޭނުންކުރެވިފައި.")
-    if (Object.keys(errors).length) throw new ValidationError(errors)
+    if (Object.keys(errors).length) throw new SampleFieldError(errors)
     setUsers((prev) => [
       {
         id: String(Date.now()),

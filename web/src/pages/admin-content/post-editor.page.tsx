@@ -1,9 +1,9 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
   Card,
   DateTimePicker,
-  Form,
   FormField,
   FormGroup,
   Icon,
@@ -18,7 +18,6 @@ import {
   Textarea,
   TextInput,
   TreeView,
-  ValidationError,
   describeChanges,
   toast,
 } from "@javaabu/onu"
@@ -95,7 +94,7 @@ export default function PostEditorPage() {
     if (!next.title.trim()) errors.title = tr("The title field is required.", "ސުރުޙީ ލިޔުއްވާ.")
     if (next.slug === "ferry-schedule")
       errors.slug = tr("The slug has already been taken.", "މި ސްލަގް ބޭނުންކުރެވިފައި.")
-    if (Object.keys(errors).length) throw new ValidationError(errors)
+    if (Object.keys(errors).length) throw new SampleFieldError(errors)
     setSaved(next)
     setValues(next)
     setSavedFeatured(featured)

@@ -37,13 +37,9 @@ export const PA_ROUTES = {
   dashboard: "/pages/design-options/proton-ant-dashboard",
 }
 
-/** Listing state param prefix used by the index (the sidebar folders and labels link into it). */
-export const PA_PARAM = "pa_"
-
-/** A link into the index, filtered (`pa_filter[service]=building`). */
+/** Sidebar links open the index with a single initial filter. */
 export function filteredIndex(key: string, value: string) {
-  const params = new URLSearchParams({ [`${PA_PARAM}filter[${key}]`]: value })
-  return `${PA_ROUTES.index}?${params.toString()}`
+  return `${PA_ROUTES.index}?${new URLSearchParams({ key, value })}`
 }
 
 /** The label colour of an island (the sidebar labels and the table's island cells match). */

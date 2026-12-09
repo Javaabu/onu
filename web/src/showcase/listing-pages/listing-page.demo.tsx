@@ -31,14 +31,15 @@ export const meta = {
   title: "Index page",
   group: "Listing pages",
   order: 1,
-  description: "A complete index page: search, filters, pills, table, bulk actions, row menus, pagination, URL state.",
+  description:
+    "A complete index page: search, filters, pills, table, bulk actions, row menus, pagination and controlled state.",
 }
 
 function UsersIndex() {
   const { locale, __ } = useTranslation()
   const dv = locale === "dv"
   const [data, setData] = React.useState(people)
-  const state = useListingState({ paramPrefix: "users_" })
+  const state = useListingState()
   const { rows, total } = applyListingState(data, state, { filterFns: personFilterFns, locale })
   const view = state.view ?? "table"
   const viewOptions = useListingViewOptions(["table", "list", "grid"])

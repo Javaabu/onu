@@ -52,7 +52,7 @@ export interface ListingPageProps<T extends RowData> extends Omit<DataTableProps
   /** Shortcut for a Trash link; `trashHasItems` shows the dot. */
   trashHref?: string
   trashHasItems?: boolean
-  /** Listing state. Defaults to `useListingState()` (kept in the URL). */
+  /** Listing state. Defaults to `useListingState()`. */
   state?: ListingController
   /** Filters for the Filters panel and the pills. */
   filters?: FilterDefinition[]
@@ -106,7 +106,7 @@ export interface ListingPageProps<T extends RowData> extends Omit<DataTableProps
  * A complete index page (§25.6): header with the title, main action and
  * secondary links (Trash with a dot), a toolbar with search, Filters and
  * Export, filter pills, the table with bulk actions and row menus, and
- * pagination. The view lives in the URL.
+ * pagination.
  */
 export function ListingPage<T extends RowData>({
   title,
@@ -116,6 +116,8 @@ export function ListingPage<T extends RowData>({
   trashHref,
   trashHasItems,
   state: stateProp,
+  value,
+  onValueChange,
   filters = [],
   searchable = true,
   searchPlaceholder,
@@ -142,7 +144,7 @@ export function ListingPage<T extends RowData>({
   const Link = useLinkComponent()
   const layout = useAppLayout()
   const variant = variantProp ?? (layout?.variant === "panel" ? "card" : "default")
-  const internal = useListingState({ url: !stateProp })
+  const internal = useListingState({ value, onValueChange })
   const state = stateProp ?? internal
   const headingId = React.useId()
   const listId = React.useId()

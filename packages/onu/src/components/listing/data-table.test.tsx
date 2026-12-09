@@ -29,7 +29,7 @@ afterEach(() => {
 
 let controller: ListingController
 function Users({ all = ALL, ...props }: Partial<DataTableProps<User>> & { all?: User[] }) {
-  const state = useListingState({ url: false })
+  const state = useListingState()
   // Tests drive the listing state directly through this handle.
   // eslint-disable-next-line react-hooks/globals
   controller = state

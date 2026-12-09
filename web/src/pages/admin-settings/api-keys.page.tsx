@@ -1,3 +1,4 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
@@ -8,7 +9,6 @@ import {
   DataTable,
   DescriptionList,
   FieldErrors,
-  Form,
   FormField,
   Icon,
   Modal,
@@ -24,7 +24,6 @@ import {
   Tag,
   TagsInput,
   TextInput,
-  ValidationError,
   toast,
   type DataTableColumn,
 } from "@javaabu/onu"
@@ -267,7 +266,7 @@ export default function ApiKeysPage() {
               if (!draft.scopes.length)
                 errors.scopes = tr("Choose at least one scope.", "މަދުވެގެން އެއް ސްކޯޕް ހޮއްވަވާ.")
               setScopeError(errors.scopes)
-              if (Object.keys(errors).length) throw new ValidationError(errors)
+              if (Object.keys(errors).length) throw new SampleFieldError(errors)
               const secret = demoSecret()
               const expires =
                 draft.expires === "never"
@@ -365,7 +364,7 @@ export default function ApiKeysPage() {
             if (!clientDraft.name.trim()) errors.name = tr("The name field is required.", "ނަން ލިޔުއްވާ.")
             if (!clientDraft.redirects.length)
               errors.redirects = tr("Add at least one redirect URL.", "މަދުވެގެން އެއް ރީޑައިރެކްޓް ލިންކް.")
-            if (Object.keys(errors).length) throw new ValidationError(errors)
+            if (Object.keys(errors).length) throw new SampleFieldError(errors)
             setClients((list) => [
               ...list,
               {

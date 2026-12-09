@@ -16,7 +16,7 @@ Every component and the sample pages: [onu.on-forge.com](https://onu.on-forge.co
 ## Install
 
 ```bash
-npm install @javaabu/onu @javaabu/i18n react-hook-form @tanstack/react-query
+npm install @javaabu/onu @javaabu/i18n react-hook-form
 # optional font pack (Inter, JetBrains Mono, Noto Sans Thaana; Faruma and MV Faseyha come with tailwind.css and styles.css)
 npm install @fontsource-variable/inter @fontsource-variable/jetbrains-mono @fontsource-variable/noto-sans-thaana
 ```
@@ -68,3 +68,7 @@ Point your AI coding assistant at `llms.txt`, or use the MCP server [`@javaabu/o
 ## License
 
 MIT © Javaabu Pvt. Ltd.
+
+Pass a field-error map to `Form errors` or `ValidationSummary errors`. Use `@javaabu/forms` for Laravel request handling.
+
+Use `AsyncSelect`, controlled listing state and `AuthShell` for display. Laravel option loaders, listing URL parameters and authentication forms belong to `@javaabu/forms`.

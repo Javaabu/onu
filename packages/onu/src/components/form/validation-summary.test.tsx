@@ -5,29 +5,16 @@ import { describe, expect, it } from "vitest"
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
 import { TextInput } from "../inputs/text-input"
 import { FormField } from "./form-field"
-import {
-  ValidationError,
-  errorEntries,
-  findField,
-  flattenFieldErrors,
-  focusField,
-  focusFirstInvalid,
-  getValidationErrors,
-  isValidationPayload,
-  readValidationErrors,
-} from "./validation"
+import { errorEntries, findField, flattenFieldErrors, focusField, focusFirstInvalid } from "./validation"
 import { AjaxValidationErrors, ValidationSummary } from "./validation-summary"
 
-const payload = {
-  message: "The email has already been taken. (and 1 more error)",
-  errors: { email: ["The email has already been taken."], "items.0.name": ["The item name is required."] },
-}
+const errors = { email: ["The email has already been taken."], "items.0.name": ["The item name is required."] }
 
 describe("ValidationSummary", () => {
-  it("lists every error from a Laravel 422 payload with links that focus the field", async () => {
+  it("lists every error in the provided map with links that focus the field", async () => {
     renderWithOnu(
       <form>
-        <ValidationSummary errors={payload} />
+        <ValidationSummary errors={errors} />
         <FormField label="Email" name="email">
           <TextInput />
         </FormField>
@@ -45,6 +32,12 @@ describe("ValidationSummary", () => {
     await userEvent.click(links[0]!)
     expect(screen.getByLabelText("Email")).toHaveFocus()
     await expectNoA11yViolations()
+  })
+
+  it("treats errors and message as ordinary field names", () => {
+    renderWithOnu(<ValidationSummary errors={{ errors: "Choose a value", message: "Enter a message" }} />)
+    expect(screen.getByRole("link", { name: "Choose a value" })).toHaveAttribute("data-field", "errors")
+    expect(screen.getByRole("link", { name: "Enter a message" })).toHaveAttribute("data-field", "message")
   })
 
   it("renders nothing without errors", () => {
@@ -86,45 +79,7 @@ describe("ValidationSummary", () => {
   })
 })
 
-describe("ValidationSummary with a ValidationError that has no message", () => {
-  it("shows the translated title", () => {
-    const errors = getValidationErrors(new ValidationError({ name: "ނަން ލިޔުއްވާ" }))
-    renderWithOnu(<ValidationSummary errors={errors} />, { locale: "dv" })
-    expect(screen.getByRole("alert")).toHaveTextContent("މި ފޯމުގައި 1 މައްސަލައެއް ވޭ")
-  })
-})
-
 describe("validation helpers", () => {
-  it("detects Laravel payloads", () => {
-    expect(isValidationPayload(payload)).toBe(true)
-    expect(isValidationPayload({ errors: { a: "x", b: undefined } })).toBe(true)
-    expect(isValidationPayload({ errors: { a: 1 } })).toBe(false)
-    expect(isValidationPayload({ errors: [] })).toBe(false)
-    expect(isValidationPayload(null)).toBe(false)
-  })
-
-  it("finds payloads in thrown values", () => {
-    expect(getValidationErrors(payload)).toBe(payload)
-    expect(getValidationErrors({ response: { status: 422, data: payload } })).toBe(payload)
-    expect(getValidationErrors({ data: payload })).toBe(payload)
-    expect(getValidationErrors({ body: payload })).toBe(payload)
-    expect(getValidationErrors(new Error("x", { cause: payload }))).toBe(payload)
-    expect(getValidationErrors(new Error("x"))).toBeNull()
-    expect(getValidationErrors("nope")).toBeNull()
-    const err = new ValidationError(payload)
-    expect(getValidationErrors(err)).toEqual({ message: payload.message, errors: payload.errors })
-    expect(new ValidationError({ a: "b" }).message).toBe("")
-    expect(getValidationErrors(new ValidationError({ a: "b" }))?.message).toBeUndefined()
-    expect(new ValidationError({ a: "b" }, "Custom").message).toBe("Custom")
-  })
-
-  it("reads fetch responses", async () => {
-    expect(await readValidationErrors(new Response(JSON.stringify(payload), { status: 422 }))).toEqual(payload)
-    expect(await readValidationErrors(new Response("{}", { status: 500 }))).toBeNull()
-    expect(await readValidationErrors(new Response("not json", { status: 422 }))).toBeNull()
-    expect(await readValidationErrors(payload)).toBe(payload)
-  })
-
   it("flattens react-hook-form errors and entries", () => {
     expect(
       flattenFieldErrors({

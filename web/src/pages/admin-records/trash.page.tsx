@@ -28,7 +28,7 @@ export default function TrashPage() {
   const t = onuTranslate(useTranslation().translator)
   const labels = useLabels()
   const trashed = useTrashedApplications()
-  const state = useListingState({ paramPrefix: "trash_", defaultState: { perPage: 10 } })
+  const state = useListingState({ defaultState: { perPage: 10 } })
   const { rows, total } = applyListingState(trashed, state, {
     searchFields,
     filterFns: { ...filterFns, email: emailFilter },

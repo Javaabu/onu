@@ -1,17 +1,23 @@
 "use client"
 
-import * as React from "react"
+import {
+  Icon,
+  cn,
+  useLinkComponent,
+  Checkbox,
+  AuthShell as AuthCard,
+  type CardProps,
+  FieldErrors,
+  Form,
+  type FormValues,
+  useFieldErrors,
+  useFormDisabled,
+  type FormErrors,
+  Label,
+  SubmitButton,
+} from "@javaabu/onu"
 
-import { Icon } from "../../icons/icon"
-import { cn } from "../../lib/utils"
-import { useLinkComponent } from "../../providers/onu-provider"
-import { Checkbox } from "../../ui/checkbox"
-import { Card, type CardProps } from "../layout/card"
-import { FieldErrors } from "./field-errors"
-import { Form, type FormValues } from "./form"
-import { useFieldErrors, useFormDisabled, type FormErrors } from "./form-context"
-import { Label } from "./label"
-import { SubmitButton } from "./submit-button"
+import * as React from "react"
 
 /**
  * What an auth form submits: its built-in fields, typed, plus any other named
@@ -25,11 +31,10 @@ export interface AuthFormProps<V> extends Omit<
 > {
   /**
    * Called with the typed values, plus every other named field in the form
-   * (e.g. from `extraFields`) as submitted. May return a promise; throw a
-   * Laravel 422 body to show errors.
+   * (e.g. from `extraFields`) as submitted. May return a promise.
    */
   onSubmit?: (values: AuthFormValues<V>) => unknown
-  /** Server errors by field name (Laravel / Inertia `errors`). */
+  /** Server errors by field name. */
   errors?: FormErrors | null
   /** Show the submitting state (e.g. Inertia's `processing`). */
   processing?: boolean
@@ -151,49 +156,41 @@ export function AuthShell<V>({
   submit: React.ReactNode
   after?: React.ReactNode
 }) {
-  const titleId = React.useId()
   return (
-    <Card
-      asChild
-      title={<span id={titleId}>{title}</span>}
+    <AuthCard
+      title={title}
       description={description}
-      media={logo}
-      width="sm"
-      centered
-      headingLevel={2}
+      logo={logo}
       className={cn("@container/auth", classNames?.root, className)}
       classNames={classNames}
       {...props}
     >
-      {/* The card is a region named by its title. */}
-      <section aria-labelledby={titleId}>
-        <Form
-          errors={errors}
-          processing={processing}
-          onSubmit={onSubmit ? (values: FormValues) => onSubmit({ ...values, ...toValues(values) }) : undefined}
-          // asChild leaves the content unpadded: pad the form like CardContent.
-          className={cn("gap-5 px-(--card-spacing)", classNames?.form)}
-          {...formProps}
-        >
-          {status ? (
-            <p
-              role="status"
-              className={cn(
-                "gap-2 p-3 text-sm flex items-start rounded-lg border border-success/30 bg-success/10 text-foreground",
-                classNames?.status,
-              )}
-            >
-              <Icon name="success" className="mt-0.5 size-4 shrink-0 text-success" />
-              <span>{status}</span>
-            </p>
-          ) : null}
-          {children}
-          <SubmitButton size="lg" className={cn("touch:min-h-11 w-full", classNames?.submit)}>
-            {submit}
-          </SubmitButton>
-          {after}
-        </Form>
-      </section>
-    </Card>
+      <Form
+        errors={errors}
+        processing={processing}
+        onSubmit={onSubmit ? (values: FormValues) => onSubmit({ ...values, ...toValues(values) }) : undefined}
+        // asChild leaves the content unpadded: pad the form like CardContent.
+        className={cn("gap-5", classNames?.form)}
+        {...formProps}
+      >
+        {status ? (
+          <p
+            role="status"
+            className={cn(
+              "gap-2 p-3 text-sm flex items-start rounded-lg border border-success/30 bg-success/10 text-foreground",
+              classNames?.status,
+            )}
+          >
+            <Icon name="success" className="mt-0.5 size-4 shrink-0 text-success" />
+            <span>{status}</span>
+          </p>
+        ) : null}
+        {children}
+        <SubmitButton size="lg" className={cn("touch:min-h-11 w-full", classNames?.submit)}>
+          {submit}
+        </SubmitButton>
+        {after}
+      </Form>
+    </AuthCard>
   )
 }

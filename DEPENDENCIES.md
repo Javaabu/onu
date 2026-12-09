@@ -30,7 +30,7 @@ Selection order: shadcn/ui component → reputable library (shadcn ecosystem fir
 
 ## Peers (core)
 
-`react-hook-form` (form state, MIT) and `@tanstack/react-query` (API select caching and de-duplication, R16.5, MIT) are required peers, alongside `react` and `react-dom`. Onu reads their React context, so the app and Onu must resolve the same copy. They stay required because the core entry imports them statically.
+`react-hook-form` (form state, MIT) is a required peer, alongside `react` and `react-dom`. Onu reads its React context, so the app and Onu must resolve the same copy.
 
 ## Optional peers (entry points)
 

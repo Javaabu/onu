@@ -35,6 +35,7 @@ function useCooldown(seconds: number) {
 }
 
 export default function TwoFactorPage() {
+  const [errors, setErrors] = React.useState<Record<string, string[]>>({})
   const tr = useTr()
   const navigate = useNavigate()
   const [mode, setMode] = React.useState<"code" | "recovery">("code")
@@ -85,6 +86,7 @@ export default function TwoFactorPage() {
         }
       >
         <Form
+          errors={errors}
           noValidate
           className="gap-5"
           onSubmit={async (values) => {
@@ -100,7 +102,8 @@ export default function TwoFactorPage() {
               if (!/^[a-z0-9]{5}-[a-z0-9]{5}$/i.test(value))
                 v.add("recovery_code", tr("The recovery code is invalid.", "ރިކަވަރީ ކޯޑު ރަނގަޅެއް ނޫން."))
             }
-            v.throwIfFailed(tr("The given data was invalid.", "ދީފައިވާ މައުލޫމާތު ރަނގަޅެއް ނޫން."))
+            if (v.failed) return setErrors(v.errors)
+            setErrors({})
             toast.success(tr("Signed in", "ސައިން އިން ވެއްޖެ"), {
               description: tr("Welcome back, Ahmed.", "މަރުޙަބާ، އަޙްމަދު."),
             })

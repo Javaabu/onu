@@ -1,14 +1,9 @@
 "use client"
 
-import { PasswordInput } from "../inputs/password-input"
-import { TextInput } from "../inputs/text-input"
-import { AuthLink, AuthShell, CheckboxRow, str, type AuthFormProps } from "./_auth-shell"
-import { FormField } from "./form-field"
-import { registerEnglish } from "../../i18n/english"
-import { auth as en_auth } from "../../locales/en/auth"
-import { useI18n } from "../../i18n/use-i18n"
+import { PasswordInput, TextInput, FormField } from "@javaabu/onu"
 
-registerEnglish({ auth: en_auth })
+import { AuthLink, AuthShell, CheckboxRow, str, type AuthFormProps } from "./_auth-shell"
+import { useAuthText } from "./text"
 
 export interface RegisterValues {
   name: string
@@ -39,11 +34,11 @@ export function RegisterForm({
   extraFields,
   ...props
 }: RegisterFormProps) {
-  const { t } = useI18n()
+  const t = useAuthText()
   return (
     <AuthShell<RegisterValues>
-      title={title ?? t("auth.registerTitle")}
-      description={description ?? t("auth.registerDescription")}
+      title={title ?? t("registerTitle")}
+      description={description ?? t("registerDescription")}
       toValues={(v) => ({
         name: str(v, "name"),
         email: str(v, "email"),
@@ -51,17 +46,17 @@ export function RegisterForm({
         password_confirmation: str(v, "password_confirmation"),
         terms: !!v.terms,
       })}
-      submit={submitLabel ?? t("auth.register")}
+      submit={submitLabel ?? t("register")}
       after={
         signInHref ? (
           <p className="text-sm text-center text-muted-foreground">
-            {t("auth.haveAccount")} <AuthLink href={signInHref}>{t("auth.signIn")}</AuthLink>
+            {t("haveAccount")} <AuthLink href={signInHref}>{t("signIn")}</AuthLink>
           </p>
         ) : null
       }
       {...props}
     >
-      <FormField label={t("auth.name")} name="name" required>
+      <FormField label={t("name")} name="name" required>
         <TextInput
           autoComplete="name"
           thaana={nameThaana}
@@ -69,25 +64,25 @@ export function RegisterForm({
           defaultValue={defaultValues?.name}
         />
       </FormField>
-      <FormField label={t("auth.email")} name="email" required>
+      <FormField label={t("email")} name="email" required>
         <TextInput type="email" autoComplete="email" inputMode="email" dir="ltr" defaultValue={defaultValues?.email} />
       </FormField>
-      <FormField label={t("auth.password")} name="password" required>
+      <FormField label={t("password")} name="password" required>
         <PasswordInput autoComplete="new-password" />
       </FormField>
-      <FormField label={t("auth.confirmPassword")} name="password_confirmation" required>
+      <FormField label={t("confirmPassword")} name="password_confirmation" required>
         <PasswordInput autoComplete="new-password" />
       </FormField>
       {extraFields}
       {termsHref ? (
         <CheckboxRow
           name="terms"
-          label={t("auth.acceptTerms")}
+          label={t("acceptTerms")}
           required
           defaultChecked={defaultValues?.terms}
           aside={
             <AuthLink href={termsHref} className="text-sm">
-              {t("auth.readTerms")}
+              {t("readTerms")}
             </AuthLink>
           }
         />

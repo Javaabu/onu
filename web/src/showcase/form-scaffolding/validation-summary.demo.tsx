@@ -6,7 +6,7 @@ export const meta = {
   title: "AJAX validation errors",
   group: "Form scaffolding",
   order: 7,
-  description: "An error summary that accepts Laravel's 422 payload; every error links to its field.",
+  description: "An error summary that links each error to its field.",
 }
 
 const response = {
@@ -21,9 +21,9 @@ const response = {
 export default function ValidationSummaryDemo() {
   return (
     <DemoPage>
-      <DemoSection title="Laravel 422 payload" className="max-w-xl gap-4 grid">
+      <DemoSection title="Field errors" className="max-w-xl gap-4 grid">
         <form className="gap-4 grid" onSubmit={(e) => e.preventDefault()}>
-          <ValidationSummary errors={response} />
+          <ValidationSummary errors={response.errors} />
           <FormField label="Email" name="email" error={response.errors.email}>
             <TextInput defaultValue="ali@example.mv" dir="ltr" />
           </FormField>

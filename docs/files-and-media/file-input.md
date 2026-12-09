@@ -102,7 +102,7 @@ Or bring your own uploader (axios, Inertia, S3 pre-signed URLs, …):
 
 ### Built-in uploader
 
-`url` uses `xhrUpload` / `createXhrUploader`: it posts `FormData` with the file under `fieldName` (default `file`) plus `data`, sends `Accept: application/json` and `X-Requested-With: XMLHttpRequest`, and resolves with the parsed JSON. Non-2xx responses reject with an `UploadError` carrying `status`, Laravel's `errors`, and a message taken from `errors[fieldName][0]` (or `message`). That message is shown on the file. CSRF and auth are the app's concern (pass headers or `withCredentials`).
+`url` uses `xhrUpload` / `createXhrUploader`: it posts `FormData` with the file under `fieldName` (default `file`) plus `data`, sends `Accept: application/json` and `X-Requested-With: XMLHttpRequest`, and resolves with the parsed JSON. Non-2xx responses reject with an `UploadError` carrying the HTTP status, status text and raw response. The failure message is shown on the file. CSRF and auth are the app's concern (pass headers or `withCredentials`).
 
 The hidden input's value comes from `getValue(response)`, or by default from `id`, `uuid` or `data.id` (`defaultUploadValue`, exported). A response without an id is shown as uploaded but not added to the value.
 

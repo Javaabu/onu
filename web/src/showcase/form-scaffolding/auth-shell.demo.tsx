@@ -1,21 +1,17 @@
+import { ResetPasswordForm } from "../../pages/auth/forms/reset-password-form"
+import { ForgotPasswordForm } from "../../pages/auth/forms/forgot-password-form"
+import { RegisterForm } from "../../pages/auth/forms/register-form"
+import { SignInForm } from "../../pages/auth/forms/sign-in-form"
 import * as React from "react"
-import {
-  ForgotPasswordForm,
-  LinkButton,
-  RegisterForm,
-  ResetPasswordForm,
-  SignInForm,
-  ValidationError,
-  type FormErrors,
-} from "@javaabu/onu"
+import { LinkButton, type FormErrors } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
 export const meta = {
-  title: "Auth forms",
+  title: "Auth shell",
   group: "Form scaffolding",
   order: 20,
-  description: "Sign in (with an eFaas slot), register, forgot password and reset password.",
+  description: "Authentication layouts with application-owned forms, branding and links.",
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -30,6 +26,7 @@ function Logo() {
 
 export default function AuthFormsDemo() {
   const [errors, setErrors] = React.useState<FormErrors | null>(null)
+  const [registerErrors, setRegisterErrors] = React.useState<FormErrors>({})
   const [processing, setProcessing] = React.useState(false)
   const [sent, setSent] = React.useState(false)
 
@@ -44,10 +41,10 @@ export default function AuthFormsDemo() {
           logo={<Logo />}
           errors={errors}
           processing={processing}
-          forgotPasswordHref="#/components/form-scaffolding/auth-forms"
-          registerHref="#/components/form-scaffolding/auth-forms"
+          forgotPasswordHref="#/components/form-scaffolding/auth-shell"
+          registerHref="#/components/form-scaffolding/auth-shell"
           sso={
-            <LinkButton href="#/components/form-scaffolding/auth-forms" variant="outline" className="w-full">
+            <LinkButton href="#/components/form-scaffolding/auth-shell" variant="outline" className="w-full">
               Sign in with eFaas
             </LinkButton>
           }
@@ -61,20 +58,21 @@ export default function AuthFormsDemo() {
         />
       </DemoSection>
 
-      <DemoSection title="Register" description="Submitting throws a 422 for the email." className="grid">
+      <DemoSection title="Register" description="Submitting shows an email error." className="grid">
         <RegisterForm
-          signInHref="#/components/form-scaffolding/auth-forms"
-          termsHref="#/components/form-scaffolding/auth-forms"
+          errors={registerErrors}
+          signInHref="#/components/form-scaffolding/auth-shell"
+          termsHref="#/components/form-scaffolding/auth-shell"
           onSubmit={async () => {
             await wait(800)
-            throw new ValidationError({ email: ["The email has already been taken."] })
+            setRegisterErrors({ email: ["The email has already been taken."] })
           }}
         />
       </DemoSection>
 
       <DemoSection title="Forgot password" className="grid">
         <ForgotPasswordForm
-          signInHref="#/components/form-scaffolding/auth-forms"
+          signInHref="#/components/form-scaffolding/auth-shell"
           status={sent ? "We have emailed your password reset link." : undefined}
           onSubmit={async () => {
             await wait(800)

@@ -1,9 +1,9 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import { useConventions, useTranslation } from "@javaabu/i18n/react"
 import {
   Callout,
   Fieldset,
-  Form,
   FormField,
   FormGroup,
   NavTabs,
@@ -12,7 +12,6 @@ import {
   SaveBar,
   Select,
   TextInput,
-  ValidationError,
   describeChanges,
   toast,
   onuTranslate,
@@ -137,14 +136,7 @@ export default function LocationPickerPage() {
             if (!values.address.atoll) need("address.atoll", "Select the atoll.", "އަތޮޅު ހޮއްވަވާ.")
             if (!values.address.island) need("address.island", "Select the island.", "ރަށް ހޮއްވަވާ.")
             if (!values.location) need("location", "Pick the location on the map.", "މެޕުން ތަން ހޮއްވަވާ.")
-            if (Object.keys(errors).length)
-              throw new ValidationError({
-                message: tr(
-                  "The location wasn't saved. Check the highlighted fields.",
-                  "ސޭވް ނުވި. ފާހަގަކުރެވިފައިވާ ބައިތައް ބައްލަވާ.",
-                ),
-                errors,
-              })
+            if (Object.keys(errors).length) throw new SampleFieldError(errors)
             setSaved(values)
             setRecordId((id) => id ?? 1042)
             toast.success(tr("Location saved", "ތަން ސޭވްކުރެވިއްޖެ"), { description: tr(values.name, values.dvName) })

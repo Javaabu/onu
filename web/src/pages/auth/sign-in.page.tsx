@@ -1,6 +1,7 @@
+import { SignInForm } from "./forms/sign-in-form"
 import * as React from "react"
 import { useNavigate } from "react-router"
-import { Button, Callout, SignInForm, toast } from "@javaabu/onu"
+import { Button, Callout, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"
@@ -13,6 +14,7 @@ export const meta = { title: "Sign in", group: "Auth", layout: "bare", order: 1 
 const MAX_ATTEMPTS = 3
 
 export default function SignInPage() {
+  const [errors, setErrors] = React.useState<Record<string, string[]>>({})
   const tr = useTr()
   const navigate = useNavigate()
   const [attempts, setAttempts] = React.useState(0)
@@ -22,10 +24,10 @@ export default function SignInPage() {
     <AuthShell>
       <div className="max-w-sm gap-4 mx-auto grid w-full">
         <SignInForm
+          errors={errors}
           headingLevel={1}
           forgotPasswordHref={routes.auth.forgotPassword}
           registerHref={routes.auth.register}
-          // Every check runs on the "server" so all errors come back as a 422.
           formProps={{ noValidate: true }}
           onSubmit={async ({ email, password }) => {
             await wait(700)
@@ -34,7 +36,8 @@ export default function SignInPage() {
             else if (!isEmail(email))
               v.add("email", tr("The email must be a valid email address.", "ރަނގަޅު އީމެއިލް އެޑްރެހެއް ލިޔުއްވާ."))
             if (!password) v.add("password", tr("The password field is required.", "ޕާސްވޯޑު ލިޔުއްވާ."))
-            v.throwIfFailed(tr("The given data was invalid.", "ދީފައިވާ މައުލޫމާތު ރަނގަޅެއް ނޫން."))
+            if (v.failed) return setErrors(v.errors)
+            setErrors({})
 
             if (email.toLowerCase() !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
               const next = attempts + 1
@@ -50,7 +53,7 @@ export default function SignInPage() {
                   `މި މައުލޫމާތާ ގުޅޭ އެކައުންޓެއް ނުފެނުނު. ބާކީ ހުރީ ${MAX_ATTEMPTS - next} ފަހަރު.`,
                 ),
               )
-              v.throwIfFailed(tr("These credentials do not match our records.", "މައުލޫމާތު ދިމައެއް ނުވޭ."))
+              return setErrors(v.errors)
             }
             toast.success(tr("Password accepted", "ޕާސްވޯޑު ރަނގަޅު"), {
               description: tr("Enter the code we sent to your phone.", "ފޯނަށް ފޮނުވި ކޯޑު ލިޔުއްވާ."),

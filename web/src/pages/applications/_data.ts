@@ -1,3 +1,4 @@
+import { SampleFieldError } from "../../components/sample-form"
 import type { ChoiceOption, StatusMap, UploadFn } from "@javaabu/onu"
 
 import { useDv, useTr } from "../_shared/i18n"
@@ -536,10 +537,10 @@ export const fakeUpload: UploadFn = (file, { onProgress, signal }) =>
     })
   })
 
-/** Throws a Laravel 422-shaped error when `errors` has any keys. */
+/** Rejects a sample submission with its field messages. */
 export function throwIfInvalid(errors: Record<string, string[]>) {
   if (Object.keys(errors).length) {
-    throw { message: "The given data was invalid.", errors }
+    throw new SampleFieldError(errors)
   }
 }
 

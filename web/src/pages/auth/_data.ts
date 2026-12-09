@@ -1,5 +1,4 @@
 // Mock data and helpers for the auth sample pages.
-import { ValidationError } from "@javaabu/onu"
 
 export const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
@@ -21,10 +20,7 @@ export function maskEmail(email: string) {
   return `${user.slice(0, 1)}${"*".repeat(Math.max(user.length - 1, 3))}@${domain}`
 }
 
-/**
- * Collects field errors and throws them as Laravel's 422 body
- * (`{ message, errors: { field: ["…"] } }`), the way the fake server responds.
- */
+/** Collects field errors for the auth sample pages. */
 export class Validator {
   errors: Record<string, string[]> = {}
   add(field: string, message: string) {
@@ -33,8 +29,5 @@ export class Validator {
   }
   get failed() {
     return Object.keys(this.errors).length > 0
-  }
-  throwIfFailed(message: string) {
-    if (this.failed) throw new ValidationError({ message, errors: this.errors })
   }
 }

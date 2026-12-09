@@ -1,18 +1,11 @@
 "use client"
 
+import { cn, PasswordInput, TextInput, Divider, FormField } from "@javaabu/onu"
+
 import * as React from "react"
 
-import { cn } from "../../lib/utils"
-import { PasswordInput } from "../inputs/password-input"
-import { TextInput } from "../inputs/text-input"
-import { Divider } from "../layout/divider"
 import { AuthLink, AuthShell, CheckboxRow, str, type AuthFormProps } from "./_auth-shell"
-import { FormField } from "./form-field"
-import { registerEnglish } from "../../i18n/english"
-import { auth as en_auth } from "../../locales/en/auth"
-import { useI18n } from "../../i18n/use-i18n"
-
-registerEnglish({ auth: en_auth })
+import { useAuthText } from "./text"
 
 export interface SignInValues {
   email: string
@@ -45,19 +38,19 @@ export function SignInForm({
   classNames,
   ...props
 }: SignInFormProps) {
-  const { t } = useI18n()
+  const t = useAuthText()
   return (
     <AuthShell<SignInValues>
-      title={title ?? t("auth.signInTitle")}
-      description={description ?? t("auth.signInDescription")}
+      title={title ?? t("signInTitle")}
+      description={description ?? t("signInDescription")}
       toValues={(v) => ({ email: str(v, "email"), password: str(v, "password"), remember: !!v.remember })}
-      submit={submitLabel ?? t("auth.signIn")}
+      submit={submitLabel ?? t("signIn")}
       after={
         <>
           {sso ? (
             <>
               {/* Lines either side of the label, no background, so it suits any card surface. */}
-              <Divider label={t("auth.or")} className="text-sm" />
+              <Divider label={t("or")} className="text-sm" />
               <div data-slot="auth-sso" className={cn("grid", classNames?.sso)}>
                 {sso}
               </div>
@@ -65,7 +58,7 @@ export function SignInForm({
           ) : null}
           {registerHref ? (
             <p className="text-sm text-center text-muted-foreground">
-              {t("auth.noAccount")} <AuthLink href={registerHref}>{t("auth.createAccount")}</AuthLink>
+              {t("noAccount")} <AuthLink href={registerHref}>{t("createAccount")}</AuthLink>
             </p>
           ) : null}
         </>
@@ -73,7 +66,7 @@ export function SignInForm({
       classNames={classNames}
       {...props}
     >
-      <FormField label={t("auth.email")} name="email" required>
+      <FormField label={t("email")} name="email" required>
         <TextInput
           type="email"
           autoComplete="username"
@@ -83,17 +76,15 @@ export function SignInForm({
         />
       </FormField>
       <FormField
-        label={t("auth.password")}
+        label={t("password")}
         name="password"
         required
-        labelAside={
-          forgotPasswordHref ? <AuthLink href={forgotPasswordHref}>{t("auth.forgotPassword")}</AuthLink> : null
-        }
+        labelAside={forgotPasswordHref ? <AuthLink href={forgotPasswordHref}>{t("forgotPassword")}</AuthLink> : null}
       >
         <PasswordInput autoComplete="current-password" defaultValue={defaultValues?.password} />
       </FormField>
       {showRemember ? (
-        <CheckboxRow name="remember" label={t("auth.remember")} defaultChecked={defaultValues?.remember} />
+        <CheckboxRow name="remember" label={t("remember")} defaultChecked={defaultValues?.remember} />
       ) : null}
       {extraFields}
     </AuthShell>

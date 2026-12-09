@@ -1,3 +1,4 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Badge,
@@ -5,7 +6,6 @@ import {
   Callout,
   Card,
   Checkbox,
-  Form,
   FormField,
   Icon,
   Modal,
@@ -15,7 +15,6 @@ import {
   SubmitButton,
   TextInput,
   Textarea,
-  ValidationError,
   cn,
   toast,
   useConfirm,
@@ -240,9 +239,9 @@ export default function RolesPage() {
           onSubmit={async () => {
             await wait(700)
             const name = draft.name.trim()
-            if (!name) throw new ValidationError({ name: tr("The name field is required.", "ނަން ލިޔުއްވާ.") })
+            if (!name) throw new SampleFieldError({ name: tr("The name field is required.", "ނަން ލިޔުއްވާ.") })
             if (roles.some((r) => r.name.en.toLowerCase() === name.toLowerCase() || r.name.dv === name))
-              throw new ValidationError({
+              throw new SampleFieldError({
                 name: tr("A role with this name already exists.", "މި ނަމުގައި ރޯލެއް އެބައޮތް."),
               })
             const id = `role-${Date.now()}`

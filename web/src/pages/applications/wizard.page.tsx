@@ -1,3 +1,4 @@
+import { SampleFieldError } from "../../components/sample-form"
 import * as React from "react"
 import {
   AutosaveIndicator,
@@ -98,7 +99,7 @@ export default function ApplicationWizardPage() {
     { value: "tourism", label: tr("Tour operator", "ޓުއަރ އޮޕަރޭޓަރ") },
   ]
 
-  /** Client-side checks per step, in Laravel's 422 error shape. */
+  /** Client-side checks per step, by field name. */
   const validateStep = async (id: string) => {
     await wait(300)
     const e: Record<string, string[]> = {}
@@ -160,8 +161,8 @@ export default function ApplicationWizardPage() {
       setSubmitted("APP-2026-00438")
       toast.success(tr("Application submitted", "އެޕްލިކޭޝަން ހުށަހެޅިއްޖެ"), { description: "APP-2026-00438" })
     } catch (err) {
-      const payload = err as { errors: Record<string, string[]> }
-      setErrors(payload.errors)
+      if (!(err instanceof SampleFieldError)) throw err
+      setErrors(err.fields)
       setErrorSteps(["service"])
       setStep(1)
       toast.error(tr("The application wasn't submitted", "އެޕްލިކޭޝަން ހުށަނާޅުނު"), {

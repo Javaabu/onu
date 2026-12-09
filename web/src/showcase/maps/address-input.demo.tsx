@@ -42,11 +42,7 @@ export default function AddressInputDemo() {
       <DemoSection title="Free-text island, Thaana" className="grid">
         <AddressInput legend="ދާއިމީ އެޑްރެސް" thaana defaultValue={{ atoll: "S" }} />
       </DemoSection>
-      <DemoSection
-        title="Laravel errors"
-        description="Errors from a 422 response, keyed by field name."
-        className="grid"
-      >
+      <DemoSection title="Laravel errors" description="Errors keyed by field name." className="grid">
         <FormErrorsProvider
           errors={{ "home.atoll": ["Select the atoll."], "home.house": ["The house name is required."] }}
         >

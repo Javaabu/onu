@@ -56,7 +56,7 @@ export type SearchableSelectProps = SelectionProps & SearchableSelectBaseProps &
  *   a "Create “x”" row creates the option inline or through your own dialog.
  *   The new option is added, selected and announced.
  * - `parentValue`: a field that depends on another (atoll → island), with
- *   `options` per parent value. For remote options use `ApiSelect`.
+ *   `options` per parent value. For remote options use `AsyncSelect`.
  */
 export function SearchableSelect(props: SearchableSelectProps) {
   const {

@@ -52,7 +52,7 @@ export default function FormFieldDemo() {
         </FormLayoutProvider>
       </DemoSection>
 
-      <DemoSection title="Errors from a Laravel 422 response" className="max-w-md gap-4 grid">
+      <DemoSection title="Errors by field name" className="max-w-md gap-4 grid">
         <FormErrorsProvider
           errors={{ email: ["The email has already been taken."], "items.0.name": "The name field is required." }}
         >

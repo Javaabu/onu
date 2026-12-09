@@ -1,6 +1,7 @@
+import { SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import { useNavigate } from "react-router"
-import { describeChanges, Form, SaveBar, toast } from "@javaabu/onu"
+import { describeChanges, SaveBar, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"

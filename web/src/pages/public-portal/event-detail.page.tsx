@@ -1,10 +1,10 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
   Card,
   Countdown,
   DescriptionList,
-  Form,
   FormField,
   FormGroup,
   Icon,
@@ -212,7 +212,7 @@ export default function EventDetailPage() {
             if (!String(values.name ?? "").trim()) errors.name = [tr("The name field is required.", "ނަން ލިޔުއްވާ.")]
             if (!/^[A-Z]\d{6}$/i.test(String(values.id_card ?? "")))
               errors.id_card = [tr("Enter an ID card number like A123456.", "A123456 ފަދަ ކާޑު ނަންބަރެއް ލިޔުއްވާ.")]
-            if (Object.keys(errors).length) throw { message: "The given data was invalid.", errors }
+            if (Object.keys(errors).length) throw new SampleFieldError(errors)
             setRegistered((r) => r + 1)
             setDone(true)
             setOpen(false)

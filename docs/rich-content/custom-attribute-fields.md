@@ -47,7 +47,7 @@ Field keys: `name`, `label`, `type`, `options`, `required`, `help`, `placeholder
 
 ## Errors
 
-Laravel's 422 errors work as they come, either through a surrounding `FormErrorsProvider` or the `errors` prop:
+Pass errors keyed by field name, either through a surrounding `FormErrorsProvider` or the `errors` prop:
 
 ```tsx
 <CustomAttributeFields schema={schema} name="attributes" errors={response.errors} />

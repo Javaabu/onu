@@ -1,6 +1,6 @@
 import * as React from "react"
 import {
-  ApiSelect,
+  AsyncSelect,
   Button,
   Dialog,
   DialogContent,
@@ -144,18 +144,24 @@ export default function SearchableSelectDemo() {
       </DemoSection>
       <DemoSection
         title="Loaded per parent"
-        description="ApiSelect with parentValue and a fetcher: results are cached per atoll and search."
+        description="Search the islands in the selected atoll."
         className="max-w-md gap-4 grid"
       >
         <FormField label="Atoll">
           <Select options={atolls} value={atoll2} onValueChange={setAtoll2} />
         </FormField>
         <FormField label="Islands">
-          <ApiSelect
-            parentValue={atoll2}
-            parentLabel="an atoll"
+          <AsyncSelect
+            key={atoll2}
             multiple
-            fetcher={() => delay({ data: islandsByAtoll[atoll2] ?? [] })}
+            loadOptions={(query) =>
+              delay({
+                options: (islandsByAtoll[atoll2] ?? []).filter((o) =>
+                  String(o.label).toLowerCase().includes(query.toLowerCase()),
+                ),
+                hasMore: false,
+              })
+            }
           />
         </FormField>
       </DemoSection>

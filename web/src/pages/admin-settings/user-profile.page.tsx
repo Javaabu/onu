@@ -1,10 +1,10 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
   Callout,
   Card,
   ConfirmDialog,
-  Form,
   FormField,
   FormGroup,
   Icon,
@@ -20,7 +20,6 @@ import {
   StatusBadge,
   SubmitButton,
   TextInput,
-  ValidationError,
   describeChanges,
   toast,
 } from "@javaabu/onu"
@@ -158,7 +157,7 @@ export default function UserProfilePage() {
               )
             if (values.email === "naseem@javaabu.com")
               errors.email = tr("The email has already been taken.", "މި އީމެއިލް ބޭނުންކުރެވިފައި.")
-            if (Object.keys(errors).length) throw new ValidationError(errors)
+            if (Object.keys(errors).length) throw new SampleFieldError(errors)
             setSaved(values)
           }}
           onSuccess={() => toast.success(tr("Profile saved", "ޕްރޮފައިލް ސޭވްކުރެވިއްޖެ"))}
@@ -242,7 +241,7 @@ export default function UserProfilePage() {
                 errors.password = tr("Use at least 12 characters.", "މަދުވެގެން 12 އަކުރު.")
               else if (passwords.next !== passwords.confirm)
                 errors.password_confirmation = tr("The passwords don't match.", "ޕާސްވޯޑް ދިމައެއް ނުވޭ.")
-              if (Object.keys(errors).length) throw new ValidationError(errors)
+              if (Object.keys(errors).length) throw new SampleFieldError(errors)
               setPasswords({ current: "", next: "", confirm: "" })
             }}
             onSuccess={() => toast.success(tr("Password changed", "ޕާސްވޯޑް ބަދަލުކުރެވިއްޖެ"))}

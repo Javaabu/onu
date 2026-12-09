@@ -221,17 +221,15 @@ export interface UploadContext {
 /** Uploads one file and resolves with the server's response. Reject to show an error. */
 export type UploadFn<R = unknown> = (file: File, context: UploadContext) => Promise<R>
 
-/** Error thrown by `xhrUpload` for non-2xx responses. Carries Laravel's `message` and `errors`. */
+/** Error thrown by `xhrUpload` for non-2xx responses. */
 export class UploadError extends Error {
   status: number
-  errors: Record<string, string[]>
   response: unknown
-  constructor(message: string, status: number, response?: unknown, errors: Record<string, string[]> = {}) {
+  constructor(message: string, status: number, response?: unknown) {
     super(message)
     this.name = "UploadError"
     this.status = status
     this.response = response
-    this.errors = errors
   }
 }
 
@@ -261,24 +259,8 @@ function parseBody(xhr: XMLHttpRequest): unknown {
 }
 
 /**
- * The first error message in a Laravel JSON error response
- * (`{ message, errors: { file: ["…"] } }`), preferring the file field's own errors.
- */
-export function laravelErrorMessage(body: unknown, fieldName = "file"): string | undefined {
-  if (!body || typeof body !== "object") return undefined
-  const { message, errors } = body as { message?: unknown; errors?: Record<string, unknown> }
-  if (errors && typeof errors === "object") {
-    const own = errors[fieldName]
-    const first = Array.isArray(own) ? own[0] : Object.values(errors).flat()[0]
-    if (typeof first === "string") return first
-  }
-  return typeof message === "string" && message ? message : undefined
-}
-
-/**
  * Uploads a file with `XMLHttpRequest` (the only browser API that reports upload progress).
- * Sends `Accept: application/json` and `X-Requested-With: XMLHttpRequest` so Laravel replies
- * with JSON, resolves with the parsed body, and rejects with an `UploadError` on failure.
+ * Sends `Accept: application/json` and `X-Requested-With: XMLHttpRequest` and resolves with the parsed body, and rejects with an `UploadError` on failure.
  */
 export function xhrUpload(
   file: File,
@@ -296,13 +278,11 @@ export function xhrUpload(
       if (e.lengthComputable && e.total > 0) onProgress(Math.round((e.loaded / e.total) * 100))
     }
     xhr.onload = () => {
-      const body = parseBody(xhr)
       if (xhr.status >= 200 && xhr.status < 300) {
         onProgress(100)
-        resolve(body)
+        resolve(parseBody(xhr))
       } else {
-        const errors = (body as { errors?: Record<string, string[]> } | null)?.errors ?? {}
-        reject(new UploadError(laravelErrorMessage(body, fieldName) ?? xhr.statusText, xhr.status, body, errors))
+        reject(new UploadError(xhr.statusText, xhr.status, xhr.responseText))
       }
     }
     xhr.onerror = () => reject(new UploadError("", 0))

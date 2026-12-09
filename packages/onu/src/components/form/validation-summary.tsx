@@ -5,7 +5,7 @@ import * as React from "react"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import type { FormErrors } from "./form-context"
-import { errorEntries, findField, focusField, isValidationPayload, type ValidationPayload } from "./validation"
+import { errorEntries, findField, focusField } from "./validation"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
 import { useI18n } from "../../i18n/use-i18n"
@@ -13,8 +13,8 @@ import { useI18n } from "../../i18n/use-i18n"
 registerEnglish({ form: en_form })
 
 export interface ValidationSummaryProps extends Omit<React.ComponentProps<"div">, "title"> {
-  /** Errors keyed by field name, or a whole Laravel 422 body (`{ message, errors }`). */
-  errors?: FormErrors | ValidationPayload | null
+  /** Errors keyed by field name. */
+  errors?: FormErrors | null
   /** A general message, shown when there are no field errors (e.g. "The form could not be submitted."). */
   message?: React.ReactNode
   /** Heading. Defaults to "There are N problems with this form". */
@@ -31,7 +31,6 @@ export interface ValidationSummaryProps extends Omit<React.ComponentProps<"div">
 /**
  * An error summary for the top of a form (AJAX validation errors, R16.3):
  * lists every error, and each one links to (and focuses) its field.
- * Accepts Laravel's 422 payload as is.
  */
 export function ValidationSummary({
   errors,
@@ -48,13 +47,10 @@ export function ValidationSummary({
   const { t } = useI18n()
   const local = React.useRef<HTMLDivElement>(null)
   const titleId = React.useId()
-  const payload = isValidationPayload(errors) ? errors : null
-  const entries = errorEntries(payload ? payload.errors : (errors as FormErrors | null | undefined))
+  const entries = errorEntries(errors)
   const count = entries.reduce((sum, [, messages]) => sum + messages.length, 0)
-  const general = message ?? payload?.message
-  const visible = count > 0 || !!general
-  // Laravel's own `message` repeats the first error, so with a list we show a hint instead.
-  const description = count > 0 ? (message ?? t("form.errorSummaryHint")) : title ? general : null
+  const visible = count > 0 || !!message
+  const description = count > 0 ? (message ?? t("form.errorSummaryHint")) : title ? message : null
 
   React.useEffect(() => {
     if (focusOnShow && visible) local.current?.focus()
@@ -90,7 +86,7 @@ export function ValidationSummary({
     >
       <p id={titleId} className={cn("gap-2 font-medium flex items-start text-destructive", classNames?.title)}>
         <Icon name="error" className="mt-0.5 size-4 shrink-0" />
-        <span>{title ?? (count > 0 ? t("form.errorSummaryTitle", { count }) : general)}</span>
+        <span>{title ?? (count > 0 ? t("form.errorSummaryTitle", { count }) : message)}</span>
       </p>
       {count > 0 ? (
         <ul className={cn("ps-6 gap-1 grid list-disc marker:text-destructive", classNames?.list)}>

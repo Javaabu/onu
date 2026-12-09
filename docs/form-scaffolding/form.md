@@ -3,7 +3,7 @@ title: Form
 sidebar_position: 1
 ---
 
-A `<form>` that handles the boring parts: label layout for every field, disabling fields while saving, server validation errors (Laravel 422) under each field, an error summary at the top, and moving focus to the first invalid field. Works on its own, with Inertia, or with [react-hook-form](https://react-hook-form.com).
+A `<form>` that handles the boring parts: label layout for every field, disabling fields while saving, server validation errors under each field, an error summary at the top, and moving focus to the first invalid field. Works on its own, with Inertia, or with [react-hook-form](https://react-hook-form.com).
 
 ```tsx
 import { Form, FormField, SubmitButton, TextInput } from "@javaabu/onu"
@@ -30,22 +30,13 @@ Without `onSubmit` the form submits natively (`action` / `method`).
 
 ## Validation errors
 
-When `onSubmit` throws or rejects with a Laravel validation error, the form:
+When you supply field errors, the form:
 
 1. shows each message under its field (fields are matched by `name`, so `items[0][name]` reads `items.0.name`);
 2. moves focus to the first invalid field (opening a collapsed [`Fieldset`](./fieldset) if needed);
 3. shows the [error summary](./validation-summary) at the top, with a link to every field.
 
-These all count as a validation error:
-
-```ts
-throw { message: "…", errors: { email: ["The email has already been taken."] } } // the 422 body
-throw axiosError // error.response.data is the 422 body
-throw response // a fetch Response with status 422 (the JSON body is read)
-throw new ValidationError({ email: "Taken" }) // no HTTP client needed
-```
-
-Any other error shows "The form could not be submitted." in the summary. Editing a field clears its server error. `onError(error, payload)` and `onSuccess(result)` are called after each attempt.
+A rejected submission reaches `onError(error)` unchanged. Supply the field map through `errors` or `setErrors(map)`.
 
 ### Inertia
 
@@ -80,7 +71,7 @@ const form = useForm<Values>({ resolver: zodResolver(schema) })
 | ------------------------ | ------------------------------------ | --------- | --------------------------------------------------------------------------- |
 | `onSubmit`               | `(values, event) => unknown`         |           | Submit handler; may return a promise. Without it the form submits natively. |
 | `form`                   | `UseFormReturn`                      |           | react-hook-form integration                                                 |
-| `errors`                 | `Record<string, string \| string[]>` |           | Server errors (e.g. Inertia `form.errors`), merged with errors from submit  |
+| `errors`                 | `Record<string, string \| string[]>` |           | Server errors (e.g. Inertia `form.errors`), merged with context and react-hook-form errors  |
 | `processing`             | `boolean`                            |           | Processing state from outside (e.g. Inertia `form.processing`)              |
 | `labelLayout`            | `'stacked' \| 'inline'`              | provider  | Label layout for every field                                                |
 | `disabled`               | `boolean`                            | `false`   | Disable every field                                                         |
@@ -89,7 +80,7 @@ const form = useForm<Values>({ resolver: zodResolver(schema) })
 | `summaryTitle`           | `ReactNode`                          | generated | Summary heading                                                             |
 | `focusOnError`           | `boolean`                            | `true`    | Focus the first invalid field when errors arrive                            |
 | `onSuccess`              | `(result) => void`                   |           | After `onSubmit` resolves                                                   |
-| `onError`                | `(error, payload \| null) => void`   |           | After `onSubmit` fails; `payload` is the validation body, if any            |
+| `onError`                | `(error) => void`   |           | After `onSubmit` rejects            |
 | `classNames`             | `{ summary }`                        |           | Classes for the summary                                                     |
 
 All other `<form>` props are passed through, and `ref` points at the `<form>`. The form has `data-status="idle | submitting | success | error"`.
@@ -97,8 +88,7 @@ All other `<form>` props are passed through, and `ref` points at the `<form>`. T
 ## Hooks and helpers
 
 - `useOnuForm()`: `{ processing, status, errors, formError, setErrors(errors, message?), formRef }` of the nearest `Form`, or `null`.
-- `getValidationErrors(value)` / `readValidationErrors(value)` (async, also reads a fetch `Response`): find a `{ message, errors }` payload in a thrown value.
-- `isValidationPayload(value)`, `ValidationError`, `flattenFieldErrors(rhfErrors)`, `findField(root, name)`, `focusField(el)`, `focusFirstInvalid(root, errors)`, `formDataToObject(formData)`.
+- `flattenFieldErrors(rhfErrors)`, `findField(root, name)`, `focusField(el)`, `focusFirstInvalid(root, errors)`, `formDataToObject(formData)`.
 
 ## Accessibility
 

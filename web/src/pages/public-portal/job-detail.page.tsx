@@ -1,3 +1,4 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
@@ -7,7 +8,6 @@ import {
   DescriptionList,
   FileInput,
   Fieldset,
-  Form,
   FormField,
   FormGroup,
   Icon,
@@ -165,7 +165,7 @@ export default function JobDetailPage() {
                   if (!hasCv) errors.cv = [tr("Attach your CV.", "ސީވީ ހުށަހަޅުއްވާ.")]
                   if (!values.consent)
                     errors.consent = [tr("You must confirm the declaration.", "އިޤްރާރު ކަށަވަރުކުރައްވާ.")]
-                  if (Object.keys(errors).length) throw { message: "The given data was invalid.", errors }
+                  if (Object.keys(errors).length) throw new SampleFieldError(errors)
                   setReference("JOB-2026-114-0087")
                   toast.success(tr("Application submitted", "އެޕްލިކޭޝަން ހުށަހެޅިއްޖެ"), {
                     description: l(job.title),

@@ -224,7 +224,7 @@ What each build-list group is based on. "In-house" means composed from shadcn pr
 | Form scaffolding | `form`, `field`, `label`, `button`, `button-group`, `input-group`, `card`, `separator` | `react-hook-form` (`useFieldArray` for repeating groups) | Required marker, AJAX errors, autosave indicator, save bar, floating submit |
 | Text inputs | `input`, `textarea`, `input-group`, `input-otp`, `popover`, `command` | `react-phone-number-input`, `signature_pad`, `barcode-detector` (zxing-wasm polyfill for the native API), `@sindresorhus/slugify`, React Aria `ColorArea`/`ColorSlider`/`ColorField` (colour picker), TanStack Virtual (icon picker grid) | Thaana engine, copy input, sensitive input, tags input (on `command` + `badge`) |
 | Date and time | `calendar`, `popover`, date-picker pattern | `react-day-picker`, `date-fns`, React Aria `DateField`/`TimeField` + `@internationalized/date` (Hijri), FullCalendar (standard plugins) | Week picker, reporting-period picker |
-| Choice inputs | `select`, `combobox`, `command`, `checkbox`, `radio-group`, `switch`, `toggle-group`, `slider` | `cmdk`, TanStack Query (API select caching and request de-duplication) | Rating, dual listbox, image tiles (radio group), payment method selector, account switcher, dependent/API selects, quick-create |
+| Choice inputs | `select`, `combobox`, `command`, `checkbox`, `radio-group`, `switch`, `toggle-group`, `slider` | `cmdk` | Rating, dual listbox, image tiles (radio group), payment method selector, account switcher, dependent/async selects, quick-create |
 | Files and media | `avatar`, `progress`, `carousel`, `dialog`, `aspect-ratio` | `react-dropzone`, `react-easy-crop`, `embla-carousel-react`, `yet-another-react-lightbox`, Media Chrome (media player) | Upload progress, media lister, attachment preview (with language versions), click-to-load embed |
 | Rich content | none (shadcn has no editor) | [Tiptap](https://tiptap.dev) (ProseMirror) for the WYSIWYG and block editors; `@tiptap/static-renderer` for the block renderer; Shiki for code highlighting. Only MIT-licensed Tiptap packages may be used, never paid Pro/Cloud extensions | Translations editor, custom attribute fields |
 | Maps | none | **Google Maps (default)** via `@vis.gl/react-google-maps`; `terra-draw` + its Google Maps adapter (radius/polygon/route drawing); `@googlemaps/markerclusterer`; deck.gl `GoogleMapsOverlay` (heatmap, replay trails); `@turf/turf`. MapLibre via `react-map-gl` as an optional secondary adapter | Location card, info panel, legend swatch, replay controls, route stop editor |
@@ -390,22 +390,11 @@ Javaabu currently uses the JTK (JavaScript Thaana Keyboard) approach for typing 
 
 - **R16.1** Framework-agnostic React: works in Vite SPA, Laravel + Inertia (React), and Next.js.
 - **R16.2** Link-rendering components (Link button, Breadcrumbs, Side navigation, Pagination, Nav tabs, Conditional link, …) accept a pluggable link component via `OnuProvider` (`linkComponent={InertiaLink}`) or `asChild`.
-- **R16.3** **Laravel validation compatibility**: Field errors and AJAX validation errors accept Laravel's `422` payload (`{ message, errors: { "field.0.name": [...] } }`) directly, including nested/array dot-notation keys, and map them to fields (also via `react-hook-form` `setError`).
-- **R16.4** Pagination accepts Laravel paginator / API resource `meta` + `links` shapes out of the box.
-- **R16.5** **API select must fetch options asynchronously from any API URL.** Autocomplete and Dependent select reuse the same data layer.
-  - **Source**: either a `url` (any endpoint, same-origin or cross-origin) or a custom `fetcher(query, { page, signal })` function. The default fetcher uses `fetch`, so there is no hard dependency on any HTTP client.
-  - **Request options**: method, headers, `credentials`, and extra static or dynamic params. The names of the search, page and per-page params are configurable (defaults: `search`, `page`, `per_page`).
-  - **Response mapping**: options can be read from any response shape, via a path to the items array (e.g. `data`, `results.items`) plus `valueKey` / `labelKey`, or a `mapOption(item)` function. Laravel JSON resources and paginators work without any configuration.
-  - **Searching**: requests are debounced (default 300ms) and have an optional minimum query length. When the user keeps typing, older in-flight requests are cancelled with `AbortController`, so a slow early response can never overwrite a newer one.
-  - **Paging**: options load page by page as the list scrolls (infinite scroll) when the API is paginated.
-  - **Preloading**: options can load on open, or immediately (`preload`).
-  - **Showing the current value**: if a value is already set (e.g. on an edit page), its label is shown without opening the list. The label comes from `initialOptions`, or from a fetch to a `valueUrl` / `fetchById`.
-  - **States**: loading, empty ("No results for …"), and error with a **Retry** button. All are announced to screen readers.
-  - **Caching**: results are cached per URL + query (TanStack Query), with a configurable lifetime and manual invalidation, e.g. after quick-create.
-  - **Dependent use**: params can come from other field values. When the parent field changes, the child refetches and its value clears.
-  - **Shared behaviour**: single and multi-select, `thaana` search input, RTL, and full keyboard support, as for Searchable select.
+- **R16.3** Field errors and validation summaries display a supplied field map, including nested dot and bracket names. Applications or `@javaabu/forms` handle request failures.
+- **R16.4** Pagination accepts page, perPage, total and lastPage. Listing state is controlled or held in memory.
+- **R16.5** AsyncSelect delegates data access to loadOptions(query, { page, signal }). It supports debounced and cancellable search, minimum length, selected labels, multiple selection, keyboard navigation, paging and translated loading, empty and error states.
 - **R16.6** CSRF and auth are the consumer's concern; components never perform network requests without a consumer-supplied URL/fetcher.
-- **R16.7** *(Removed.)* Onu does not ship provider-branded components (eFaas sign-in button, eFaas logos). Apps pass their own single sign-on button to `SignInForm`'s `sso` slot, following the provider's branding guidelines.
+- **R16.7** *(Removed.)* Onu does not ship provider-branded components (eFaas sign-in button, eFaas logos). Apps pass their own single sign-on button inside `AuthShell`, following the provider's branding guidelines.
 - **R16.8** *(Removed.)* Onu does not ship a payment method selector or BML logos. Apps build the choice from `RadioGroup` (`variant="card"`) with the gateway's own assets.
 - **R16.9** **Maps default to Google Maps.**
   - `OnuProvider` (or `<MapProvider>`) takes the Google Maps API key and an optional Map ID (needed for vector maps, advanced markers and cloud-based styling).
@@ -544,7 +533,7 @@ A build-list item is ticked only when all of the following are true:
 - [ ] Button
 - [ ] Link button
 - [ ] Button group
-- [ ] Auth forms (sign in, register, reset password)
+- [ ] AuthShell layout for application forms
 
 ### Text inputs
 - [ ] Text input
@@ -585,7 +574,7 @@ A build-list item is ticked only when all of the following are true:
 - [ ] Select
 - [ ] Searchable select
 - [ ] Dependent select
-- [ ] API select
+- [ ] async select
 - [ ] Editable select
 - [ ] Multi-select
 - [ ] Dual listbox
@@ -676,7 +665,7 @@ A build-list item is ticked only when all of the following are true:
 - [ ] Empty state
 - [ ] Row actions
 - [ ] Record actions menu
-- ~~Filter condition builder~~ *(Removed.)* `FilterPanel` with `ApiSelect` and the date pickers is the Javaabu filtering pattern; add a builder back only with a report screen that needs it.
+- ~~Filter condition builder~~ *(Removed.)* `FilterPanel` with `AsyncSelect` and the date pickers is the Javaabu filtering pattern; add a builder back only with a report screen that needs it.
 - [ ] Drag-and-drop row reordering
 
 ### Overlays
@@ -1091,7 +1080,7 @@ How each component should look and act from the user's point of view: what appea
 - A "Select all" checkbox sits above the cards.
 
 #### Browser behaviour
-- The search, filters, sort and page are kept in the address bar, so reloading or sharing the link shows the same view.
+- Applications can persist the controlled listing values in a router using @javaabu/forms.
 - The Back button leaves the page. It doesn't undo each filter change one by one.
 
 ### 25.7 Filters

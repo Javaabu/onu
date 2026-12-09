@@ -1,14 +1,13 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Fieldset,
-  Form,
   FormField,
   FormGroup,
   SaveBar,
   SubmitButton,
   TextInput,
   Textarea,
-  ValidationError,
   describeChanges,
 } from "@javaabu/onu"
 
@@ -62,7 +61,7 @@ export default function SaveBarDemo() {
           onSubmit={async () => {
             await new Promise((r) => setTimeout(r, 1000))
             if (values.email.endsWith("@taken.mv")) {
-              throw new ValidationError({ email: ["The email has already been taken."] })
+              throw new SampleFieldError({ email: ["The email has already been taken."] })
             }
             setSaved(values)
           }}

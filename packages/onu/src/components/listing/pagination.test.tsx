@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
-import { getPageItems, normalizePagination, Pagination } from "./pagination"
+import { getPageItems, Pagination } from "./pagination"
 import { PerPage } from "./per-page"
 
 // Interaction-heavy tests: allow for slow CI machines and coverage instrumentation.
@@ -78,51 +78,6 @@ describe("Pagination", () => {
     expect(onPageChange).toHaveBeenCalledWith(3)
   })
 
-  it("accepts a Laravel API resource collection (R16.4)", () => {
-    renderWithOnu(
-      <Pagination
-        noun={noun}
-        paginator={{
-          data: [],
-          links: {
-            first: "/api/users?page=1",
-            last: "/api/users?page=13",
-            prev: "/api/users?page=1",
-            next: "/api/users?page=3",
-          },
-          meta: { current_page: 2, from: 26, last_page: 13, path: "/api/users", per_page: 25, to: 50, total: 312 },
-        }}
-      />,
-    )
-    expect(screen.getByText("Showing 26–50 of 312 users")).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: "Go to next page" })).toHaveAttribute("href", "/api/users?page=3")
-    expect(screen.getByRole("link", { name: "Go to previous page" })).toHaveAttribute("href", "/api/users?page=1")
-  })
-
-  it("accepts a Laravel paginator and a simple paginator (R16.4)", () => {
-    const { rerender } = renderWithOnu(
-      <Pagination
-        paginator={{
-          current_page: 1,
-          per_page: "15",
-          total: 40,
-          from: 1,
-          to: 15,
-          last_page: 3,
-          next_page_url: "https://x.mv/users?page=2",
-          prev_page_url: null,
-          links: [{ url: null, label: "&laquo; Previous", active: false }],
-        }}
-      />,
-    )
-    expect(screen.getByRole("link", { name: "Go to next page" })).toHaveAttribute("href", "https://x.mv/users?page=2")
-    rerender(
-      <Pagination paginator={{ current_page: 4, per_page: 15, next_page_url: null, prev_page_url: "/u?page=3" }} />,
-    )
-    expect(screen.getByText("Page 4")).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: "Go to next page" })).toBeDisabled()
-  })
-
   it("uses hasNextPage when the total is unknown", () => {
     renderWithOnu(<Pagination page={1} hasNextPage />)
     expect(screen.getByRole("button", { name: "Go to next page" })).toBeEnabled()
@@ -156,20 +111,6 @@ describe("pagination helpers", () => {
     expect(getPageItems(3, 20)).toEqual([1, 2, 3, 4, 5, null, 20])
     expect(getPageItems(18, 20)).toEqual([1, null, 16, 17, 18, 19, 20])
     expect(getPageItems(1, 7)).toEqual([1, 2, 3, 4, 5, 6, 7])
-  })
-
-  it("normalizes paginators and builds page URLs", () => {
-    const info = normalizePagination({
-      current_page: 1,
-      per_page: 10,
-      total: 25,
-      path: "https://x.mv/api/users?search=a",
-    })
-    expect(info).toMatchObject({ page: 1, perPage: 10, total: 25, lastPage: 3 })
-    expect(info.pageUrl?.(2)).toBe("https://x.mv/api/users?search=a&page=2")
-    expect(normalizePagination({ current_page: 1, per_page: 10, path: "/api/users" }).pageUrl?.(3)).toBe(
-      "/api/users?page=3",
-    )
   })
 })
 

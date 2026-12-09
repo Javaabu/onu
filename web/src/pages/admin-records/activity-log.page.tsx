@@ -110,7 +110,7 @@ export default function ActivityLogPage() {
     { value: "feed", label: tr("Feed", "ފީޑް"), icon: <Icon name="list" /> },
   ]
   const log = React.useMemo(() => buildLog(apps, labels, tr), [apps, labels, tr])
-  const state = useListingState({ paramPrefix: "log_", defaultState: { perPage: 25, sort: { id: "at", desc: true } } })
+  const state = useListingState({ defaultState: { perPage: 25, sort: { id: "at", desc: true } } })
 
   const eventLabels: Record<EventType, string> = {
     created: tr("Created", "އުފެއްދި"),

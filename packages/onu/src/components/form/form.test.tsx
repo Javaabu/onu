@@ -10,7 +10,6 @@ import { Fieldset } from "./fieldset"
 import { Form, formDataToObject, useOnuForm } from "./form"
 import { FormField } from "./form-field"
 import { SubmitButton } from "./submit-button"
-import { ValidationError } from "./validation"
 
 function deferred<T = void>() {
   let resolve!: (v: T) => void
@@ -72,81 +71,18 @@ describe("Form", () => {
     expect(document.querySelector("form")).toHaveAttribute("data-status", "success")
   })
 
-  it("on a 422 shows errors under fields, focuses the first invalid one and summarises (§25.9 On error)", async () => {
+  it("passes a rejection unchanged to onError and ends processing", async () => {
+    const failure = Symbol("failure")
     const onError = vi.fn()
     renderWithOnu(
-      <Form
-        onSubmit={() => {
-          throw {
-            response: { status: 422, data: { message: "Invalid", errors: { email: ["Email is already taken"] } } },
-          }
-        }}
-        onError={onError}
-      >
+      <Form onSubmit={() => Promise.reject(failure)} onError={onError}>
         <Fields />
       </Form>,
     )
     await userEvent.click(screen.getByRole("button", { name: "Save" }))
-    const email = screen.getByLabelText("Email")
-    await waitFor(() => expect(email).toHaveFocus())
-    expect(email).toHaveAttribute("aria-invalid", "true")
-    expect(email).toHaveAccessibleDescription("Email is already taken")
-    const summary = screen.getByRole("alert")
-    expect(summary).toHaveTextContent("There is 1 problem with this form")
-    expect(summary).toHaveTextContent("Fix the highlighted fields and try again.")
-    expect(onError).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ message: "Invalid" }))
-    expect(document.querySelector("form")).toHaveAttribute("data-status", "error")
-    await expectNoA11yViolations()
-  })
-
-  it("clears a field's server error when it is edited", async () => {
-    renderWithOnu(
-      <Form
-        onSubmit={() => {
-          throw new ValidationError({ name: "Too short", email: "Taken" })
-        }}
-      >
-        <Fields />
-      </Form>,
-    )
-    await userEvent.click(screen.getByRole("button", { name: "Save" }))
-    await waitFor(() => expect(screen.getByLabelText("Name")).toHaveFocus())
-    await userEvent.type(screen.getByLabelText("Name"), "x")
-    expect(screen.queryByText("Too short")).not.toBeInTheDocument()
-    expect(screen.getAllByText("Taken").length).toBeGreaterThan(0)
-    await userEvent.type(screen.getByLabelText("Email"), "x")
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
-  })
-
-  it("shows a general message and focuses the summary for other errors", async () => {
-    renderWithOnu(
-      <Form
-        onSubmit={async () => {
-          throw new Error("500")
-        }}
-      >
-        <Fields />
-      </Form>,
-    )
-    await userEvent.click(screen.getByRole("button", { name: "Save" }))
-    const summary = await screen.findByRole("alert")
-    expect(summary).toHaveTextContent("The form could not be submitted.")
-    await waitFor(() => expect(summary).toHaveFocus())
-  })
-
-  it("reads a fetch Response with status 422", async () => {
-    const response = new Response(JSON.stringify({ message: "x", errors: { name: ["Required"] } }), { status: 422 })
-    renderWithOnu(
-      <Form
-        onSubmit={async () => {
-          throw response
-        }}
-      >
-        <Fields />
-      </Form>,
-    )
-    await userEvent.click(screen.getByRole("button", { name: "Save" }))
-    expect(await screen.findAllByText("Required")).not.toHaveLength(0)
+    expect(onError).toHaveBeenCalledWith(failure)
+    expect(document.querySelector("form")).not.toHaveAttribute("aria-busy")
+    expect(screen.queryByRole("alert")).toBeNull()
   })
 
   it("accepts controlled errors and processing (Inertia) and focuses on new errors", async () => {
@@ -212,6 +148,8 @@ describe("Form", () => {
     await userEvent.click(screen.getByRole("button", { name: "fail" }))
     expect(screen.getAllByText("Server says no").length).toBeGreaterThan(0)
     expect(screen.getByRole("alert")).toHaveTextContent("Nope")
+    await userEvent.type(screen.getByLabelText("Name"), "x")
+    expect(screen.queryByText("Server says no")).not.toBeInTheDocument()
   })
 
   it("forwards refs and className", () => {
@@ -261,16 +199,12 @@ describe("Form with react-hook-form", () => {
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
-  it("passes values and maps server errors with setError", async () => {
-    const onSubmit = vi.fn(async () => {
-      throw { errors: { title: ["The title has already been taken."] } }
-    })
+  it("passes values to the submit handler", async () => {
+    const onSubmit = vi.fn()
     renderWithOnu(<RhfForm onSubmit={onSubmit} />)
     await userEvent.type(screen.getByLabelText("Title"), "Male’ City")
     await userEvent.click(screen.getByRole("button", { name: "Save" }))
     expect(onSubmit).toHaveBeenCalledWith({ title: "Male’ City" }, expect.anything())
-    expect(await screen.findAllByText("The title has already been taken.")).not.toHaveLength(0)
-    await waitFor(() => expect(screen.getByLabelText("Title")).toHaveFocus())
   })
 })
 

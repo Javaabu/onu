@@ -9,7 +9,7 @@ A complete index page, laid out as REQUIREMENTS §25.6 describes: a header with 
 import { applyListingState, Button, ListingPage, useListingState } from "@javaabu/onu"
 
 function Users({ users }: { users: User[] }) {
-  const state = useListingState() // search, filters, sort and page live in the URL
+  const state = useListingState()
   const { rows, total } = applyListingState(users, state) // or fetch from your API
 
   return (
@@ -31,7 +31,7 @@ function Users({ users }: { users: User[] }) {
         { id: "delete", label: "Delete", destructive: true, onSelect: () => api.delete([user.id]) },
       ]}
       getRowHref={(user) => `/users/${user.id}`}
-      onExport={(format) => download(`/users/export?format=${format}&${state.toSearchParams()}`)}
+      onExport={(format) => download(`/users/export?format=${format}`)}
     />
   )
 }
@@ -39,7 +39,7 @@ function Users({ users }: { users: User[] }) {
 
 Without a server export, `onExport={(format) => exportRows({ format, rows, columns, filename: "users" })}` builds CSV, Excel or PDF in the browser; see [`exportRows`](export-rows).
 
-With a server, call your API with `state.toSearchParams()` (Laravel / spatie-query-builder names: `search`, `sort=-created_at`, `page`, `per_page`, `filter[status][]=active`) and pass the page of rows and the total. The table, pills and empty states follow the same state.
+Supply the current rows and total alongside your listing controller.
 
 ## Card layout (Ant ProTable)
 
@@ -99,6 +99,8 @@ All [`DataTable`](data-table) props, plus:
 | `primaryAction`               | `ReactNode`                                      |                                 | Main action; also shown in the "no records" empty state                                      |
 | `links`                       | `{ label, href, icon?, dot?, dotLabel? }[]`      |                                 | Secondary links next to the title                                                            |
 | `trashHref` / `trashHasItems` | `string` / `boolean`                             |                                 | Adds a Trash link, with a dot when it isn't empty                                            |
+| `value` | ListingState | | Controlled search, sort, page, perPage, filters and view |
+| `onValueChange` | (value: ListingState) => void | | Proposed state after interaction. A supplied controller takes precedence. |
 | `state`                       | `ListingController`                              | `useListingState()`             | Listing state (see [`useListingState`](use-listing-state))                                   |
 | `filters`                     | `FilterDefinition[]`                             | `[]`                            | Filters for the panel and pills                                                              |
 | `searchable`                  | `boolean`                                        | `true`                          | Show the search box                                                                          |

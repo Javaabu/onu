@@ -177,7 +177,7 @@ function DefaultOption({ option }: { option: ChoiceOption }) {
 /**
  * Shared select-like combobox: a field with the value (or chips), a clear
  * button and a popover/sheet holding a search field and a cmdk list.
- * Searchable, multi, quick-create and API selects are thin wrappers around it.
+ * Searchable, multi, quick-create and async selects are thin wrappers around it.
  */
 export function ComboboxCore({
   ref,

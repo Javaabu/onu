@@ -41,9 +41,9 @@
     "import": "@javaabu/onu",
     "figmaUrl": null
   },
-  "choice-inputs/api-select": {
-    "title": "API select",
-    "component": "ApiSelect",
+  "choice-inputs/async-select": {
+    "title": "Async select",
+    "component": "AsyncSelect",
     "import": "@javaabu/onu",
     "figmaUrl": null
   },
@@ -359,9 +359,9 @@
     "import": "@javaabu/onu",
     "figmaUrl": null
   },
-  "form-scaffolding/auth-forms": {
-    "title": "Auth forms",
-    "component": "SignInForm",
+  "form-scaffolding/auth-shell": {
+    "title": "Auth shell",
+    "component": "AuthShell",
     "import": "@javaabu/onu",
     "figmaUrl": null
   },

@@ -29,7 +29,7 @@ export default function MyApplicationsPage() {
   const tr = useTr()
   const { money, date } = useFormat()
   const statuses = useApplicationStatuses()
-  const state = useListingState({ url: false, defaultState: { perPage: 10, sort: { id: "updated", desc: true } } })
+  const state = useListingState({ defaultState: { perPage: 10, sort: { id: "updated", desc: true } } })
 
   const tab = typeof state.filters.tab === "string" ? state.filters.tab : "all"
   const labels: Record<(typeof TABS)[number], string> = {

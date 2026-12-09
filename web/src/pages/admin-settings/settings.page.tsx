@@ -1,9 +1,9 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
   Card,
   ColorPicker,
-  Form,
   FormField,
   FormGroup,
   ImageInput,
@@ -19,7 +19,6 @@ import {
   TagsInput,
   TextInput,
   Textarea,
-  ValidationError,
   toast,
 } from "@javaabu/onu"
 
@@ -128,7 +127,7 @@ export default function SettingsPage() {
         string,
         string
       >
-      if (Object.keys(errors).length) throw new ValidationError(errors)
+      if (Object.keys(errors).length) throw new SampleFieldError(errors)
       section.commit()
     }
 

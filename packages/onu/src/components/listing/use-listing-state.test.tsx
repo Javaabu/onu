@@ -5,8 +5,6 @@ import {
   applyListingState,
   cleanFilters,
   isFilterValueEmpty,
-  listingStateToSearchParams,
-  parseListingSearchParams,
   useListingState,
   type ListingState,
 } from "./use-listing-state"
@@ -23,14 +21,14 @@ afterEach(() => setUrl("/"))
 
 describe("useListingState", () => {
   it("starts with defaults and page 1", () => {
-    const { result } = renderHook(() => useListingState({ url: false }))
+    const { result } = renderHook(() => useListingState())
     expect(result.current).toMatchObject({ search: "", sort: null, page: 1, perPage: 25, filters: {}, selection: [] })
     expect(result.current.isFiltered).toBe(false)
     expect(result.current.activeFilterCount).toBe(0)
   })
 
   it("sorts ascending first, flips on the same column, and starts ascending on another column (§25.6)", () => {
-    const { result } = renderHook(() => useListingState({ url: false }))
+    const { result } = renderHook(() => useListingState())
     act(() => result.current.toggleSort("name"))
     expect(result.current.sort).toEqual({ id: "name", desc: false })
     act(() => result.current.toggleSort("name"))
@@ -45,7 +43,7 @@ describe("useListingState", () => {
   })
 
   it("goes back to page 1 when rows-per-page, search, filters or sort change (§25.6)", () => {
-    const { result } = renderHook(() => useListingState({ url: false }))
+    const { result } = renderHook(() => useListingState())
     const toPage3 = () => act(() => result.current.setPage(3))
 
     toPage3()
@@ -67,7 +65,7 @@ describe("useListingState", () => {
   })
 
   it("clears the selection when paging, searching, filtering or sorting (§25.6)", () => {
-    const { result } = renderHook(() => useListingState({ url: false }))
+    const { result } = renderHook(() => useListingState())
     const select = () => act(() => result.current.setSelection(["1", "2"]))
 
     select()
@@ -92,7 +90,7 @@ describe("useListingState", () => {
   })
 
   it("keeps the selection when nothing actually changes", () => {
-    const { result } = renderHook(() => useListingState({ url: false, defaultState: { search: "x" } }))
+    const { result } = renderHook(() => useListingState({ defaultState: { search: "x" } }))
     act(() => result.current.setSelection(["1"]))
     act(() => result.current.setSearch("x"))
     act(() => result.current.setFilters({}))
@@ -101,7 +99,7 @@ describe("useListingState", () => {
   })
 
   it("toggles, adds and removes selected ids", () => {
-    const { result } = renderHook(() => useListingState({ url: false, defaultSelection: ["a"] }))
+    const { result } = renderHook(() => useListingState({ defaultSelection: ["a"] }))
     act(() => result.current.toggleSelected("b"))
     expect(result.current.selection).toEqual(["a", "b"])
     act(() => result.current.toggleSelected("b", true))
@@ -114,7 +112,7 @@ describe("useListingState", () => {
 
   it("removes and clears filters and search", () => {
     const { result } = renderHook(() =>
-      useListingState({ url: false, defaultState: { filters: { status: "active", role: ["admin"] } } }),
+      useListingState({ defaultState: { filters: { status: "active", role: ["admin"] } } }),
     )
     expect(result.current.activeFilterCount).toBe(2)
     act(() => result.current.removeFilter("status"))
@@ -128,7 +126,7 @@ describe("useListingState", () => {
 
   it("sets view and column visibility, and resets", () => {
     const { result } = renderHook(() =>
-      useListingState({ url: false, defaultColumnVisibility: { email: false }, defaultState: { view: "table" } }),
+      useListingState({ defaultColumnVisibility: { email: false }, defaultState: { view: "table" } }),
     )
     expect(result.current.columnVisibility).toEqual({ email: false })
     act(() => result.current.setColumnVisibility({ email: true }))
@@ -141,120 +139,10 @@ describe("useListingState", () => {
 
   it("calls onValueChange after changes but not on mount", () => {
     const onValueChange = vi.fn()
-    const { result } = renderHook(() => useListingState({ url: false, onValueChange }))
+    const { result } = renderHook(() => useListingState({ onValueChange }))
     expect(onValueChange).not.toHaveBeenCalled()
     act(() => result.current.setPage(2))
     expect(onValueChange).toHaveBeenCalledWith(expect.objectContaining({ page: 2 }))
-  })
-
-  it("keeps search, filters, sort and page in the URL with replaceState (§25.6 browser behaviour)", () => {
-    setUrl("/users?tab=1#/components/x")
-    const push = vi.spyOn(window.history, "pushState")
-    const replace = vi.spyOn(window.history, "replaceState")
-    const { result } = renderHook(() => useListingState())
-    act(() => result.current.setSearch("jane doe"))
-    act(() => result.current.setFilters({ status: ["active", "banned"], created: { from: "2026-03-01" } }))
-    act(() => result.current.toggleSort("name"))
-    act(() => result.current.toggleSort("name"))
-    act(() => result.current.setPage(2))
-
-    const params = new URLSearchParams(window.location.search)
-    expect(params.get("search")).toBe("jane doe")
-    expect(params.getAll("filter[status][]")).toEqual(["active", "banned"])
-    expect(params.get("filter[created][from]")).toBe("2026-03-01")
-    expect(params.get("sort")).toBe("-name")
-    expect(params.get("page")).toBe("2")
-    expect(params.get("tab")).toBe("1")
-    expect(window.location.hash).toBe("#/components/x")
-    // Back leaves the page: nothing was pushed onto the history stack.
-    expect(push).not.toHaveBeenCalled()
-    expect(replace).toHaveBeenCalled()
-    push.mockRestore()
-    replace.mockRestore()
-  })
-
-  it("restores the view from the URL on reload (§25.6 browser behaviour)", () => {
-    setUrl("/users?search=ali&sort=-created_at&page=3&per_page=50&view=grid&filter[status][]=active&filter[role]=admin")
-    const { result } = renderHook(() => useListingState())
-    expect(result.current).toMatchObject({
-      search: "ali",
-      sort: { id: "created_at", desc: true },
-      page: 3,
-      perPage: 50,
-      view: "grid",
-      filters: { status: ["active"], role: "admin" },
-    })
-  })
-
-  it("leaves defaults out of the URL, and keeps a cleared default cleared on reload", () => {
-    const defaultState = { sort: { id: "submitted", desc: true }, filters: { status: "active" } }
-    const { result, unmount } = renderHook(() => useListingState({ defaultState }))
-    expect(window.location.search).toBe("")
-    act(() => result.current.toggleSort("submitted"))
-    expect(new URLSearchParams(window.location.search).get("sort")).toBe("submitted")
-    act(() => result.current.setSort({ id: "submitted", desc: true }))
-    expect(window.location.search).toBe("")
-    act(() => result.current.setSort(null))
-    act(() => result.current.removeFilter("status"))
-    const params = new URLSearchParams(window.location.search)
-    expect(params.get("sort")).toBe("")
-    expect(params.get("filter[status]")).toBe("")
-    unmount()
-    // Reloading keeps both cleared instead of bringing the defaults back.
-    const reloaded = renderHook(() => useListingState({ defaultState }))
-    expect(reloaded.result.current.sort).toBeNull()
-    expect(reloaded.result.current.filters).toEqual({})
-  })
-
-  it("supports a param prefix and custom names", () => {
-    setUrl("/x?u_q=a")
-    const { result } = renderHook(() => useListingState({ paramPrefix: "u_", paramNames: { search: "q" } }))
-    expect(result.current.search).toBe("a")
-    act(() => result.current.setPage(2))
-    expect(new URLSearchParams(window.location.search).get("u_page")).toBe("2")
-  })
-
-  it("builds request params with toSearchParams", () => {
-    const { result } = renderHook(() => useListingState({ url: false, defaultState: { perPage: 25 } }))
-    act(() => result.current.setSearch("x"))
-    const params = result.current.toSearchParams()
-    expect(params.get("search")).toBe("x")
-    expect(params.get("per_page")).toBe("25")
-  })
-
-  it("sends the default sort and filters to the server with toSearchParams", () => {
-    const { result } = renderHook(() =>
-      useListingState({
-        url: false,
-        defaultState: { sort: { id: "submitted", desc: true }, filters: { status: "a" } },
-      }),
-    )
-    const params = result.current.toSearchParams()
-    expect(params.get("sort")).toBe("-submitted")
-    expect(params.get("filter[status]")).toBe("a")
-  })
-})
-
-describe("URL helpers", () => {
-  it("round-trips state", () => {
-    const state: Partial<ListingState> = {
-      search: "s",
-      sort: { id: "name", desc: false },
-      page: 2,
-      perPage: 10,
-      view: "list",
-      filters: { a: "1", b: ["x", "y"], c: { field: "updated_at", from: "2026-01-01", to: "2026-01-31" }, d: "" },
-    }
-    const params = listingStateToSearchParams(state)
-    const parsed = parseListingSearchParams(params)
-    expect(parsed).toEqual({ ...state, filters: { a: "1", b: ["x", "y"], c: state.filters?.c } })
-  })
-
-  it("ignores malformed values", () => {
-    const parsed = parseListingSearchParams(
-      new URLSearchParams("page=abc&per_page=-1&filter[x][bad]=1&filter=2&filter]["),
-    )
-    expect(parsed).toEqual({})
   })
 
   it("knows empty filter values", () => {
@@ -325,4 +213,21 @@ describe("applyListingState", () => {
     const result = applyListingState(rows, { ...base, page: 2 })
     expect(result).toEqual({ rows: [rows[2]], total: 3 })
   })
+})
+
+it("proposes batched changes against the latest state while the caller controls the rendered value", () => {
+  const value: ListingState = { search: "", page: 3, perPage: 10, filters: {}, sort: null }
+  const onValueChange = vi.fn()
+  const { result, rerender } = renderHook(({ value }) => useListingState({ value, onValueChange }), {
+    initialProps: { value },
+  })
+  act(() => {
+    result.current.setSearch("island")
+    result.current.setFilter("status", "open")
+  })
+  const proposed = { ...value, search: "island", page: 1, filters: { status: "open" } }
+  expect(onValueChange).toHaveBeenLastCalledWith(proposed)
+  expect(result.current.search).toBe("")
+  rerender({ value: proposed })
+  expect(result.current.search).toBe("island")
 })

@@ -3,15 +3,11 @@ title: ValidationSummary (AJAX validation errors)
 sidebar_position: 7
 ---
 
-An error summary for the top of a form. It lists every error, and each one is a link that moves focus to its field. It accepts Laravel's 422 response body as is. [`Form`](./form) renders it for you; use it directly when you handle requests yourself. `AjaxValidationErrors` is an alias.
+An error summary for the top of a form. It lists every error, and each one is a link that moves focus to its field. [`Form`](./form) renders it for you; use it directly when you handle requests yourself. `AjaxValidationErrors` is an alias.
 
 ```tsx
 import { ValidationSummary } from "@javaabu/onu"
 
-// The whole 422 body…
-<ValidationSummary errors={response.data} />
-
-// …or just the errors object
 <ValidationSummary errors={{ email: ["The email has already been taken."], "items.0.name": "Required" }} />
 ```
 
@@ -21,7 +17,7 @@ Links find fields by `name` in the closest `<form>` (or `root`), matching dot an
 
 | Prop          | Type                                                        | Default                 | Description                                    |
 | ------------- | ----------------------------------------------------------- | ----------------------- | ---------------------------------------------- |
-| `errors`      | `Record<string, string \| string[]> \| { message, errors }` |                         | Errors, or a Laravel 422 body                  |
+| `errors`      | `Record<string, string \| string[]>` |                         | Errors by field name                  |
 | `message`     | `ReactNode`                                                 |                         | General message when there are no field errors |
 | `title`       | `ReactNode`                                                 | "There are N problems…" | Heading                                        |
 | `labels`      | `Record<string, ReactNode>`                                 |                         | Field labels shown before each message         |

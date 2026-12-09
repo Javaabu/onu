@@ -5,7 +5,7 @@ import * as React from "react"
 import { toArray } from "../../lib/utils"
 import { useOnu, type LabelLayout } from "../../providers/onu-provider"
 
-/** Field errors keyed by field name, using Laravel's dot notation (`items.0.name`). */
+/** Field errors keyed by field name, using dot notation (`items.0.name`). */
 export type FormErrors = Record<string, string[] | string | undefined>
 
 interface FormLayoutContextValue {
@@ -45,7 +45,7 @@ export function useFormDisabled() {
   return React.useContext(FormLayoutContext).disabled ?? false
 }
 
-/** Provides server-side errors (e.g. a Laravel 422 response) to every field by name. */
+/** Provides server-side errors to every field by name. */
 export function FormErrorsProvider({ errors, children }: { errors?: FormErrors | null; children?: React.ReactNode }) {
   return <FormErrorsContext.Provider value={errors ?? null}>{children}</FormErrorsContext.Provider>
 }
@@ -57,7 +57,7 @@ export function useFieldErrors(name?: string): string[] {
   return toArray(errors[name] ?? errors[toDotNotation(name)]).filter(Boolean)
 }
 
-/** `items[0][name]` → `items.0.name`, the key format Laravel uses for errors. */
+/** `items[0][name]` → `items.0.name`, the dot notation used for field lookup. */
 export function toDotNotation(name: string): string {
   return name.replace(/\[(\w*)\]/g, ".$1").replace(/\.$/, "")
 }

@@ -12,18 +12,7 @@ export * from "./list-view"
 export * from "./listing-page"
 export * from "./load-more"
 // `Pagination` shares its name with the shadcn primitive; the package root re-exports this one explicitly.
-export {
-  Pagination,
-  getPageItems,
-  normalizePagination,
-  paginationVariants,
-  type LaravelPaginationMeta,
-  type LaravelPaginatorLink,
-  type LaravelResourceCollection,
-  type LaravelResourceLinks,
-  type PaginationInfo,
-  type PaginationProps,
-} from "./pagination"
+export { Pagination, getPageItems, paginationVariants, type PaginationProps } from "./pagination"
 export * from "./per-page"
 export * from "./record-actions-menu"
 export type { RecordAction } from "./_actions"

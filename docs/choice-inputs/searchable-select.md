@@ -77,7 +77,7 @@ With `name="islands"` it submits `islands[]` (Laravel arrays). Options carry `ar
 
 ## Creating options
 
-When nothing matches the search exactly, a "Create “…”" row appears. Create inline with `onCreate`, or open your own dialog with `renderCreateDialog`. The new option is added, selected and announced. Works with `multiple`; [API select](./api-select) accepts the same props (and refreshes its cache afterwards).
+When nothing matches the search exactly, a "Create “…”" row appears. Create inline with `onCreate`, or open your own dialog with `renderCreateDialog`. The new option is added, selected and announced. Works with `multiple`.
 
 ```tsx
 // Inline
@@ -108,10 +108,10 @@ While `onCreate` runs the row shows "Creating…"; if it throws, the row shows "
 
 ## Dependent fields
 
-A field whose options depend on another (atoll → island): pass `parentValue`. The field is disabled until the parent has a value (the placeholder says which field to fill first) and **clears itself whenever the parent changes**: `onValueChange(null)` (or `[]` for multiple) is called. `options` can then be a map keyed by the parent value or a function of it. For options from an API, [API select](./api-select) takes the same props and sends the parent value with each request.
+A field whose options depend on another (atoll → island): pass `parentValue`. The field is disabled until the parent has a value (the placeholder says which field to fill first) and **clears itself whenever the parent changes**: `onValueChange(null)` (or `[]` for multiple) is called. `options` can then be a map keyed by the parent value or a function of it. To load options asynchronously, supply a loader to [AsyncSelect](./async-select).
 
 ```tsx
-import { ApiSelect, SearchableSelect, Select } from '@javaabu/onu';
+import { SearchableSelect, Select } from '@javaabu/onu';
 
 <Select options={atolls} value={atoll} onValueChange={setAtoll} />
 
@@ -119,10 +119,8 @@ import { ApiSelect, SearchableSelect, Select } from '@javaabu/onu';
 <SearchableSelect parentValue={atoll} parentLabel="an atoll" options={{ K: kaafuIslands, S: seenuIslands }} />
 
 // Loaded and cached per parent
-<ApiSelect parentValue={atoll} fetcher={(query, { signal }) => api.islands(atoll, query, signal)} />
 
 // From an API: GET /api/islands?atoll_id=K&search=…
-<ApiSelect parentValue={atoll} url="/api/islands" parentParam="atoll_id" />
 ```
 
 | Prop                            | Type                                                           | Default       | Description                                         |
@@ -130,8 +128,6 @@ import { ApiSelect, SearchableSelect, Select } from '@javaabu/onu';
 | `parentValue`                   | `string \| number \| null`                                     |               | The value this field depends on                     |
 | `parentLabel`                   | `string`                                                       |               | Shown as "Select {parentLabel} first" while waiting |
 | `options`                       | `Record<string, ChoiceOption[]> \| (parent) => ChoiceOption[]` |               | Local options per parent                            |
-| `url` / `fetcher` (`ApiSelect`) | `string` / `(query, { page, signal }) => Promise<response>`    |               | Remote options (cached per parent and search)       |
-| `parentParam` (`ApiSelect`)     | `string`                                                       | `"parent_id"` | Request param carrying the parent value             |
 
 ## Accessibility
 

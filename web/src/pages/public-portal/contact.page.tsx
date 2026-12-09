@@ -1,10 +1,10 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
   Callout,
   Card,
   DescriptionList,
-  Form,
   FormField,
   FormGroup,
   Icon,
@@ -132,7 +132,7 @@ export default function ContactPage() {
                       errors.message = [
                         tr("The message must be at least 20 characters.", "މެސެޖް 20 އަކުރަށް ވުރެ ދިގުކުރައްވާ."),
                       ]
-                    if (Object.keys(errors).length) throw { message: "The given data was invalid.", errors }
+                    if (Object.keys(errors).length) throw new SampleFieldError(errors)
                     setSent("TKT-58214")
                     toast.success(tr("Message sent", "މެސެޖް ފޮނުވިއްޖެ"))
                   }}

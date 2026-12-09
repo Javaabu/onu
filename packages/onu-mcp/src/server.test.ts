@@ -100,7 +100,7 @@ describe("server", () => {
   })
 
   it("searches", async () => {
-    const { text } = await call("onu_search_docs", { query: "laravel 422", limit: 3 })
+    const { text } = await call("onu_search_docs", { query: "field", limit: 3 })
     expect(text.split("\n- ")).toHaveLength(3)
   })
 })

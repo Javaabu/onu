@@ -25,7 +25,7 @@ const state = useListingState()
 />
 ```
 
-The table always shows the rows it is given (it never sorts or pages by itself): fetch the page from your server with `state.toSearchParams()`, or use `applyListingState` for in-memory data.
+The table always shows the rows it is given (it never sorts or pages by itself): fetch the page from your server with the current listing values, or use `applyListingState` for in-memory data.
 
 ## Behaviour
 
@@ -46,6 +46,8 @@ The table always shows the rows it is given (it never sorts or pages by itself):
 | `data`                               | `T[]`                                                           |                       | Rows of the current page                              |
 | `getRowId`                           | `(row) => string`                                               | `row.id`              | Stable id                                             |
 | `getRowName`                         | `(row) => string`                                               | primary column        | Name used in "Select …" and "Delete …?"               |
+| `value` | ListingState | | Controlled search, sort, page, perPage, filters and view |
+| `onValueChange` | (value: ListingState) => void | | Proposed state after interaction. A supplied controller takes precedence. |
 | `state`                              | `ListingController`                                             | internal (no URL)     | From `useListingState()`                              |
 | `total`                              | `number`                                                        |                       | Total rows; shows the pagination footer               |
 | `pagination`                         | `boolean`                                                       | `total !== undefined` | Show the footer                                       |

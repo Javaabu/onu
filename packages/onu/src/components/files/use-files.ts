@@ -6,7 +6,6 @@ import {
   createXhrUploader,
   formatFileSize,
   isAbortError,
-  UploadError,
   type FileRejection,
   type FileSizeUnit,
   type FileValidationOptions,
@@ -202,8 +201,7 @@ export function useUploadQueue<R = unknown>(options: UseUploadQueueOptions<R>) {
             setAnnouncement(t("file.cancelledFile", { name: file.name }))
             return
           }
-          const message =
-            error instanceof UploadError || error instanceof Error ? error.message || t("file.uploadFailed") : ""
+          const message = error instanceof Error ? error.message || t("file.uploadFailed") : ""
           const patch = { status: "error", error: message || t("file.uploadFailed") } as const
           update(id, patch)
           setAnnouncement(t("file.failedFile", { name: file.name, error: patch.error }))

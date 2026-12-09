@@ -123,7 +123,6 @@ export function CollectionIndex({ view }: { view: "list" | "grid" }) {
   const active = useApplications()
   const trashed = useTrashedApplications()
   const state = useListingState({
-    paramPrefix: `${view}_`,
     defaultState: { perPage: view === "grid" ? 12 : 10, sort: { id: "submitted", desc: true } },
   })
   const filters = applicationFilters(labels, tr, { trashed: false })

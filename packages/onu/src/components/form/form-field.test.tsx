@@ -36,7 +36,7 @@ describe("FormField", () => {
     await expectNoA11yViolations()
   })
 
-  it("reads Laravel 422 errors by name, including array fields", () => {
+  it("reads field errors by name, including array fields", () => {
     renderWithOnu(
       <FormErrorsProvider errors={{ email: ["The email has already been taken."], "items.0.name": "Required" }}>
         <FormField label="Email" name="email">

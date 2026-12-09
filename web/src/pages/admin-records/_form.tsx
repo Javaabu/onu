@@ -1,3 +1,4 @@
+import { SampleFieldError } from "../../components/sample-form"
 import * as React from "react"
 import {
   Fieldset,
@@ -9,7 +10,6 @@ import {
   Select,
   Textarea,
   TextInput,
-  ValidationError,
 } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
@@ -110,8 +110,7 @@ export function fieldFormat(labels: Labels): Partial<Record<keyof ApplicationVal
 }
 
 /**
- * Pretend server validation: throws a Laravel 422 (`ValidationError`) the
- * `Form` shows under each field. `taken@gmail.com`, or an ID card that another
+ * Pretend server validation: collects errors the sample page shows under each field. `taken@gmail.com`, or an ID card that another
  * application uses, come back as "already taken".
  */
 export function validate(v: ApplicationValues, tr: Tr, others: Application[]) {
@@ -138,7 +137,7 @@ export function validate(v: ApplicationValues, tr: Tr, others: Application[]) {
   if (v.amount === null || v.amount <= 0)
     add("amount", tr("The fee must be more than zero.", "ފީ ސުމެއްވުރެ ބޮޑުވާން ޖެހޭ."))
   if (Object.keys(errors).length) {
-    throw new ValidationError(errors, tr("The given data was invalid.", "ފޯމުގައި މައްސަލަ ހުރި."))
+    throw new SampleFieldError(errors, tr("The given data was invalid.", "ފޯމުގައި މައްސަލަ ހުރި."))
   }
 }
 

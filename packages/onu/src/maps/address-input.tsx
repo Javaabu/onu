@@ -63,7 +63,7 @@ export interface AddressInputProps {
   /** Atoll and island are required. */
   required?: boolean
   disabled?: boolean
-  /** Error message per part (Laravel errors for `name.atoll` etc. are picked up automatically). */
+  /** Error message per part (Field errors for `name.atoll` etc. are picked up automatically). */
   errors?: Partial<Record<AddressPart, string | string[]>>
   /** Group heading. Defaults to "Address". `null` hides it visually (kept for screen readers). */
   legend?: React.ReactNode
@@ -75,7 +75,7 @@ export interface AddressInputProps {
 
 /**
  * Maldivian address fields: atoll, island, road and house name, with an
- * optional map pin. Works with Laravel errors via `FormErrorsProvider`.
+ * optional map pin. Works with field errors via `FormErrorsProvider`.
  */
 export function AddressInput({
   value: valueProp,

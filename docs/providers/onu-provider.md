@@ -18,7 +18,7 @@ import { OnuProvider } from "@javaabu/onu"
 
 ## Nesting
 
-A nested `OnuProvider` overrides only what it sets and inherits the rest from the one above it: `linkComponent`, `density`, `labelLayout`, `dir`, `icons`, `iconSources`, `maps` and the query client `ApiSelect` falls back to. It never writes to `<html>` (`syncDocument` is off unless you turn it on) and never manages the theme a second time; its theme props are ignored.
+A nested `OnuProvider` overrides only what it sets and inherits the rest from the one above it: `linkComponent`, `density`, `labelLayout`, `dir`, `icons`, `iconSources` and `maps`. It never writes to `<html>` (`syncDocument` is off unless you turn it on) and never manages the theme a second time; its theme props are ignored.
 
 ```tsx
 <OnuProvider linkComponent={Link} density="comfortable">

@@ -1,5 +1,6 @@
+import { ForgotPasswordForm } from "./forms/forgot-password-form"
 import * as React from "react"
-import { ForgotPasswordForm, LinkButton } from "@javaabu/onu"
+import { LinkButton } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"
@@ -9,6 +10,7 @@ import { Validator, isEmail, maskEmail, wait } from "./_data"
 export const meta = { title: "Forgot password", group: "Auth", layout: "bare", order: 3 }
 
 export default function ForgotPasswordPage() {
+  const [errors, setErrors] = React.useState<Record<string, string[]>>({})
   const tr = useTr()
   const [sentTo, setSentTo] = React.useState<string | null>(null)
 
@@ -16,6 +18,7 @@ export default function ForgotPasswordPage() {
     <AuthShell>
       <div className="gap-4 grid">
         <ForgotPasswordForm
+          errors={errors}
           headingLevel={1}
           signInHref={routes.auth.signIn}
           formProps={{ noValidate: true }}
@@ -34,7 +37,8 @@ export default function ForgotPasswordPage() {
             if (!email) v.add("email", tr("The email field is required.", "އީމެއިލް ލިޔުއްވާ."))
             else if (!isEmail(email))
               v.add("email", tr("The email must be a valid email address.", "ރަނގަޅު އީމެއިލް އެޑްރެހެއް ލިޔުއްވާ."))
-            v.throwIfFailed(tr("The given data was invalid.", "ދީފައިވާ މައުލޫމާތު ރަނގަޅެއް ނޫން."))
+            if (v.failed) return setErrors(v.errors)
+            setErrors({})
             setSentTo(email)
           }}
         />

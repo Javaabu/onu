@@ -45,11 +45,6 @@ function Settings({ id }: { id: string }) {
   )
 }
 
-function StoreProbe({ onStore }: { onStore: (store: unknown) => void }) {
-  onStore(useOnu().queryClientStore)
-  return null
-}
-
 /** What a component inside reads: its locale, direction and a translated and formatted value. */
 function LocaleProbe({ id }: { id: string }) {
   const { t, locale, localeCode, dir } = useDateI18n()
@@ -237,20 +232,6 @@ describe("nested OnuProvider", () => {
       sources: ["X"],
     })
     expect(json("override")).toMatchObject({ density: "touch", labelLayout: "stacked", link: "custom", icons: ["add"] })
-  })
-
-  it("shares the outer provider's query client store", () => {
-    const stores: unknown[] = []
-    render(
-      <OnuProvider theme={false}>
-        <StoreProbe onStore={(s) => stores.push(s)} />
-        <OnuProvider>
-          <StoreProbe onStore={(s) => stores.push(s)} />
-        </OnuProvider>
-      </OnuProvider>,
-    )
-    expect(stores[0]).toBeDefined()
-    expect(stores[1]).toBe(stores[0])
   })
 
   it("never writes to <html>: only the root syncs density", () => {

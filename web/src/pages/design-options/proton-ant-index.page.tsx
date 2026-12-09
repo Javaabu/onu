@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useLocation } from "react-router"
 import { useTranslation } from "@javaabu/i18n/react"
 import {
   applyListingState,
@@ -52,7 +53,7 @@ import {
 } from "../admin-records/_data"
 import { itemActions } from "../admin-records/_index"
 import { applicationFilters, emailFilter, sortValue, type Tr } from "../admin-records/_ui"
-import { islandColor, LabelDot, PA_PARAM, PA_ROUTES, ProtonAntShell } from "./_proton-ant"
+import { islandColor, LabelDot, PA_ROUTES, ProtonAntShell } from "./_proton-ant"
 
 export const meta = {
   title: "ProtonAnt · Index",
@@ -307,6 +308,14 @@ function QueryFilter({
 }
 
 export default function ProtonAntIndexPage() {
+  const { search } = useLocation()
+  const params = new URLSearchParams(search)
+  const key = params.get("key")
+  const value = params.get("value")
+  return <ProtonAntIndex key={search} initialFilters={key && value ? { [key]: value } : {}} />
+}
+
+function ProtonAntIndex({ initialFilters }: { initialFilters: Record<string, string> }) {
   const tr = useTr()
   const { __ } = useTranslation()
   const labels = useLabels()
@@ -314,8 +323,7 @@ export default function ProtonAntIndexPage() {
   const [view, setView] = React.useState<ListingView>("table")
   const viewOptions = useListingViewOptions(["table", "list", "grid"])
   const state = useListingState({
-    paramPrefix: PA_PARAM,
-    defaultState: { perPage: 10, sort: { id: "submitted", desc: true } },
+    defaultState: { filters: initialFilters, perPage: 10, sort: { id: "submitted", desc: true } },
     defaultColumnVisibility: { service: false, assignee: false },
   })
 

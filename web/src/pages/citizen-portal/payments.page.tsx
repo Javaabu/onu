@@ -30,7 +30,7 @@ export default function MyPaymentsPage() {
   const tr = useTr()
   const { money, date } = useFormat()
   const statuses = usePaymentStatuses()
-  const state = useListingState({ url: false, defaultState: { perPage: 10, sort: { id: "due", desc: true } } })
+  const state = useListingState({ defaultState: { perPage: 10, sort: { id: "due", desc: true } } })
   const tab = typeof state.filters.tab === "string" ? state.filters.tab : "all"
 
   const outstanding = payments.filter((p) => inTab(p, "outstanding"))

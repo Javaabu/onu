@@ -1,5 +1,7 @@
+import { ResetPasswordForm } from "./forms/reset-password-form"
+import * as React from "react"
 import { useNavigate, useSearchParams } from "react-router"
-import { ResetPasswordForm, toast } from "@javaabu/onu"
+import { toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"
@@ -11,6 +13,7 @@ export const meta = { title: "Reset password", group: "Auth", layout: "bare", or
 const COMMON = ["password", "password1", "12345678", "maldives1", "qwerty123"]
 
 export default function ResetPasswordPage() {
+  const [errors, setErrors] = React.useState<Record<string, string[]>>({})
   const tr = useTr()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -19,6 +22,7 @@ export default function ResetPasswordPage() {
   return (
     <AuthShell>
       <ResetPasswordForm
+        errors={errors}
         headingLevel={1}
         token="3f9c1e7a52b04d8c"
         emailReadOnly
@@ -55,7 +59,8 @@ export default function ResetPasswordPage() {
               "password_confirmation",
               tr("The password confirmation does not match.", "ޕާސްވޯޑު ދެވަނަ ފަހަރު ލިޔުނީ ތަފާތަށް."),
             )
-          v.throwIfFailed(tr("The given data was invalid.", "ދީފައިވާ މައުލޫމާތު ރަނގަޅެއް ނޫން."))
+          if (v.failed) return setErrors(v.errors)
+          setErrors({})
           toast.success(tr("Your password has been reset", "ޕާސްވޯޑު ބަދަލުކުރެވިއްޖެ"), {
             description: tr("Sign in with your new password.", "އާ ޕާސްވޯޑުން ސައިން އިން ކުރައްވާ."),
           })

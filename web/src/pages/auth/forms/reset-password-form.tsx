@@ -1,14 +1,9 @@
 "use client"
 
-import { PasswordInput } from "../inputs/password-input"
-import { TextInput } from "../inputs/text-input"
-import { AuthLink, AuthShell, str, type AuthFormProps } from "./_auth-shell"
-import { FormField } from "./form-field"
-import { registerEnglish } from "../../i18n/english"
-import { auth as en_auth } from "../../locales/en/auth"
-import { useI18n } from "../../i18n/use-i18n"
+import { PasswordInput, TextInput, FormField } from "@javaabu/onu"
 
-registerEnglish({ auth: en_auth })
+import { AuthLink, AuthShell, str, type AuthFormProps } from "./_auth-shell"
+import { useAuthText } from "./text"
 
 export interface ResetPasswordValues {
   token: string
@@ -37,29 +32,29 @@ export function ResetPasswordForm({
   extraFields,
   ...props
 }: ResetPasswordFormProps) {
-  const { t } = useI18n()
+  const t = useAuthText()
   return (
     <AuthShell<ResetPasswordValues>
-      title={title ?? t("auth.resetTitle")}
-      description={description ?? t("auth.resetDescription")}
+      title={title ?? t("resetTitle")}
+      description={description ?? t("resetDescription")}
       toValues={(v) => ({
         token: str(v, "token"),
         email: str(v, "email"),
         password: str(v, "password"),
         password_confirmation: str(v, "password_confirmation"),
       })}
-      submit={submitLabel ?? t("auth.resetPassword")}
+      submit={submitLabel ?? t("resetPassword")}
       after={
         signInHref ? (
           <p className="text-sm text-center">
-            <AuthLink href={signInHref}>{t("auth.backToSignIn")}</AuthLink>
+            <AuthLink href={signInHref}>{t("backToSignIn")}</AuthLink>
           </p>
         ) : null
       }
       {...props}
     >
       <input type="hidden" name="token" value={token} />
-      <FormField label={t("auth.email")} name="email" required>
+      <FormField label={t("email")} name="email" required>
         <TextInput
           type="email"
           autoComplete="email"
@@ -69,10 +64,10 @@ export function ResetPasswordForm({
           defaultValue={defaultValues?.email}
         />
       </FormField>
-      <FormField label={t("auth.newPassword")} name="password" required>
+      <FormField label={t("newPassword")} name="password" required>
         <PasswordInput autoComplete="new-password" />
       </FormField>
-      <FormField label={t("auth.confirmPassword")} name="password_confirmation" required>
+      <FormField label={t("confirmPassword")} name="password_confirmation" required>
         <PasswordInput autoComplete="new-password" />
       </FormField>
       {extraFields}

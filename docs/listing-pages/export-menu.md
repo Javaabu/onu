@@ -8,7 +8,7 @@ An **Export** button with a menu of formats (CSV, Excel, PDF). The menu does not
 ```tsx
 import { ExportMenu } from "@javaabu/onu"
 
-<ExportMenu onExport={(format) => download(`/users/export?format=${format}&${state.toSearchParams()}`)} />
+<ExportMenu onExport={(format) => download(`/users/export?format=${format}`)} />
 <ExportMenu onExport={exportFile} scopeLabel="312 users, current filters"
   options={["csv", { format: "json", label: "JSON", icon: "code", description: "For developers" }]} />
 ```

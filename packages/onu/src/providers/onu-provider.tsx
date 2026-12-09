@@ -1,6 +1,5 @@
 "use client"
 
-import type { QueryClient } from "@tanstack/react-query"
 import * as React from "react"
 import { Direction } from "radix-ui"
 
@@ -33,8 +32,6 @@ export interface OnuContextValue {
   labelLayout: LabelLayout
   linkComponent: LinkComponent
   maps: MapsConfig
-  /** Holds this provider's fallback QueryClient, created on first use by `ApiSelect`. */
-  queryClientStore?: { client?: QueryClient }
 }
 
 const fallbackContext: OnuContextValue = {
@@ -141,8 +138,6 @@ export function OnuProvider({
   const dirOverride = dirProp ?? outerDir
   const { dir: localeDir } = useI18n()
   const dir = dirOverride ?? localeDir
-  const [ownQueryClientStore] = React.useState<{ client?: QueryClient }>({})
-  const queryClientStore = (nested && outer.queryClientStore) || ownQueryClientStore
 
   const value = React.useMemo<OnuContextValue>(
     () => ({
@@ -150,9 +145,8 @@ export function OnuProvider({
       labelLayout,
       linkComponent,
       maps,
-      queryClientStore,
     }),
-    [density, labelLayout, linkComponent, maps, queryClientStore],
+    [density, labelLayout, linkComponent, maps],
   )
 
   React.useEffect(() => {

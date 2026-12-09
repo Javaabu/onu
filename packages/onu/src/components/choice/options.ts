@@ -17,7 +17,7 @@ export interface ChoiceOption<TData = unknown> {
   group?: string
   /** Extra words that should match a search (e.g. an island's atoll). */
   keywords?: string[]
-  /** The raw item the option was made from (API select, `mapOption`). */
+  /** Application data associated with the option. */
   data?: TData
 }
 

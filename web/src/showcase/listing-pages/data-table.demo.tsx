@@ -16,7 +16,7 @@ import { noun, people, personColumns, personFilterFns, wait, type Person } from 
 export const meta = { title: "Data table", group: "Listing pages", order: 2 }
 
 function Table(props: Partial<DataTableProps<Person>> & { rows?: Person[] }) {
-  const state = useListingState({ url: false, defaultState: { perPage: 10 } })
+  const state = useListingState({ defaultState: { perPage: 10 } })
   const { rows, total } = applyListingState(props.rows ?? people, state, { filterFns: personFilterFns })
   return <DataTable columns={personColumns()} data={rows} total={total} state={state} noun={noun} {...props} />
 }

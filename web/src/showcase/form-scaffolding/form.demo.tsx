@@ -1,15 +1,5 @@
 import * as React from "react"
-import {
-  Fieldset,
-  Form,
-  FormField,
-  FormGroup,
-  SubmitButton,
-  TextInput,
-  Textarea,
-  ValidationError,
-  type FormErrors,
-} from "@javaabu/onu"
+import { Form, Fieldset, FormField, FormGroup, SubmitButton, TextInput, Textarea, type FormErrors } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -17,13 +7,13 @@ export const meta = {
   title: "Form",
   group: "Form scaffolding",
   order: 1,
-  description:
-    "Processing state, Laravel 422 errors under fields, an error summary and focus on the first invalid field.",
+  description: "Processing state, field errors under fields, an error summary and focus on the first invalid field.",
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export default function FormDemo() {
+  const [fields, setFields] = React.useState<FormErrors>({})
   const [result, setResult] = React.useState<string | null>(null)
   const [inertiaErrors, setInertiaErrors] = React.useState<FormErrors | null>(null)
   const [processing, setProcessing] = React.useState(false)
@@ -32,23 +22,22 @@ export default function FormDemo() {
     <DemoPage>
       <DemoSection
         title="Async submit with server validation"
-        description="Submit with an email ending in @taken.mv to get a 422 response."
+        description="Submit with an email ending in @taken.mv to see an email error."
         className="max-w-2xl grid"
       >
         <Form
+          errors={fields}
           noValidate
           onSubmit={async (values) => {
+            setFields({})
             setResult(null)
             await wait(1200)
             const email = String(values.email ?? "")
             if (email.endsWith("@taken.mv") || !values.name) {
-              throw {
-                message: "The given data was invalid.",
-                errors: {
-                  ...(!values.name ? { name: ["The name field is required."] } : {}),
-                  ...(email.endsWith("@taken.mv") ? { email: ["The email has already been taken."] } : {}),
-                },
-              }
+              return setFields({
+                ...(!values.name ? { name: ["The name field is required."] } : {}),
+                ...(email.endsWith("@taken.mv") ? { email: ["The email has already been taken."] } : {}),
+              })
             }
             setResult(`Saved ${values.name}`)
           }}
@@ -113,12 +102,8 @@ export default function FormDemo() {
         </Form>
       </DemoSection>
 
-      <DemoSection title="Throwing a ValidationError" className="max-w-2xl grid">
-        <Form
-          onSubmit={() => {
-            throw new ValidationError({ "items.0.name": "The item name is required." })
-          }}
-        >
+      <DemoSection title="Nested field errors" className="max-w-2xl grid">
+        <Form errors={{ "items.0.name": "The item name is required." }}>
           <FormField label="First item" name="items[0][name]">
             <TextInput />
           </FormField>

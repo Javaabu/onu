@@ -6,20 +6,8 @@ import { FormProvider, type FieldValues, type UseFormReturn } from "react-hook-f
 import { cn } from "../../lib/utils"
 import type { LabelLayout } from "../../providers/onu-provider"
 import { FormErrorsProvider, FormLayoutProvider, toDotNotation, type FormErrors } from "./form-context"
-import {
-  errorEntries,
-  flattenFieldErrors,
-  focusFirstInvalid,
-  readValidationErrors,
-  type ValidationPayload,
-} from "./validation"
+import { errorEntries, flattenFieldErrors, focusFirstInvalid } from "./validation"
 import { ValidationSummary } from "./validation-summary"
-import { registerEnglish } from "../../i18n/english"
-import { form as en_form } from "../../locales/en/form"
-import { useI18n } from "../../i18n/use-i18n"
-
-registerEnglish({ form: en_form })
-
 /** Values of a form without react-hook-form: `FormData` as an object (repeated names become arrays). */
 export type FormValues = Record<string, FormDataEntryValue | FormDataEntryValue[]>
 
@@ -67,11 +55,10 @@ export interface FormProps<T extends FieldValues = FormValues> extends Omit<
   /**
    * Called with the values (from react-hook-form, or the form's `FormData`).
    * May return a promise: the form shows a processing state until it settles.
-   * Throw (or reject with) a Laravel 422 body, an axios error or a 422 `Response`
-   * to show field errors. Without `onSubmit` the form submits natively.
+   * Rejections reach onError unchanged. Without `onSubmit` the form submits natively.
    */
   onSubmit?: FormSubmitHandler<T>
-  /** Server errors to show, e.g. Inertia's `form.errors`. Merged with errors from `onSubmit`. */
+  /** Server errors to show, e.g. Inertia's `form.errors`. Merged with context and react-hook-form errors. */
   errors?: FormErrors | null
   /** Mark the form as processing (e.g. Inertia's `form.processing`). */
   processing?: boolean
@@ -87,7 +74,7 @@ export interface FormProps<T extends FieldValues = FormValues> extends Omit<
   /** Focus the first invalid field when errors arrive. Default `true`. */
   focusOnError?: boolean
   onSuccess?: (result: unknown) => void
-  onError?: (error: unknown, payload: ValidationPayload | null) => void
+  onError?: (error: unknown) => void
   classNames?: { summary?: string }
 }
 
@@ -119,7 +106,6 @@ export function Form<T extends FieldValues = FormValues>({
   noValidate,
   ...props
 }: FormProps<T>) {
-  const { t } = useI18n()
   const formRef = React.useRef<HTMLFormElement>(null)
   const busy = React.useRef(false)
   const pendingFocus = React.useRef(false)
@@ -183,14 +169,8 @@ export function Form<T extends FieldValues = FormValues>({
       setStatus("success")
       onSuccess?.(result)
     } catch (error) {
-      const payload = await readValidationErrors(error)
-      if (payload) setErrors(payload.errors, null)
-      else {
-        setFormError(t("form.submitFailed"))
-        pendingFocus.current = true
-      }
       setStatus("error")
-      onError?.(error, payload)
+      onError?.(error)
     } finally {
       busy.current = false
       setSubmitting(false)

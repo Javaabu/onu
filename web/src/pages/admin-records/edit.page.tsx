@@ -1,15 +1,6 @@
+import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
 import * as React from "react"
-import {
-  Card,
-  describeChanges,
-  Form,
-  FormField,
-  PasswordInput,
-  SaveBar,
-  SubmitButton,
-  toast,
-  ValidationError,
-} from "@javaabu/onu"
+import { Card, describeChanges, FormField, PasswordInput, SaveBar, SubmitButton, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { AdminShell } from "../_shared/shells"
@@ -129,7 +120,7 @@ function PortalPasswordCard({ record }: { record: Application }) {
             )
           if (v.password !== v.password_confirmation)
             errors.password_confirmation = tr("The passwords don't match.", "ޕާސްވޯޑު ދެކޮޅު ދިމައެއް ނުވޭ.")
-          if (Object.keys(errors).length) throw new ValidationError(errors)
+          if (Object.keys(errors).length) throw new SampleFieldError(errors)
           formRef.current?.reset()
           toast.success(tr("Password changed", "ޕާސްވޯޑް ބަދަލުކުރެވިއްޖެ"))
         }}

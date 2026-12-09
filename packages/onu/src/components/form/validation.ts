@@ -1,66 +1,8 @@
 import { toArray } from "../../lib/utils"
 import { toDotNotation, type FormErrors } from "./form-context"
 
-/** Laravel's 422 response body: `{ message, errors: { "items.0.name": ["…"] } }` (R16.3). */
-export interface ValidationPayload {
-  message?: string
-  errors: FormErrors
-}
-
-/** Throw this from a submit handler to show field errors without an HTTP client. */
-export class ValidationError extends Error {
-  readonly errors: FormErrors
-  constructor(payload: ValidationPayload | FormErrors, message?: string) {
-    const body = isValidationPayload(payload) ? payload : { errors: payload }
-    super(message ?? body.message ?? "")
-    this.name = "ValidationError"
-    this.errors = body.errors
-  }
-}
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null
-}
-
-/** True for `{ errors: { field: string | string[] } }`, Laravel's 422 shape. */
-export function isValidationPayload(value: unknown): value is ValidationPayload {
-  if (!isRecord(value) || !isRecord(value.errors) || Array.isArray(value.errors)) return false
-  return Object.values(value.errors).every(
-    (v) => v === undefined || typeof v === "string" || (Array.isArray(v) && v.every((m) => typeof m === "string")),
-  )
-}
-
-/**
- * Finds a Laravel validation payload in a thrown value or a parsed response:
- * the payload itself, a `ValidationError`, an axios-style error
- * (`error.response.data`), `{ data }`, `{ body }` or `{ cause }`.
- * Returns `null` when there is none. Use `readValidationErrors` for a fetch `Response`.
- */
-export function getValidationErrors(value: unknown): ValidationPayload | null {
-  if (value instanceof ValidationError) return { message: value.message || undefined, errors: value.errors }
-  if (isValidationPayload(value)) return value
-  if (!isRecord(value)) return null
-  for (const key of ["response", "data", "body", "cause"] as const) {
-    const found: unknown = key === "response" && isRecord(value.response) ? value.response.data : value[key]
-    if (found !== undefined && found !== value) {
-      const nested = getValidationErrors(found)
-      if (nested) return nested
-    }
-  }
-  return null
-}
-
-/** Like `getValidationErrors`, and also reads the JSON body of a fetch `Response` (status 422). */
-export async function readValidationErrors(value: unknown): Promise<ValidationPayload | null> {
-  if (typeof Response !== "undefined" && value instanceof Response) {
-    if (value.status !== 422) return null
-    try {
-      return getValidationErrors(await value.clone().json())
-    } catch {
-      return null
-    }
-  }
-  return getValidationErrors(value)
 }
 
 /** Flattens errors to `[name, messages]` pairs, dropping empty entries. */
@@ -73,7 +15,7 @@ export function errorEntries(errors: FormErrors | null | undefined): [string, st
 
 /**
  * Flattens react-hook-form's nested `formState.errors` into dot-notation keys
- * (`items.0.name`), the same shape as Laravel's errors.
+ * (`items.0.name`).
  */
 export function flattenFieldErrors(errors: unknown, prefix = "", out: FormErrors = {}): FormErrors {
   if (!isRecord(errors)) return out

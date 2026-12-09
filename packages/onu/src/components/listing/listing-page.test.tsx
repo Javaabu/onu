@@ -68,10 +68,10 @@ describe("ListingPage", () => {
     await expectNoA11yViolations()
   })
 
-  it("searches on Enter, filters with pills and a count badge, and keeps it all in the URL (§25.6, §25.7)", async () => {
+  it("searches on Enter, filters with pills and a count badge, and leaves the URL unchanged (§25.6, §25.7)", async () => {
     renderWithOnu(<UsersPage />)
     await userEvent.type(screen.getByRole("searchbox"), "user1{Enter}")
-    expect(new URLSearchParams(window.location.search).get("search")).toBe("user1")
+    expect(window.location.search).toBe("")
     expect(screen.getByText(/^Showing 1–\d+ of \d+ users$/)).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole("button", { name: "Filters" }))
@@ -81,11 +81,11 @@ describe("ListingPage", () => {
     expect(screen.getByRole("button", { name: "Filters, 1 applied" })).toBeInTheDocument()
     const pills = screen.getByRole("region", { name: "Active filters" })
     expect(within(pills).getByText("Banned")).toBeInTheDocument()
-    expect(new URLSearchParams(window.location.search).getAll("filter[status][]")).toEqual(["banned"])
+    expect(window.location.search).toBe("")
 
     await userEvent.click(within(pills).getByRole("button", { name: "Remove filter Status: Banned" }))
     await waitFor(() => expect(screen.queryByRole("region", { name: "Active filters" })).not.toBeInTheDocument())
-    expect(new URLSearchParams(window.location.search).has("filter[status][]")).toBe(false)
+    expect(window.location.search).toBe("")
   })
 
   it("card variant (ProTable): header band with tabs, a query form and the list in a titled card", async () => {
@@ -121,7 +121,7 @@ describe("ListingPage", () => {
     // The query form owns "Email contains"; the Filters panel keeps the rest.
     const form = screen.getByRole("form", { name: "Filters" })
     await userEvent.type(within(form).getByRole("textbox", { name: "Email contains" }), "user1{Enter}")
-    expect(new URLSearchParams(window.location.search).get("filter[email]")).toBe("user1")
+    expect(window.location.search).toBe("")
     const pills = screen.getByRole("region", { name: "Active filters" })
     expect(within(pills).getByText(/user1/)).toBeInTheDocument()
     await userEvent.click(within(card).getByRole("button", { name: /Filters/ }))
@@ -142,7 +142,6 @@ describe("ListingPage", () => {
   })
 
   it("shows the main action in the empty state and supports status tabs", async () => {
-    window.history.replaceState(null, "", "/?search=nobody-at-all")
     renderWithOnu(
       <UsersPage
         tabs={[
@@ -151,6 +150,7 @@ describe("ListingPage", () => {
         ]}
       />,
     )
+    await userEvent.type(screen.getByRole("searchbox"), "nobody-at-all{Enter}")
     expect(screen.getByText("No users match your search")).toBeInTheDocument()
     await userEvent.click(screen.getByRole("button", { name: "Clear search" }))
     await userEvent.click(screen.getByRole("tab", { name: "Banned (12)" }))

@@ -29,7 +29,7 @@ import { FormLayoutProvider } from "@javaabu/onu"
 
 ## FormErrorsProvider
 
-Provides server-side validation errors by field name. Accepts Laravel's 422 `errors` object: keys in dot notation, values as a string or an array of strings.
+Provides server-side validation errors by field name. Accepts a field-error map: keys in dot notation, values as a string or an array of strings.
 
 ```tsx
 import { FormErrorsProvider } from "@javaabu/onu"

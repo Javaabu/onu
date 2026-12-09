@@ -32,7 +32,6 @@ export default function IndexTablePage() {
   const labels = useLabels()
   const all = useAllApplications()
   const state = useListingState({
-    paramPrefix: "app_",
     defaultState: { perPage: 25, sort: { id: "submitted", desc: true } },
     defaultColumnVisibility: { island: false },
   })

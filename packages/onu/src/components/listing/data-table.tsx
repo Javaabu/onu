@@ -34,7 +34,7 @@ import { Pagination } from "./pagination"
 // The dropdown on its own: row menus never open as context menus, so tables don't bundle one.
 import { DropdownActionMenu as ActionMenu } from "../overlays/_action-menu"
 import type { RecordAction } from "./_actions"
-import { useListingState, type ListingController } from "./use-listing-state"
+import { useListingState, type ListingController, type ListingState } from "./use-listing-state"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { listing as en_listing } from "../../locales/en/listing"
@@ -93,6 +93,8 @@ export interface DataTableProps<T extends RowData>
   getRowName?: (row: T) => string
   /** Listing state from `useListingState()`. Without it the table keeps its own (not in the URL). */
   state?: ListingController
+  value?: ListingState
+  onValueChange?: (value: ListingState) => void
   /** Total rows across all pages. Shows the pagination footer. */
   total?: number
   /** Show the pagination footer. Default: when `total` is known. */
@@ -158,7 +160,7 @@ const defaultGetRowId = (row: unknown) => String((row as { id?: unknown }).id)
  * sortable headers with `aria-sort`, row checkboxes with a select-all-on-this-page
  * box, a bulk action bar, ⋯ row menus, empty states, the trash view, labelled
  * cards with a Sort by menu on phones, and the pagination footer. Pair it with
- * `useListingState` for the URL and paging rules.
+ * `useListingState` for listing state and paging rules.
  */
 export function DataTable<T extends RowData>({
   columns,
@@ -166,6 +168,8 @@ export function DataTable<T extends RowData>({
   getRowId = defaultGetRowId,
   getRowName,
   state: stateProp,
+  value,
+  onValueChange,
   total,
   pagination,
   perPageOptions,
@@ -192,7 +196,7 @@ export function DataTable<T extends RowData>({
 }: DataTableProps<T>) {
   const { t } = useI18n()
   const Link = useLinkComponent()
-  const internal = useListingState({ url: false })
+  const internal = useListingState({ value, onValueChange })
   const state = stateProp ?? internal
   const isMobile = useIsMobile()
   const cards = layout === "cards" || (layout === "auto" && isMobile)
