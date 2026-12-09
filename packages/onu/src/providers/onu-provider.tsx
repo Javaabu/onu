@@ -13,10 +13,21 @@ import { ThemeProvider } from "./theme-provider"
 export type Density = "compact" | "default" | "comfortable" | "touch"
 export type LabelLayout = "stacked" | "inline"
 
+/** Resource events that never fire on a link; router links reuse these names for visit callbacks. */
+type NonLinkEvent = `on${"Load" | "Error" | "Progress" | "Cancel" | "Abort"}${"" | "Capture"}`
+
+/**
+ * The props Onu passes to a link: anchor attributes, with event handlers typed for any `Element`
+ * and without resource events, so Inertia's and Next's `Link` fit without a cast.
+ */
+export type LinkProps = Omit<
+  React.AnchorHTMLAttributes<HTMLAnchorElement>,
+  keyof React.DOMAttributes<HTMLAnchorElement>
+> &
+  Omit<React.DOMAttributes<Element>, NonLinkEvent> & { href: string; ref?: React.Ref<HTMLAnchorElement> }
+
 /** Anything that renders a link: `"a"`, Inertia's `Link`, Next's `Link`, … (R16.2). */
-export type LinkComponent = React.ElementType<
-  React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; ref?: React.Ref<HTMLAnchorElement> }
->
+export type LinkComponent = React.ElementType<LinkProps>
 
 export interface MapsConfig {
   /** Google Maps JavaScript API key (R16.9). */

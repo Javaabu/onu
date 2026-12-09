@@ -23,13 +23,13 @@ Or pass your own element to a single component with `asChild`.
 
 # Laravel + Inertia
 
-Wrap the app in `TooltipProvider` (a collapsed `AppSidebar` shows its labels as tooltips) and pass Inertia's `Link` as `linkComponent`. Inertia's `Link` types its `onClick` for any element rather than an anchor, so TypeScript needs a cast:
+Wrap the app in `TooltipProvider` (a collapsed `AppSidebar` shows its labels as tooltips) and pass Inertia's `Link` as `linkComponent`, so the links Onu renders from an `href` (sidebar and menu items, breadcrumbs, pagination, `LinkButton`) make Inertia visits instead of full page loads:
 
 ```tsx
 import { Link } from '@inertiajs/react';
-import { OnuProvider, TooltipProvider, type LinkComponent } from '@javaabu/onu';
+import { OnuProvider, TooltipProvider } from '@javaabu/onu';
 
-<OnuProvider linkComponent={Link as LinkComponent}>
+<OnuProvider linkComponent={Link}>
     <TooltipProvider>…</TooltipProvider>
 </OnuProvider>
 ```

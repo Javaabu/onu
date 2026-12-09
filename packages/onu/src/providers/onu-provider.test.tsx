@@ -229,3 +229,30 @@ describe("Density", () => {
     expect(el).toHaveClass("x")
   })
 })
+
+describe("LinkComponent", () => {
+  it("accepts a router Link that types handlers for any Element and reuses resource event names", () => {
+    // Shaped like Inertia's Link: onClick for any Element, onProgress/onError/onCancel as visit callbacks.
+    type RouterLinkProps = Omit<
+      React.AnchorHTMLAttributes<HTMLElement>,
+      "onClick" | "onProgress" | "onError" | "onCancel"
+    > & {
+      href?: string
+      onClick?: (event: React.MouseEvent<Element>) => void
+      onProgress?: (progress: { percentage: number } | undefined) => void
+      onError?: (errors: Record<string, string>) => void
+      onCancel?: () => void
+    }
+    const RouterLink = React.forwardRef<unknown, RouterLinkProps>(({ href, children }, _ref) => (
+      <a href={href}>{children}</a>
+    ))
+    RouterLink.displayName = "RouterLink"
+
+    render(
+      <OnuProvider linkComponent={RouterLink} theme={false}>
+        <span>ok</span>
+      </OnuProvider>,
+    )
+    expect(screen.getByText("ok")).toBeInTheDocument()
+  })
+})
