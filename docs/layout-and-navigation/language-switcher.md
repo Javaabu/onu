@@ -18,7 +18,7 @@ function App() {
 }
 ```
 
-`setLocale` updates the active language in @javaabu/i18n. See [Dhivehi & locales](../guides/dhivehi-and-locales) for setup.
+`setLocale` updates the active language in @javaabu/i18n. See [Dhivehi](../guides/dhivehi) for setup.
 
 ## Props
 

@@ -183,4 +183,4 @@ All other `<input>` props are passed to the input, and `ref` points at the `<inp
 
 ## RTL and Dhivehi
 
-The compact trigger's button sits at the inline start, so it moves to the right in RTL; the drop zone is centred, so it reads the same in both directions. File names are isolated with `<bdi>`, so Thaana and Latin names display correctly in either direction, and progress bars fill from the inline start. Built-in labels use [`onu::file` lines from @javaabu/i18n](../guides/dhivehi-and-locales).
+The compact trigger's button sits at the inline start, so it moves to the right in RTL; the drop zone is centred, so it reads the same in both directions. File names are isolated with `<bdi>`, so Thaana and Latin names display correctly in either direction, and progress bars fill from the inline start. Built-in labels use [`onu::file` lines from @javaabu/i18n](../guides/dhivehi).

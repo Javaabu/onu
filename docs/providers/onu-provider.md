@@ -3,7 +3,7 @@ title: OnuProvider
 sidebar_position: 1
 ---
 
-The one root provider: light and dark theme, density, label layout, links, icons and map config. Wrap your app in it once. The locale and direction come from [`@javaabu/i18n`](https://github.com/Javaabu/i18n), not from `OnuProvider` (see [Dhivehi & locales](../guides/dhivehi-and-locales)).
+The one root provider: light and dark theme, density, label layout, links, icons and map config. Wrap your app in it once. The locale and direction come from [`@javaabu/i18n`](https://github.com/Javaabu/i18n), not from `OnuProvider` (see [Dhivehi](../guides/dhivehi)).
 
 ```tsx
 import { Link } from "@inertiajs/react"

@@ -3,7 +3,7 @@ title: ThaanaToggle
 sidebar_position: 14
 ---
 
-The button that switches a field between Thaana and Latin typing. Text inputs render it for you with `thaanaToggle`; use it directly with [`useThaanaInput`](../guides/thaana-input) on custom fields.
+The button that switches a field between Thaana and Latin typing. Text inputs render it for you with `thaanaToggle`; use it directly with [`useThaanaInput`](../guides/dhivehi#thaana-on-your-own-elements) on custom fields.
 
 ```tsx
 import { ThaanaToggle } from "@javaabu/onu"

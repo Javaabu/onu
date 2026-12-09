@@ -3,7 +3,7 @@ title: Searchable select
 sidebar_position: 2
 ---
 
-A select with a search field: a field that opens a searchable list (shadcn Popover + Command; a bottom sheet on phones). Matching uses `Intl.Collator`, so "male" finds "Malé", and Thaana vowel signs are respected. The search field accepts [`thaana`](../guides/thaana-input).
+A select with a search field: a field that opens a searchable list (shadcn Popover + Command; a bottom sheet on phones). Matching uses `Intl.Collator`, so "male" finds "Malé", and Thaana vowel signs are respected. The search field accepts [`thaana`](../guides/dhivehi#typing-thaana).
 
 ```tsx
 import { SearchableSelect } from '@javaabu/onu';

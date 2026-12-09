@@ -3,7 +3,7 @@ title: TextInput
 sidebar_position: 1
 ---
 
-A single-line text input with optional addons and [Thaana keyboard](../guides/thaana-input) support. Built on shadcn's `Input` and `InputGroup`.
+A single-line text input with optional addons and [Thaana keyboard](../guides/dhivehi#typing-thaana) support. Built on shadcn's `Input` and `InputGroup`.
 
 ```tsx
 import { TextInput } from "@javaabu/onu"

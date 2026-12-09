@@ -10,7 +10,7 @@ Install Onu and its required peers, add its stylesheet to your CSS, and wrap you
 - [React](https://react.dev) 19 (`react` and `react-dom`).
 - [Tailwind CSS](https://tailwindcss.com) 4, with `@import "tailwindcss"` and `@import "@javaabu/onu/tailwind.css"` in your CSS (see [Styles](#styles)).
 - [React Hook Form](https://react-hook-form.com) 7. It is a required peer because the core entry imports it, and Onu shares its React context with your app.
-- [`@javaabu/i18n`](https://github.com/Javaabu/i18n), Javaabu's Laravel-compatible translator. Onu's built-in strings, the locale, the direction and date and number formatting come from it (see [Dhivehi & locales](./guides/dhivehi-and-locales)).
+- [`@javaabu/i18n`](https://github.com/Javaabu/i18n), Javaabu's Laravel-compatible translator. Onu's built-in strings, the locale, the direction and date and number formatting come from it (see [Dhivehi](./guides/dhivehi)).
 
 ## Installation
 
@@ -81,7 +81,7 @@ createRoot(document.getElementById("root")!).render(
 
 `OnuProvider` sets `data-density`, and the theme's `class="dark"` and `data-theme`, on `<html>`, so dialogs and menus rendered in portals follow them; `syncDocument()` from `@javaabu/i18n` does the same for `lang` and `dir`. Pass `syncDocument={false}` to `OnuProvider` if Onu only controls part of a page, and `theme={false}` if something else (next-themes, the server) owns the theme. A nested `OnuProvider` inherits what it doesn't set and never writes to `<html>`; for a section in another language use [`<Locale value="dv">`](./providers/locale). See [OnuProvider](./providers/onu-provider).
 
-English-only apps load nothing: each component brings its own English text, so neither the Dhivehi strings nor the full English set end up in the bundle. Dhivehi can also load on demand, through an i18n loader (see [Dhivehi & locales](./guides/dhivehi-and-locales#loading-dhivehi)).
+English-only apps load nothing: each component brings its own English text, so neither the Dhivehi strings nor the full English set end up in the bundle. Dhivehi can also load on demand, through an i18n loader (see [Dhivehi](./guides/dhivehi#loading-dhivehi)).
 
 | Prop            | Default     | Description                                                        |
 | --------------- | ----------- | ------------------------------------------------------------------ |

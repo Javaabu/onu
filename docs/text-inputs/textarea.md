@@ -3,7 +3,7 @@ title: Textarea
 sidebar_position: 12
 ---
 
-A multi-line text input that grows with its content, with [Thaana](../guides/thaana-input) support and an optional character counter.
+A multi-line text input that grows with its content, with [Thaana](../guides/dhivehi#typing-thaana) support and an optional character counter.
 
 ```tsx
 import { Textarea } from '@javaabu/onu';

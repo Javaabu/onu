@@ -36,7 +36,7 @@ const events: CalendarEvent[] = [
 
 ## Locales
 
-`FullCalendar` follows the active locale from `@javaabu/i18n`. For a custom FullCalendar instance, `fullCalendarLocale(locale?, { weekStartsOn, hourCycle, translator })` builds the corresponding FullCalendar locale. See [Dhivehi & locales](../guides/dhivehi-and-locales).
+`FullCalendar` follows the active locale from `@javaabu/i18n`. For a custom FullCalendar instance, `fullCalendarLocale(locale?, { weekStartsOn, hourCycle, translator })` builds the corresponding FullCalendar locale. See [Dhivehi](../guides/dhivehi).
 
 ## Props
 

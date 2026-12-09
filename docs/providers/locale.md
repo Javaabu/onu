@@ -34,7 +34,7 @@ Inside a `<Locale>`:
 - **Dialogs, popovers, selects, menus, tooltips and date pickers** opened from inside it get its `lang` and `dir` on their content, even though they render in a portal at the end of `<body>`. Overlays opened from outside it keep the page's.
 - **Nothing is written to `<html>`**, and the translator's locale doesn't change, so the rest of the page and your own `__()` calls stay in the app's language.
 
-See [Dhivehi & locales](../guides/dhivehi-and-locales) for loading the built-in labels. For your own translated text, pass the scoped locale from `useLocaleCode()` to i18n’s `__()`.
+See [Dhivehi](../guides/dhivehi) for loading the built-in labels. For your own translated text, pass the scoped locale from `useLocaleCode()` to i18n’s `__()`.
 
 ## Props
 

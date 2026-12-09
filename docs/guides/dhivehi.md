@@ -1,11 +1,29 @@
 ---
-title: Thaana input
-sidebar_position: 7
+title: Dhivehi
+sidebar_position: 6
 ---
 
-Onu can type Thaana from a Latin keyboard, so users don't need a Dhivehi keyboard installed. It is a React version of [JTK](https://github.com/jawish/jtk) (Javascript Thaana Keyboard) and uses the same keyboard layouts.
+Onu ships English and Dhivehi labels as `onu::<namespace>.<key>` translation lines. Each component registers its own English lines. Locale, direction and formatting come from [`@javaabu/i18n`](https://github.com/Javaabu/i18n). For typing Dhivehi, free-text fields have a built-in Thaana keyboard.
 
-# On components
+## Loading Dhivehi
+
+```tsx
+import { load, setLocale } from "@javaabu/i18n"
+import dv from "@javaabu/onu/locales/dv"
+
+load(dv, { locale: "dv" })
+setLocale("dv")
+```
+
+If the page already sets `<html lang="dv">`, i18n can read the locale there. To override a built-in line, use i18n's `addLines({ "common.save": "Save changes" }, "en", "onu")`. For request-specific translators, see [Inertia and Next.js](./inertia-and-nextjs).
+
+## A Dhivehi section in an English page
+
+With the Dhivehi lines loaded, wrap the section in [`<Locale value="dv">`](../providers/locale). Its fields, date pickers and overlays use Dhivehi labels and RTL layout. The rest of the page keeps its language. For typing Thaana, enable the [Thaana keyboard](#typing-thaana) on free-text fields.
+
+## Typing Thaana
+
+Onu can type Thaana from a Latin keyboard, so users don't need a Dhivehi keyboard installed. It is a React version of [JTK](https://github.com/jawish/jtk) (Javascript Thaana Keyboard) and uses the same keyboard layouts.
 
 Every component that accepts free text has a `thaana` prop: text inputs, textareas, search boxes, autocomplete, tags, searchable selects, inline edit, the command palette, comment and note composers, the translations editor and the rich text editors.
 
@@ -19,7 +37,7 @@ With Thaana on, the field is right-to-left, `lang="dv"`, and uses the Thaana fon
 
 Inputs that must hold Latin text (email, password, URL, numbers, phone, OTP, slug, colour) do not offer it.
 
-# Keyboard layouts
+### Keyboard layouts
 
 | `keymap` | Layout |
 |---|---|
@@ -29,7 +47,7 @@ Inputs that must hold Latin text (email, password, URL, numbers, phone, OTP, slu
 
 Pass your own map with `createKeymap(latinKeys, thaanaCharacters)`.
 
-# Options
+### Options
 
 | Option | Default | Description |
 |---|---|---|
@@ -38,7 +56,7 @@ Pass your own map with `createKeymap(latinKeys, thaanaCharacters)`.
 | `toggleShortcut` | Alt+Shift+T | `{ code, altKey, shiftKey, ctrlKey, metaKey }`, or `false` |
 | `defaultEnabled` | `true` | Start in Thaana mode |
 
-# On your own elements
+## Thaana on your own elements
 
 ```tsx
 import { useThaanaInput, attachThaanaKeyboard, transliterate } from '@javaabu/onu/thaana';
@@ -57,7 +75,7 @@ keyboard.detach();
 transliterate('dhivehi'); // "ދހިވެހި"
 ```
 
-# How it works
+## How the Thaana keyboard works
 
 - Typed characters are converted in the `beforeinput` event, so it works with physical keyboards and on-screen keyboards that send characters directly — including Android, where key codes are not available.
 - Predictive keyboards (such as Gboard) that compose whole words are converted when the word is finished.
@@ -65,3 +83,7 @@ transliterate('dhivehi'); // "ދހިވެހި"
 - <kbd>Ctrl</kbd>/<kbd>⌘</kbd> shortcuts are never intercepted.
 - Text is inserted so the browser's undo still works.
 - It works on inputs, textareas and `contenteditable` elements; the editors use a Tiptap extension built on the same keymaps.
+
+## Fonts
+
+Dhivehi text uses Faruma, with MV Faseyha for headings and bold, both loaded by `tailwind.css`. See [Fonts](./fonts).
