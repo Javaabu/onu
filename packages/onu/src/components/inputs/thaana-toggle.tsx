@@ -2,9 +2,9 @@
 
 import { LiveRegion } from "../../a11y/live-region"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { thaana as en_thaana } from "../../locales/en/thaana"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ thaana: en_thaana })
 
@@ -20,7 +20,7 @@ export interface ThaanaToggleProps extends Omit<React.ComponentProps<"button">, 
  * the change is announced through a polite live region.
  */
 export function ThaanaToggle({ enabled, onToggle, className, classNames, ...props }: ThaanaToggleProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <>
       <button

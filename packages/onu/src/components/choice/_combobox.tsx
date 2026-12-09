@@ -6,7 +6,6 @@ import { Command as CommandPrimitive } from "cmdk"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Badge } from "../../ui/badge"
 import { Button } from "../../ui/button"
@@ -17,6 +16,7 @@ import { groupOptions, type ChoiceOption } from "./options"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { common as en_common } from "../../locales/en/common"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice, common: en_common })
 
@@ -219,7 +219,7 @@ export function ComboboxCore({
   className,
   classNames,
 }: ComboboxCoreProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const contentId = `${React.useId()}-picker`
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const mergedRef = useMergedRef(triggerRef, ref)

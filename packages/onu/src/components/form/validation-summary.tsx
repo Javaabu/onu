@@ -4,11 +4,11 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import type { FormErrors } from "./form-context"
 import { errorEntries, findField, focusField, isValidationPayload, type ValidationPayload } from "./validation"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ form: en_form })
 
@@ -45,7 +45,7 @@ export function ValidationSummary({
   ref,
   ...props
 }: ValidationSummaryProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const local = React.useRef<HTMLDivElement>(null)
   const titleId = React.useId()
   const payload = isValidationPayload(errors) ? errors : null

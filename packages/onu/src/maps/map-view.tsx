@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { useMapEngine } from "./_context"
 import { EnsureMapProvider } from "./map-provider"
 import type {
@@ -18,6 +17,7 @@ import type {
 } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -71,7 +71,7 @@ function MapViewInner({
   overlay,
   ref,
 }: MapViewProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { adapter, colorScheme, mapId, language } = useMapEngine()
   const Engine = adapter.Map
   return (

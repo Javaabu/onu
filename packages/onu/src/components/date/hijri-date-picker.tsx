@@ -4,7 +4,6 @@ import * as React from "react"
 import { addDays, isSameDay } from "date-fns"
 
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { DEFAULT_WEEKEND_DAYS } from "./date-calendar"
 import { CalendarHeader } from "./_calendar-header"
 import { addHijriMonths, fromHijri, hijriDaysInMonth, toHijri, type HijriParts } from "./_hijri"
@@ -15,6 +14,7 @@ import { formatHijriParts, hijriMonthName, type HijriFormat } from "./hijri-date
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -53,7 +53,7 @@ export function HijriCalendar({
   className,
   ref,
 }: HijriCalendarProps) {
-  const { locale, t, dir } = useOnu()
+  const { locale, t, dir } = useDateI18n()
   const today = todayProp ?? new Date()
   const weekStartsOn = weekStartsOnProp ?? locale.weekStartsOn
   const [view, setView] = React.useState<HijriView>("day")
@@ -356,7 +356,7 @@ export function HijriDatePicker({
   today,
   ...props
 }: HijriDatePickerProps) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useDateI18n()
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const hijri = value ? formatHijriParts(toHijri(value), t, format) : null
   const display = value

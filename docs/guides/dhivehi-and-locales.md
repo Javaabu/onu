@@ -3,101 +3,133 @@ title: Dhivehi & locales
 sidebar_position: 6
 ---
 
-Onu ships with English (`en`) and Dhivehi (`dv`). Every built-in string — button labels, placeholders, screen-reader text, pagination, date pickers — comes from the active locale.
+Onu ships with English (`en`) and Dhivehi (`dv`). Every built-in string (button labels, placeholders, screen-reader text, pagination, date pickers) is a translation line, and the locale, direction and formatting conventions come from [`@javaabu/i18n`](https://github.com/Javaabu/i18n), Javaabu's Laravel-compatible translator. Onu has no i18n engine of its own: set the locale on the translator, and Onu's components follow it.
+
+```bash
+npm install @javaabu/i18n
+```
 
 ```tsx
-import { dv } from '@javaabu/onu/locales/dv';
+import { load, setLocale, subscribe, syncDocument } from '@javaabu/i18n';
+import dv from '@javaabu/onu/locales/dv';
 
-<OnuProvider locale={dv}>…</OnuProvider>
+load(dv, { locale: 'dv' }); // Onu's Dhivehi lines
+setLocale('dv'); // or let i18n read it from <html lang="dv">
+subscribe(syncDocument); // keep <html lang dir> in step
+
+<OnuProvider>…</OnuProvider>;
 ```
+
+Onu components read the translator from `@javaabu/i18n/react`'s `I18nProvider` when there is one, and the shared translator (the one behind the imported `__()` and `setLocale()`) otherwise. They re-render when its locale or lines change.
+
+# Choosing the locale
+
+- **From the page.** By default the translator takes the locale from `<meta name="locale">`, `<html lang>` and friends, so a Laravel page that renders `<html lang="dv">` is in Dhivehi from the first render.
+- **`setLocale('dv')`** switches at once; Onu's components re-render in the new language and direction. Pass `setLocale` to [`LanguageSwitcher`](../layout-and-navigation/language-switcher) as `onValueChange`.
+- **A translator per request** (server rendering): create one with `createTranslator({ locale })` and pass it to `<I18nProvider translator={…}>`. See [Inertia and Next.js](./inertia-and-nextjs).
+
+`OnuProvider` has no `locale` prop: the translator is the single source of truth, so your own `__()` calls and Onu's components never disagree. `<html lang dir>` is `@javaabu/i18n`'s job too (`syncDocument()`, or render them on the server); `OnuProvider` only sets `data-density`. `OnuProvider dir` still forces a direction for Onu's components when you need one that differs from the locale's.
 
 # Loading Dhivehi
 
-Only apps that use Dhivehi download its text (about 15 kB brotli):
+Only apps that use Dhivehi download its text (about 15 kB brotli). Onu's Dhivehi lines are in `@javaabu/onu/locales/dv`, in the shape `load()` takes:
 
-- `locale={dv}`, with `dv` imported from `@javaabu/onu/locales/dv`, bundles Dhivehi with your app. The first render is already in Dhivehi. Use this when Dhivehi is the main or a common language.
-- `locale="dv"` loads Dhivehi on demand, as a separate chunk, when the provider first needs it. Direction and `lang` switch at once, and strings show in English until the chunk arrives (usually within the first frames). This suits a language switcher in a mostly English app.
-- English needs nothing: leave out `locale` (or pass `"en"`). Each component brings the English text it uses, so a page with a text field does not carry the strings of the data table, the map or the editor.
+- **Up front:** `load(dv, { locale: 'dv' })`. The first render is already in Dhivehi. Use this when Dhivehi is the main or a common language, and when rendering on the server.
+- **On demand,** with an i18n loader, as a separate chunk the first time the locale is `dv`. Strings show in English until the chunk arrives (usually within the first frames):
 
-`import { dv } from '@javaabu/onu'` still works too; it bundles Dhivehi like the `locales/dv` import.
+    ```ts
+    import { configure } from '@javaabu/i18n';
+
+    configure({
+        loader: (locale) => (locale === 'dv' ? import('@javaabu/onu/locales/dv') : null),
+    });
+    ```
+
+    An app with its own lines returns both from its loader: `{ ...appLines, ...(await import('@javaabu/onu/locales/dv')).default }`.
+
+- **English needs nothing.** Each component brings the English lines it uses and adds them to the translator as `onu::` lines, so a page with a text field does not carry the strings of the data table, the map or the editor. Keep `en` as the translator's fallback locale (the default) so missing lines fall back to English.
+
+# Onu's lines in the translator
+
+Onu's lines live in the `onu::` namespace, like a Laravel package's: `onu::common.save`, `onu::listing.showing`. They use Laravel's syntax: `:param` placeholders and `|` plurals (`:count file|:count files`, `{0} No results|[1,*] :count results`).
+
+Use them in your own components with `@javaabu/i18n/react`:
+
+```tsx
+import { useTranslation } from '@javaabu/i18n/react';
+
+const { __, trans_choice } = useTranslation();
+__('onu::common.save');
+__('onu::listing.showing', { from: 26, to: 50, total: 312 });
+trans_choice('onu::file.filesSelected', 3);
+```
+
+`__('onu::…')` finds Onu's English lines in the components your app has loaded. If your own code uses a key from a namespace none of your components use (say `onu::map.zoomIn` without any map component), load the full English set: `load(en, { locale: 'en' })` with `en` from `@javaabu/onu`.
+
+Onu's helpers that take Onu's `t` (`formatDistance`, `formatLatLng`, `trashActions`, `hijriMonthName`, …) get it from `onuTranslate(translator?)`.
 
 # Overriding strings
 
-```tsx
-<OnuProvider
-    locale="dv"
-    messages={{ common: { save: 'ރައްކާކުރޭ' }, listing: { selected: '{count} ޚިޔާރުކުރެވިފައި' } }}
->
+Override Onu's lines like any Laravel package's, with `addLines()` or `load()`:
+
+```ts
+import { addLines, load } from '@javaabu/i18n';
+
+addLines({ 'common.save': 'ރައްކާކުރޭ', 'listing.selected': ':count ޚިޔާރުކުރެވިފައި' }, 'dv', 'onu');
+// or
+load({ 'onu::common': { save: 'ރައްކާކުރޭ' } }, { locale: 'dv' });
 ```
 
-Use `useTranslation()` for your own components:
-
-```tsx
-const { t } = useTranslation();
-t('common.save');
-t('listing.showing', { from: 26, to: 50, total: 312 });
-```
-
-In English, `t()` finds Onu's strings in the components your app has loaded. If your own code uses a key from a namespace none of your components use (say `t('map.zoomIn')` without any map component), pass the full English set, `<OnuProvider locale={en}>` with `en` from `@javaabu/onu`, or add the string with `messages`.
-
-Messages support `{param}` interpolation and plural forms (`{ one: '…', other: '…' }` chosen from the `count` param).
+Your lines win whichever loads first: Onu only adds the English lines a translator doesn't have yet.
 
 # Adding a locale
 
-A locale is an object. Missing strings fall back to English, and `dateFns` can be left out for English month and weekday names:
+A locale is a set of lines and, when it differs from English, conventions. Translate `en` (every Onu line, from `@javaabu/onu`) and load it; missing lines fall back to English:
 
 ```ts
-import { en, type OnuLocale } from '@javaabu/onu';
+import { configure, load } from '@javaabu/i18n';
+import { registerDateFnsLocale } from '@javaabu/i18n/date-fns';
 import { ar } from 'date-fns/locale/ar';
 
-const arabic: OnuLocale = {
-    code: 'ar',
-    name: 'العربية',
-    dir: 'rtl',
-    messages: { ...en.messages /* translated */ },
-    dateFns: ar,
-    weekStartsOn: 6,
-    numberLocale: 'ar',
-    hourCycle: 12,
-};
+load(arabicOnuLines, { locale: 'ar' }); // { 'onu::common': { … }, … }
+configure({ conventions: { ar: { weekStartsOn: 6, hourCycle: 12, numberLocale: 'ar' } } });
+registerDateFnsLocale('ar', ar); // month and weekday names
 ```
+
+The direction follows the locale (`ar`, `dv`, `he`, … are right to left).
 
 # Dates and numbers
 
-- Dhivehi month and weekday names, AM/PM (މކ / މފ) and relative times ("2 ދުވަސް ކުރިން") come from Onu's Dhivehi date-fns locale (`dvDateFns`), since date-fns and browsers have no Dhivehi data.
+- Dhivehi month and weekday names, AM/PM (މކ / މފ) and relative times ("2 ދުވަސް ކުރިން") come from `@javaabu/i18n/date-fns`'s Dhivehi date-fns locale, since date-fns and browsers have no Dhivehi data.
+- Week start, hour cycle and number locale are the locale's conventions in `@javaabu/i18n` (`getConventions()`); date pickers, time pickers, calendars and charts read them.
 - Numbers use Western digits, as is standard in the Maldives.
 - Hijri dates use the Umm al-Qura calendar (see the Hijri date component).
 - Sorting and search use `Intl.Collator`, so Thaana sorts correctly.
 
 ## Formatting dates, numbers and amounts yourself
 
-Three hooks format values the way Onu's components do, with the active locale. Use them for your own text (table cells, cards, summaries) so it matches the components and switches with the locale.
+`@javaabu/i18n` formats values the way Onu's components do, in the active locale. Use it for your own text (table cells, cards, summaries) so it matches the components and switches with the locale.
 
 ```tsx
-import { useFormatCurrency, useFormatDate, useFormatNumber } from "@javaabu/onu"
+import { useFormatCurrency, useFormatNumber } from '@javaabu/i18n/react';
+import { useFormatDate } from '@javaabu/i18n/date-fns/react';
 
 function ApplicationSummary({ application }) {
-  const formatDate = useFormatDate()
-  const formatNumber = useFormatNumber()
-  const formatCurrency = useFormatCurrency()
-  return (
-    <p>
-      {formatDate(application.submitted_at)} {/* "Mar 12, 2026" · "12 މާރޗް 2026" */}
-      {formatDate(application.submitted_at, "EEEE d MMMM")} {/* any date-fns pattern */}
-      {formatNumber(application.pages)} {/* "1,234" (Western digits in Dhivehi too) */}
-      {formatCurrency(application.fee)} {/* "MVR 1,250.00" · "ރ. 1,250.00" */}
-    </p>
-  )
+    const formatDate = useFormatDate();
+    const formatNumber = useFormatNumber();
+    const formatCurrency = useFormatCurrency();
+    return (
+        <p>
+            {formatDate(application.submitted_at)} {/* "Mar 12, 2026" · "12 މާޗު 2026" */}
+            {formatDate(application.submitted_at, 'EEEE d MMMM')} {/* any date-fns pattern */}
+            {formatNumber(application.pages)} {/* "1,234" (Western digits in Dhivehi too) */}
+            {formatCurrency(application.fee)} {/* "MVR 1,250.00" · "ރ. 1,250.00" */}
+        </p>
+    );
 }
 ```
 
-| Hook                  | Returns                                                                                                   |
-| --------------------- | --------------------------------------------------------------------------------------------------------- |
-| `useFormatDate()`     | `(date, pattern = "PP") => string`. `date` is a `Date`, timestamp or ISO string; invalid or empty gives `""`. Uses the locale's date-fns locale (`dvDateFns` for Dhivehi) and week start. |
-| `useFormatNumber()`   | `(value, options?) => string` with `Intl.NumberFormat` options and the locale's `numberLocale`.            |
-| `useFormatCurrency()` | `(value, { decimals = 2, compact = false }?) => string` in Maldivian Rufiyaa, worded by the `common.currency` string (`"MVR {amount}"`, `"ރ. {amount}"`). The amount is wrapped in Unicode isolates so it keeps its order next to Thaana. |
-
-Charts have their own `useChartFormat` in `@javaabu/onu/charts`, with axis and percentage helpers.
+Outside React, use `formatDate()` from `@javaabu/i18n/date-fns` and `formatNumber()` / `formatCurrency()` from `@javaabu/i18n`. Charts have their own `useChartFormat` in `@javaabu/onu/charts`, with axis and percentage helpers.
 
 # Fonts
 

@@ -7,7 +7,6 @@ import { useEditorState } from "@tiptap/react"
 import { ThaanaToggle } from "../components/inputs/thaana-toggle"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useOnu, useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import {
   DropdownMenu,
@@ -24,6 +23,7 @@ import {
 } from "../ui/dropdown-menu"
 import { registerEnglish } from "../i18n/english"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ editor: en_editor })
 
@@ -338,8 +338,8 @@ export function EditorToolbar({
   onKeyDown,
   ...props
 }: EditorToolbarProps) {
-  const { t } = useTranslation()
-  const { dir } = useOnu()
+  const { t } = useI18n()
+  const { dir } = useI18n()
   const state = useEditorState({ editor, selector: ({ editor: e }) => readState(e) })
   const keys = items.filter((i) => i !== "|")
   const [active, setActive] = React.useState<string>(keys[0] ?? "")
@@ -502,7 +502,7 @@ function BlockTypeMenu({
   levels: number[]
   disabled: boolean
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const roving = useRoving("blockType")
   const options = [
     { value: "p", label: t("editor.paragraph") },
@@ -564,7 +564,7 @@ function insertTable(editor: Editor) {
 }
 
 function TableItems({ editor, inTable }: { editor: Editor; inTable: boolean }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <>
       <DropdownMenuItem disabled={inTable} onSelect={() => insertTable(editor)}>
@@ -597,7 +597,7 @@ function TableMenu({
   disabled: boolean
   className?: string
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const roving = useRoving("table")
   return (
     <DropdownMenu>
@@ -633,7 +633,7 @@ function MoreMenu({
   state: ToolbarState
   disabled: boolean
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const roving = useRoving("more")
   return (
     <DropdownMenu>

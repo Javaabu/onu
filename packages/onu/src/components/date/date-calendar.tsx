@@ -15,7 +15,6 @@ import {
 import type { DateRange, Matcher, Modifiers, WeekNumberProps } from "react-day-picker"
 
 import { cn, toArray } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { Calendar, CalendarDayButton } from "../../ui/calendar"
 import { ConditionalLink } from "../display/conditional-link"
 import { CalendarHeader } from "./_calendar-header"
@@ -24,6 +23,7 @@ import { decadeSpanStart, formatDate, isOutOfRange, yearBlockStart, type DateRan
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -184,7 +184,7 @@ export function DateCalendar(props: DateCalendarProps) {
     classNames,
     ref,
   } = props
-  const { locale, dir, t } = useOnu()
+  const { locale, dir, t } = useDateI18n()
   const today = todayProp ?? new Date()
   const anchor = readOnly ? null : selectionAnchor(props)
   const [activeDay, setActiveDay] = React.useState<Date | undefined>(undefined)
@@ -439,7 +439,7 @@ const EventsContext = React.createContext<EventsContextValue | null>(null)
 /** The day button, with a row of event dots when the calendar has `events`. */
 function EventDayButton({ children, ...props }: React.ComponentProps<typeof CalendarDayButton>) {
   const events = React.useContext(EventsContext)
-  const { locale } = useOnu()
+  const { locale } = useDateI18n()
   const dayEvents = events?.byDay.get(dayKey(props.day.date)) ?? []
   return (
     <CalendarDayButton locale={locale.dateFns} {...props}>

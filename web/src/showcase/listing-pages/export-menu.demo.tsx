@@ -1,4 +1,5 @@
-import { ExportMenu, useTranslation } from "@javaabu/onu"
+import { useTranslation } from "@javaabu/i18n/react"
+import { ExportMenu } from "@javaabu/onu"
 import { useExportRows, type ExportColumn } from "@javaabu/onu/export"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -8,7 +9,7 @@ export const meta = { title: "Export menu", group: "Listing pages", order: 16 }
 
 export default function ExportMenuDemo() {
   const { locale } = useTranslation()
-  const dv = locale.code === "dv"
+  const dv = locale === "dv"
   const exportRows = useExportRows()
   const rows = people.slice(0, 40)
   const columns: ExportColumn<Person>[] = [

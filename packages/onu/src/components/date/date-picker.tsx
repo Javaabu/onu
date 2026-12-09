@@ -13,13 +13,13 @@ import {
 } from "date-fns"
 import type { Matcher } from "react-day-picker"
 
-import { useOnu } from "../../providers/onu-provider"
 import { DateCalendar } from "./date-calendar"
 import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
 import { DEFAULT_DATE_FORMAT, formatDate, toISODate } from "./_utils"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -136,7 +136,7 @@ function SingleDate({
   today,
   ...props
 }: DatePickerSingleProps) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useDateI18n()
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const display = value ? formatDate(value, format ?? DEFAULT_DATE_FORMAT, locale.dateFns) : null
 
@@ -192,7 +192,7 @@ function MultipleDates({
   today,
   ...props
 }: DatePickerMultipleProps) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useDateI18n()
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const count = value.length
   const summary = t("date.datesSelected", { count })
@@ -249,7 +249,7 @@ function WeekDates({
   today,
   ...props
 }: DatePickerWeekProps) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useDateI18n()
   const weekStartsOn = weekStartsOnProp ?? locale.weekStartsOn
   const options = { weekStartsOn, locale: locale.dateFns }
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
@@ -322,7 +322,7 @@ function PeriodDates({
   today,
   ...props
 }: DatePickerPeriodProps & { granularity: "month" | "year" }) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useDateI18n()
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const month = granularity === "month"
   const display = value ? formatDate(value, format ?? (month ? "LLLL yyyy" : "yyyy"), locale.dateFns) : null

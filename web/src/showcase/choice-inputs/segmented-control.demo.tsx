@@ -1,5 +1,6 @@
 import * as React from "react"
-import { FormField, Icon, SegmentedControl, useListingViewOptions, useTranslation } from "@javaabu/onu"
+import { useTranslation } from "@javaabu/i18n/react"
+import { FormField, Icon, SegmentedControl, useListingViewOptions } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -14,7 +15,7 @@ export const meta = {
 export default function SegmentedControlDemo() {
   const [period, setPeriod] = React.useState("month")
   const [view, setView] = React.useState("table")
-  const { t } = useTranslation()
+  const { __ } = useTranslation()
   const viewOptions = useListingViewOptions()
   return (
     <DemoPage>
@@ -47,7 +48,7 @@ export default function SegmentedControlDemo() {
         description="A listing's built-in views (useListingViewOptions): icon-only segments named by their translated labels."
       >
         <SegmentedControl
-          aria-label={t("listing.view")}
+          aria-label={__("onu::listing.view")}
           size="sm"
           iconOnly
           value={view}

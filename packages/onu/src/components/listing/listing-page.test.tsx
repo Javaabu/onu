@@ -6,13 +6,13 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { makeUsers, noun, userColumns, userFilters, type User } from "../../../test/listing-fixtures"
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
 import { Icon } from "../../icons/icon"
-import { useTranslation } from "../../providers/onu-provider"
 import type { ChoiceOption } from "../choice/options"
 import { SegmentedControl, type SegmentedControlProps } from "../choice/segmented-control"
 import { AppLayout } from "../layout/app-layout"
 import { ListingPage, useListingViewOptions, type ListingPageProps } from "./listing-page"
 import type { ListingView } from "./listing-types"
 import { applyListingState, useListingState } from "./use-listing-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 // Interaction-heavy tests: allow for slow CI machines and coverage instrumentation.
 vi.setConfig({ testTimeout: 30_000 })
@@ -203,7 +203,7 @@ function ViewSwitch({
   extra = [],
   ...props
 }: Partial<SegmentedControlProps> & { views?: ListingView[]; extra?: ChoiceOption[] }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const options = useListingViewOptions(views)
   return (
     <SegmentedControl

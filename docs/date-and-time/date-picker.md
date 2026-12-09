@@ -157,4 +157,4 @@ Months and years are APG grids with roving focus: arrows move (swapped in RTL), 
 
 ## RTL and Dhivehi
 
-With `locale="dv"` the calendar uses Dhivehi month and weekday names (from Onu's Dhivehi date-fns locale), the header chevrons mirror, and the panel follows `dir`. Dates use Western digits (R12.6).
+In Dhivehi (the `@javaabu/i18n` locale `dv`) the calendar uses Dhivehi month and weekday names (from `@javaabu/i18n/date-fns`), and week start and hour cycle follow the locale's conventions, the header chevrons mirror, and the panel follows `dir`. Dates use Western digits (R12.6).

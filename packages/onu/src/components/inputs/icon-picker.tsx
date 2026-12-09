@@ -8,13 +8,13 @@ import { DynamicIcon, parseIconId } from "../../icons/dynamic-icon"
 import { Icon } from "../../icons/icon"
 import { useIconContext, type IconSource } from "../../icons/icon-context"
 import { cn } from "../../lib/utils"
-import { useOnu, useTranslation } from "../../providers/onu-provider"
 import { NativeSelect, NativeSelectOption } from "../../ui/native-select"
 import { useFormFieldControl } from "../form/form-field"
 import { PickerSurface } from "./_picker-surface"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -114,8 +114,8 @@ export function IconPicker({
   classNames,
   ...props
 }: IconPickerProps) {
-  const { t } = useTranslation()
-  const { dir } = useOnu()
+  const { t } = useI18n()
+  const { dir } = useI18n()
   const [value, setValue] = useControllableState<string | null>(valueProp, defaultValue, onValueChange)
   const [open, setOpenState] = useControllableState(openProp, defaultOpen, onOpenChange)
   const { name, ...control } = useFormFieldControl({ ...props, name: nameProp })

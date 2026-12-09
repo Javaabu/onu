@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { date as en } from "../en/date"
 
 export const date = {
@@ -28,18 +28,18 @@ export const date = {
   nextMonth: "ދެން އަންނަ މަސް",
   previousYear: "ކުރީ އަހަރު",
   nextYear: "ދެން އަންނަ އަހަރު",
-  previousYears: "ކުރީގެ {count} އަހަރު",
-  nextYears: "ދެން އަންނަ {count} އަހަރު",
-  showMonths: "{label}: މަހެއް ހޮއްވަވާ",
-  showYears: "{label}: އަހަރެއް ހޮއްވަވާ",
-  showDecades: "{label}: އަހަރުތަކުގެ ދައުރެއް ހޮއްވަވާ",
+  previousYears: "ކުރީގެ :count އަހަރު",
+  nextYears: "ދެން އަންނަ :count އަހަރު",
+  showMonths: ":label: މަހެއް ހޮއްވަވާ",
+  showYears: ":label: އަހަރެއް ހޮއްވަވާ",
+  showDecades: ":label: އަހަރުތަކުގެ ދައުރެއް ހޮއްވަވާ",
   calendar: "ކެލެންޑަރު",
   months: "މަސްތައް",
   years: "އަހަރުތައް",
   decades: "އަހަރުތަކުގެ ދައުރުތައް",
   today: "މިއަދު",
   weekend: "ބަންދު ދުވަސް",
-  selected: "ހޮވިފައި: {value}",
+  selected: "ހޮވިފައި: :value",
   cleared: "ފޮހެލެވިއްޖެ",
 
   // Time
@@ -57,7 +57,7 @@ export const date = {
   am: "މކ",
   pm: "މފ",
   period: "މކ ނުވަތަ މފ",
-  changeTime: "ވަގުތު ބަދަލުކުރައްވާ، {time}",
+  changeTime: "ވަގުތު ބަދަލުކުރައްވާ، :time",
   backToCalendar: "ކެލެންޑަރަށް އެނބުރި",
   clearTime: "ވަގުތު ސާފުކުރުން",
 
@@ -66,12 +66,12 @@ export const date = {
   to: "ނިމޭ ތާރީޚު",
   dateRange: "ތާރީޚުގެ މުއްދަތު",
   endBeforeStart: "ނިމޭ ތާރީޚަކީ ފެށޭ ތާރީޚުގެ ކުރީގެ ތާރީޚެއް",
-  datesSelected: { one: "{count} ތާރީޚު ހޮވިފައި", other: "{count} ތާރީޚު ހޮވިފައި" },
+  datesSelected: ":count ތާރީޚު ހޮވިފައި",
 
   // Weeks
   week: "ހަފްތާ",
-  weekLabel: "{year} ގެ {week} ވަނަ ހަފްތާ",
-  weekNumber: "{week} ވަނަ ހަފްތާ",
+  weekLabel: ":year ގެ :week ވަނަ ހަފްތާ",
+  weekNumber: ":week ވަނަ ހަފްތާ",
 
   // Reporting periods
   periodType: "މުއްދަތުގެ ބާވަތް",
@@ -79,10 +79,10 @@ export const date = {
   quarterly: "ކުއާޓަރުން ކުއާޓަރަށް",
   yearly: "އަހަރުން އަހަރަށް",
   custom: "ޚާއްޞަ މުއްދަތެއް",
-  quarter: "{quarter} ވަނަ ކުއާޓަރ",
-  quarterLabel: "{year} ގެ {quarter} ވަނަ ކުއާޓަރ",
+  quarter: ":quarter ވަނަ ކުއާޓަރ",
+  quarterLabel: ":year ގެ :quarter ވަނަ ކުއާޓަރ",
   quarters: "ކުއާޓަރުތައް",
-  fiscalYear: "{year} މާލީ އަހަރު",
+  fiscalYear: ":year މާލީ އަހަރު",
   fiscalYears: "މާލީ އަހަރުތައް",
 
   // Hijri
@@ -111,10 +111,10 @@ export const date = {
   nextPeriod: "ދެން އަންނަ",
   allDay: "މުޅި ދުވަހު",
   noEvents: "ދައްކާނެ އެއްވެސް ހަރަކާތެއް ނެތް",
-  moreEvents: "+{count} އިތުރަށް",
+  moreEvents: "+:count އިތުރަށް",
   weekShort: "ހ",
 
   // Events on DateCalendar
-  events: { zero: "އެއްވެސް އިވެންޓެއް ނެތް", other: "{count} އިވެންޓް" },
-  eventsOn: "{date} ގެ އިވެންޓްތައް",
-} satisfies Record<keyof typeof en, MessageDict[string]> & MessageDict
+  events: "{0} އެއްވެސް އިވެންޓެއް ނެތް|[1,*] :count އިވެންޓް",
+  eventsOn: ":date ގެ އިވެންޓްތައް",
+} satisfies Record<keyof typeof en, string> & Lines

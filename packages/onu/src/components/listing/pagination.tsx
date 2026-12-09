@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import { buttonVariants } from "../../ui/button"
 import { useNoun } from "./_shared"
 import type { ListingNoun } from "./listing-types"
@@ -13,6 +13,7 @@ import { PerPage } from "./per-page"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, listing: en_listing })
 
@@ -178,7 +179,7 @@ export function Pagination({
   classNames,
   ...props
 }: PaginationProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const Link = useLinkComponent()
   const nounFor = useNoun(noun)
   const format = new Intl.NumberFormat(locale.numberLocale)

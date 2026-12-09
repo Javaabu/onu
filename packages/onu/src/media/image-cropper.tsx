@@ -6,13 +6,13 @@ import Cropper, { type Area, type Point } from "react-easy-crop"
 import { useObjectUrl } from "../components/files/use-files"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { LabelledSlider } from "./_labelled-slider"
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group"
 import { cropImage, cropImageToFile, type CropImageOptions, type PixelCrop } from "./crop-image"
 import { registerEnglish } from "../i18n/english"
 import { file as en_file } from "../locales/en/file"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
@@ -78,7 +78,7 @@ export function ImageCropper({
   classNames,
   ...props
 }: ImageCropperProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const objectUrl = useObjectUrl(typeof src === "string" ? null : src)
   const url = typeof src === "string" ? src : objectUrl
   const [crop, setCrop] = React.useState<Point>({ x: 0, y: 0 })

@@ -7,14 +7,14 @@ import { Button } from "./button"
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
-import { useTranslation } from "../providers/onu-provider"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common })
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
-  const { t } = useTranslation() // onu: translated labels
+  const { t } = useI18n() // onu: translated labels
   return (
     <nav
       role="navigation"
@@ -58,7 +58,7 @@ function PaginationPrevious({
   text,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
-  const { t } = useTranslation() // onu: translated labels
+  const { t } = useI18n() // onu: translated labels
   return (
     <PaginationLink
       aria-label={t("common.goToPreviousPage")}
@@ -78,7 +78,7 @@ function PaginationNext({
   text,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
-  const { t } = useTranslation() // onu: translated labels
+  const { t } = useI18n() // onu: translated labels
   return (
     <PaginationLink
       aria-label={t("common.goToNextPage")}
@@ -94,7 +94,7 @@ function PaginationNext({
 }
 
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
-  const { t } = useTranslation() // onu: translated labels
+  const { t } = useI18n() // onu: translated labels
   return (
     <span
       aria-hidden

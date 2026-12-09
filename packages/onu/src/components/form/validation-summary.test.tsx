@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
-import { form as dv_form } from "../../locales/dv/form"
 import { TextInput } from "../inputs/text-input"
 import { FormField } from "./form-field"
 import {
@@ -91,7 +90,7 @@ describe("ValidationSummary with a ValidationError that has no message", () => {
   it("shows the translated title", () => {
     const errors = getValidationErrors(new ValidationError({ name: "ނަން ލިޔުއްވާ" }))
     renderWithOnu(<ValidationSummary errors={errors} />, { locale: "dv" })
-    expect(screen.getByRole("alert")).toHaveTextContent(dv_form.errorSummaryTitle.one)
+    expect(screen.getByRole("alert")).toHaveTextContent("މި ފޯމުގައި 1 މައްސަލައެއް ވޭ")
   })
 })
 

@@ -12,9 +12,9 @@ import { Button } from "./button"
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { XIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
-import { useTranslation } from "../providers/onu-provider"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common })
 
@@ -168,5 +168,5 @@ export {
 
 // onu: translated close label (a component so the parent can stay hook-free).
 function CloseLabel() {
-  return useTranslation().t("common.close")
+  return useI18n().t("common.close")
 }

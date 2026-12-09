@@ -4,11 +4,11 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { toneVar } from "./_colors"
 import type { MapTone } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -137,7 +137,7 @@ export interface MapLegendProps
 
 /** A labelled list of legend swatches, for under or over a map. */
 export function MapLegend({ items, title, orientation, size = "sm", className, classNames, ...props }: MapLegendProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const titleId = React.useId()
   const heading = title === undefined ? t("map.legend") : title
   return (

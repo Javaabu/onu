@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useTranslation } from "@javaabu/i18n/react"
 import { OnuProvider, cn, useOnu, type NavGroup, type NavItem } from "@javaabu/onu"
 
 // Showcase helper: links inside a demo update a local "current page" instead of
@@ -38,14 +39,8 @@ export function DemoNav({
   const [current, setCurrent] = React.useState(initial)
   return (
     <NavigateContext.Provider value={setCurrent}>
-      <OnuProvider
-        locale={onu.locale}
-        dir={onu.dir}
-        density={onu.density}
-        labelLayout={onu.labelLayout}
-        linkComponent={DemoLink}
-        syncDocument={false}
-      >
+      {/* Locale and direction come from @javaabu/i18n and the outer provider. */}
+      <OnuProvider density={onu.density} labelLayout={onu.labelLayout} linkComponent={DemoLink} syncDocument={false}>
         {children(current, setCurrent)}
       </OnuProvider>
     </NavigateContext.Provider>
@@ -67,7 +62,7 @@ export function DemoFrame({ className, children }: { className?: string; childre
 }
 
 export function useDhivehi() {
-  return useOnu().locale.code === "dv"
+  return useTranslation().locale === "dv"
 }
 
 export function adminGroups(dv: boolean): NavGroup[] {

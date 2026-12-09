@@ -5,12 +5,13 @@ import type { Tooltip as TooltipPrimitive } from "radix-ui"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useDirection, useTranslation } from "../../providers/onu-provider"
+import { useDirection } from "../../providers/onu-provider"
 import { radixSide, type LogicalSide } from "./_side"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../ui/tooltip"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -65,7 +66,7 @@ export function Tip({
   classNames,
   ...props
 }: TipProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const dir = useDirection()
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange)
   const pointerType = React.useRef<string>("mouse")

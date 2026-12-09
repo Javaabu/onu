@@ -1,10 +1,10 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { display as en } from "../en/display"
 
 export const display = {
   // Description list
   notSet: "ކަނޑައަޅާފައެއް ނެތް",
-  copyValue: "{label} ކޮޕީކުރޭ",
+  copyValue: ":label ކޮޕީކުރޭ",
   // Status badge
   statusSuccess: "ކާމިޔާބު",
   statusWarning: "ސަމާލުކަމަށް",
@@ -13,14 +13,14 @@ export const display = {
   statusNeutral: "އާންމު",
   statusPending: "މަޑުކުރަނީ",
   // Tag
-  removeTag: "{label} ނައްތާލާ",
+  removeTag: ":label ނައްތާލާ",
   // Avatar
   presenceOnline: "އޮންލައިން",
   presenceOffline: "އޮފްލައިން",
   presenceBusy: "ބިޒީ",
   presenceAway: "ދުރުގައި",
-  avatarGroup: "{count} މީހުން",
-  avatarGroupMore: "އިތުރު {count} މީހުން ދައްކާ",
+  avatarGroup: ":count މީހުން",
+  avatarGroupMore: "އިތުރު :count މީހުން ދައްކާ",
   // Alerts, notices, announcement bar
   dismiss: "ފޮރުވާ",
   announcement: "އިޢުލާން",
@@ -50,18 +50,18 @@ export const display = {
   hours: "ގަޑިއިރު",
   minutes: "މިނެޓު",
   seconds: "ސިކުންތު",
-  daysCount: "{count} ދުވަސް",
-  hoursCount: "{count} ގަޑިއިރު",
-  minutesCount: "{count} މިނެޓު",
-  secondsCount: "{count} ސިކުންތު",
-  timeRemaining: "{time} ބާކީ",
+  daysCount: ":count ދުވަސް",
+  hoursCount: ":count ގަޑިއިރު",
+  minutesCount: ":count މިނެޓު",
+  secondsCount: ":count ސިކުންތު",
+  timeRemaining: ":time ބާކީ",
   countdownComplete: "ވަގުތު ހަމަވެއްޖެ",
   // Comment thread
   comments: "ކޮމެންޓްތައް",
   writeComment: "ކޮމެންޓެއް ލިޔުއްވާ…",
   postComment: "ކޮމެންޓްކުރޭ",
   reply: "ޖަވާބުދޭ",
-  replyTo: "{name} އަށް ޖަވާބުދޭ",
+  replyTo: ":name އަށް ޖަވާބުދޭ",
   writeReply: "ޖަވާބެއް ލިޔުއްވާ…",
   edited: "އެޑިޓްކުރެވިފައި",
   editComment: "ކޮމެންޓް އެޑިޓްކުރޭ",
@@ -79,7 +79,7 @@ export const display = {
   deleteNoteConfirm: "މި ނޯޓު ފޮހެލަންތޯ؟",
   // Share buttons
   share: "ހިއްސާކުރޭ",
-  shareOn: "{network} ގައި ހިއްސާކުރޭ",
+  shareOn: ":network ގައި ހިއްސާކުރޭ",
   copyLink: "ލިންކް ކޮޕީކުރޭ",
   linkCopied: "ލިންކް ކޮޕީކުރެވިއްޖެ",
   shareByEmail: "އީމެއިލް މެދުވެރިކޮށް ހިއްސާކުރޭ",
@@ -90,7 +90,7 @@ export const display = {
   telegram: "ޓެލެގްރާމް",
   email: "އީމެއިލް",
   // Error pages
-  errorCode: "އެރަރ {code}",
+  errorCode: "އެރަރ :code",
   error403Title: "ހުއްދައެއް ނެތް",
   error403Message:
     "މި ސަފްހާ ބެލުމުގެ ހުއްދައެއް ތިބާއަށް ނެތް. މިއީ ގޯހެއް ކަމަށް ހީވާނަމަ، އެޑްމިނިސްޓްރޭޓަރާ ގުޅުއްވާ.",
@@ -103,4 +103,4 @@ export const display = {
   goHome: "މައި ސަފްހާއަށް",
   goBack: "ފަހަތަށް",
   tryAgain: "އަލުން މަސައްކަތްކުރޭ",
-} satisfies Record<keyof typeof en, MessageDict[string]> & MessageDict
+} satisfies Record<keyof typeof en, string> & Lines

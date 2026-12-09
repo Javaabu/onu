@@ -1,4 +1,5 @@
-import { applyListingState, ListingPage, toast, trashActions, useListingState, useTranslation } from "@javaabu/onu"
+import { useTranslation } from "@javaabu/i18n/react"
+import { applyListingState, ListingPage, toast, trashActions, useListingState, onuTranslate } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"
@@ -24,7 +25,7 @@ export const meta = {
 
 export default function TrashPage() {
   const tr = useTr()
-  const { t } = useTranslation()
+  const t = onuTranslate(useTranslation().translator)
   const labels = useLabels()
   const trashed = useTrashedApplications()
   const state = useListingState({ paramPrefix: "trash_", defaultState: { perPage: 10 } })

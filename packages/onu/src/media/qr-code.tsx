@@ -8,10 +8,10 @@ import { LiveRegion } from "../a11y/live-region"
 import { useCopyToClipboard } from "../hooks/use-copy-to-clipboard"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { registerEnglish } from "../i18n/english"
 import { file as en_file } from "../locales/en/file"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
@@ -304,7 +304,7 @@ export function QrCode({
   "aria-label": ariaLabel,
   ...props
 }: QrCodeProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const svgRef = React.useRef<SVGSVGElement>(null)
   const { status, copy } = useCopyToClipboard()
   const [busy, setBusy] = React.useState<QrCodeDownloadFormat | null>(null)

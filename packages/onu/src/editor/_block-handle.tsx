@@ -4,7 +4,6 @@ import * as React from "react"
 import type { Editor } from "@tiptap/core"
 
 import { Icon } from "../icons/icon"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import {
   DropdownMenu,
@@ -27,6 +26,7 @@ import {
 import { blockTitle } from "./_slash-menu"
 import { registerEnglish } from "../i18n/english"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ editor: en_editor })
 
@@ -65,7 +65,7 @@ export interface BlockHandleProps {
  * move down, duplicate, delete) — the keyboard alternative to dragging.
  */
 export function BlockHandle({ editor, container, blocks, context, onMoved }: BlockHandleProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [hovered, setHovered] = React.useState<number | null>(null)
   const [selected, setSelected] = React.useState(() => currentBlockIndex(editor))
   const [count, setCount] = React.useState(() => editor.state.doc.childCount)

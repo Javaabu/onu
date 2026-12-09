@@ -3,11 +3,11 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select"
 import { DEFAULT_PER_PAGE_OPTIONS } from "./use-listing-state"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -36,7 +36,7 @@ export function PerPage({
   classNames,
   ...props
 }: PerPageProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const id = React.useId()
   const format = new Intl.NumberFormat(locale.numberLocale)
   const all = options.includes(value) ? options : [...options, value].sort((a, b) => a - b)

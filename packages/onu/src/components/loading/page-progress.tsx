@@ -4,10 +4,10 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useDelayedFlag } from "./loading-overlay"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -165,7 +165,7 @@ export function PageProgress({
   style,
   ...props
 }: PageProgressProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const state = usePageProgressState(controller)
   const finishing = state.active && state.value >= 1
   const due = useDelayedFlag(state.active && !finishing, delay)

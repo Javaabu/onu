@@ -1,8 +1,8 @@
-import { useOnu } from "@javaabu/onu"
+import { useTranslation } from "@javaabu/i18n/react"
 
 /** True when the showcase is in Dhivehi. */
 export function useDv() {
-  return useOnu().locale.code === "dv"
+  return useTranslation().locale === "dv"
 }
 
 /** Picks the English or Dhivehi string: `tr("Users", "މެމްބަރުން")`. */

@@ -5,11 +5,11 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu, useTranslation } from "../../providers/onu-provider"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice })
 
@@ -95,8 +95,8 @@ export function Rating({
   classNames,
   ...props
 }: RatingProps) {
-  const { t, locale } = useTranslation()
-  const { dir } = useOnu()
+  const { t, locale } = useI18n()
+  const { dir } = useI18n()
   const field = useFormField()
   const control = useFormFieldControl({ ...props, name: nameProp, disabled: disabledProp } as Record<
     string,

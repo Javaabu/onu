@@ -124,7 +124,7 @@ Bar only:
 
 ## Number formats
 
-`valueFormat` sets how values appear in ticks, tooltips, the table and the screen-reader summary. Numbers always use `useOnu().locale.numberLocale`.
+`valueFormat` sets how values appear in ticks, tooltips, the table and the screen-reader summary. Numbers always use the `@javaabu/i18n` locale's number locale (`getConventions().numberLocale`).
 
 | Value                       | Example                                |
 | --------------------------- | -------------------------------------- |

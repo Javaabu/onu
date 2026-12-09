@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar"
 import { Button } from "../../ui/button"
 import {
@@ -20,6 +19,7 @@ import { getInitials } from "../../lib/initials"
 import { NavIcon, NavLink } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -76,7 +76,7 @@ export function UserProfile({
   classNames,
   ...props
 }: UserProfileProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
 
   const avatar = (
     <Avatar className={cn(compact ? "size-8" : "size-8 rounded-lg after:rounded-lg", classNames?.avatar)}>

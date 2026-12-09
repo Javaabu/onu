@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { toneVar } from "./_colors"
 import { MarkerArrow, MarkerPin } from "./_marker-glyphs"
@@ -36,6 +35,7 @@ import type {
 } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -98,7 +98,7 @@ function PlaceholderMap({
   className,
   children,
 }: AdapterMapProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const rootRef = React.useRef<HTMLDivElement>(null)
   const [size, setSize] = React.useState(DEFAULT_SIZE)
   const [camera, setCamera] = React.useState<Camera>(() =>
@@ -497,7 +497,7 @@ function Handle({
 }
 
 function PlaceholderCircle({ center, radius, tone = "primary", editable, onValueChange }: AdapterCircleProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { toPoint, pixelsPerMeter } = useViewport()
   const [live, setLive] = React.useState<{ center: LatLng; radius: number } | null>(null)
   const c = live?.center ?? center
@@ -553,7 +553,7 @@ function PlaceholderDraw({
   kind,
   tone = "primary",
 }: AdapterDrawProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { toLatLng, toPoint } = useViewport()
   const draftId = React.useRef<string | null>(null)
   React.useEffect(() => {
@@ -663,7 +663,7 @@ const CLUSTER_CELL = 56
 const CLUSTER_MIN_GAP = 44
 
 function PlaceholderClusters({ markers, selectedId, onMarkerClick }: AdapterClusterProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { toPoint, camera, moveTo } = useViewport()
   // Simple grid clustering in screen space, like markerclusterer's default.
   const grid = new Map<string, typeof markers>()

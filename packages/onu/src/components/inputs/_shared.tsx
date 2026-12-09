@@ -6,10 +6,10 @@ import { LiveRegion } from "../../a11y/live-region"
 import { Icon } from "../../icons/icon"
 import { useCopyToClipboard } from "../../hooks/use-copy-to-clipboard"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { InputGroupButton } from "../../ui/input-group"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -20,7 +20,7 @@ export interface CopyButtonProps extends Omit<React.ComponentProps<typeof InputG
 
 /** Icon button for input groups that copies `value` and announces "Copied". */
 export function CopyButton({ value, onCopy, className, disabled, ...props }: CopyButtonProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { status, copy } = useCopyToClipboard()
   return (
     <>

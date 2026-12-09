@@ -5,9 +5,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -95,7 +95,7 @@ export function Tag({
   classNames,
   ...props
 }: TagProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const interactive = !!(onClick || href)
   const iconNode = typeof icon === "string" ? <Icon name={icon} className={classNames?.icon} /> : (icon ?? null)
   const labelClass = cn(

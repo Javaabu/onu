@@ -6,7 +6,6 @@ import { EditorContent } from "@tiptap/react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import type { ThaanaProp } from "../thaana/use-thaana-field"
 import { applyLink, currentLink, ImageDialog, LinkDialog, removeLink, type ImageUploadHandler } from "./_dialogs"
 import { editingClasses, proseVariants } from "./_prose"
@@ -15,6 +14,7 @@ import { useOnuEditor } from "./_use-editor"
 import type { EditorFormat, EditorValue } from "./_value"
 import { registerEnglish } from "../i18n/english"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ editor: en_editor })
 
@@ -108,7 +108,7 @@ export function WysiwygEditor({
   "aria-invalid": ariaInvalid,
   ...props
 }: WysiwygEditorProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [dialog, setDialog] = React.useState<"link" | "image" | null>(null)
   const returnFocus = React.useRef<HTMLElement | null>(null)
 

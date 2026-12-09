@@ -5,7 +5,6 @@ import { endOfDay, startOfDay } from "date-fns"
 import type { Matcher } from "react-day-picker"
 
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { Label } from "../../ui/label"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { DatePicker } from "./date-picker"
@@ -15,6 +14,7 @@ import { toISODate, toISODateTime, type DateRangeValue } from "./_utils"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -74,7 +74,7 @@ export function DateRangePicker({
   ref,
   ...props
 }: DateRangePickerProps) {
-  const { t } = useOnu()
+  const { t } = useI18n()
   const field = useFormField()
   const control = useFormFieldControl(props as Record<string, unknown>) as PickerFieldProps & {
     "aria-describedby"?: string

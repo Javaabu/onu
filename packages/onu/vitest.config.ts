@@ -3,6 +3,8 @@ import { defineConfig } from "vitest/config"
 
 export default defineConfig({
   plugins: [react()],
+  // `@javaabu/i18n` may be a `link:` to a local checkout, which has its own React: use this one.
+  resolve: { dedupe: ["react", "react-dom"] },
   test: {
     environment: "jsdom",
     globals: true,

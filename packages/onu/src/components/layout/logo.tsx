@@ -4,10 +4,10 @@ import * as React from "react"
 import { Slot } from "radix-ui"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { NavLink } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -49,7 +49,7 @@ export function Logo({
   classNames,
   ...props
 }: LogoProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const imageClass = cn("h-8 w-auto shrink-0", classNames?.image)
   const decorative = Boolean(text) || Boolean(href)
 

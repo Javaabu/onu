@@ -5,7 +5,7 @@ import type { RowData } from "@tanstack/react-table"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import { buttonVariants } from "../../ui/button"
 import type { ThaanaProp } from "../../thaana/use-thaana-field"
 import type { ChoiceOption } from "../choice/options"
@@ -26,6 +26,7 @@ import { SortMenu } from "./_sort-menu"
 import { useListingState, type ListingController } from "./use-listing-state"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -137,7 +138,7 @@ export function ListingPage<T extends RowData>({
   emptyAction,
   ...tableProps
 }: ListingPageProps<T>) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const Link = useLinkComponent()
   const layout = useAppLayout()
   const variant = variantProp ?? (layout?.variant === "panel" ? "card" : "default")
@@ -414,7 +415,7 @@ const LISTING_VIEWS: Record<string, { icon: string; key: string }> = {
  * views are labelled with their value; add options of your own for those.
  */
 export function useListingViewOptions(views: ListingView[] = ["table", "list", "grid", "kanban"]): ChoiceOption[] {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return views.map((view) => {
     const known = LISTING_VIEWS[view]
     return { value: view, label: known ? t(known.key) : view, icon: <Icon name={known?.icon ?? "grid"} /> }

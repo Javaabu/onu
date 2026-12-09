@@ -12,6 +12,7 @@ import { downloadBlob } from "./download"
 import type { SheetData } from "write-excel-file/browser"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
+import { currencyWording } from "../i18n/currency"
 
 registerEnglish({ common: en_common })
 
@@ -49,12 +50,10 @@ export interface ExportExcelOptions<T> extends ExcelOptions {
 
 /** Excel's number format for the locale's currency text, e.g. `"MVR "#,##0.00`. */
 function currencyFormat(ctx: ExportContext, decimals: number) {
-  const template = ctx.t("common.currency")
-  const at = template.indexOf("{amount}")
+  const { before, after } = currencyWording(ctx.translator, ctx.localeCode)
   const number = decimals > 0 ? `#,##0.${"0".repeat(decimals)}` : "#,##0"
-  if (at < 0) return number
   const quote = (text: string) => (text ? `"${text.replace(/"/g, "")}"` : "")
-  return `${quote(template.slice(0, at))}${number}${quote(template.slice(at + "{amount}".length))}`
+  return `${quote(before)}${number}${quote(after)}`
 }
 
 function toExcelCell(cell: ExportCell, formatted: string | undefined, ctx: ExportContext): ExcelCell | null {

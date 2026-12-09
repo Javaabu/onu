@@ -5,10 +5,10 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import type { Translate } from "../../i18n/types"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { toDate, useNow, type DateInput } from "./_utils"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -102,7 +102,7 @@ export function Countdown({
   classNames,
   ...props
 }: CountdownProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const target = toDate(to)
   const [done, setDone] = React.useState(false)
   const now = useNow(target && !done ? 1000 : null)

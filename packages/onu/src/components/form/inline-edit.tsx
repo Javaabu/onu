@@ -4,13 +4,13 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import type { ThaanaProp } from "../../thaana/use-thaana-field"
 import { TextInput } from "../inputs/text-input"
 import { Textarea } from "../inputs/textarea"
 import { Button } from "./button"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ form: en_form })
 
@@ -69,7 +69,7 @@ export function InlineEdit({
   classNames,
   ...props
 }: InlineEditProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
   const value = valueProp ?? uncontrolled
   const [editing, setEditing] = React.useState(defaultEditing)

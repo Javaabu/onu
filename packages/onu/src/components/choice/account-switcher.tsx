@@ -6,7 +6,6 @@ import { Command as CommandPrimitive } from "cmdk"
 import { Icon } from "../../icons/icon"
 import { getInitials } from "../../lib/initials"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar"
 import { Command, CommandGroup, CommandItem, CommandList } from "../../ui/command"
@@ -25,6 +24,7 @@ import { matchesQuery } from "./options"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice })
 
@@ -151,7 +151,7 @@ export function AccountSwitcher({
   classNames,
   ...props
 }: AccountSwitcherProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const [value, setValue] = useControllableState<string, [Account]>(
     valueProp,
     defaultValue ?? accounts[0]?.id ?? "",

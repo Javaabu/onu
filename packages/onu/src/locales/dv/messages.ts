@@ -1,4 +1,4 @@
-import type { Messages } from "../../i18n/types"
+import type { Lines, Namespace } from "../../i18n/types"
 import { common } from "./common"
 import { form } from "./form"
 import { input } from "./input"
@@ -15,7 +15,7 @@ import { display } from "./display"
 import { thaana } from "./thaana"
 import { auth } from "./auth"
 
-export const messages: Messages = {
+export const messages: Record<Namespace, Lines> = {
   common,
   form,
   input,

@@ -6,19 +6,19 @@ sidebar_position: 21
 Switches between languages using their **native names** (English, ދިވެހި). Each option carries its own `lang` and `dir`, so screen readers use the right voice (R14.12). Renders as a native select (default), a segmented toggle, or a globe button with a menu.
 
 ```tsx
+import { setLocale } from "@javaabu/i18n"
 import { LanguageSwitcher, OnuProvider } from "@javaabu/onu"
 
 function App() {
-  const [locale, setLocale] = React.useState<"en" | "dv">("en")
   return (
-    <OnuProvider locale={locale}>
-      <LanguageSwitcher onValueChange={(code) => setLocale(code as "en" | "dv")} />
+    <OnuProvider>
+      <LanguageSwitcher onValueChange={setLocale} />
     </OnuProvider>
   )
 }
 ```
 
-With Laravel, call your locale route in `onValueChange` (e.g. `router.post('/locale', { locale: code })`).
+`setLocale` switches the [`@javaabu/i18n`](https://github.com/Javaabu/i18n) translator, which Onu's components follow (load the new locale's lines first, or through a loader). With Laravel, call your locale route in `onValueChange` too (e.g. `router.post('/locale', { locale: code })`).
 
 ## Props
 

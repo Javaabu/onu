@@ -7,7 +7,6 @@ import { useAsyncSearch } from "../../hooks/use-async-search"
 import { Icon } from "../../icons/icon"
 import type { SemanticIconName } from "../../icons/types"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Button } from "../../ui/button"
 import { Kbd } from "../../ui/kbd"
@@ -17,6 +16,7 @@ import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { overlay as en_overlay } from "../../locales/en/overlay"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, overlay: en_overlay })
 
@@ -171,7 +171,7 @@ export function CommandPalette({
   className,
   classNames,
 }: CommandPaletteProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [open, setOpenState] = useControllableState(openProp, defaultOpen, onOpenChange)
   const [query, setQuery] = React.useState("")
   const [known, setKnown] = React.useState<Record<string, CommandPaletteItem>>({})

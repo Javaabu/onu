@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { Icon } from "../../icons/icon"
-import { useTranslation } from "../../providers/onu-provider"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,6 +18,7 @@ import { Button } from "../../ui/button"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, display: en_display })
 
@@ -32,7 +32,7 @@ export function ConfirmDeleteButton({
   title: string
   onConfirm: () => void | Promise<unknown>
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>

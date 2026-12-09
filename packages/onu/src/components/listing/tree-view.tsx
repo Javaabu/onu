@@ -15,10 +15,10 @@ import {
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu, useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, listing: en_listing })
 
@@ -150,8 +150,8 @@ export function TreeView({
   classNames,
   ...props
 }: TreeViewProps) {
-  const { t } = useTranslation()
-  const { locale, dir } = useOnu()
+  const { t } = useI18n()
+  const { locale, dir } = useI18n()
   const disabledKeys = React.useMemo(
     () =>
       (function walk(nodes: TreeNode[]): string[] {

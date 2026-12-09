@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import type { ThaanaProp } from "../../thaana/use-thaana-field"
 import { Badge } from "../../ui/badge"
 import { Button } from "../../ui/button"
@@ -16,6 +15,7 @@ import { syncInputFiles } from "./file-utils"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
@@ -101,7 +101,7 @@ export function AdditionalFilesUpload({
   classNames,
   ...props
 }: AdditionalFilesUploadProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [state, setState] = useControllableState<AdditionalFilesValue>(value, defaultValue ?? EMPTY, onValueChange)
   const pickerRef = React.useRef<HTMLInputElement>(null)
   const rootRef = React.useRef<HTMLDivElement>(null)

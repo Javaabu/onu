@@ -8,7 +8,6 @@ import { TextInput } from "../components/inputs/text-input"
 import { Textarea } from "../components/inputs/textarea"
 import { cn } from "../lib/utils"
 import type { LabelLayout } from "../providers/onu-provider"
-import { useTranslation } from "../providers/onu-provider"
 import type { ThaanaProp } from "../thaana/use-thaana-field"
 import { Checkbox } from "../ui/checkbox"
 import { Label } from "../ui/label"
@@ -17,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Switch } from "../ui/switch"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common })
 
@@ -195,7 +195,7 @@ function AttributeControl({
   onValueChange: (value: AttributeValue) => void
   className?: string
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const formField = useFormField()
   const control = useFormFieldControl({}) as Record<string, unknown>
   const options = normalizeOptions(field.options)

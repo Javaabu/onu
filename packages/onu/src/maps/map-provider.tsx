@@ -8,6 +8,7 @@ import { useIsDark, useMapColors } from "./_colors"
 import { googleMapsAdapter } from "./_google-adapter"
 import { placeholderAdapter } from "./_placeholder-adapter"
 import type { MapAdapter } from "./types"
+import { useI18n } from "../i18n/use-i18n"
 
 /**
  * Google has no Dhivehi map language: tiles and Google's own controls fall back
@@ -53,7 +54,8 @@ export function MapProvider({
   adapter: adapterProp,
   children,
 }: MapProviderProps) {
-  const { maps, locale } = useOnu()
+  const { maps } = useOnu()
+  const { locale } = useI18n()
   const apiKey = apiKeyProp ?? maps.googleMapsApiKey
   // An empty string (e.g. an unset CI secret) counts as no Map ID.
   const lightMapId = mapIdProp || maps.mapId || undefined

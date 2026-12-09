@@ -4,9 +4,9 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -54,7 +54,7 @@ export function LoadingOverlay({
   children,
   ...props
 }: LoadingOverlayProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const visible = useDelayedFlag(loading, delay)
 
   return (

@@ -2,13 +2,13 @@
 
 import * as React from "react"
 
-import { useTranslation } from "../../providers/onu-provider"
 import { useFormFieldControl } from "../form/form-field"
 import { ComboboxCore, type ComboboxPresentationProps } from "./_combobox"
 import { useQuickCreate, type QuickCreateProps } from "./_create"
 import { useOnChange, useParentField, type ParentFieldProps } from "./_hooks"
 import { useChoiceSelection, useOpenState, type SelectionProps } from "./_selection"
 import { filterOptions, normalizeOptions, type ChoiceOption, type ChoiceOptionInput } from "./options"
+import { useI18n } from "../../i18n/use-i18n"
 
 type TriggerProps = Omit<
   React.ComponentProps<"button">,
@@ -91,7 +91,7 @@ export function SearchableSelect(props: SearchableSelectProps) {
     ref,
     ...rest
   } = props
-  const { locale } = useTranslation()
+  const { locale } = useI18n()
   const control = useFormFieldControl(rest as Record<string, unknown>) as TriggerProps & {
     name?: string
     required?: boolean

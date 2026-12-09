@@ -7,7 +7,6 @@ import { renderToReactElement } from "@tiptap/static-renderer/pm/react"
 
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { proseVariants } from "./_prose"
 import { isSafeUrl } from "../lib/url"
 import { CALLOUT_VARIANTS, createSchemaExtensions, isSafeImageUrl, toEmbedUrl } from "./_schema"
@@ -16,6 +15,7 @@ import { CodeBlock, type CodeBlockProps } from "./code-block"
 import { VideoEmbed } from "../components/files/video-embed"
 import { registerEnglish } from "../i18n/english"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ editor: en_editor })
 
@@ -61,7 +61,7 @@ export function BlockRenderer({
   classNames,
   ...props
 }: BlockRendererProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const doc = parseJsonContent(content)
   const calloutClass = classNames?.callout
   const imageClass = classNames?.image

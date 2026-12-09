@@ -2,9 +2,7 @@ import * as React from "react"
 import { act, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { createTranslator } from "../../i18n/translate"
-import { en } from "../../locales"
-import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
+import { directions, expectNoA11yViolations, renderWithOnu, testI18n } from "../../../test/utils"
 import { Countdown, describeDuration, getCountdownParts } from "./countdown"
 
 const NOW = new Date("2026-03-12T10:00:00Z")
@@ -22,7 +20,7 @@ describe("countdown helpers", () => {
   })
 
   it("describes durations for screen readers", () => {
-    const t = createTranslator(en)
+    const { t } = testI18n("en")
     expect(describeDuration(86_400 + 120, t)).toBe("1 day, 2 minutes")
     expect(describeDuration(45, t)).toBe("45 seconds")
   })

@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 
 export const editor = {
   // Editors
@@ -13,7 +13,7 @@ export const editor = {
   moreFormatting: "More formatting",
   textStyle: "Text style",
   paragraph: "Paragraph",
-  heading: "Heading {level}",
+  heading: "Heading :level",
   bold: "Bold",
   italic: "Italic",
   underline: "Underline",
@@ -70,7 +70,7 @@ export const editor = {
   // Block editor
   blocks: "Blocks",
   noBlocks: "No matching blocks",
-  blockResults: { one: "{count} block", other: "{count} blocks" },
+  blockResults: ":count block|:count blocks",
   addBlock: "Add block",
   blockHandle: "Drag to move, or press for block options",
   blockOptions: "Block options",
@@ -78,7 +78,7 @@ export const editor = {
   moveDown: "Move down",
   duplicate: "Duplicate",
   deleteBlock: "Delete block",
-  blockMoved: "Block moved to position {position}",
+  blockMoved: "Block moved to position :position",
   text: "Text",
   textDescription: "Plain paragraph",
   headingDescription: "Section heading",
@@ -110,13 +110,13 @@ export const editor = {
   translationKey: "Key",
   searchTranslations: "Search keys and text",
   missingOnly: "Missing only",
-  keyCount: { one: "{count} key", other: "{count} keys" },
-  missingCount: { zero: "Nothing missing", one: "{count} missing", other: "{count} missing" },
+  keyCount: ":count key|:count keys",
+  missingCount: "{0} Nothing missing|[1,*] :count missing",
   missing: "Missing",
   noTranslations: "No translations match",
-  translationFor: "{key} in {language}",
+  translationFor: ":key in :language",
   saveTranslation: "Save",
   saveFailed: "Couldn’t save",
   english: "English",
   dhivehi: "Dhivehi",
-} satisfies MessageDict
+} satisfies Lines

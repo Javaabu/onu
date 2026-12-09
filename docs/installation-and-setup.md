@@ -10,11 +10,12 @@ Install Onu and its required peers, add its stylesheet to your CSS, and wrap you
 - [React](https://react.dev) 19 (`react` and `react-dom`).
 - [Tailwind CSS](https://tailwindcss.com) 4, with `@import "tailwindcss"` and `@import "@javaabu/onu/tailwind.css"` in your CSS (see [Styles](#styles)).
 - [React Hook Form](https://react-hook-form.com) 7 and [TanStack Query](https://tanstack.com/query) 5. They are required peers because the core entry imports them, and Onu shares their React context with your app.
+- [`@javaabu/i18n`](https://github.com/Javaabu/i18n), Javaabu's Laravel-compatible translator. Onu's built-in strings, the locale, the direction and date and number formatting come from it (see [Dhivehi & locales](./guides/dhivehi-and-locales)).
 
 ## Installation
 
 ```bash
-npm install @javaabu/onu react-hook-form @tanstack/react-query --save
+npm install @javaabu/onu @javaabu/i18n react-hook-form @tanstack/react-query --save
 ```
 
 ## Peer dependencies per entry
@@ -55,42 +56,45 @@ Without the font pack, leave out the last line. `tailwind.css` already loads Far
 
 ## Providers
 
-Wrap your app in `ThemeProvider` (light, dark and system themes) and `OnuProvider` (locale, direction, density, icons and links).
+Wrap your app in `ThemeProvider` (light, dark and system themes) and `OnuProvider` (density, icons, links and maps). The locale and direction come from `@javaabu/i18n`: it reads the locale from the page (`<html lang="dv">`), or set it with `setLocale()`.
 
 ```tsx
 // main.tsx
 import { createRoot } from "react-dom/client"
+import { load, subscribe, syncDocument } from "@javaabu/i18n"
 import { OnuProvider, ThemeProvider } from "@javaabu/onu"
-import { dv } from "@javaabu/onu/locales/dv"
+import dv from "@javaabu/onu/locales/dv"
 
 import { App } from "./App"
 import "./app.css"
 
+load(dv, { locale: "dv" }) // Onu's Dhivehi lines
+syncDocument() // <html lang dir> from the locale
+subscribe(syncDocument) // and whenever it changes
+
 createRoot(document.getElementById("root")!).render(
   <ThemeProvider>
-    <OnuProvider locale={dv}>
+    <OnuProvider>
       <App />
     </OnuProvider>
   </ThemeProvider>,
 )
 ```
 
-`OnuProvider` sets `lang`, `dir` and `data-density` on `<html>`, so dialogs and menus rendered in portals follow the same direction. Pass `syncDocument={false}` if Onu only controls part of a page.
+`OnuProvider` sets `data-density` on `<html>`, so dialogs and menus rendered in portals follow it; `syncDocument()` from `@javaabu/i18n` does the same for `lang` and `dir`. Pass `syncDocument={false}` to `OnuProvider` if Onu only controls part of a page.
 
-English-only apps leave out `locale` and import nothing else: each component brings its own English text, so neither the Dhivehi strings nor the full English set end up in the bundle. `locale="dv"` also works and loads the Dhivehi text on demand (see [Dhivehi & locales](./guides/dhivehi-and-locales#loading-dhivehi)).
+English-only apps load nothing: each component brings its own English text, so neither the Dhivehi strings nor the full English set end up in the bundle. Dhivehi can also load on demand, through an i18n loader (see [Dhivehi & locales](./guides/dhivehi-and-locales#loading-dhivehi)).
 
 | Prop            | Default     | Description                                                        |
 | --------------- | ----------- | ------------------------------------------------------------------ |
-| `locale`        | `"en"`      | A locale object (`dv` from `@javaabu/onu/locales/dv`), `"en"` or `"dv"` |
-| `dir`           | from locale | Override the direction                                             |
-| `messages`      |             | Override individual strings, e.g. `{ common: { save: "Submit" } }` |
+| `dir`           | from locale | Override the direction of Onu's components (the `@javaabu/i18n` locale's by default) |
 | `density`       | `"default"` | `"compact"`, `"default"`, `"comfortable"` or `"touch"`             |
 | `labelLayout`   | `"stacked"` | Default label layout for form fields: `"stacked"` or `"inline"`    |
 | `linkComponent` | `"a"`       | Component used for links, e.g. Inertia's or Next's `Link`          |
 | `icons`         | Lucide      | Map semantic icon names to another set, e.g. FontAwesome Pro (the default Lucide set loads on demand) |
 | `iconSources`   |             | Icon sources for `DynamicIcon` and the icon picker                 |
 | `maps`          |             | `{ googleMapsApiKey, mapId, darkMapId }`                           |
-| `syncDocument`  | `true`      | Set `lang`, `dir` and `data-density` on `<html>`; turn off if Onu only controls part of a page |
+| `syncDocument`  | `true`      | Set `data-density` on `<html>`; turn off if Onu only controls part of a page |
 
 ## Laravel + Inertia
 

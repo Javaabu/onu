@@ -3,11 +3,11 @@
 import * as React from "react"
 
 import type { ExportFormat } from "../components/listing/export-menu"
-import { useOnu } from "../providers/onu-provider"
 import type { ExportColumn, ExportLocaleOptions } from "./columns"
 import { exportCsv, type CsvOptions } from "./csv"
 import { exportExcel, type ExcelOptions } from "./excel"
 import { exportPdf, type PrintDocumentOptions } from "./pdf"
+import { useI18n } from "../i18n/use-i18n"
 
 export interface ExportRowsOptions<T>
   extends
@@ -49,13 +49,14 @@ export async function exportRows<T>({ format, title, sheetName, ...options }: Ex
 }
 
 /**
- * `exportRows` bound to the OnuProvider's locale and direction, so Dhivehi
+ * `exportRows` bound to the `@javaabu/i18n` translator's locale and direction, so Dhivehi
  * pages export right-to-left sheets and Dhivehi dates without extra options.
  */
 export function useExportRows() {
-  const { locale, dir } = useOnu()
+  const { translator, dir } = useI18n()
+  const locale = translator.getLocale()
   return React.useCallback(
-    <T>(options: ExportRowsOptions<T>) => exportRows<T>({ locale, dir, ...options }),
-    [locale, dir],
+    <T>(options: ExportRowsOptions<T>) => exportRows<T>({ locale, dir, translator, ...options }),
+    [locale, dir, translator],
   )
 }

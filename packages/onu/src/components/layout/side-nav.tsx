@@ -5,7 +5,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../ui/collapsible"
 import {
   NavBadge,
@@ -21,6 +20,7 @@ import {
 } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -89,7 +89,7 @@ function ItemInner({ item }: { item: NavItem }) {
 }
 
 function SideNavEntry({ item, ctx }: { item: NavItem; ctx: ItemContext }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const self = isSelfActive(item, ctx.activeHref)
   const withinActive = isItemActive(item, ctx.activeHref)
   const [open, setOpen] = React.useState(withinActive)
@@ -201,7 +201,7 @@ export function SideNav({
   "aria-label": ariaLabel,
   ...props
 }: SideNavProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const uid = React.useId()
   const allGroups = React.useMemo<NavGroup[]>(() => groups ?? [{ items: items ?? [] }], [groups, items])
   const flat = React.useMemo(() => allGroups.flatMap((g) => g.items), [allGroups])

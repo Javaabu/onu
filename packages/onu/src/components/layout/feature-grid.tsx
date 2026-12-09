@@ -3,10 +3,10 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { NavLink } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -88,7 +88,7 @@ export function FeatureGrid({
   classNames,
   ...props
 }: FeatureGridProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const Heading = `h${headingLevel}` as const
   const centered = align === "center"
 

@@ -64,4 +64,4 @@ The viewer is a modal dialog ("Image viewer"); slides are announced as "2 of 8";
 
 ## RTL and Dhivehi
 
-The arrows swap sides and the keys follow the reading direction in RTL (the viewer reads the document's `dir`, which `OnuProvider` sets). Labels come from the `file` namespace.
+The arrows swap sides and the keys follow the reading direction in RTL (the viewer reads the document's `dir`: set it with `@javaabu/i18n`'s `syncDocument()`). Labels come from the `onu::file` lines.

@@ -2,6 +2,10 @@ import * as React from "react"
 import { renderHook } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
+import { translator } from "@javaabu/i18n"
+import { I18nProvider } from "@javaabu/i18n/react"
+
+import { testTranslator } from "../../test/utils"
 import { dv } from "../locales/dv"
 import { OnuProvider } from "../providers/onu-provider"
 import {
@@ -27,6 +31,9 @@ import {
   withExtension,
   type ExportColumn,
 } from "./index"
+
+// The export functions read lines from the shared translator unless given one, as in an app that loaded Onu's Dhivehi lines.
+translator.load(dv, { locale: "dv" })
 
 const writeExcelFile = vi.fn()
 vi.mock("write-excel-file/browser", () => ({ default: (...args: unknown[]) => writeExcelFile(...args) }))
@@ -469,13 +476,14 @@ describe("exportRows", () => {
     document.querySelector("[data-slot=export-print-frame]")?.remove()
   })
 
-  it("useExportRows uses the provider's locale and direction", async () => {
+  it("useExportRows uses the translator's locale and direction", async () => {
     captureDownloads()
+    const dvTranslator = testTranslator("dv")
     const { result } = renderHook(() => useExportRows(), {
       wrapper: ({ children }) => (
-        <OnuProvider locale={dv} syncDocument={false}>
-          {children}
-        </OnuProvider>
+        <I18nProvider translator={dvTranslator}>
+          <OnuProvider syncDocument={false}>{children}</OnuProvider>
+        </I18nProvider>
       ),
     })
     await result.current({ format: "excel", rows, columns })

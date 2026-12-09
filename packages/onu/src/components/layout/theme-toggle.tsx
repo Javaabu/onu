@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useTheme, type Theme } from "../../providers/theme-provider"
 import { Button } from "../../ui/button"
 import {
@@ -17,6 +16,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -56,7 +56,7 @@ export function ThemeToggle({
   ref,
   ...props
 }: ThemeToggleProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { theme, resolvedTheme, setTheme } = useTheme()
   const [announcement, setAnnouncement] = React.useState("")
   const themes: Theme[] = showSystem ? ["light", "dark", "system"] : ["light", "dark"]

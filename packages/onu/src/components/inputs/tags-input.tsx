@@ -5,7 +5,6 @@ import * as React from "react"
 import { LiveRegion } from "../../a11y/live-region"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Badge } from "../../ui/badge"
 import { useFormFieldControl } from "../form/form-field"
@@ -21,6 +20,7 @@ import { useMergedRef } from "../../hooks/use-merged-ref"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -79,7 +79,7 @@ export function TagsInput({
   ref,
   ...props
 }: TagsInputProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const local = React.useRef<HTMLInputElement>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
   const merged = useMergedRef(local, ref)

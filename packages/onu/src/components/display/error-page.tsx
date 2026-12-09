@@ -4,11 +4,11 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { AppLink } from "./_link"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -65,7 +65,7 @@ export function ErrorPage({
   classNames,
   ...props
 }: ErrorPageProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const titleId = React.useId()
   const Comp = as as React.ElementType
   const defaults = DEFAULTS[code as ErrorPageCode] ?? DEFAULTS[500]

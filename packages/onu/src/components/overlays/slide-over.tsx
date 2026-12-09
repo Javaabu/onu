@@ -5,12 +5,12 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu, useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { useRestoreFocus } from "./_use-restore-focus"
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "../../ui/sheet"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -60,7 +60,7 @@ export function SlideOverContent({
   onCloseAutoFocus,
   ...props
 }: SlideOverContentProps) {
-  const { dir } = useOnu()
+  const { dir } = useI18n()
   const restore = useRestoreFocus(ref, onCloseAutoFocus)
   return (
     <SheetContent
@@ -88,7 +88,7 @@ export function SlideOverHeader({
   children,
   ...props
 }: SlideOverHeaderProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <div
       data-slot="slide-over-header"

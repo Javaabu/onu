@@ -22,13 +22,13 @@ import { formatDate } from "../components/date/_utils"
 import { useIsMobile } from "../hooks/use-mobile"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useOnu } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group"
 import { fullCalendarLocale } from "./full-calendar-locale"
 import { registerEnglish } from "../i18n/english"
 import { date as en_date } from "../locales/en/date"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useDateI18n } from "../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -221,7 +221,7 @@ export function FullCalendar({
   classNames,
   ref,
 }: FullCalendarProps) {
-  const { locale, dir, t } = useOnu()
+  const { locale, dir, t, translator } = useDateI18n()
   const isMobile = useIsMobile()
   const calendarRef = React.useRef<FullCalendarBase>(null)
   const [view, setView] = useControllableState<FullCalendarView>(
@@ -232,8 +232,10 @@ export function FullCalendar({
   const [range, setRange] = React.useState<{ start: Date; end: Date } | null>(null)
 
   const fcLocale = React.useMemo(
-    () => fullCalendarLocale(locale, { weekStartsOn, hourCycle }),
-    [locale, weekStartsOn, hourCycle],
+    () => fullCalendarLocale(translator.getLocale(), { weekStartsOn, hourCycle, translator }),
+    // `locale` is new whenever the translator's locale or lines change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [locale, translator, weekStartsOn, hourCycle],
   )
   const fcEvents = React.useMemo(() => (events ?? []).map(toEventInput), [events])
 

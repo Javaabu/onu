@@ -5,7 +5,6 @@ import type { Editor, Extensions, JSONContent } from "@tiptap/core"
 import { EditorContent } from "@tiptap/react"
 
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import type { ThaanaProp } from "../thaana/use-thaana-field"
 import { BlockHandle } from "./_block-handle"
 import { BLOCK_TYPES, filterBlocks, moveCurrentBlock, runBlock, type BlockContext, type BlockType } from "./_blocks"
@@ -26,6 +25,7 @@ import type { EditorValue } from "./_value"
 import { editorVariants } from "./wysiwyg-editor"
 import { registerEnglish } from "../i18n/english"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ editor: en_editor })
 
@@ -121,7 +121,7 @@ export function BlockEditor({
   "aria-invalid": ariaInvalid,
   ...props
 }: BlockEditorProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [dialog, setDialog] = React.useState<"link" | "image" | "embed" | null>(null)
   const [announcement, setAnnouncement] = React.useState("")
   const [container, setContainer] = React.useState<HTMLDivElement | null>(null)

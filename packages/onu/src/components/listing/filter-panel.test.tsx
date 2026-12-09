@@ -4,12 +4,10 @@ import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { setMobile, userFilters } from "../../../test/listing-fixtures"
-import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
+import { directions, expectNoA11yViolations, onuWrapper, renderWithOnu } from "../../../test/utils"
 import { ActiveFilterChips, useActiveFilterLabels, useFormatFilter } from "./active-filter-chips"
 import { FilterPanel } from "./filter-panel"
 import type { FilterDefinition, FilterValues } from "./listing-types"
-import { dv } from "../../locales/dv"
-import { OnuProvider } from "../../providers/onu-provider"
 
 // Interaction-heavy tests: allow for slow CI machines and coverage instrumentation.
 vi.setConfig({ testTimeout: 30_000 })
@@ -456,7 +454,7 @@ describe("filter label helpers", () => {
 
   it("uses the active locale", () => {
     const { result } = renderHook(() => useFormatFilter(), {
-      wrapper: ({ children }) => <OnuProvider locale={dv}>{children}</OnuProvider>,
+      wrapper: onuWrapper("dv"),
     })
     expect(result.current(userFilters[2]!, "1")).toMatch(/^Verified: (?!Yes)/)
   })

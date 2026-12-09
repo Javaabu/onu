@@ -7,12 +7,19 @@ Every Onu component works right-to-left with no extra props.
 
 # Setting the direction
 
-`OnuProvider` takes the direction from the locale (`dv` is RTL) and sets `dir` on `<html>`, so overlays in portals follow it too. Override it with `dir`:
+The direction comes from the [`@javaabu/i18n`](https://github.com/Javaabu/i18n) locale: `dv` (and `ar`, `he`, …) is right to left. Onu's components and Radix's `DirectionProvider` follow it, and switch when the locale changes. Set `dir` on `<html>` too, so CSS logical properties and overlays in portals follow it: render it on the server, or let i18n keep it in step:
 
 ```tsx
-<OnuProvider locale="dv">…</OnuProvider>          // RTL
-<OnuProvider locale="en" dir="rtl">…</OnuProvider> // RTL with English strings
+import { setLocale, subscribe, syncDocument } from '@javaabu/i18n';
+
+syncDocument(); // <html lang="dv" dir="rtl">
+subscribe(syncDocument); // and again whenever the locale changes
+setLocale('dv'); // Onu's components switch to RTL
+
+<OnuProvider dir="rtl">…</OnuProvider>; // force RTL for Onu's components, e.g. English strings laid out RTL
 ```
+
+`OnuProvider` no longer writes `lang` or `dir` on `<html>`: it only sets `data-density`. A nested `OnuProvider` keeps the outer one's `dir` override unless it sets its own.
 
 # What changes in RTL
 
@@ -28,4 +35,4 @@ Inputs for Latin-only data (email, URL, phone, numbers, codes, OTP) stay left-to
 
 Use Tailwind's logical utilities: `ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`, `text-start`/`text-end`, `rounded-s-*`/`rounded-e-*`, `border-s`/`border-e`. Onu's ESLint config rejects physical `left`/`right` utilities. For the rare transform that must flip, use the `rtl:` variant: `rtl:-scale-x-100`.
 
-Read the direction with `useDirection()`.
+Read the direction with Onu's `useDirection()` (the locale's, or `OnuProvider dir`), or with `useTranslation().direction` from `@javaabu/i18n/react`.

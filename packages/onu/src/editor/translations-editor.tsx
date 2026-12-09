@@ -6,7 +6,6 @@ import { TextInput } from "../components/inputs/text-input"
 import { Textarea } from "../components/inputs/textarea"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import type { ThaanaProp } from "../thaana/use-thaana-field"
 import { Button } from "../ui/button"
 import { Label } from "../ui/label"
@@ -14,6 +13,7 @@ import { Switch } from "../ui/switch"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, editor: en_editor })
 
@@ -94,7 +94,7 @@ export function TranslationsEditor({
   classNames,
   ...props
 }: TranslationsEditorProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const locales = React.useMemo<Required<TranslationLocale>[]>(
     () =>
       (localesProp ?? [{ code: "en" }, { code: "dv" }]).map((l) => ({
@@ -309,7 +309,7 @@ function TranslationCell({
   saveOnBlur: boolean
   className?: string
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const id = React.useId()
   const text = entry.values[locale.code] ?? ""
   const missing = isMissing(text)

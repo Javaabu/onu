@@ -5,7 +5,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button, buttonVariants } from "../../ui/button"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { useMergedRef } from "../../hooks/use-merged-ref"
@@ -18,6 +17,7 @@ import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
@@ -202,7 +202,7 @@ export function FileInput<R = unknown>({
   ref,
   ...props
 }: FileInputProps<R>) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const format = useFormatFileSize()
   const field = useFormField()
   const dropzone = appearance === "dropzone"

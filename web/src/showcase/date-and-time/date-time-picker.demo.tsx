@@ -1,7 +1,7 @@
-import { DateTimePicker, FormField, OnuProvider } from "@javaabu/onu"
-import { dv } from "@javaabu/onu/locales/dv"
+import { DateTimePicker, FormField } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
+import { Dhivehi } from "./_dhivehi"
 
 export const meta = {
   title: "Date-time picker",
@@ -35,13 +35,13 @@ export default function DateTimePickerDemo() {
         </FormField>
       </DemoSection>
       <DemoSection title="ދިވެހި" className="max-w-md gap-4 grid">
-        <OnuProvider locale={dv} syncDocument={false}>
+        <Dhivehi>
           <div dir="rtl" lang="dv">
             <FormField label="ބައްދަލުވުން ފަށާ ވަގުތު">
               <DateTimePicker defaultValue={new Date(2026, 2, 12, 10, 0)} />
             </FormField>
           </div>
-        </OnuProvider>
+        </Dhivehi>
       </DemoSection>
     </DemoPage>
   )

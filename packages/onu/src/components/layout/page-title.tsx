@@ -3,13 +3,13 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { NavIcon, NavLink, formatCount } from "./_nav"
 import { useAppLayout } from "./app-layout"
 import { Breadcrumbs, type BreadcrumbsItem } from "./breadcrumbs"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -125,7 +125,7 @@ export function PageTitle({
   classNames,
   ...props
 }: PageTitleProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const layout = useAppLayout()
   const Heading = `h${headingLevel}` as const
   const variant = variantProp ?? (layout?.variant === "panel" && headingLevel === 1 ? "band" : "plain")

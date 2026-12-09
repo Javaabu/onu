@@ -6,7 +6,6 @@ import { useAnnouncer } from "../../a11y/use-announcer"
 import { useIsMobile } from "../../hooks/use-mobile"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Badge } from "../../ui/badge"
 import { Button } from "../../ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "../../ui/drawer"
@@ -17,6 +16,7 @@ import { cleanFilters, isFilterValueEmpty } from "./use-listing-state"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -75,7 +75,7 @@ export interface FilterPanelProps {
  * form's filters, and Expand shows the fields past `collapsedCount`.
  */
 export function FilterPanel(props: FilterPanelProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { announce, region } = useAnnouncer({ role: "status" })
 
   // Announce changes to the applied filters, wherever they came from (Apply, Reset, chips, tabs).
@@ -107,7 +107,7 @@ function FilterQueryForm({
   className,
   classNames,
 }: FilterPanelProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const baseId = React.useId()
   const [draft, setDraft] = React.useState<FilterValues>(value)
   const [expanded, setExpanded] = React.useState(defaultExpanded)
@@ -220,7 +220,7 @@ function FilterPopoverPanel({
   className,
   classNames,
 }: FilterPanelProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const isMobile = useIsMobile()
   const useSheet = sheet ?? isMobile
   const baseId = React.useId()

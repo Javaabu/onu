@@ -7,7 +7,6 @@ import { useFormDisabled } from "../components/form/form-context"
 import { TextInput } from "../components/inputs/text-input"
 import { cn } from "../lib/utils"
 import type { LabelLayout } from "../providers/onu-provider"
-import { useTranslation } from "../providers/onu-provider"
 import type { ThaanaProp } from "../thaana/use-thaana-field"
 import { NativeSelect, NativeSelectOption } from "../ui/native-select"
 import { atollLabel, findAtoll, MALDIVES_ATOLLS } from "./maldives"
@@ -16,6 +15,7 @@ import type { LatLng, PlaceSearch } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -95,7 +95,7 @@ export function AddressInput({
   classNames,
   ref,
 }: AddressInputProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const formDisabled = useFormDisabled()
   const disabled = disabledProp ?? formDisabled
   const [value, setValue] = useControllableState<MaldivesAddress>(valueProp, defaultValue, onValueChange)

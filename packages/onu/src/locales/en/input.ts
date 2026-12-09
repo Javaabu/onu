@@ -1,10 +1,10 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 
 export const input = {
   // Password
   showPassword: "Show password",
   capsLockOn: "Caps Lock is on",
-  strength: "Password strength: {level}",
+  strength: "Password strength: :level",
   strengthVeryWeak: "Very weak",
   strengthWeak: "Weak",
   strengthFair: "Fair",
@@ -36,20 +36,13 @@ export const input = {
   slugPreview: "Preview",
   // Autocomplete and tags
   suggestions: "Suggestions",
-  suggestionsCount: {
-    zero: "No suggestions",
-    one: "{count} suggestion available",
-    other: "{count} suggestions available",
-  },
+  suggestionsCount: "{0} No suggestions|{1} :count suggestion available|[2,*] :count suggestions available",
   loadingSuggestions: "Loading suggestions…",
   suggestionsError: "Could not load suggestions",
-  removeTag: "Remove {tag}",
-  tagAdded: "{tag} added",
-  tagRemoved: "{tag} removed",
-  tagLimit: {
-    one: "You can add up to {count} tag",
-    other: "You can add up to {count} tags",
-  },
+  removeTag: "Remove :tag",
+  tagAdded: ":tag added",
+  tagRemoved: ":tag removed",
+  tagLimit: "You can add up to :count tag|You can add up to :count tags",
   // Colour picker
   pickColour: "Choose a colour",
   colourArea: "Saturation and brightness",
@@ -64,11 +57,7 @@ export const input = {
   iconSet: "Icon set",
   allIconSets: "All sets",
   recentIcons: "Recently used",
-  iconsCount: {
-    zero: "No icons",
-    one: "{count} icon",
-    other: "{count} icons",
-  },
+  iconsCount: "{0} No icons|{1} :count icon|[2,*] :count icons",
   noIcon: "No icon",
   clearIcon: "Remove icon",
   // Signature pad
@@ -94,6 +83,6 @@ export const input = {
   scanTorchOff: "Turn off torch",
   scanManual: "Enter the code manually",
   scanManualSubmit: "Use code",
-  scanFound: "Code scanned: {value}",
+  scanFound: "Code scanned: :value",
   scanVideo: "Camera preview",
-} satisfies MessageDict
+} satisfies Lines

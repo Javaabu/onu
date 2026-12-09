@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import { isInteractiveTarget } from "./_shared"
 import { SelectionCheckbox } from "./_selection-checkbox"
 // The dropdown on its own: row menus never open as context menus, so tables don't bundle one.
@@ -10,6 +10,7 @@ import { DropdownActionMenu as ActionMenu } from "../overlays/_action-menu"
 import type { RecordAction } from "./_actions"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -46,7 +47,7 @@ export interface CollectionProps<T> {
 }
 
 export function useCollectionItem<T>(props: CollectionProps<T>) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const Link = useLinkComponent()
   const getId = props.getId ?? ((item: T) => String((item as { id?: unknown }).id))
   const selectable = !!props.onSelectionChange

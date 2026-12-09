@@ -10,7 +10,6 @@ import { useMergedRef } from "../hooks/use-merged-ref"
 import { getInitials } from "../lib/initials"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 import { Button } from "../ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog"
@@ -20,6 +19,7 @@ import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { file as en_file } from "../locales/en/file"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, file: en_file })
 
@@ -75,7 +75,7 @@ export function AvatarUpload({
   ref,
   ...props
 }: AvatarUploadProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const local = React.useRef<HTMLInputElement>(null)
   const merged = useMergedRef(local, ref)
   const changeRef = React.useRef<HTMLButtonElement>(null)

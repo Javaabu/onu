@@ -6,9 +6,9 @@ import { Loader2Icon } from "lucide-react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -47,7 +47,7 @@ export interface SpinnerProps
  * whose icon was hidden from screen readers and whose label was English only.
  */
 export function Spinner({ size, tone, label, showLabel = false, className, classNames, ...props }: SpinnerProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const text = label ?? t("overlay.loading")
   return (
     <span

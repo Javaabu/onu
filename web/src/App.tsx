@@ -1,7 +1,8 @@
 import * as React from "react"
 import { HashRouter, Link, Navigate, Route, Routes } from "react-router"
+import { load, translator } from "@javaabu/i18n"
 import { OnuProvider, Spinner, ThemeProvider, Toaster, TooltipProvider } from "@javaabu/onu"
-import { dv } from "@javaabu/onu/locales/dv"
+import dv from "@javaabu/onu/locales/dv"
 import { DEMO_MAP_ID, googleMapsAdapter, MapProvider } from "@javaabu/onu/maps"
 
 import { SearchProvider } from "./components/search"
@@ -52,12 +53,28 @@ const forceGoogleMaps = import.meta.env.VITE_GOOGLE_MAPS_FORCE === "1"
 const googleMapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || undefined
 const googleMapsMapId = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || DEMO_MAP_ID
 
+// The showcase switches between English and Dhivehi, so it loads Onu's Dhivehi lines up front.
+load(dv, { locale: "dv" })
+
+/**
+ * The toolbar's locale drives the shared `@javaabu/i18n` translator, which Onu reads. `lang` and
+ * `dir` go on `<html>` (what `syncDocument()` does), with the toolbar's direction override.
+ */
+function useSyncLocale(locale: "en" | "dv", dir: "ltr" | "rtl" | undefined) {
+  React.useLayoutEffect(() => {
+    translator.setLocale(locale)
+    document.documentElement.lang = locale
+    document.documentElement.dir = dir ?? translator.getDirection()
+  }, [locale, dir])
+}
+
 function Providers({ children }: { children: React.ReactNode }) {
   const { settings } = useSettings()
+  const dir = settings.dir === "auto" ? undefined : settings.dir
+  useSyncLocale(settings.locale, dir)
   return (
     <OnuProvider
-      locale={settings.locale === "dv" ? dv : "en"}
-      dir={settings.dir === "auto" ? undefined : settings.dir}
+      dir={dir}
       density={settings.density}
       labelLayout={settings.labelLayout}
       linkComponent={RouterLink}

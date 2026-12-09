@@ -6,10 +6,10 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Icon } from "../../icons/icon"
 import { getInitials, THAANA } from "../../lib/initials"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -82,7 +82,7 @@ export function UserAvatar({
   classNames,
   ...props
 }: UserAvatarProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const initials = getInitials(name)
   const isThaana = THAANA.test(initials)
   const statusLabel = status ? t(PRESENCE_LABELS[status]) : undefined

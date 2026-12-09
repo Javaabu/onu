@@ -11,6 +11,7 @@ import { choroplethRegions, stepOpacity, type ChoroplethRegion, type GeoJsonFeat
 import { useChartFormat, type ValueFormat } from "./format"
 import { registerEnglish } from "../i18n/english"
 import { chart as en_chart } from "../locales/en/chart"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ chart: en_chart })
 
@@ -66,7 +67,8 @@ export function MapChart({
   classNames,
   ...frameProps
 }: MapChartProps) {
-  const { t, maps } = useOnu()
+  const { maps } = useOnu()
+  const { t } = useI18n()
   const fmt = useChartFormat(valueFormat)
   const apiKey = maps.googleMapsApiKey
   const [selected, setSelected] = React.useState<ChoroplethRegion | null>(null)

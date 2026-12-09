@@ -5,11 +5,11 @@ import * as React from "react"
 import { useMediaQuery } from "../../hooks/use-media-query"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Carousel as BaseCarousel, type CarouselApi } from "../../ui/carousel"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
@@ -89,7 +89,7 @@ export function Carousel({
   onKeyDown,
   ...props
 }: CarouselProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
   const [api, setLocalApi] = React.useState<CarouselApi>()
   const options = typeof autoplay === "object" ? autoplay : {}
@@ -188,7 +188,7 @@ export interface CarouselDotsProps extends React.ComponentProps<"div"> {
 
 /** One button per slide; the current one is marked with `aria-current`. */
 export function CarouselDots({ className, classNames, ...props }: CarouselDotsProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { api, selected, count, interact } = useCarouselState()
   if (count < 2) return null
   return (
@@ -230,7 +230,7 @@ export function CarouselAutoplayToggle({
   size = "icon-sm",
   ...props
 }: CarouselAutoplayToggleProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { autoplay, playing, setPlaying } = useCarouselState()
   if (!autoplay) return null
   return (

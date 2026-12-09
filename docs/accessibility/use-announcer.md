@@ -7,14 +7,15 @@ reference: hook
 Announces messages to screen-reader users: "Row moved to position 3", "Settings saved", "4 results". `useAnnouncer` gives a component its own [`LiveRegion`](./live-region) and an `announce(message)` function; `announce()` does the same from anywhere through one page-wide region. Onu's sortable lists, reorderable tables, Kanban board, data table, editable grid, dual listbox, quick-create selects and map components use `useAnnouncer`.
 
 ```tsx
+import { useTranslation } from "@javaabu/i18n/react"
 import { announce, useAnnouncer } from "@javaabu/onu"
 
 function SortableRows({ rows }: { rows: Row[] }) {
-  const { t } = useTranslation()
+  const { __ } = useTranslation()
   const { announce, region } = useAnnouncer()
   const move = (from: number, to: number) => {
     onMove(from, to)
-    announce(t("listing.movedToPosition", { name: rows[from].name, position: to + 1, total: rows.length }))
+    announce(__("onu::listing.movedToPosition", { name: rows[from].name, position: to + 1, total: rows.length }))
   }
   return <>…{region}</>
 }

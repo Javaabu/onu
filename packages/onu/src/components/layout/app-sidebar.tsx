@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu, useTranslation } from "../../providers/onu-provider"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../ui/collapsible"
 import {
   DropdownMenu,
@@ -49,6 +48,7 @@ import {
 } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -244,7 +244,7 @@ function LeafItem({ item, ctx }: { item: NavItem; ctx: Ctx }) {
 }
 
 function ParentItem({ item, ctx }: { item: NavItem; ctx: Ctx }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const withinActive = isItemActive(item, ctx.activeHref)
   const selfActive = isSelfActive(item, ctx.activeHref)
   const [open, setOpen] = React.useState(withinActive)
@@ -418,7 +418,7 @@ export function AppSidebar({
   classNames,
   ...props
 }: AppSidebarProps) {
-  const { t, dir } = useOnu()
+  const { t, dir } = useI18n()
   const layout = useAppLayout()
   const surface = surfaceProp ?? (layout?.variant === "flat" ? "sidebar" : "shell")
   const shell = surface === "shell"

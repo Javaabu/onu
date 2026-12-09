@@ -1,8 +1,8 @@
 import * as React from "react"
-import { FormField, OnuProvider, TimePanel, TimePicker, type TimeValue } from "@javaabu/onu"
-import { dv } from "@javaabu/onu/locales/dv"
+import { FormField, TimePanel, TimePicker, type TimeValue } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
+import { Dhivehi } from "./_dhivehi"
 
 export const meta = {
   title: "Time picker",
@@ -50,13 +50,13 @@ export default function TimePickerDemo() {
         <TimePanel value={time} onValueChange={setTime} className="rounded-lg border" />
       </DemoSection>
       <DemoSection title="ދިވެހި" className="max-w-md gap-4 grid">
-        <OnuProvider locale={dv} syncDocument={false}>
+        <Dhivehi>
           <div dir="rtl" lang="dv">
             <FormField label="ހުޅުވާ ގަޑި">
               <TimePicker defaultValue={new Date(2026, 2, 12, 20, 15)} />
             </FormField>
           </div>
-        </OnuProvider>
+        </Dhivehi>
       </DemoSection>
     </DemoPage>
   )

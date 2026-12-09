@@ -2,18 +2,18 @@
 
 import * as React from "react"
 
-import { useTranslation } from "../../providers/onu-provider"
 import { ConfirmDialog as BaseConfirmDialog } from "../overlays/confirm-dialog"
 import type { ListingNoun } from "./listing-types"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, listing: en_listing })
 
 /** Picks the singular or plural form of a noun for a count, in the active locale. */
 export function useNoun(noun: ListingNoun | undefined) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   return React.useCallback(
     (count: number) => {
       const one = noun?.one ?? t("listing.recordOne")
@@ -59,7 +59,7 @@ export interface ConfirmDialogProps extends ConfirmOptions {
  * actions). Escape or Cancel closes it without doing anything.
  */
 export function ConfirmDialog({ destructive = true, confirmLabel, ...props }: ConfirmDialogProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <BaseConfirmDialog
       {...props}

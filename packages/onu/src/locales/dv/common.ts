@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { common as en } from "../en/common"
 
 export const common = {
@@ -19,7 +19,7 @@ export const common = {
   saved: "ސޭވްކުރެވިއްޖެ",
   delete: "ނައްތާލުން",
   noResults: "އެއްވެސް ނަތީޖާއެއް ނުފެނުނު",
-  noResultsFor: "“{query}” އަށް އެއްވެސް ނަތީޖާއެއް ނުފެނުނު",
+  noResultsFor: "“:query” އަށް އެއްވެސް ނަތީޖާއެއް ނުފެނުނު",
   required: "ލާޒިމް",
   optional: "އިޚްތިޔާރީ",
   yes: "އާން",
@@ -38,6 +38,4 @@ export const common = {
   emptyValue: "—",
   commandPalette: "ކޮމާންޑް ޕެލެޓް",
   commandPaletteDescription: "ހިންގާނެ ކޮމާންޑެއް ހޯދާ…",
-  // Number formatting (useFormatCurrency)
-  currency: "ރ. {amount}",
-} satisfies Record<keyof typeof en, string> & MessageDict
+} satisfies Record<keyof typeof en, string> & Lines

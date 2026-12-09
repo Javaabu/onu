@@ -5,7 +5,6 @@ import type { Editor } from "@tiptap/core"
 
 import { FormField } from "../components/form/form-field"
 import { TextInput } from "../components/inputs/text-input"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { Checkbox } from "../ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog"
@@ -17,6 +16,7 @@ import type { ThaanaProp } from "../thaana/use-thaana-field"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, editor: en_editor })
 
@@ -86,7 +86,7 @@ function DialogForm({
   actions: React.ReactNode
   children: React.ReactNode
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <form
       className="gap-4 grid"
@@ -118,7 +118,7 @@ export interface LinkDialogProps extends BaseDialogProps {
 }
 
 export function LinkDialog({ open, onOpenChange, onCloseAutoFocus, href, ...props }: LinkDialogProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <EditorDialog
       open={open}
@@ -138,7 +138,7 @@ function LinkForm({
   onRemove,
   close,
 }: Pick<LinkDialogProps, "href" | "newTab" | "onSubmit" | "onRemove"> & { close: () => void }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [url, setUrl] = React.useState(href ?? "")
   const [blank, setBlank] = React.useState(!!newTab)
   const [error, setError] = React.useState<string | null>(null)
@@ -204,7 +204,7 @@ export interface ImageDialogProps extends BaseDialogProps {
 }
 
 export function ImageDialog({ open, onOpenChange, onCloseAutoFocus, ...props }: ImageDialogProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <EditorDialog
       open={open}
@@ -230,7 +230,7 @@ function ImageForm({
   thaana,
   close,
 }: Pick<ImageDialogProps, "onSubmit" | "onUpload" | "thaana"> & { close: () => void }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [tab, setTab] = React.useState<"url" | "upload">("url")
   const [src, setSrc] = React.useState("")
   const [alt, setAlt] = React.useState("")
@@ -326,7 +326,7 @@ export interface EmbedDialogProps extends BaseDialogProps {
 }
 
 export function EmbedDialog({ open, onOpenChange, onCloseAutoFocus, onSubmit }: EmbedDialogProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <EditorDialog
       open={open}
@@ -340,7 +340,7 @@ export function EmbedDialog({ open, onOpenChange, onCloseAutoFocus, onSubmit }: 
 }
 
 function EmbedForm({ onSubmit, close }: Pick<EmbedDialogProps, "onSubmit"> & { close: () => void }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [src, setSrc] = React.useState("")
   const [error, setError] = React.useState<string | null>(null)
   return (

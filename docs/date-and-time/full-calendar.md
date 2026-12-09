@@ -36,7 +36,7 @@ const events: CalendarEvent[] = [
 
 ## Locales
 
-`fullCalendarLocale(onuLocale, { weekStartsOn, hourCycle })` builds a FullCalendar locale from an Onu locale (texts, direction, week start, and date formats through date-fns, since browsers have no Dhivehi date data). `dvFullCalendarLocale` is the ready-made Dhivehi one. `FullCalendar` applies the active locale automatically.
+`fullCalendarLocale(locale?, { weekStartsOn, hourCycle, translator })` builds a FullCalendar locale for a locale code (default: the `@javaabu/i18n` translator's): texts from Onu's `onu::date` lines, direction, week start, and date formats through date-fns, since browsers have no Dhivehi date data. `fullCalendarLocale("dv")` is the Dhivehi one (load Onu's Dhivehi lines first). `FullCalendar` applies the active locale automatically.
 
 ## Props
 
@@ -68,4 +68,4 @@ const events: CalendarEvent[] = [
 
 ## RTL and Dhivehi
 
-With `locale="dv"` the calendar runs right to left with Dhivehi buttons, month and weekday names, and މކ/މފ times.
+In Dhivehi (the `@javaabu/i18n` locale `dv`) the calendar runs right to left with Dhivehi buttons, month and weekday names, and މކ/މފ times.

@@ -3,9 +3,10 @@
 import * as React from "react"
 
 import { Icon } from "../../icons/icon"
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -179,7 +180,7 @@ export interface NavLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorEleme
  */
 export function NavLink({ href, external, children, ...props }: NavLinkProps) {
   const LinkComponent = useLinkComponent()
-  const { t } = useTranslation()
+  const { t } = useI18n()
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
@@ -212,7 +213,7 @@ export function NavBadge({
   tone?: NavItem["badgeTone"]
   className?: string
 }) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   if (badge === undefined || badge === null || badge === false) return null
   if (typeof badge === "number") {
     if (badge <= 0) return null

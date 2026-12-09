@@ -4,9 +4,9 @@ import * as React from "react"
 import { Accessibility, type DragEndEvent, type DragOverEvent, type DragStartEvent } from "@dnd-kit/dom"
 import type { DragDropProvider } from "@dnd-kit/react"
 
-import { useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -23,7 +23,7 @@ type Id = string | number
  * keyboard sensors are kept.
  */
 export function useDndPlugins(nameOf: (id: Id) => string, targetName: (id: Id) => string = nameOf): PluginsInput {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const names = React.useRef({ nameOf, targetName })
   React.useEffect(() => {
     names.current = { nameOf, targetName }

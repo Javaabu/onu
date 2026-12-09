@@ -5,7 +5,6 @@ import * as React from "react"
 import { Icon } from "../../icons/icon"
 import type { SemanticIconName } from "../../icons/types"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -27,6 +26,7 @@ import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { overlay as en_overlay } from "../../locales/en/overlay"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, overlay: en_overlay })
 
@@ -108,7 +108,7 @@ export function ConfirmDialog({
   ref,
   ...props
 }: ConfirmDialogProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const restore = useRestoreFocus(ref)
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange)
   const [pending, setPending] = React.useState(false)
@@ -361,7 +361,7 @@ const fallbackConfirm = async (options?: ConfirmOptions | string, defaultTitle: 
  */
 export function useConfirm(): ConfirmFunction {
   const context = React.useContext(ConfirmContext)
-  const defaultTitle = useTranslation().t("overlay.confirmTitle")
+  const defaultTitle = useI18n().t("overlay.confirmTitle")
   return React.useMemo(
     () => context ?? ((options) => (activeConfirm.get() ?? ((o) => fallbackConfirm(o, defaultTitle)))(options)),
     [context, defaultTitle],

@@ -6,7 +6,7 @@ import { Popover as PopoverPrimitive } from "radix-ui"
 import { useIsMobile } from "../../hooks/use-mobile"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useDirection, useTranslation } from "../../providers/onu-provider"
+import { useDirection } from "../../providers/onu-provider"
 import { radixSide, type LogicalSide } from "./_side"
 import { Button } from "../../ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
@@ -14,6 +14,7 @@ import { BottomSheet } from "./bottom-sheet"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -64,7 +65,7 @@ export function PopoverPanel({
   side,
   ...props
 }: PopoverPanelProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const dir = useDirection()
   const isMobile = useIsMobile()
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange)

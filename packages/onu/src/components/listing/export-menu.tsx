@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import {
   DropdownMenu,
@@ -17,6 +16,7 @@ import {
 import { Spinner } from "../../ui/spinner"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -63,7 +63,7 @@ export function ExportMenu({
   disabled,
   ...props
 }: ExportMenuProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [busy, setBusy] = React.useState<ExportFormat | null>(null)
   const [status, setStatus] = React.useState("")
 

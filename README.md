@@ -24,7 +24,7 @@ See [`REQUIREMENTS.md`](REQUIREMENTS.md) for the full specification and [`docs/`
 ## Install
 
 ```bash
-npm install @javaabu/onu react-hook-form @tanstack/react-query
+npm install @javaabu/onu @javaabu/i18n react-hook-form @tanstack/react-query
 # optional font pack (Inter, JetBrains Mono, Noto Sans Thaana; Faruma and MV Faseyha come with tailwind.css and styles.css)
 npm install @fontsource-variable/inter @fontsource-variable/jetbrains-mono @fontsource-variable/noto-sans-thaana
 ```
@@ -37,13 +37,17 @@ npm install @fontsource-variable/inter @fontsource-variable/jetbrains-mono @font
 ```
 
 ```tsx
+import { load, setLocale } from "@javaabu/i18n"
 import { Button, OnuProvider, ThemeProvider } from "@javaabu/onu"
-import { dv } from "@javaabu/onu/locales/dv"
+import dv from "@javaabu/onu/locales/dv"
+
+load(dv, { locale: "dv" }) // Onu's Dhivehi lines, for @javaabu/i18n
+setLocale("dv") // or let it read <html lang="dv">
 
 export function App() {
   return (
     <ThemeProvider>
-      <OnuProvider locale={dv}>
+      <OnuProvider>
         <Button>ސޭވްކުރޭ</Button>
       </OnuProvider>
     </ThemeProvider>

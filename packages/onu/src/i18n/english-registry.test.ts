@@ -8,8 +8,9 @@ import { NAMESPACES, type Namespace } from "./types"
 /**
  * Components bring the English text they use: a module with built-in strings calls
  * `registerEnglish({ form: en_form, … })` for every namespace it refers to, so
- * `t("form.required")` resolves in a bundle that holds only that module's namespaces.
- * This checks every module registers the namespaces of the keys it contains.
+ * `t("form.required")` (the `onu::form.required` line of `@javaabu/i18n`) resolves in a
+ * bundle that holds only that module's namespaces. This checks every module registers the
+ * namespaces of the keys it contains.
  */
 const SRC = path.resolve(__dirname, "..")
 
@@ -68,7 +69,7 @@ describe("English text registration", () => {
     const importers = modules.filter((rel) =>
       /from "[./]+locales(\/en(\/messages|\/index)?)?"/.test(readFileSync(path.join(SRC, rel), "utf8")),
     )
-    // The root and the opt-in `export` entry re-export or resolve every built-in locale.
-    expect(importers.sort()).toEqual(["export/columns.ts", "index.ts"])
+    // The root re-exports every built-in locale's lines.
+    expect(importers.sort()).toEqual(["index.ts"])
   })
 })

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useOnu, useTranslation } from "../providers/onu-provider"
+import { useOnu } from "../providers/onu-provider"
 import { useIsDark, useMapColors } from "./_colors"
 import { useMapContext } from "./_context"
 import { formatLatLng, googleMapsUrl, staticMapUrl } from "./geo"
@@ -13,6 +13,7 @@ import { mapLanguage } from "./map-provider"
 import type { LatLng } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -67,7 +68,7 @@ export function LocationCard({
   classNames,
   ...props
 }: LocationCardProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const { maps } = useOnu()
   const ctx = useMapContext()
   const dark = useIsDark()

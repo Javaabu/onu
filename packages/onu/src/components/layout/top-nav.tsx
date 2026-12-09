@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import {
   NavigationMenu,
@@ -31,6 +30,7 @@ import {
 import { SideNav } from "./side-nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -146,7 +146,7 @@ export function TopNav({
   classNames,
   ...props
 }: TopNavProps) {
-  const { t, dir } = useOnu()
+  const { t, dir } = useI18n()
   const [open, setOpen] = React.useState(false)
   const tree = React.useMemo(() => items.map(toNavItem), [items])
   const activeHref = React.useMemo(() => resolveActiveHref(tree, currentHref, match), [tree, currentHref, match])

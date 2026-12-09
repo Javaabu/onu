@@ -5,11 +5,12 @@ import * as React from "react"
 import { Icon } from "../../icons/icon"
 import type { SemanticIconName } from "../../icons/types"
 import { cn } from "../../lib/utils"
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import type * as Dropdown from "../../ui/dropdown-menu"
 import { useConfirm, type ConfirmOptions } from "./confirm-dialog"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -150,7 +151,7 @@ export function needsConfirm(item: MenuActionItem) {
  * (the item's label), and given options are laid over that question.
  */
 export function useConfirmQuestion(name?: string) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return React.useCallback(
     (item: MenuActionItem): ConfirmOptions => {
       const destructive = !!item.destructive || item.variant === "destructive"

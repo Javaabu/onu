@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Skeleton } from "../../ui/skeleton"
 import { Spinner } from "../../ui/spinner"
@@ -12,6 +12,7 @@ import { EmptyState } from "./empty-state"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, listing: en_listing })
 
@@ -122,7 +123,7 @@ export function SearchResults({
   classNames,
   ...props
 }: SearchResultsProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const Link = useLinkComponent()
   const format = new Intl.NumberFormat(locale.numberLocale)
   const id = React.useId()
@@ -303,7 +304,7 @@ function ShowMoreButton({
   onClick: () => void
   className?: string
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <Button
       type="button"

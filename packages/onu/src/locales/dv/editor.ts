@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { editor as en } from "../en/editor"
 
 export const editor = {
@@ -14,7 +14,7 @@ export const editor = {
   moreFormatting: "އިތުރު ފޯމެޓިންގ",
   textStyle: "ލިޔުމުގެ ބާވަތް",
   paragraph: "ޕެރެގްރާފް",
-  heading: "ސުރުޚީ {level}",
+  heading: "ސުރުޚީ :level",
   bold: "ބޯލްޑް",
   italic: "އިޓަލިކް",
   underline: "ދަށުން ރޮނގު",
@@ -71,7 +71,7 @@ export const editor = {
   // Block editor
   blocks: "ބްލޮކްތައް",
   noBlocks: "ގުޅޭ ބްލޮކެއް ނުފެނުނު",
-  blockResults: { one: "{count} ބްލޮކް", other: "{count} ބްލޮކް" },
+  blockResults: ":count ބްލޮކް",
   addBlock: "ބްލޮކެއް އިތުރުކުރޭ",
   blockHandle: "ހިއްލާލަން ދަމާ، ނުވަތަ އޮޕްޝަންތަކަށް ފިތާ",
   blockOptions: "ބްލޮކްގެ އޮޕްޝަންތައް",
@@ -79,7 +79,7 @@ export const editor = {
   moveDown: "ދަށަށް",
   duplicate: "ކޮޕީއެއް ހަދާ",
   deleteBlock: "ބްލޮކް ނައްތާލުން",
-  blockMoved: "ބްލޮކް {position} ވަނަ ތަނަށް ގެންދެވިއްޖެ",
+  blockMoved: "ބްލޮކް :position ވަނަ ތަނަށް ގެންދެވިއްޖެ",
   text: "ލިޔުން",
   textDescription: "އާދައިގެ ޕެރެގްރާފް",
   headingDescription: "ބައިގެ ސުރުޚީ",
@@ -111,13 +111,13 @@ export const editor = {
   translationKey: "ކީ",
   searchTranslations: "ކީ އަދި ލިޔުން ހޯދާ",
   missingOnly: "ނެތް އެއްޗެހި އެކަނި",
-  keyCount: { one: "{count} ކީ", other: "{count} ކީ" },
-  missingCount: { zero: "އެއްވެސް އެއްޗެއް މަދެއް ނުވޭ", one: "{count} ނެތް", other: "{count} ނެތް" },
+  keyCount: ":count ކީ",
+  missingCount: "{0} އެއްވެސް އެއްޗެއް މަދެއް ނުވޭ|[1,*] :count ނެތް",
   missing: "ނެތް",
   noTranslations: "ގުޅޭ ތަރުޖަމާއެއް ނުފެނުނު",
-  translationFor: "{language} ން {key}",
+  translationFor: ":language ން :key",
   saveTranslation: "ސޭވްކުރޭ",
   saveFailed: "ސޭވް ނުކުރެވުނު",
   english: "އިނގިރޭސި",
   dhivehi: "ދިވެހި",
-} satisfies Record<keyof typeof en, MessageDict[string]> & MessageDict
+} satisfies Record<keyof typeof en, string> & Lines

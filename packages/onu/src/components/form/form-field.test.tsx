@@ -127,7 +127,6 @@ describe("FormField", () => {
       </FormField>,
       { locale: "dv", dir },
     )
-    expect(document.documentElement).toHaveAttribute("dir", dir)
     await expectNoA11yViolations()
   })
 

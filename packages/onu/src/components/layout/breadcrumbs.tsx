@@ -5,7 +5,6 @@ import * as React from "react"
 import { useIsMobile } from "../../hooks/use-mobile"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,6 +18,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { NavIcon, NavLink } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -58,7 +58,7 @@ export function Breadcrumbs({
   classNames,
   ...props
 }: BreadcrumbsProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const isMobile = useIsMobile()
 
   const limit = isMobile && collapseOnMobile ? 2 : maxItems

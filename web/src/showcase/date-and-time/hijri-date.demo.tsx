@@ -1,7 +1,7 @@
-import { FormField, HijriCalendar, HijriDate, HijriDatePicker, OnuProvider } from "@javaabu/onu"
-import { dv } from "@javaabu/onu/locales/dv"
+import { FormField, HijriCalendar, HijriDate, HijriDatePicker } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
+import { Dhivehi } from "./_dhivehi"
 
 export const meta = {
   title: "Hijri date",
@@ -19,23 +19,23 @@ export default function HijriDateDemo() {
         <HijriDate date={today} />
         <HijriDate date={today} format="short" showGregorian />
         <HijriDate date={today} format="numeric" />
-        <OnuProvider locale={dv} syncDocument={false}>
+        <Dhivehi>
           <p dir="rtl" lang="dv">
             <HijriDate date={today} showGregorian />
           </p>
-        </OnuProvider>
+        </Dhivehi>
       </DemoSection>
       <DemoSection title="Picker" className="max-w-md gap-4 grid">
         <FormField label="Date of the event" name="event_date" help="The value stays Gregorian (yyyy-MM-dd).">
           <HijriDatePicker />
         </FormField>
-        <OnuProvider locale={dv} syncDocument={false}>
+        <Dhivehi>
           <div dir="rtl" lang="dv">
             <FormField label="ހިޖްރީ ތާރީޚު">
               <HijriDatePicker defaultValue={today} />
             </FormField>
           </div>
-        </OnuProvider>
+        </Dhivehi>
       </DemoSection>
       <DemoSection title="Inline calendar">
         <HijriCalendar className="rounded-lg border" />

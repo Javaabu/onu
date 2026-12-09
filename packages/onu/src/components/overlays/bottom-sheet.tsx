@@ -6,7 +6,6 @@ import { Drawer as DrawerPrimitive } from "vaul"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import {
   Drawer,
@@ -21,6 +20,7 @@ import { useRestoreFocus } from "./_use-restore-focus"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -118,7 +118,7 @@ export function BottomSheetHeader({
   children,
   ...props
 }: BottomSheetHeaderProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <div
       data-slot="bottom-sheet-header"

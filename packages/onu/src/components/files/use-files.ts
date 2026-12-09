@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-import { useTranslation } from "../../providers/onu-provider"
 import {
   createXhrUploader,
   formatFileSize,
@@ -17,12 +16,13 @@ import {
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
 /** Formats byte counts with the active locale's number format and unit labels. */
 export function useFormatFileSize() {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   return React.useCallback(
     (bytes: number) => {
       const units: Record<FileSizeUnit, string> = {
@@ -40,7 +40,7 @@ export function useFormatFileSize() {
 
 /** Turns a `FileRejection` into a translated message. */
 export function useRejectionMessage(options: FileValidationOptions) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const format = useFormatFileSize()
   const { accept, maxSize, minSize, maxFiles } = options
   return React.useCallback(
@@ -141,7 +141,7 @@ let nextId = 0
  */
 export function useUploadQueue<R = unknown>(options: UseUploadQueueOptions<R>) {
   const { upload, url, uploadOptions, onUploaded, onError, onItemsChange } = options
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [items, setItems] = React.useState<UploadItem<R>[]>([])
   const [announcement, setAnnouncement] = React.useState("")
   const controllers = React.useRef(new Map<string, AbortController>())

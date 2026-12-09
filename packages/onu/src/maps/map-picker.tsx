@@ -6,7 +6,6 @@ import { useAnnouncer } from "../a11y/use-announcer"
 import { useFormField, useFormFieldControl } from "../components/form/form-field"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import type { ThaanaProp } from "../thaana/use-thaana-field"
 import { Button } from "../ui/button"
 import { Spinner } from "../ui/spinner"
@@ -21,6 +20,7 @@ import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { map as en_map } from "../locales/en/map"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, map: en_map })
 
@@ -79,7 +79,7 @@ function MapPickerInner(props: MapPickerProps) {
     classNames,
     ref,
   } = props
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const field = useFormField()
   const control = useFormFieldControl({
     id: props.id,

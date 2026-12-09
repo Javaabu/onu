@@ -5,7 +5,6 @@ import { format as formatDate } from "date-fns"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../../ui/card"
 import { Input } from "../../ui/input"
@@ -15,6 +14,7 @@ import { StatusBadge, type StatusMap } from "./status-badge"
 import { AppLink } from "./_link"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -105,7 +105,7 @@ export function PublishBox({
   classNames,
   ...props
 }: PublishBoxProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useDateI18n()
   const id = React.useId()
   const [running, setRunning] = React.useState<"draft" | "publish" | null>(null)
   const busy = busyProp ?? running

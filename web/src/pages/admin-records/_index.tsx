@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useTranslation } from "@javaabu/i18n/react"
 import { useNavigate } from "react-router"
 import {
   applyListingState,
@@ -15,7 +16,6 @@ import {
   useListingState,
   useListingViewOptions,
   UserAvatar,
-  useTranslation,
   type BulkAction,
   type ListingView,
   type RecordAction,
@@ -50,13 +50,13 @@ const VIEW_ROUTES: Record<string, string> = {
 /** Switches between the four index pages. */
 export function ViewNav({ value }: { value: ListingView }) {
   const navigate = useNavigate()
-  const { t } = useTranslation()
+  const { __ } = useTranslation()
   const views = useListingViewOptions()
   return (
     <SegmentedControl
       iconOnly
       size="sm"
-      aria-label={t("listing.view")}
+      aria-label={__("onu::listing.view")}
       options={views}
       value={value}
       onValueChange={(view) => {

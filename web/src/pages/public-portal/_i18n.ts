@@ -1,4 +1,5 @@
-import { useOnu } from "@javaabu/onu"
+import { getDateFnsLocale } from "@javaabu/i18n/date-fns"
+import { useTranslation } from "@javaabu/i18n/react"
 
 import { useDv } from "../_shared/i18n"
 
@@ -49,13 +50,13 @@ export function toDate(input: string | Date) {
 }
 
 /**
- * Date formatting in the active locale (Dhivehi month names come from the
- * locale's date-fns `localize`), without pulling date-fns into the web app.
+ * Date formatting in the active locale (Dhivehi month names come from
+ * `@javaabu/i18n`'s date-fns locale).
  */
 export function useDates() {
-  const { locale } = useOnu()
-  // English has no date-fns locale (Onu leaves it out of English-only bundles); use Intl there.
-  const loc = locale.dateFns?.localize
+  const { locale, translator } = useTranslation()
+  // English has no date-fns locale (date-fns's own English is the default); use Intl there.
+  const loc = getDateFnsLocale(locale, translator)?.localize
   const pad = (n: number) => String(n).padStart(2, "0")
   const month = (d: Date, width: "abbreviated" | "wide" = "wide") =>
     loc

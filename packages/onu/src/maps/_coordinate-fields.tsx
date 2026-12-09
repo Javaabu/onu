@@ -3,13 +3,13 @@
 import * as React from "react"
 
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Input } from "../ui/input"
 import { Label } from "../ui/label"
 import { latLngEquals } from "./geo"
 import type { LatLng } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -54,7 +54,7 @@ export function CoordinateFields({
   compact,
   ...aria
 }: CoordinateFieldsProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const generated = React.useId()
   const baseId = id ?? `coords-${generated}`
   const [draft, setDraft] = React.useState<Record<Axis, string> | null>(null)

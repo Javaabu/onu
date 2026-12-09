@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import {
   DropdownMenu,
@@ -16,6 +15,7 @@ import {
 } from "../../ui/dropdown-menu"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -48,7 +48,7 @@ export function ColumnVisibility({
   classNames,
   ...props
 }: ColumnVisibilityProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const hideable = columns.filter((c) => c.hideable !== false && !c.primary)
   return (
     <DropdownMenu>

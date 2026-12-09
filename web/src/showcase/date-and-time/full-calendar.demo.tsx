@@ -1,9 +1,9 @@
 import * as React from "react"
-import { Card, CardContent, OnuProvider } from "@javaabu/onu"
+import { Card, CardContent } from "@javaabu/onu"
 import { FullCalendar, type CalendarEvent } from "@javaabu/onu/calendar"
-import { dv } from "@javaabu/onu/locales/dv"
 
 import { DemoPage, DemoSection } from "../../components/demo"
+import { Dhivehi } from "./_dhivehi"
 
 export const meta = {
   title: "Full calendar",
@@ -53,13 +53,13 @@ export default function FullCalendarDemo() {
         />
       </DemoSection>
       <DemoSection title="ދިވެހި" description="Right to left, Dhivehi names." className="block">
-        <OnuProvider locale={dv} syncDocument={false}>
+        <Dhivehi>
           <Card dir="rtl" lang="dv">
             <CardContent>
               <FullCalendar events={events} defaultView="week" />
             </CardContent>
           </Card>
-        </OnuProvider>
+        </Dhivehi>
       </DemoSection>
     </DemoPage>
   )

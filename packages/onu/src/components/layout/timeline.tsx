@@ -6,7 +6,6 @@ import { format as formatDate, isSameDay, startOfDay, subDays } from "date-fns"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { toDate, useNow, type DateInput } from "../display/_utils"
 import { RelativeDate } from "../display/relative-date"
@@ -14,6 +13,7 @@ import { UserAvatar } from "../display/user-avatar"
 import { NavIcon } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -166,7 +166,7 @@ export function Timeline({
   ref,
   ...props
 }: TimelineProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useDateI18n()
   const id = React.useId()
   const [pending, setPending] = React.useState(false)
   const busy = loadingMore ?? pending

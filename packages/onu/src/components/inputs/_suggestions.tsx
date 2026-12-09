@@ -6,13 +6,13 @@ import { LiveRegion } from "../../a11y/live-region"
 import { useAsyncSearch } from "../../hooks/use-async-search"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Popover, PopoverAnchor, PopoverContent } from "../../ui/popover"
 import { matchesQuery } from "../choice/options"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, input: en_input })
 
@@ -79,7 +79,7 @@ export function useSuggestions({
   max = 50,
   exclude,
 }: UseSuggestionsOptions) {
-  const { locale } = useTranslation()
+  const { locale } = useI18n()
   const isAsync = typeof source === "function"
   const tooShort = query.trim().length < minChars
   const { data, status, retry } = useAsyncSearch({
@@ -237,7 +237,7 @@ export function SuggestionList({
   lang,
   classNames,
 }: SuggestionListProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const visible = open && suggestionsShown(items.length, loading, error, empty)
 
   React.useEffect(() => {

@@ -6,7 +6,6 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { useRestoreFocus } from "./_use-restore-focus"
 import {
@@ -20,6 +19,7 @@ import {
 } from "../../ui/dialog"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -107,7 +107,7 @@ export interface ModalHeaderProps extends React.ComponentProps<"div"> {
 
 /** Title area. Stays put while the body scrolls. */
 export function ModalHeader({ className, classNames, closeButton = true, children, ...props }: ModalHeaderProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <div
       data-slot="modal-header"

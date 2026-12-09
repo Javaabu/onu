@@ -5,12 +5,13 @@ import * as React from "react"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { useMediaQuery } from "../../hooks/use-media-query"
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "../../ui/dropdown-menu"
 import { ActionMenuItems, useActionRunner, visibleActions, type RecordAction } from "./_actions"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -41,7 +42,7 @@ export function RecordActionsMenu({
   classNames,
   ...props
 }: RecordActionsMenuProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const Link = useLinkComponent()
   const { run, queue, flush, dialog } = useActionRunner(name)
   const triggerRef = React.useRef<HTMLButtonElement>(null)

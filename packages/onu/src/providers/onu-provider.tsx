@@ -4,11 +4,10 @@ import type { QueryClient } from "@tanstack/react-query"
 import * as React from "react"
 import { Direction } from "radix-ui"
 
-import { createTranslator, mergeMessages } from "../i18n/translate"
-import type { OnuLocale, PartialMessages, Translate } from "../i18n/types"
+import { DirectionOverrideContext } from "../i18n/direction-context"
+import { useI18n } from "../i18n/use-i18n"
 import { IconContext, type IconContextValue, type IconSource } from "../icons/icon-context"
 import type { IconMap } from "../icons/types"
-import { baseEn, BUILT_IN_LOCALES, type BuiltInLocaleCode } from "../locales/base"
 
 export type Density = "compact" | "default" | "comfortable" | "touch"
 export type LabelLayout = "stacked" | "inline"
@@ -28,9 +27,6 @@ export interface MapsConfig {
 }
 
 export interface OnuContextValue {
-  locale: OnuLocale
-  dir: "ltr" | "rtl"
-  t: Translate
   density: Density
   labelLayout: LabelLayout
   linkComponent: LinkComponent
@@ -40,9 +36,6 @@ export interface OnuContextValue {
 }
 
 const fallbackContext: OnuContextValue = {
-  locale: baseEn,
-  dir: "ltr",
-  t: createTranslator(baseEn),
   density: "default",
   labelLayout: "stacked",
   linkComponent: "a",
@@ -54,15 +47,10 @@ const OnuContext = React.createContext<OnuContextValue>(fallbackContext)
 export interface OnuProviderProps {
   children?: React.ReactNode
   /**
-   * A locale object (e.g. `dv` from `@javaabu/onu/locales/dv`) or the code of a
-   * built-in locale (`"en"` | `"dv"`). The code `"dv"` loads the Dhivehi text on
-   * demand, in a separate chunk; pass the `dv` object to have it on the first render.
+   * Override the direction for Onu components. Defaults to the `@javaabu/i18n` locale's
+   * (`rtl` for Dhivehi). Set `dir` on an element too, so logical utilities follow.
    */
-  locale?: OnuLocale | BuiltInLocaleCode
-  /** Override the locale's direction. */
   dir?: "ltr" | "rtl"
-  /** Override or add individual strings (R12.2). */
-  messages?: PartialMessages
   density?: Density
   /** Default label layout for form fields (R3.31). */
   labelLayout?: LabelLayout
@@ -77,47 +65,11 @@ export interface OnuProviderProps {
   iconSources?: IconSource[]
   maps?: MapsConfig
   /**
-   * Set `lang`, `dir` and `data-density` on `<html>` so portalled overlays
-   * inherit them. Disable when Onu only controls part of a page.
+   * Set `data-density` on `<html>` so portalled overlays inherit it. Disable when Onu only
+   * controls part of a page. `lang` and `dir` belong to `@javaabu/i18n`: call its
+   * `syncDocument()` (e.g. `subscribe(syncDocument)`), or render them on the server.
    */
   syncDocument?: boolean
-}
-
-/** Locales loaded on demand from their code, kept for the lifetime of the page. */
-const loadedLocales = new Map<string, OnuLocale>()
-const localeLoaders: Record<Exclude<BuiltInLocaleCode, "en">, () => Promise<OnuLocale>> = {
-  dv: () => import("../locales/dv/dv").then((m) => m.dv),
-}
-
-/**
- * Resolves `OnuProvider locale`. Built-in codes other than English load their text
- * on demand; until it arrives, the code and direction are already right and strings
- * show in English.
- */
-function useResolvedLocale(prop: OnuLocale | BuiltInLocaleCode): OnuLocale {
-  const code = typeof prop === "string" ? prop : undefined
-  const cached = code ? loadedLocales.get(code) : undefined
-  const [, rerender] = React.useReducer((n: number) => n + 1, 0)
-
-  React.useEffect(() => {
-    const load = code && code !== "en" ? localeLoaders[code] : undefined
-    if (!code || !load || loadedLocales.has(code)) return
-    let live = true
-    void load().then((locale) => {
-      loadedLocales.set(code, locale)
-      if (live) rerender()
-    })
-    return () => {
-      live = false
-    }
-  }, [code])
-
-  return React.useMemo(() => {
-    if (typeof prop !== "string") return prop
-    if (cached) return cached
-    const builtIn = BUILT_IN_LOCALES.find((l) => l.code === prop)
-    return builtIn && prop !== "en" ? { ...baseEn, code: builtIn.code, name: builtIn.name, dir: builtIn.dir } : baseEn
-  }, [prop, cached])
 }
 
 /** The default Lucide icon set, once loaded. Shared by every provider on the page. */
@@ -129,12 +81,14 @@ function loadLucideDefaults() {
   return lucideDefaultsPromise
 }
 
-/** Root provider: locale, direction, density, icons, links and map config in one place. */
+/**
+ * Root provider: density, icons, links and map config in one place. Locale and direction come
+ * from `@javaabu/i18n` (its `I18nProvider`'s translator, or the shared one); Radix components
+ * follow its direction.
+ */
 export function OnuProvider({
   children,
-  locale: localeProp = "en",
   dir: dirProp,
-  messages,
   density = "default",
   labelLayout = "stacked",
   linkComponent = "a",
@@ -143,35 +97,27 @@ export function OnuProvider({
   maps,
   syncDocument = true,
 }: OnuProviderProps) {
-  const base = useResolvedLocale(localeProp)
-  const locale = React.useMemo(
-    () => (messages ? { ...base, messages: mergeMessages(base.messages, messages) } : base),
-    [base, messages],
-  )
-  const dir = dirProp ?? locale.dir
+  // An outer provider's `dir` carries on into nested ones that don't set their own.
+  const outerDir = React.useContext(DirectionOverrideContext)
+  const dirOverride = dirProp ?? outerDir
+  const { dir: localeDir } = useI18n()
+  const dir = dirOverride ?? localeDir
   const [queryClientStore] = React.useState<{ client?: QueryClient }>({})
 
   const value = React.useMemo<OnuContextValue>(
     () => ({
-      locale,
-      dir,
-      t: createTranslator(locale),
       density,
       labelLayout,
       linkComponent,
       maps: maps ?? {},
       queryClientStore,
     }),
-    [locale, dir, density, labelLayout, linkComponent, maps, queryClientStore],
+    [density, labelLayout, linkComponent, maps, queryClientStore],
   )
 
   React.useEffect(() => {
-    if (!syncDocument) return
-    const html = document.documentElement
-    html.lang = locale.code
-    html.dir = dir
-    html.dataset.density = density
-  }, [syncDocument, locale.code, dir, density])
+    if (syncDocument) document.documentElement.dataset.density = density
+  }, [syncDocument, density])
 
   // The default Lucide set loads on demand, the first time an <Icon> needs a name from it,
   // so apps whose icons are all fixed glyphs (spinners, chevrons, close buttons) never load it.
@@ -195,15 +141,18 @@ export function OnuProvider({
 
   return (
     <OnuContext.Provider value={value}>
-      <Direction.DirectionProvider dir={dir}>
-        <IconContext.Provider value={iconValue}>{children}</IconContext.Provider>
-      </Direction.DirectionProvider>
+      <DirectionOverrideContext.Provider value={dirOverride}>
+        <Direction.DirectionProvider dir={dir}>
+          <IconContext.Provider value={iconValue}>{children}</IconContext.Provider>
+        </Direction.DirectionProvider>
+      </DirectionOverrideContext.Provider>
     </OnuContext.Provider>
   )
 }
 
 /**
- * Onu context. Without a provider it falls back to English and LTR. Icons are the
+ * Onu context: density, label layout, link component and map config. Locale and direction
+ * come from `@javaabu/i18n` (`useTranslation()` from `@javaabu/i18n/react`). Icons are the
  * exception: icon names that components choose at runtime (e.g. `<Button startIcon="add">`)
  * need `OnuProvider`, which loads the default icon set on demand. Fixed glyphs (spinners, close
  * buttons, chevrons) and the `Icon` exported from the package root work without it.
@@ -212,14 +161,9 @@ export function useOnu() {
   return React.useContext(OnuContext)
 }
 
-/** `t("namespace.key", params)` for the active locale. */
-export function useTranslation() {
-  const { t, locale } = useOnu()
-  return { t, locale }
-}
-
+/** `"ltr"` or `"rtl"`, from the `@javaabu/i18n` locale. */
 export function useDirection() {
-  return useOnu().dir
+  return useI18n().dir
 }
 
 export function useLinkComponent() {

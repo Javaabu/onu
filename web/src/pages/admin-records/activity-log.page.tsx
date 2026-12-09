@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useTranslation } from "@javaabu/i18n/react"
 import {
   applyListingState,
   Card,
@@ -12,7 +13,6 @@ import {
   useListingState,
   useListingViewOptions,
   UserAvatar,
-  useTranslation,
   type ApplyListingOptions,
   type DataTableColumn,
   type FilterDefinition,
@@ -101,7 +101,7 @@ function buildLog(apps: Application[], labels: Labels, tr: Tr): LogEntry[] {
 
 export default function ActivityLogPage() {
   const tr = useTr()
-  const { t } = useTranslation()
+  const { __ } = useTranslation()
   const labels = useLabels()
   const apps = useAllApplications()
   const [view, setView] = React.useState("table")
@@ -235,7 +235,7 @@ export default function ActivityLogPage() {
           <SegmentedControl
             iconOnly
             size="sm"
-            aria-label={t("listing.view")}
+            aria-label={__("onu::listing.view")}
             options={views}
             value={view}
             onValueChange={setView}

@@ -4,11 +4,11 @@ import * as React from "react"
 import { Slider as SliderPrimitive } from "radix-ui"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice })
 
@@ -75,7 +75,7 @@ export function RangeSlider<T extends RangeSliderValue = RangeSliderValue>({
   classNames,
   ...props
 }: RangeSliderProps<T>) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const field = useFormField()
   const control = useFormFieldControl(props as Record<string, unknown>) as Omit<RootProps, "value"> & {
     "aria-label"?: string

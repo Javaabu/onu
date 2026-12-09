@@ -4,11 +4,11 @@ import * as React from "react"
 
 import type { Translate } from "../../i18n/types"
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { toHijri, type HijriParts } from "./_hijri"
 import { DEFAULT_DATE_FORMAT, formatDate, pad2, toISODate } from "./_utils"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -40,7 +40,7 @@ export function formatHijriParts(parts: HijriParts, t: Translate, format: HijriF
 
 /** `(date, format?) => string` for the active locale (Dhivehi month names in `dv`). */
 export function useHijriFormatter() {
-  const { t } = useOnu()
+  const { t } = useDateI18n()
   return React.useCallback((date: Date, format?: HijriFormat) => formatHijriParts(toHijri(date), t, format), [t])
 }
 
@@ -68,7 +68,7 @@ export function HijriDate({
   classNames,
   ...props
 }: HijriDateProps) {
-  const { t, locale } = useOnu()
+  const { t, locale } = useDateI18n()
   return (
     <time data-slot="hijri-date" dateTime={toISODate(date)} className={cn("tabular-nums", className)} {...props}>
       <span className={classNames?.hijri}>{formatHijriParts(toHijri(date), t, format)}</span>

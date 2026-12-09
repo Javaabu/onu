@@ -4,11 +4,10 @@ import userEvent from "@testing-library/user-event"
 import { enUS } from "date-fns/locale/en-US"
 import { describe, expect, it, vi } from "vitest"
 
-import { directions, expectNoA11yViolations, renderWithOnu } from "../../test/utils"
-import { dv } from "../locales"
+import { directions, expectNoA11yViolations, renderWithOnu, testTranslator } from "../../test/utils"
 import type { CalendarApi } from "./index"
 import { FullCalendar, rangeTitle, toEventInput, type CalendarEvent } from "./full-calendar"
-import { dvFullCalendarLocale, fullCalendarLocale } from "./full-calendar-locale"
+import { fullCalendarLocale } from "./full-calendar-locale"
 
 vi.setConfig({ testTimeout: 30_000 })
 
@@ -217,9 +216,21 @@ describe("FullCalendar helpers", () => {
     expect(rangeTitle("agenda", d(2, 1), d(3, 1), enUS)).toBe("March 2026")
   })
 
-  it("builds FullCalendar locales from Onu locales", () => {
-    expect(dvFullCalendarLocale).toMatchObject({ code: "dv", direction: "rtl", firstDay: 0, allDayText: "މުޅި ދުވަހު" })
-    const custom = fullCalendarLocale(dv, { weekStartsOn: 6, hourCycle: 24 })
+  it("builds FullCalendar locales from @javaabu/i18n locales", () => {
+    const translator = testTranslator("dv")
+    expect(fullCalendarLocale("dv", { translator })).toMatchObject({
+      code: "dv",
+      direction: "rtl",
+      firstDay: 0,
+      allDayText: "މުޅި ދުވަހު",
+    })
+    expect(fullCalendarLocale(undefined, { translator }).code).toBe("dv")
+    expect(fullCalendarLocale("en", { translator })).toMatchObject({
+      code: "en",
+      direction: "ltr",
+      allDayText: "All day",
+    })
+    const custom = fullCalendarLocale("dv", { weekStartsOn: 6, hourCycle: 24, translator })
     expect(custom.firstDay).toBe(6)
     const more = custom.moreLinkText as (n: number) => string
     expect(more(3)).toBe("+3 އިތުރަށް")

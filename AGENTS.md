@@ -36,7 +36,7 @@ pnpm e2e:chromium                          # Playwright (a11y with axe, visual)
 - A component is done only with: light/dark, LTR/RTL, `dv` strings, `thaana` on free-text fields, tokens-only colours, `className`/`classNames`, `asChild` where the component renders one element an app may need to replace (links, buttons, triggers), axe-clean, unit tests, a demo, a docs page and a changeset (`.changeset/*.md`).
 - Logical Tailwind utilities only (`ms-`, `pe-`, `start-`, `text-start`); ESLint rejects `left`/`right` ones. Theme tokens only, never raw colours.
 - Icons through `<Icon name="…">` with semantic names; never render Lucide components or import `src/icons/lucide-map` in a component.
-- No hard-coded English: strings live in `src/locales/{en,dv}/<namespace>.ts`, and a module registers the English namespaces it uses with `registerEnglish(...)`.
+- No hard-coded English: strings live in `src/locales/{en,dv}/<namespace>.ts` in Laravel syntax (`:param`, `|` plurals) and reach apps as `onu::` lines of `@javaabu/i18n`; a module registers the English namespaces it uses with `registerEnglish(...)` and translates with `useI18n()`. Locale, direction and formatting conventions come from `@javaabu/i18n`, not from Onu.
 - Every package export has a `size-limit` budget; raise it only on purpose and say why.
 - Docs pages need a `## Props` table and a `## Accessibility` section (or a front-matter opt-out with a reason). Adding or renaming a docs page changes `llms.txt`; nothing to regenerate by hand.
 - Don't reformat files you aren't changing. Generated files (`tokens.css`, `packages/*/docs`, `llms*.txt`) come from their scripts.

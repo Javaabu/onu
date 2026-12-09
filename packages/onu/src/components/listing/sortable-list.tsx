@@ -8,12 +8,12 @@ import { useSortable } from "@dnd-kit/react/sortable"
 import { useAnnouncer } from "../../a11y/use-announcer"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../../ui/table"
 import { useDndPlugins } from "./_dnd"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -85,7 +85,7 @@ function useSortableItem({
   moveButtons: boolean
   handleClassName?: string
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { ref, handleRef, isDragging } = useSortable({ id, index, disabled })
 
   const handle = (
@@ -204,7 +204,7 @@ export function SortableList<T>({
   classNames,
   "aria-label": ariaLabel,
 }: SortableListProps<T>) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const { announce, region } = useAnnouncer({ role: "status" })
   const ids = items.map(getId)
   const byId = new Map(items.map((item) => [getId(item), item]))

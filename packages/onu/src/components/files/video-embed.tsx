@@ -4,9 +4,9 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
@@ -86,7 +86,7 @@ export function VideoEmbed({
   classNames,
   ...props
 }: VideoEmbedProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [loaded, setLoaded] = React.useState(false)
   const parsed = url ? parseVideoUrl(url) : null
   const provider = providerProp ?? parsed?.provider

@@ -5,7 +5,6 @@ import * as React from "react"
 import { useMediaQuery } from "../hooks/use-media-query"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useOnu } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import type { ChartConfig } from "../ui/chart"
 import { Skeleton } from "../ui/skeleton"
@@ -15,6 +14,7 @@ import { DeltaIndicator } from "./delta-indicator"
 import { aggregate, computeDelta } from "./format"
 import { registerEnglish } from "../i18n/english"
 import { chart as en_chart } from "../locales/en/chart"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ chart: en_chart })
 
@@ -217,7 +217,7 @@ export function ChartFrame({
   forceTable = false,
   dataSlot = "chart-figure",
 }: ChartFrameProps) {
-  const { t } = useOnu()
+  const { t } = useI18n()
   const reactId = React.useId()
   const baseId = id ?? `onu-chart-${reactId.replace(/:/g, "")}`
   const titleId = `${baseId}-title`

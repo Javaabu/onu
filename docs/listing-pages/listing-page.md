@@ -68,7 +68,7 @@ With a server, call your API with `state.toSearchParams()` (Laravel / spatie-que
 Pass `children` to replace the table, e.g. with a [`ListView`](list-view) (as a list or a [grid](list-view#grid-layout)) chosen by a [view switcher](../choice-inputs/segmented-control#view-switcher) (a `SegmentedControl` of `useListingViewOptions()`) in `toolbarEnd`. The page keeps the pagination footer (from `total`, `pagination`, `perPageOptions` and `noun`) below your view, and adds a **Sort by** menu to the toolbar for the `columns` marked `sortable`, since a list or grid has no sortable headers:
 
 ```tsx
-const { t } = useTranslation()
+const { __ } = useTranslation() // @javaabu/i18n/react
 const views = useListingViewOptions(["table", "list", "grid"])
 
 <ListingPage
@@ -77,7 +77,7 @@ const views = useListingViewOptions(["table", "list", "grid"])
     <SegmentedControl
       iconOnly
       size="sm"
-      aria-label={t("listing.view")}
+      aria-label={__("onu::listing.view")}
       options={views}
       value={state.view ?? "table"}
       onValueChange={state.setView}

@@ -6,12 +6,12 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Icon } from "../../icons/icon"
 import { toneSurface, type Tone } from "../../lib/tone"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Alert, AlertDescription, AlertTitle } from "../../ui/alert"
 import { Button } from "../../ui/button"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -121,7 +121,7 @@ export function Callout({
   role,
   ...props
 }: CalloutProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange)
   const v = tone ?? "neutral"
   if (!open) return null

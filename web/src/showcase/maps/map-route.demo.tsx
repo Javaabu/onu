@@ -1,5 +1,6 @@
 import * as React from "react"
-import { FormField, useTranslation } from "@javaabu/onu"
+import { useConventions, useTranslation } from "@javaabu/i18n/react"
+import { FormField, onuTranslate } from "@javaabu/onu"
 import { formatDistance, MapRoute, type RouteFeature } from "@javaabu/onu/maps"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -29,7 +30,9 @@ const patrol: RouteFeature = {
 }
 
 export default function MapRouteDemo() {
-  const { t, locale } = useTranslation()
+  const { translator } = useTranslation()
+  const t = onuTranslate(translator)
+  const { numberLocale } = useConventions()
   const [meters, setMeters] = React.useState<number | null>(null)
   return (
     <DemoPage>
@@ -38,9 +41,7 @@ export default function MapRouteDemo() {
           <MapRoute defaultValue={patrol} onDistanceChange={setMeters} tone="chart-4" />
         </FormField>
         {meters !== null ? (
-          <p className="text-sm text-muted-foreground">
-            onDistanceChange: {formatDistance(meters, t, locale.numberLocale)}
-          </p>
+          <p className="text-sm text-muted-foreground">onDistanceChange: {formatDistance(meters, t, numberLocale)}</p>
         ) : null}
       </DemoSection>
       <DemoSection title="Empty" className="grid">

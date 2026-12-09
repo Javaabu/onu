@@ -7,7 +7,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Icon } from "../icons/icon"
 import type { SemanticIconName } from "../icons/types"
 import { cn } from "../lib/utils"
-import { useOnu } from "../providers/onu-provider"
 import { Skeleton } from "../ui/skeleton"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip"
 import { DeltaIndicator } from "./delta-indicator"
@@ -17,6 +16,7 @@ import { registerEnglish } from "../i18n/english"
 import { chart as en_chart } from "../locales/en/chart"
 import { common as en_common } from "../locales/en/common"
 import { overlay as en_overlay } from "../locales/en/overlay"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ chart: en_chart, common: en_common, overlay: en_overlay })
 
@@ -124,7 +124,7 @@ export function StatTile({
   children,
   ...props
 }: StatTileProps) {
-  const { t } = useOnu()
+  const { t } = useI18n()
   const fmt = useChartFormat(valueFormat)
   const labelId = React.useId()
   const hasDelta = delta !== undefined || (previousValue !== undefined && typeof value === "number")

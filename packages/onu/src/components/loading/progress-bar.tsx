@@ -6,9 +6,9 @@ import { Progress as ProgressPrimitive } from "radix-ui"
 
 import { useMediaQuery } from "../../hooks/use-media-query"
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -69,7 +69,7 @@ export function ProgressBar({
   "aria-label": ariaLabel,
   ...props
 }: ProgressBarProps) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useI18n()
   const labelId = React.useId()
   const indicatorRef = React.useRef<HTMLDivElement>(null)
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")

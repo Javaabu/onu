@@ -1,11 +1,11 @@
 "use client"
 
 import * as React from "react"
+import { isRtlLocale } from "@javaabu/i18n"
 
 import { useControllableState } from "../../hooks/use-controllable-state"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { BUILT_IN_LOCALES } from "../../locales/base"
 import { Button } from "../../ui/button"
 import {
@@ -19,6 +19,7 @@ import { NativeSelect, NativeSelectOption } from "../../ui/native-select"
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -66,12 +67,13 @@ export interface LanguageSwitcherProps extends Omit<
 const DEFAULT_LANGUAGES: LanguageOption[] = BUILT_IN_LOCALES.map((l) => ({
   code: l.code,
   name: l.name,
-  dir: l.dir,
+  dir: isRtlLocale(l.code) ? "rtl" : "ltr",
 }))
 
 /**
  * Switches between languages using their native names (each option carries its
- * own `lang` and `dir`, R14.12). Call `onValueChange` to update `OnuProvider locale`.
+ * own `lang` and `dir`, R14.12). Pass `setLocale` from `@javaabu/i18n` (or `useTranslation()`) as
+ * `onValueChange` to switch the app's locale.
  */
 export function LanguageSwitcher({
   value,
@@ -88,7 +90,7 @@ export function LanguageSwitcher({
   ref,
   ...props
 }: LanguageSwitcherProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const [current, setCurrent] = useControllableState(
     value ?? (defaultValue === undefined ? locale.code : undefined),
     defaultValue ?? locale.code,

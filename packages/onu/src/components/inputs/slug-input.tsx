@@ -6,7 +6,6 @@ import slugify from "@sindresorhus/slugify"
 import { LiveRegion } from "../../a11y/live-region"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { InputGroupButton } from "../../ui/input-group"
 import { thaanaToLatin } from "./_thaana-latin"
 import { useMergedRef } from "../../hooks/use-merged-ref"
@@ -14,6 +13,7 @@ import { TextInput, type TextInputProps } from "./text-input"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -84,7 +84,7 @@ export function SlugInput({
   ref,
   ...props
 }: SlugInputProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const local = React.useRef<HTMLInputElement>(null)
   const merged = useMergedRef(local, ref)
   const previewId = React.useId()

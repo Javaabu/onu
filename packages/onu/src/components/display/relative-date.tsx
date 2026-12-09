@@ -4,14 +4,14 @@ import * as React from "react"
 import { format as formatDate, formatDistanceStrict } from "date-fns"
 
 import { useNoHover } from "../../hooks/use-media-query"
-import type { OnuLocale, Translate } from "../../i18n/types"
+import type { ActiveDateLocale, Translate } from "../../i18n/types"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../ui/tooltip"
 import { toDate, useNow, type DateInput } from "./_utils"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { display as en_display } from "../../locales/en/display"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ common: en_common, display: en_display })
 
@@ -22,7 +22,7 @@ const JUST_NOW_SECONDS = 45
  * Relative wording for a date ("just now", "5 minutes ago", "in 2 hours") in
  * the locale's language, using its date-fns `formatDistance`.
  */
-export function formatRelativeDate(date: Date, now: Date | number, locale: OnuLocale, t: Translate): string {
+export function formatRelativeDate(date: Date, now: Date | number, locale: ActiveDateLocale, t: Translate): string {
   const seconds = (date.getTime() - Number(now)) / 1000
   if (Math.abs(seconds) < JUST_NOW_SECONDS) return t("display.justNow")
   return formatDistanceStrict(date, now, { addSuffix: true, locale: locale.dateFns, roundingMethod: "round" })
@@ -70,7 +70,7 @@ export function RelativeDate({
   classNames,
   ...props
 }: RelativeDateProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useDateI18n()
   const noHover = useNoHover()
   const date = toDate(value)
   const fixedNow = toDate(nowProp)

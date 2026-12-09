@@ -1,10 +1,10 @@
 "use client"
 
-import { useTranslation } from "../providers/onu-provider"
 import { useMapEngine } from "./_context"
 import type { HeatmapPoint, MapTone } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -38,7 +38,7 @@ export function HeatmapLayer({
   colors: ramp = HEATMAP_TONES,
   summary,
 }: HeatmapLayerProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { adapter, colors } = useMapEngine()
   const Heatmap = adapter.Heatmap
   const hex = ramp.map((c) => (c.startsWith("#") ? c : colors[c as MapTone]))

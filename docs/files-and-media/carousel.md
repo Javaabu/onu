@@ -67,4 +67,4 @@ The root is a `region` with `aria-roledescription="carousel"`; slides are groups
 
 ## RTL and Dhivehi
 
-Embla gets `direction: "rtl"` from `OnuProvider`, so slides lay out and swipe right-to-left, arrow keys follow the visual order, and the prev/next icons mirror. Labels come from the locale.
+Embla gets `direction: "rtl"` from the `@javaabu/i18n` locale (or `OnuProvider dir`), so slides lay out and swipe right-to-left, arrow keys follow the visual order, and the prev/next icons mirror. Labels come from the locale.

@@ -2,9 +2,9 @@
 
 import * as React from "react"
 
-import { useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice })
 
@@ -46,7 +46,7 @@ const isEmptyValue = (value: unknown) =>
  * the field with `useOnChange(parent, …)`.
  */
 export function useParentField(props: ParentFieldProps, placeholder: string | undefined) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const dependent = "parentValue" in props
   const parent = dependent && !isEmptyValue(props.parentValue) ? String(props.parentValue) : null
   const waiting = dependent && parent === null

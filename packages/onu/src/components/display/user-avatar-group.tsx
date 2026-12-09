@@ -3,11 +3,11 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
 import { UserAvatar, type UserAvatarProps } from "./user-avatar"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -61,7 +61,7 @@ export function UserAvatarGroup({
   classNames,
   ...props
 }: UserAvatarGroupProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const limit = users.length > max ? Math.max(max - 1, 1) : max
   const visible = users.slice(0, limit)
   const hidden = users.slice(limit)

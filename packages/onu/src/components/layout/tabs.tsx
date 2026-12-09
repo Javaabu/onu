@@ -4,7 +4,6 @@ import * as React from "react"
 import { Tabs as TabsPrimitive } from "radix-ui"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Badge } from "../../ui/badge"
 import { NativeSelect, NativeSelectOption } from "../../ui/native-select"
 import { TabsContent, TabsList, TabsTrigger } from "../../ui/tabs"
@@ -12,6 +11,7 @@ import { NavBadge, NavIcon } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -77,7 +77,7 @@ function TabCount({
   appearance?: "text" | "pill"
   className?: string
 }) {
-  const { locale } = useTranslation()
+  const { locale } = useI18n()
   if (count === undefined) return null
   const formatted = new Intl.NumberFormat(locale.numberLocale).format(count)
   // The space keeps the count a separate word in the tab's name ("Active (280)"); the flex gap spaces it visually.
@@ -138,7 +138,7 @@ export function Tabs({
   children,
   ...props
 }: TabsProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const vertical = orientation === "vertical"
   const [value, setValue] = useControllableState(
     valueProp,

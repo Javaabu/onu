@@ -5,7 +5,6 @@ import { cva } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { InputGroupButton } from "../../ui/input-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select"
 import { useFormFieldControl } from "../form/form-field"
@@ -13,6 +12,7 @@ import { TextInput, type TextInputProps } from "./text-input"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -235,7 +235,7 @@ export function NumberInput(allProps: NumberInputProps) {
     name: nameProp,
     ...props
   } = allProps as NumberInputAllProps
-  const { locale, t } = useOnu()
+  const { locale, t } = useI18n()
   const numberLocale = locale.numberLocale
   // A stepper always holds a number: it starts at and falls back to `min` (default 0).
   const min = stepper ? (minProp ?? 0) : minProp

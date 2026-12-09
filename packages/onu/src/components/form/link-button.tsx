@@ -4,10 +4,11 @@ import * as React from "react"
 import { Slot } from "radix-ui"
 
 import { cn } from "../../lib/utils"
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import { buttonVariants, renderIcon, type ButtonSize, type ButtonVariant, type IconProp } from "./button"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ form: en_form })
 
@@ -47,7 +48,7 @@ export function LinkButton({
   ...props
 }: LinkButtonProps) {
   const LinkComponent = useLinkComponent()
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const classes = cn(buttonVariants({ variant, size }), disabled && "pointer-events-none opacity-50", className)
   const start = renderIcon(startIcon, "inline-start")
   const newTab = external ? <span className="sr-only"> {t("form.opensInNewTab")}</span> : null

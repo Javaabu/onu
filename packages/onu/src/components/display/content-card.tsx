@@ -5,9 +5,9 @@ import { format as formatDate } from "date-fns"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { toDate, type DateInput } from "./_utils"
 import { AppLink } from "./_link"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 interface ImageProps {
   src: string
@@ -63,7 +63,7 @@ export function ContentCard({
   classNames,
   ...props
 }: ContentCardProps) {
-  const { locale } = useTranslation()
+  const { locale } = useDateI18n()
   const parsed = toDate(date)
   const Heading = `h${headingLevel}` as const
   const horizontal = orientation === "horizontal"

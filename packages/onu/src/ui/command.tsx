@@ -12,9 +12,9 @@ import { InputGroup, InputGroupAddon } from "./input-group"
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { CheckIcon, SearchIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
-import { useTranslation } from "../providers/onu-provider"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common })
 
@@ -44,7 +44,7 @@ function CommandDialog({
   className?: string
   showCloseButton?: boolean
 }) {
-  const { t } = useTranslation() // onu: translated defaults
+  const { t } = useI18n() // onu: translated defaults
   return (
     <Dialog {...props}>
       <DialogHeader className="sr-only">

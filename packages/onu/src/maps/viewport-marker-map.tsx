@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { Spinner } from "../ui/spinner"
 import { useMapEngine } from "./_context"
@@ -17,6 +16,7 @@ import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { map as en_map } from "../locales/en/map"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, map: en_map })
 
@@ -78,7 +78,7 @@ function ViewportMarkerMapInner<M extends ViewportMarker>({
   classNames,
   ref,
 }: ViewportMarkerMapProps<M>) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { adapter } = useMapEngine()
   const Clusters = adapter.Clusters
   const [markers, setMarkers] = React.useState<M[]>([])

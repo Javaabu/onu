@@ -4,10 +4,10 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { NavBadge, NavIcon, NavLink, formatCount, isItemActive, resolveActiveHref, type NavMatch } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -66,7 +66,7 @@ export function NavTabs({
   "aria-label": ariaLabel,
   ...props
 }: NavTabsProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const listRef = React.useRef<HTMLUListElement>(null)
   const activeHref = React.useMemo(
     () =>

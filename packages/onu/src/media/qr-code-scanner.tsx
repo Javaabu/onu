@@ -6,10 +6,10 @@ import { LiveRegion } from "../a11y/live-region"
 import { TextInput } from "../components/inputs/text-input"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { registerEnglish } from "../i18n/english"
 import { input as en_input } from "../locales/en/input"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -89,7 +89,7 @@ export function QrCodeScanner({
   classNames,
   ...props
 }: QrCodeScannerProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const videoRef = React.useRef<HTMLVideoElement>(null)
   const streamRef = React.useRef<MediaStream | null>(null)
   const timerRef = React.useRef<ReturnType<typeof setInterval>>(undefined)

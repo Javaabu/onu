@@ -1,8 +1,9 @@
 import * as React from "react"
 
-import { useOnu } from "../providers/onu-provider"
 import { registerEnglish } from "../i18n/english"
 import { chart as en_chart } from "../locales/en/chart"
+import { currencyWording } from "../i18n/currency"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ chart: en_chart })
 
@@ -120,15 +121,16 @@ export function aggregate(values: (number | null | undefined)[], mode: "sum" | "
 }
 
 /**
- * Locale-aware formatters for charts: numbers use `useOnu().locale.numberLocale`,
- * and `"currency"` uses the locale's MVR wording.
+ * Locale-aware formatters for charts: numbers use the `@javaabu/i18n` locale's number locale,
+ * and `"currency"` uses its MVR wording (`formatCurrency`).
  */
 export function useChartFormat(format: ValueFormat = "number") {
-  const { locale, t } = useOnu()
+  const { locale, translator } = useI18n()
   const numberLocale = locale.numberLocale
   return React.useMemo(() => {
     // The amount is wrapped in Unicode isolates so it keeps its order next to Thaana text ("ރ. 1,250.00").
-    const currency = (amount: string) => t("chart.currency", { amount: `\u2068${amount}\u2069` })
+    const { before, after } = currencyWording(translator, translator.getLocale())
+    const currency = (amount: string) => `${before}\u2068${amount}\u2069${after}`
     return {
       numberLocale,
       /** Formats a value with the chart's format. */
@@ -143,5 +145,7 @@ export function useChartFormat(format: ValueFormat = "number") {
       /** Formats a value with any format. */
       with: (value: number | null | undefined, other: ValueFormat) => formatValue(value, other, numberLocale, currency),
     }
-  }, [format, numberLocale, t])
+    // `locale` is new whenever the translator's locale or lines change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [format, numberLocale, locale, translator])
 }

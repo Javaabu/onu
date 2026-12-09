@@ -4,7 +4,6 @@ import * as React from "react"
 import { useInfiniteQuery, useQueries, type QueryClient } from "@tanstack/react-query"
 
 import { useDebouncedValue } from "../../hooks/use-async-search"
-import { useTranslation } from "../../providers/onu-provider"
 import { useFormFieldControl } from "../form/form-field"
 import { ComboboxCore, type ComboboxPresentationProps } from "./_combobox"
 import { useQuickCreate, type QuickCreateProps } from "./_create"
@@ -24,6 +23,7 @@ import { normalizeOptions, type ChoiceOption, type ChoiceOptionInput } from "./o
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { common as en_common } from "../../locales/en/common"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice, common: en_common })
 
@@ -137,7 +137,7 @@ export function ApiSelect<TItem = unknown>(props: ApiSelectProps<TItem>) {
     ref,
     ...rest
   } = props
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const client = useOnuQueryClient(queryClient)
   const control = useFormFieldControl(rest as Record<string, unknown>) as TriggerProps & {
     name?: string

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useConventions, useTranslation } from "@javaabu/i18n/react"
 import {
   Callout,
   Fieldset,
@@ -14,7 +15,7 @@ import {
   ValidationError,
   describeChanges,
   toast,
-  useOnu,
+  onuTranslate,
 } from "@javaabu/onu"
 import {
   AddressInput,
@@ -45,7 +46,9 @@ const EMPTY: Values = { name: "", dvName: "", category: "", phone: "", address: 
 
 export default function LocationPickerPage() {
   const tr = useTr()
-  const { t, locale } = useOnu()
+  const { translator } = useTranslation()
+  const t = onuTranslate(translator)
+  const { numberLocale } = useConventions()
   const [saved, setSaved] = React.useState<Values>(EMPTY)
   const [values, setValues] = React.useState<Values>(EMPTY)
   const [recordId, setRecordId] = React.useState<number | null>(null)
@@ -78,7 +81,7 @@ export default function LocationPickerPage() {
         const a = v as MaldivesAddress
         return [a.house, a.road, islandLabel(a.island)].filter(Boolean).join(", ")
       },
-      location: (v) => (v ? formatLatLng(v as LatLng, t, locale.numberLocale, 5) : null),
+      location: (v) => (v ? formatLatLng(v as LatLng, t, numberLocale, 5) : null),
     },
   )
 

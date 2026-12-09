@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { file as en } from "../en/file"
 
 export const file = {
@@ -14,38 +14,35 @@ export const file = {
   chooseFiles: "ފައިލުތައް ހޮވާ",
   noFileChosen: "އެއްވެސް ފައިލެއް ހޮވާފައެއް ނުވޭ",
   noFilesChosen: "އެއްވެސް ފައިލެއް ހޮވާފައެއް ނުވޭ",
-  filesSelected: { one: "{count} ފައިލް ހޮވިއްޖެ", other: "{count} ފައިލް ހޮވިއްޖެ" },
+  filesSelected: ":count ފައިލް ހޮވިއްޖެ",
   selectedFiles: "ހޮވާފައިވާ ފައިލުތައް",
-  removeFile: "{name} ނައްތާލާ",
-  limitFiles: { one: "ގިނަވެގެން {count} ފައިލް", other: "ގިނަވެގެން {count} ފައިލް" },
-  limitSize: "ކޮންމެ ފައިލެއް ގިނަވެގެން {size}",
-  countOfMax: "{max} ން {count}",
+  removeFile: ":name ނައްތާލާ",
+  limitFiles: "ގިނަވެގެން :count ފައިލް",
+  limitSize: "ކޮންމެ ފައިލެއް ގިނަވެގެން :size",
+  countOfMax: ":max ން :count",
 
   // Validation
-  errorTooLarge: "{name} ގެ ސައިޒު {max} އަށްވުރެ ބޮޑު.",
-  errorTooSmall: "{name} ގެ ސައިޒު {min} އަށްވުރެ ކުޑަ.",
-  errorType: "{name} އަކީ ގަބޫލުކުރެވޭ ފައިލް ވައްތަރެއް ނޫން.",
-  errorTooMany: {
-    one: "{name} އިތުރެއް ނުކުރެވުނު: ގިނަވެގެން {count} ފައިލް.",
-    other: "{name} އިތުރެއް ނުކުރެވުނު: ގިނަވެގެން {count} ފައިލް.",
-  },
+  errorTooLarge: ":name ގެ ސައިޒު :max އަށްވުރެ ބޮޑު.",
+  errorTooSmall: ":name ގެ ސައިޒު :min އަށްވުރެ ކުޑަ.",
+  errorType: ":name އަކީ ގަބޫލުކުރެވޭ ފައިލް ވައްތަރެއް ނޫން.",
+  errorTooMany: ":name އިތުރެއް ނުކުރެވުނު: ގިނަވެގެން :count ފައިލް.",
 
   // Uploads
   uploads: "އަޕްލޯޑުތައް",
   statusQueued: "އިންތިޒާރުގައި…",
-  statusUploading: "އަޕްލޯޑުކުރަނީ… {progress}%",
+  statusUploading: "އަޕްލޯޑުކުރަނީ… :progress%",
   statusUploaded: "އަޕްލޯޑުކުރެވިއްޖެ",
   statusCancelled: "ކެންސަލްކުރެވިއްޖެ",
   uploadFailed: "އަޕްލޯޑު ނުކުރެވުނު",
-  cancelUpload: "{name} އަޕްލޯޑުކުރުން ކެންސަލްކުރޭ",
-  retryUpload: "{name} އަލުން އަޕްލޯޑުކުރޭ",
-  uploadProgressLabel: "{name} އަޕްލޯޑުވި މިންވަރު",
-  uploadingFile: "{name} އަޕްލޯޑުކުރަނީ",
-  uploadedFile: "{name} އަޕްލޯޑުކުރެވިއްޖެ",
-  cancelledFile: "{name} އަޕްލޯޑުކުރުން ކެންސަލްކުރެވިއްޖެ",
-  failedFile: "{name} އަޕްލޯޑު ނުކުރެވުނު: {error}",
-  uploadingCount: { one: "{count} ފައިލް އަޕްލޯޑުކުރަނީ…", other: "{count} ފައިލް އަޕްލޯޑުކުރަނީ…" },
-  uploadedCount: { one: "{count} ފައިލް އަޕްލޯޑުކުރެވިއްޖެ", other: "{count} ފައިލް އަޕްލޯޑުކުރެވިއްޖެ" },
+  cancelUpload: ":name އަޕްލޯޑުކުރުން ކެންސަލްކުރޭ",
+  retryUpload: ":name އަލުން އަޕްލޯޑުކުރޭ",
+  uploadProgressLabel: ":name އަޕްލޯޑުވި މިންވަރު",
+  uploadingFile: ":name އަޕްލޯޑުކުރަނީ",
+  uploadedFile: ":name އަޕްލޯޑުކުރެވިއްޖެ",
+  cancelledFile: ":name އަޕްލޯޑުކުރުން ކެންސަލްކުރެވިއްޖެ",
+  failedFile: ":name އަޕްލޯޑު ނުކުރެވުނު: :error",
+  uploadingCount: ":count ފައިލް އަޕްލޯޑުކުރަނީ…",
+  uploadedCount: ":count ފައިލް އަޕްލޯޑުކުރެވިއްޖެ",
 
   // Drop zone
   dropzoneTitle: "ފައިލުތައް މިތަނަށް ދަމައިގެން ގެނެސް ދޫކޮށްލާ",
@@ -56,17 +53,17 @@ export const file = {
 
   // Additional files
   attachments: "އެޓޭޗްމަންޓްތައް",
-  attachmentCount: { one: "{count} އެޓޭޗްމަންޓް", other: "{count} އެޓޭޗްމަންޓް" },
+  attachmentCount: ":count އެޓޭޗްމަންޓް",
   noAttachments: "އަދި އެއްވެސް އެޓޭޗްމަންޓެއް ނެތް",
   addFiles: "ފައިލުތައް އިތުރުކުރޭ",
   new: "އާ",
   willBeRemoved: "ނައްތާލެވޭނެ",
-  openFile: "{name} ހުޅުވާ",
-  restoreFile: "{name} އަނބުރާ ގެންނަ",
-  markedForRemoval: "ސޭވްކުރާއިރު {name} ނައްތާލެވޭނެ",
-  restoredFile: "{name} އަނބުރާ ގެނެވިއްޖެ",
-  removedFile: "{name} ނައްތާލެވިއްޖެ",
-  filesAdded: { one: "{count} ފައިލް އިތުރުކުރެވިއްޖެ", other: "{count} ފައިލް އިތުރުކުރެވިއްޖެ" },
+  openFile: ":name ހުޅުވާ",
+  restoreFile: ":name އަނބުރާ ގެންނަ",
+  markedForRemoval: "ސޭވްކުރާއިރު :name ނައްތާލެވޭނެ",
+  restoredFile: ":name އަނބުރާ ގެނެވިއްޖެ",
+  removedFile: ":name ނައްތާލެވިއްޖެ",
+  filesAdded: ":count ފައިލް އިތުރުކުރެވިއްޖެ",
   displayName: "ދައްކާނެ ނަން",
   description: "ތަފްސީލު",
 
@@ -78,13 +75,13 @@ export const file = {
   uploadPhoto: "ފޮޓޯ އަޕްލޯޑުކުރޭ",
   removePhoto: "ފޮޓޯ ނައްތާލާ",
   savePhoto: "ފޮޓޯ ސޭވްކުރޭ",
-  photoOf: "{name} ގެ ފޮޓޯ",
-  noPhotoFor: "{name} (ފޮޓޯއެއް ނެތް)",
+  photoOf: ":name ގެ ފޮޓޯ",
+  noPhotoFor: ":name (ފޮޓޯއެއް ނެތް)",
   cropPhoto: "ފޮޓޯ ކްރޮޕްކުރޭ",
   cropPhotoHint: "ފޮޓޯ ހަމަޖައްސަން ދަމާ، ޒޫމްކުރަން ދެއިނގިލިން ކުޑަބޮޑުކުރޭ ނުވަތަ ސްލައިޑަރު ބޭނުންކުރޭ.",
 
   // Image cropper
-  cropArea: "{name} ކްރޮޕްކުރާ ސަރަހައްދު",
+  cropArea: ":name ކްރޮޕްކުރާ ސަރަހައްދު",
   cropHelp: "ފޮޓޯ ހަރަކާތްކުރަން އެރޯ ކީތައް، ޒޫމްކުރަން ޕްލަސް ނުވަތަ މައިނަސް ބޭނުންކުރޭ.",
   zoom: "ޒޫމް",
   zoomIn: "ޒޫމް އިން",
@@ -96,18 +93,18 @@ export const file = {
   resetCrop: "ފުރަތަމަ ހާލަތަށް",
 
   // Carousel
-  slideOf: "{total} ސްލައިޑުން {index}",
+  slideOf: ":total ސްލައިޑުން :index",
   chooseSlide: "ސްލައިޑް ހޮވާ",
-  goToSlide: "ސްލައިޑް {index} އަށް",
+  goToSlide: "ސްލައިޑް :index އަށް",
   pauseSlides: "ސްލައިޑްތައް މަޑުކުރޭ",
   playSlides: "ސްލައިޑްތައް ކުޅުވާ",
 
   // Attachment preview and document download
-  previewFile: "{name} ބައްލަވާ",
-  previewOf: "{name} ގެ ޕްރިވިއު",
+  previewFile: ":name ބައްލަވާ",
+  previewOf: ":name ގެ ޕްރިވިއު",
   download: "ޑައުންލޯޑް",
-  downloadFile: "{name} ޑައުންލޯޑްކުރޭ",
-  downloadIn: "{name} {language} ބަހުން ޑައުންލޯޑްކުރޭ",
+  downloadFile: ":name ޑައުންލޯޑްކުރޭ",
+  downloadIn: ":name :language ބަހުން ޑައުންލޯޑްކުރޭ",
 
   // QR code
   qrCode: "ކިއުއާރް ކޯޑު",
@@ -120,26 +117,26 @@ export const file = {
   qrTooLong: "މި ލިޔުން ކިއުއާރް ކޯޑަކަށް ވަދެވޭވަރަށް ވުރެ ދިގު.",
 
   // Video embed
-  playVideo: "ވީޑިއޯ ކުޅުވާ: {title}",
+  playVideo: "ވީޑިއޯ ކުޅުވާ: :title",
 
   // Media lister
   mediaLibrary: "މީޑިއާ ލައިބްރަރީ",
   searchMedia: "މީޑިއާ ހޯދާ",
   clearSelection: "ހޮވާފައިވާ އެއްޗެހި ސާފުކުރުން",
-  selectedCount: { zero: "އެއްވެސް އެއްޗެއް ހޮވާފައެއް ނުވޭ", one: "{count} ހޮވިއްޖެ", other: "{count} ހޮވިއްޖެ" },
+  selectedCount: "{0} އެއްވެސް އެއްޗެއް ހޮވާފައެއް ނުވޭ|[1,*] :count ހޮވިއްޖެ",
   view: "ދައްކާ ގޮތް",
   gridView: "ގްރިޑް ގޮތަށް",
   listView: "ލިސްޓް ގޮތަށް",
   noMedia: "އަދި އެއްވެސް މީޑިއާއެއް ނެތް",
   loadMore: "އިތުރަށް ލޯޑުކުރޭ",
-  pageOf: "{total} ސަފްހާއިން {page}",
+  pageOf: ":total ސަފްހާއިން :page",
 
   // Lightbox
   lightbox: "ފޮޓޯ ބަލާ ސްކްރީން",
   photoGallery: "ފޮޓޯ ގެލަރީ",
   carousel: "ކެރަސެލް",
   slide: "ސްލައިޑް",
-  indexOfTotal: "{total} ން {index}",
+  indexOfTotal: ":total ން :index",
   previousImage: "ކުރީގެ ފޮޓޯ",
   nextImage: "ދެން އޮތް ފޮޓޯ",
   caption: "ކެޕްޝަން",
@@ -159,17 +156,17 @@ export const file = {
   playerFullscreenEnter: "ފުލް ސްކްރީން",
   playerFullscreenExit: "ފުލް ސްކްރީނުން ނިކުންނަ",
   playerPlaybackRate: "ކުޅޭ ސްޕީޑް",
-  playerPlaybackRateValue: "ކުޅޭ ސްޕީޑް {playbackRate}",
+  playerPlaybackRateValue: "ކުޅޭ ސްޕީޑް :playbackRate",
   playerSeekBackward: "ފަހަތަށް",
   playerSeekForward: "ކުރިއަށް",
-  playerSeekBackSeconds: "{seekOffset} ސިކުންތު ފަހަތަށް",
-  playerSeekForwardSeconds: "{seekOffset} ސިކުންތު ކުރިއަށް",
+  playerSeekBackSeconds: ":seekOffset ސިކުންތު ފަހަތަށް",
+  playerSeekForwardSeconds: ":seekOffset ސިކުންތު ކުރިއަށް",
   playerTime: "ކުޅޭ ވަގުތު",
   playerLoading: "މީޑިއާ ލޯޑުވަނީ",
   playerVideo: "ވީޑިއޯ ޕްލޭޔަރ",
   playerAudio: "އޯޑިއޯ ޕްލޭޔަރ",
-  playerRemaining: "{time} ބާކީ",
-  playerCurrentOfTotal: "{totalTime} ން {currentTime}",
+  playerRemaining: ":time ބާކީ",
+  playerCurrentOfTotal: ":totalTime ން :currentTime",
   playerUnknownTime: "މީޑިއާ ލޯޑުވެފައެއް ނުވޭ، ވަގުތު ނޭނގޭ.",
   playerHour: "ގަޑިއިރު",
   playerHours: "ގަޑިއިރު",
@@ -177,4 +174,4 @@ export const file = {
   playerMinutes: "މިނިޓު",
   playerSecond: "ސިކުންތު",
   playerSeconds: "ސިކުންތު",
-} satisfies Record<keyof typeof en, MessageDict[string]> & MessageDict
+} satisfies Record<keyof typeof en, string> & Lines

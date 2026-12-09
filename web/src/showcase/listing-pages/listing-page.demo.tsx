@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useTranslation } from "@javaabu/i18n/react"
 import {
   applyListingState,
   Badge,
@@ -9,7 +10,6 @@ import {
   SegmentedControl,
   useListingState,
   useListingViewOptions,
-  useTranslation,
   type BulkAction,
 } from "@javaabu/onu"
 
@@ -35,11 +35,11 @@ export const meta = {
 }
 
 function UsersIndex() {
-  const { locale, t } = useTranslation()
-  const dv = locale.code === "dv"
+  const { locale, __ } = useTranslation()
+  const dv = locale === "dv"
   const [data, setData] = React.useState(people)
   const state = useListingState({ paramPrefix: "users_" })
-  const { rows, total } = applyListingState(data, state, { filterFns: personFilterFns, locale: locale.code })
+  const { rows, total } = applyListingState(data, state, { filterFns: personFilterFns, locale })
   const view = state.view ?? "table"
   const viewOptions = useListingViewOptions(["table", "list", "grid"])
 
@@ -132,7 +132,7 @@ function UsersIndex() {
         <SegmentedControl
           iconOnly
           size="sm"
-          aria-label={t("listing.view")}
+          aria-label={__("onu::listing.view")}
           options={viewOptions}
           value={view}
           onValueChange={state.setView}

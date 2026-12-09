@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import {
   DEFAULT_CODE_THEMES,
@@ -16,6 +15,7 @@ import {
 } from "./_highlight"
 import { registerEnglish } from "../i18n/english"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ editor: en_editor })
 
@@ -85,7 +85,7 @@ export function CodeBlock({
   classNames,
   ...props
 }: CodeBlockProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const lang = normalizeLanguage(language)
   const text = code.replace(/\n$/, "")
   const tokens = useHighlightedCode(text, lang, themes)

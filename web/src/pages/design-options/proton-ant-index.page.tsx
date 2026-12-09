@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useTranslation } from "@javaabu/i18n/react"
 import {
   applyListingState,
   ActiveFilterChips,
@@ -27,7 +28,6 @@ import {
   useListingState,
   useListingViewOptions,
   UserAvatar,
-  useTranslation,
   type BulkAction,
   type DataTableColumn,
   type FilterValues,
@@ -308,7 +308,7 @@ function QueryFilter({
 
 export default function ProtonAntIndexPage() {
   const tr = useTr()
-  const { t } = useTranslation()
+  const { __ } = useTranslation()
   const labels = useLabels()
   const all = useAllApplications()
   const [view, setView] = React.useState<ListingView>("table")
@@ -540,7 +540,7 @@ export default function ProtonAntIndexPage() {
               <SegmentedControl
                 iconOnly
                 size="sm"
-                aria-label={t("listing.view")}
+                aria-label={__("onu::listing.view")}
                 options={viewOptions}
                 className="pa-view-switcher"
                 value={view}

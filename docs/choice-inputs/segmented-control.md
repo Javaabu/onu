@@ -41,21 +41,22 @@ Segments size to their label and are never truncated. When there is spare room (
 A listing's table, list, grid and board views are an icon-only segmented control. `useListingViewOptions(views?)` returns the options for those views, with translated labels and icons; their values match [`ListView`](../listing-pages/list-view)'s `layout`.
 
 ```tsx
-import { Icon, SegmentedControl, useListingViewOptions, useTranslation } from '@javaabu/onu';
+import { useTranslation } from '@javaabu/i18n/react';
+import { Icon, SegmentedControl, useListingViewOptions } from '@javaabu/onu';
 
-const { t } = useTranslation();
+const { __ } = useTranslation();
 const views = useListingViewOptions(); // table, list, grid and kanban
 const withMap = [...useListingViewOptions(['list', 'grid']), { value: 'map', label: 'Map', icon: <Icon name="map-pin" /> }];
 
 <SegmentedControl
   iconOnly
   size="sm"
-  aria-label={t('listing.view')}
+  aria-label={__('onu::listing.view')}
   options={views}
   value={state.view ?? 'table'}
   onValueChange={state.setView}
 />
-<SegmentedControl size="sm" aria-label={t('listing.view')} options={withMap} />
+<SegmentedControl size="sm" aria-label={__('onu::listing.view')} options={withMap} />
 ```
 
 Store the view in [`useListingState`](../listing-pages/use-listing-state) (`state.view`) to keep it in the URL.
@@ -64,7 +65,7 @@ Store the view in [`useListingState`](../listing-pages/use-listing-state) (`stat
 | --------- | --------------- | ------------------------------------- | ------------------------------------------------------------ |
 | `views`   | `ListingView[]` | `["table", "list", "grid", "kanban"]` | Built-ins get labels and icons; others are labelled by value |
 
-It returns `ChoiceOption[]`. `t('listing.view')` names the group "View" ("ދައްކާ ގޮތް" in Dhivehi); with `iconOnly`, each segment is named by its view ("Table", "ޓޭބަލް") and shows it as a tooltip.
+It returns `ChoiceOption[]`. `__('onu::listing.view')` names the group "View" ("ދައްކާ ގޮތް" in Dhivehi); with `iconOnly`, each segment is named by its view ("Table", "ޓޭބަލް") and shows it as a tooltip.
 
 ## Accessibility
 

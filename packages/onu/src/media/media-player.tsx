@@ -18,10 +18,10 @@ import {
 import { addTranslation, setLanguage } from "media-chrome/dist/utils/i18n.js"
 
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import type { Translate } from "../i18n/types"
 import { registerEnglish } from "../i18n/english"
 import { file as en_file } from "../locales/en/file"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
@@ -60,7 +60,10 @@ export interface MediaPlayerProps extends Omit<React.HTMLAttributes<HTMLElement>
   classNames?: { media?: string; controlBar?: string }
 }
 
-/** media-chrome's strings, mapped to Onu's `file.player*` messages. */
+/**
+ * media-chrome's strings, mapped to Onu's `file.player*` lines. media-chrome fills `{name}`
+ * placeholders itself, so those lines get them back in its syntax.
+ */
 function mediaChromeDictionary(t: Translate): Record<string, string> {
   return {
     Play: t("file.playerPlay"),
@@ -83,17 +86,20 @@ function mediaChromeDictionary(t: Translate): Record<string, string> {
     "exit fullscreen mode": t("file.playerFullscreenExit"),
     "Playback rate": t("file.playerPlaybackRate"),
     "current playback rate": t("file.playerPlaybackRate"),
-    "Playback rate {playbackRate}": t("file.playerPlaybackRateValue"),
+    "Playback rate {playbackRate}": t("file.playerPlaybackRateValue", { playbackRate: "{playbackRate}" }),
     "Seek backward": t("file.playerSeekBackward"),
     "Seek forward": t("file.playerSeekForward"),
-    "seek back {seekOffset} seconds": t("file.playerSeekBackSeconds"),
-    "seek forward {seekOffset} seconds": t("file.playerSeekForwardSeconds"),
+    "seek back {seekOffset} seconds": t("file.playerSeekBackSeconds", { seekOffset: "{seekOffset}" }),
+    "seek forward {seekOffset} seconds": t("file.playerSeekForwardSeconds", { seekOffset: "{seekOffset}" }),
     "playback time": t("file.playerTime"),
     "media loading": t("file.playerLoading"),
     "video player": t("file.playerVideo"),
     "audio player": t("file.playerAudio"),
-    "{time} remaining": t("file.playerRemaining"),
-    "{currentTime} of {totalTime}": t("file.playerCurrentOfTotal"),
+    "{time} remaining": t("file.playerRemaining", { time: "{time}" }),
+    "{currentTime} of {totalTime}": t("file.playerCurrentOfTotal", {
+      currentTime: "{currentTime}",
+      totalTime: "{totalTime}",
+    }),
     "video not loaded, unknown time.": t("file.playerUnknownTime"),
     hour: t("file.playerHour"),
     hours: t("file.playerHours"),
@@ -128,7 +134,7 @@ export function MediaPlayer({
   classNames,
   ...props
 }: MediaPlayerProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const audio = kind === "audio"
 
   // media-chrome translates through a global dictionary; register ours before its elements render.

@@ -105,6 +105,8 @@ export default defineConfig({
     rolldownOptions: { experimental: { lazyBarrel: true } },
   },
   resolve: {
+    // `@javaabu/i18n` may be a `link:` to a local checkout, which has its own React: use this one.
+    dedupe: ["react", "react-dom"],
     // Use the package source directly so edits show up without a rebuild.
     alias: [
       { find: /^@javaabu\/onu\/(tailwind|styles|fonts|fonts-optional)\.css$/, replacement: `${onuSrc}/styles/$1.css` },

@@ -6,7 +6,6 @@ import { format } from "date-fns"
 import { useAnnouncer } from "../a11y/use-announcer"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { useAnimatedLatLng, useLatest } from "./_hooks"
 import { boundsOf, compassDirection, compassLabel, formatLatLng } from "./geo"
@@ -16,6 +15,7 @@ import type { LatLng, MapHandle, MapTone } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useDateI18n } from "../i18n/use-date-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -105,7 +105,7 @@ function LiveMapInner({
   classNames,
   ref,
 }: LiveMapProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useDateI18n()
   const [streamed, setStreamed] = React.useState<Record<string, LiveMapMarker>>({})
   const [selectedId, setSelectedId] = useControllableState(selectedProp, defaultSelectedId, onSelect)
   const [followId, setFollowId] = useControllableState(followProp, defaultFollowId, onFollowChange)

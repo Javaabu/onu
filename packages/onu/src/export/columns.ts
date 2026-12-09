@@ -1,8 +1,9 @@
 import { format as formatDateFns, isValid, parseISO } from "date-fns"
+import { translator as sharedTranslator, type Translator } from "@javaabu/i18n"
+import { getDateFnsLocale } from "@javaabu/i18n/date-fns"
 
-import { createTranslator } from "../i18n/translate"
-import type { OnuLocale, Translate } from "../i18n/types"
-import { en, locales } from "../locales"
+import type { ActiveDateLocale, Translate } from "../i18n/types"
+import { createTranslate } from "../i18n/use-i18n"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 
@@ -38,25 +39,51 @@ export interface ExportColumn<T> {
   width?: number
 }
 
-export type ExportLocale = OnuLocale | keyof typeof locales
-
 /** Locale-dependent options shared by every format. */
 export interface ExportLocaleOptions {
-  /** Locale for dates, numbers and built-in text: an Onu locale or `"en"` / `"dv"`. Default `"en"`. */
-  locale?: ExportLocale
+  /**
+   * Locale code for dates, numbers and built-in text (`"en"`, `"dv"`). Defaults to the
+   * translator's current locale. Its Onu lines must be loaded into the translator (Dhivehi:
+   * `@javaabu/onu/locales/dv`); missing ones fall back to English.
+   */
+  locale?: string
   /** Text direction. Defaults to the locale's (`rtl` for Dhivehi). */
   dir?: "ltr" | "rtl"
+  /** The `@javaabu/i18n` translator to read lines and conventions from. Defaults to the shared one. */
+  translator?: Translator
 }
 
 export interface ExportContext {
-  locale: OnuLocale
+  locale: ActiveDateLocale
   dir: "ltr" | "rtl"
   t: Translate
+  translator: Translator
+  /** The locale code as the translator spells it (`dv`, `en_GB`). */
+  localeCode: string
 }
 
-export function resolveExportContext({ locale = "en", dir }: ExportLocaleOptions = {}): ExportContext {
-  const resolved = typeof locale === "string" ? (locales[locale] ?? en) : locale
-  return { locale: resolved, dir: dir ?? resolved.dir, t: createTranslator(resolved, en) }
+export function resolveExportContext({
+  locale,
+  dir,
+  translator = sharedTranslator,
+}: ExportLocaleOptions = {}): ExportContext {
+  const code = locale ?? translator.getLocale()
+  const { weekStartsOn, hourCycle, numberLocale } = translator.getConventions(code)
+  const resolved: ActiveDateLocale = {
+    code: code.replace(/_/g, "-"),
+    dir: translator.getDirection(code),
+    weekStartsOn,
+    hourCycle,
+    numberLocale,
+    dateFns: getDateFnsLocale(code, translator),
+  }
+  return {
+    locale: resolved,
+    dir: dir ?? resolved.dir,
+    t: createTranslate(translator, code, numberLocale),
+    translator,
+    localeCode: code,
+  }
 }
 
 /** Reads `accessor` from a row. */
@@ -154,7 +181,7 @@ export function cellToPlainText(cell: ExportCell, ctx: ExportContext): string {
 
 /** Reader-friendly text (PDF): locale number, currency and date formats. */
 export function cellToDisplayText(cell: ExportCell, ctx: ExportContext): string {
-  const { locale, t } = ctx
+  const { locale, translator, localeCode } = ctx
   switch (cell.type) {
     case "number":
       return new Intl.NumberFormat(
@@ -163,14 +190,8 @@ export function cellToDisplayText(cell: ExportCell, ctx: ExportContext): string 
           ? {}
           : { minimumFractionDigits: cell.decimals, maximumFractionDigits: cell.decimals },
       ).format(cell.value)
-    case "currency": {
-      const amount = new Intl.NumberFormat(locale.numberLocale, {
-        minimumFractionDigits: cell.decimals,
-        maximumFractionDigits: cell.decimals,
-      }).format(cell.value)
-      // Unicode isolates keep the amount in order next to Thaana text.
-      return t("common.currency", { amount: `⁨${amount}⁩` })
-    }
+    case "currency":
+      return translator.formatCurrency(cell.value, { decimals: cell.decimals }, localeCode)
     case "date":
     case "datetime":
       return formatDateFns(cell.value, cell.type === "date" ? "PP" : "PP p", {

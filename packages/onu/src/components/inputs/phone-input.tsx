@@ -11,7 +11,6 @@ import flags from "react-phone-number-input/flags"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "../../ui/command"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../../ui/input-group"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
@@ -19,6 +18,7 @@ import { useFormFieldControl } from "../form/form-field"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -61,7 +61,7 @@ function Flag({ country, label }: { country?: Country; label?: string }) {
 }
 
 function useCountryLabels(code: string): Labels {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return React.useMemo(() => {
     const labels: Labels = { country: t("input.country"), phone: t("input.phone"), ZZ: t("input.international") }
     const english = new Intl.DisplayNames(["en"], { type: "region" })
@@ -98,7 +98,7 @@ function CountrySelect({
   onBlur,
   classNames,
 }: CountrySelectProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [open, setOpen] = React.useState(false)
   const current = options.find((o) => o.value === value)
   const name = current?.label ?? t("input.international")
@@ -201,7 +201,7 @@ export function PhoneInput({
   classNames,
   ...props
 }: PhoneInputProps) {
-  const { locale } = useTranslation()
+  const { locale } = useI18n()
   const [value, setValue] = useControllableState<string | undefined>(valueProp, defaultValue, onValueChange)
   const controlProps = useFormFieldControl(props)
   const labels = useCountryLabels(locale.code)

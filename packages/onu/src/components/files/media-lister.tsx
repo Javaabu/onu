@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import type { ThaanaProp } from "../../thaana/use-thaana-field"
 import { Button } from "../../ui/button"
 import { Skeleton } from "../../ui/skeleton"
@@ -17,6 +16,7 @@ import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { file as en_file } from "../../locales/en/file"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, file: en_file })
 
@@ -114,7 +114,7 @@ export function MediaLister({
   classNames,
   ...props
 }: MediaListerProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const format = useFormatFileSize()
   const [view, setView] = useControllableState<MediaView>(viewProp, defaultView, onViewChange)
   const [search, setSearch] = useControllableState<string>(searchProp, defaultSearch, onSearchChange)

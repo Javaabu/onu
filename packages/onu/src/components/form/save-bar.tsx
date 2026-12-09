@@ -5,8 +5,7 @@ import { format as formatDate } from "date-fns"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
-import type { OnuLocale, Translate } from "../../i18n/types"
+import type { ActiveDateLocale, Translate } from "../../i18n/types"
 import { Button } from "./button"
 import { useOnuForm } from "./form"
 import { useUnsavedChangesGuard } from "./unsaved-changes-guard"
@@ -14,6 +13,7 @@ import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { form as en_form } from "../../locales/en/form"
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ common: en_common, form: en_form })
 
@@ -77,7 +77,7 @@ export interface SaveBarProps extends Omit<React.ComponentProps<"aside">, "title
 }
 
 /** Formats a changed value for the save bar; `null` means "cleared". */
-export function formatChangeValue(value: unknown, t: Translate, locale: OnuLocale): React.ReactNode | null {
+export function formatChangeValue(value: unknown, t: Translate, locale: ActiveDateLocale): React.ReactNode | null {
   if (value === null || value === undefined || value === "") return null
   if (React.isValidElement(value)) return value
   if (Array.isArray(value)) {
@@ -215,7 +215,7 @@ export function SaveBar({
   classNames,
   ...props
 }: SaveBarProps) {
-  const { t, locale } = useOnu()
+  const { t, locale } = useDateI18n()
   const formCtx = useOnuForm()
   const [ownSaving, setOwnSaving] = React.useState(false)
   const [ownStatus, setOwnStatus] = React.useState<"idle" | "success" | "error">("idle")

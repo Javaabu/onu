@@ -4,12 +4,12 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { InputGroupButton } from "../../ui/input-group"
 import { TextInput, type TextInputProps } from "./text-input"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -73,7 +73,7 @@ export function PasswordInput({
   onChange,
   ...props
 }: PasswordInputProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const id = React.useId()
   const [visible, setVisible] = useControllableState(visibleProp, defaultVisible, onVisibleChange)
   const [capsLock, setCapsLock] = React.useState(false)

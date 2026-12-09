@@ -1,12 +1,13 @@
 import * as React from "react"
+import { useTranslation } from "@javaabu/i18n/react"
 import {
   applyListingState,
   Button,
   DataTable,
   trashActions,
   useListingState,
-  useTranslation,
   type DataTableProps,
+  onuTranslate,
 } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -21,7 +22,7 @@ function Table(props: Partial<DataTableProps<Person>> & { rows?: Person[] }) {
 }
 
 function Trash() {
-  const { t } = useTranslation()
+  const t = onuTranslate(useTranslation().translator)
   const [rows, setRows] = React.useState(people.slice(0, 4))
   const remove = (id: string) => setRows((prev) => prev.filter((p) => p.id !== id))
   return (

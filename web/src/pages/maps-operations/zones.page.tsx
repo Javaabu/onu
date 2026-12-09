@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useConventions, useTranslation } from "@javaabu/i18n/react"
 import {
   ActionMenu,
   Button,
@@ -18,7 +19,7 @@ import {
   cn,
   confirm,
   toast,
-  useOnu,
+  onuTranslate,
   type StatusMap,
 } from "@javaabu/onu"
 import {
@@ -172,7 +173,9 @@ function ZoneEditor({
 
 export default function ZonesPage() {
   const tr = useTr()
-  const { t, locale } = useOnu()
+  const { translator } = useTranslation()
+  const t = onuTranslate(translator)
+  const { numberLocale } = useConventions()
   const { types, days } = useLabels()
   const [zones, setZones] = React.useState(ZONES)
   const [selectedId, setSelectedId] = React.useState<string | null>(null)
@@ -190,7 +193,7 @@ export default function ZonesPage() {
   const q = search.trim().toLowerCase()
   const visible = zones.filter((z) => !q || z.name.toLowerCase().includes(q) || z.dvName.includes(search.trim()))
   const name = (z: Zone) => tr(z.name, z.dvName)
-  const area = (z: Zone) => formatArea(polygonArea(ringToPath(z.ring)), t, locale.numberLocale)
+  const area = (z: Zone) => formatArea(polygonArea(ringToPath(z.ring)), t, numberLocale)
 
   const remove = (zone: Zone) =>
     confirm({

@@ -3,9 +3,7 @@ import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
-import { en } from "../../locales"
-import { createTranslator } from "../../i18n/translate"
+import { directions, expectNoA11yViolations, renderWithOnu, testI18n } from "../../../test/utils"
 import { TextInput } from "../inputs/text-input"
 import { Form } from "./form"
 import { FormField } from "./form-field"
@@ -267,7 +265,7 @@ describe("SaveBar (§25.9)", () => {
 })
 
 describe("save bar helpers", () => {
-  const t = createTranslator(en)
+  const { t, locale: en } = testI18n("en")
   it("formats values for the locale", () => {
     expect(formatChangeValue("", t, en)).toBeNull()
     expect(formatChangeValue([], t, en)).toBeNull()

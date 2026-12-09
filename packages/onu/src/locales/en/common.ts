@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 
 export const common = {
   close: "Close",
@@ -18,7 +18,7 @@ export const common = {
   saved: "Saved",
   delete: "Delete",
   noResults: "No results",
-  noResultsFor: "No results for “{query}”",
+  noResultsFor: "No results for “:query”",
   required: "Required",
   optional: "Optional",
   yes: "Yes",
@@ -37,6 +37,4 @@ export const common = {
   emptyValue: "—",
   commandPalette: "Command palette",
   commandPaletteDescription: "Search for a command to run…",
-  // Number formatting (useFormatCurrency)
-  currency: "MVR {amount}",
-} satisfies MessageDict
+} satisfies Lines

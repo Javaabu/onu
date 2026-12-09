@@ -1,8 +1,8 @@
 import * as React from "react"
-import { FormField, OnuProvider, ReportingPeriodPicker, type ReportingPeriod } from "@javaabu/onu"
-import { dv } from "@javaabu/onu/locales/dv"
+import { FormField, ReportingPeriodPicker, type ReportingPeriod } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
+import { Dhivehi } from "./_dhivehi"
 
 export const meta = {
   title: "Reporting-period picker",
@@ -37,13 +37,13 @@ export default function ReportingPeriodPickerDemo() {
         </FormField>
       </DemoSection>
       <DemoSection title="ދިވެހި" className="max-w-md gap-4 grid">
-        <OnuProvider locale={dv} syncDocument={false}>
+        <Dhivehi>
           <div dir="rtl" lang="dv">
             <FormField label="ރިޕޯޓުގެ މުއްދަތު">
               <ReportingPeriodPicker />
             </FormField>
           </div>
-        </OnuProvider>
+        </Dhivehi>
       </DemoSection>
     </DemoPage>
   )

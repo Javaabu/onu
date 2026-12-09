@@ -5,7 +5,6 @@ import { format as formatDate, isValid, parseISO } from "date-fns"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu, useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Calendar } from "../../ui/calendar"
 import { Checkbox } from "../../ui/checkbox"
@@ -28,6 +27,7 @@ import type {
 } from "./listing-types"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -52,7 +52,7 @@ function SelectControl({
   labelId,
   compact,
 }: ControlProps<SelectFilterDefinition>) {
-  const { t } = useTranslation()
+  const { t } = useDateI18n()
   const multiple = definition.multiple !== false
   const searchable = definition.searchable ?? definition.options.length > 7
   const selected: string[] = Array.isArray(value) ? value : typeof value === "string" && value ? [value] : []
@@ -180,7 +180,7 @@ function DatePickerButton({
   label: string
   id: string
 }) {
-  const { t, locale, dir } = useOnu()
+  const { t, locale, dir } = useDateI18n()
   const [open, setOpen] = React.useState(false)
   const date = value ? parseISO(value) : undefined
   const valid = date && isValid(date) ? date : undefined
@@ -222,7 +222,7 @@ function DatePickerButton({
 }
 
 function DateRangeControl({ definition, value, onValueChange, id, labelId }: ControlProps<DateRangeFilterDefinition>) {
-  const { t } = useTranslation()
+  const { t } = useDateI18n()
   const range = (value && typeof value === "object" && !Array.isArray(value) ? value : {}) as DateRangeFilterValue
   const fields = definition.fields
   const set = (patch: Partial<DateRangeFilterValue>) => {
@@ -268,7 +268,7 @@ function DateRangeControl({ definition, value, onValueChange, id, labelId }: Con
 }
 
 function BooleanControl({ definition, value, onValueChange, id, labelId }: ControlProps<BooleanFilterDefinition>) {
-  const { t } = useTranslation()
+  const { t } = useDateI18n()
   return (
     <Select
       value={value === "1" || value === "0" ? value : ANY}
@@ -301,7 +301,7 @@ function TextControl({ definition, value, onValueChange, id, labelId }: ControlP
 }
 
 function TrashedControl({ value, onValueChange, id, labelId }: ControlProps<FilterDefinition>) {
-  const { t } = useTranslation()
+  const { t } = useDateI18n()
   const current = value === "with" || value === "only" ? value : "hide"
   return (
     <ToggleGroup

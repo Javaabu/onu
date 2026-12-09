@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { auth as en } from "../en/auth"
 
 export const auth = {
@@ -28,4 +28,4 @@ export const auth = {
   resetTitle: "ޕާސްވޯޑް ބަދަލުކުރުން",
   resetDescription: "އެކައުންޓަށް އައު ޕާސްވޯޑެއް ޚިޔާރުކުރައްވާ.",
   resetPassword: "ޕާސްވޯޑް ބަދަލުކުރޭ",
-} satisfies Record<keyof typeof en, MessageDict[string]> & MessageDict
+} satisfies Record<keyof typeof en, string> & Lines

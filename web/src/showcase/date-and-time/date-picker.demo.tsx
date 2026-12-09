@@ -1,8 +1,8 @@
 import * as React from "react"
-import { Button, DatePicker, FormField, OnuProvider } from "@javaabu/onu"
-import { dv } from "@javaabu/onu/locales/dv"
+import { Button, DatePicker, FormField } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
+import { Dhivehi } from "./_dhivehi"
 
 export const meta = {
   title: "Date picker",
@@ -129,7 +129,7 @@ export default function DatePickerDemo() {
         description="Dhivehi month and day names, right to left."
         className="max-w-md gap-4 grid"
       >
-        <OnuProvider locale={dv} syncDocument={false}>
+        <Dhivehi>
           <div dir="rtl" lang="dv" className="gap-4 grid">
             <FormField label="އުފަން ތާރީޚު">
               <DatePicker />
@@ -147,7 +147,7 @@ export default function DatePickerDemo() {
               <DatePicker mode="month" defaultValue={new Date(2026, 6, 1)} />
             </FormField>
           </div>
-        </OnuProvider>
+        </Dhivehi>
       </DemoSection>
     </DemoPage>
   )

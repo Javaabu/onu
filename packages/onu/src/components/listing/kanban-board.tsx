@@ -8,7 +8,6 @@ import { useSortable } from "@dnd-kit/react/sortable"
 import { useAnnouncer } from "../../a11y/use-announcer"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Badge } from "../../ui/badge"
 import { Button } from "../../ui/button"
 import {
@@ -21,6 +20,7 @@ import {
 import { useDndPlugins } from "./_dnd"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -92,7 +92,7 @@ function KanbanCard({
   children: (parts: KanbanCardParts) => React.ReactNode
   className?: string
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { ref, handleRef, isDragging } = useSortable({
     id,
     index,
@@ -173,7 +173,7 @@ function KanbanColumnView({
   headerClassName?: string
   listClassName?: string
 }) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const { ref, isDropTarget } = useDroppable({ id: column.id, type: "column", accept: "item" })
   const headingId = React.useId()
   return (
@@ -229,7 +229,7 @@ export function KanbanBoard<T>({
   className,
   classNames,
 }: KanbanBoardProps<T>) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { announce, region } = useAnnouncer({ role: "status" })
 
   const layoutFromProps = React.useMemo<Layout>(

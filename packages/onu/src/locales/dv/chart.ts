@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { chart as en } from "../en/chart"
 
 export const chart = {
@@ -13,34 +13,31 @@ export const chart = {
   typeDonut: "ޑޯނަޓް ޗާޓް",
   typeTimeSeries: "ޓައިމް ސީރީޒް ޗާޓް",
   typeMap: "ފަށްޓަރު ޗާޓް",
-  summary: {
-    other: "{type}، {series} ސީރީޒް، {count} ޑޭޓާ ޕޮއިންޓް.",
-  },
-  seriesRange: "{series}: އެންމެ ދަށް {min}، އެންމެ މަތި {max}.",
-  pieSummary: "{type}، {count} ބައި، ޖުމްލަ {total}. އެންމެ ބޮޑު: {name}، {value} ({percent}).",
-  timeRange: "{start} އިން {end} އަށް.",
-  sparklineSummary: "{label}: {count} އަދަދު، {first} އިން {last} އަށް. އެންމެ ދަށް {min}، އެންމެ މަތި {max}.",
+  summary: ":type، :series ސީރީޒް، :count ޑޭޓާ ޕޮއިންޓް.",
+  seriesRange: ":series: އެންމެ ދަށް :min، އެންމެ މަތި :max.",
+  pieSummary: ":type، :count ބައި، ޖުމްލަ :total. އެންމެ ބޮޑު: :name، :value (:percent).",
+  timeRange: ":start އިން :end އަށް.",
+  sparklineSummary: ":label: :count އަދަދު، :first އިން :last އަށް. އެންމެ ދަށް :min، އެންމެ މަތި :max.",
   category: "ބައި",
   date: "ތާރީޚު",
   value: "އަދަދު",
   share: "ހިއްސާ",
   total: "ޖުމްލަ",
   noValue: "ޑޭޓާ ނެތް",
-  currency: "ރ. {amount}",
   currentPeriod: "މި މުއްދަތު",
   previousPeriod: "ކުރީގެ މުއްދަތު",
   change: "ބަދަލު",
-  increase: "{value} އިތުރުވެއްޖެ",
-  decrease: "{value} މަދުވެއްޖެ",
+  increase: ":value އިތުރުވެއްޖެ",
+  decrease: ":value މަދުވެއްޖެ",
   noChange: "ބަދަލެއް ނެތް",
   vsPrevious: "ކުރީގެ މުއްދަތާ އަޅާބަލާއިރު",
   resetZoom: "ޒޫމް ރީސެޓްކުރޭ",
   zoomRange: "ޒޫމް ކުރާ މުއްދަތު",
-  showingRange: "{start} އިން {end} އަށް ދައްކަނީ",
+  showingRange: ":start އިން :end އަށް ދައްކަނީ",
   region: "ސަރަހައްދު",
   legend: "ކުލަތަކުގެ މާނަ",
   mapUnavailable: "ގޫގުލް މެޕްސް API ކީއެއް ނެތުމުން ފަށްޓަރު ދެއްކޭކަށް ނެތް. ޑޭޓާ ތިރީގައިވާ ޖަދުވަލުގައި އެބައޮތް.",
   mapLoading: "ފަށްޓަރު ލޯޑުވަނީ…",
-  selectedRegion: "{name}: {value}",
+  selectedRegion: ":name: :value",
   mapHint: "ސަރަހައްދެއްގެ އަދަދު ބެއްލެވުމަށް އޭގައި ފިތާލައްވާ.",
-} satisfies Record<keyof typeof en, MessageDict[string]> & MessageDict
+} satisfies Record<keyof typeof en, string> & Lines

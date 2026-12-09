@@ -3,7 +3,6 @@
 import type * as React from "react"
 
 import { useFormField, useFormFieldControl } from "../components/form/form-field"
-import { useTranslation } from "../providers/onu-provider"
 import { ShapeEditor, useShapesValue, type ShapeEditorClassNames } from "./_shape-editor"
 import {
   formatDistance,
@@ -18,6 +17,7 @@ import type { DrawShape, LatLng, MapTone } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -65,7 +65,7 @@ function MapRouteInner(props: MapRouteProps) {
     classNames,
     ref,
   } = props
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const field = useFormField()
   const control = useFormFieldControl({ name: props.name, disabled: props.disabled, required: props.required })
   const [value, setValue] = useControllableState<RouteFeature | null>(valueProp, defaultValue, (v) => {

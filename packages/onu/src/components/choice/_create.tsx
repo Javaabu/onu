@@ -3,10 +3,10 @@
 import * as React from "react"
 
 import { useAnnouncer } from "../../a11y/use-announcer"
-import { useTranslation } from "../../providers/onu-provider"
 import { hasExactMatch, type ChoiceOption } from "./options"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice })
 
@@ -49,7 +49,7 @@ export function useQuickCreate({
   close: () => void
   multiple: boolean
 }) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const [pending, setPending] = React.useState(false)
   const [failed, setFailed] = React.useState<string | null>(null)
   const [dialogQuery, setDialogQuery] = React.useState<string | null>(null)

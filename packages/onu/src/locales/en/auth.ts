@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 
 export const auth = {
   email: "Email",
@@ -27,4 +27,4 @@ export const auth = {
   resetTitle: "Reset your password",
   resetDescription: "Choose a new password for your account.",
   resetPassword: "Reset password",
-} satisfies MessageDict
+} satisfies Lines

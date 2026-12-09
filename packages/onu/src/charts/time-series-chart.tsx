@@ -26,7 +26,6 @@ import {
 
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useOnu } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import {
   ChartContainer,
@@ -61,6 +60,7 @@ import {
 import { useChartFormat, type ValueFormat } from "./format"
 import { registerEnglish } from "../i18n/english"
 import { chart as en_chart } from "../locales/en/chart"
+import { useDateI18n } from "../i18n/use-date-i18n"
 
 registerEnglish({ chart: en_chart })
 
@@ -209,7 +209,7 @@ export function TimeSeriesChart({
   actions,
   ...frameProps
 }: TimeSeriesChartProps) {
-  const { t, dir, locale } = useOnu()
+  const { t, dir, locale } = useDateI18n()
   const fmt = useChartFormat(valueFormat)
   const isAnimationActive = useChartAnimation(animate)
   const trigger = useTooltipTrigger()

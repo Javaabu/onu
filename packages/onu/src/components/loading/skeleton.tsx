@@ -4,11 +4,11 @@ import * as React from "react"
 
 import { cn } from "../../lib/utils"
 import type { LabelLayout } from "../../providers/onu-provider"
-import { useTranslation } from "../../providers/onu-provider"
 import { Skeleton } from "../../ui/skeleton"
 import { INLINE_FIELD_GRID, useLabelLayout } from "../form/form-context"
 import { registerEnglish } from "../../i18n/english"
 import { overlay as en_overlay } from "../../locales/en/overlay"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ overlay: en_overlay })
 
@@ -19,7 +19,7 @@ interface SkeletonRootProps extends React.ComponentProps<"div"> {
 
 /** Root shared by the presets: one polite status for screen readers, shapes hidden from them. */
 function SkeletonRoot({ label, slot, className, children, ...props }: SkeletonRootProps & { slot: string }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <div role="status" aria-label={label ?? t("overlay.loading")} data-slot={slot} className={className} {...props}>
       <div aria-hidden="true" className="contents">

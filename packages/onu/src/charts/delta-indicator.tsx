@@ -5,10 +5,10 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useOnu } from "../providers/onu-provider"
 import { computeDelta, deltaSentiment, useChartFormat, type DeltaDirection } from "./format"
 import { registerEnglish } from "../i18n/english"
 import { chart as en_chart } from "../locales/en/chart"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ chart: en_chart })
 
@@ -63,7 +63,7 @@ export function DeltaIndicator({
   classNames,
   ...props
 }: DeltaIndicatorProps) {
-  const { t } = useOnu()
+  const { t } = useI18n()
   const fmt = useChartFormat("percent")
 
   let ratio: number | null = value ?? null

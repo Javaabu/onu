@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useConventions, useTranslation } from "@javaabu/i18n/react"
 import {
   Button,
   Callout,
@@ -17,7 +18,7 @@ import {
   TextInput,
   TimePicker,
   toast,
-  useOnu,
+  onuTranslate,
 } from "@javaabu/onu"
 import { StatTile, StatTiles } from "@javaabu/onu/charts"
 import {
@@ -54,7 +55,9 @@ const placedOf = (stops: RouteStop[]) => stops.map((s) => s.position).filter((p)
 
 export default function RoutePlannerPage() {
   const tr = useTr()
-  const { t, locale } = useOnu()
+  const { translator } = useTranslation()
+  const t = onuTranslate(translator)
+  const { numberLocale } = useConventions()
   const [stops, setStops] = React.useState(INITIAL_STOPS)
   const [path, setPath] = React.useState<RouteFeature | null>(() => pathToLineString(placedOf(INITIAL_STOPS)))
   const [customised, setCustomised] = React.useState(false)
@@ -78,9 +81,9 @@ export default function RoutePlannerPage() {
   const cost = (sailed / NM) * COST_PER_NM[vessel]
 
   const clock = (d: Date) =>
-    new Intl.DateTimeFormat(locale.numberLocale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d)
+    new Intl.DateTimeFormat(numberLocale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d)
   const money = (n: number) =>
-    new Intl.NumberFormat(locale.numberLocale, {
+    new Intl.NumberFormat(numberLocale, {
       style: "currency",
       currency: "MVR",
       currencyDisplay: "code",
@@ -152,8 +155,8 @@ export default function RoutePlannerPage() {
                 setSaving(false)
                 toast.success(tr("Route saved", "ރޫޓް ސޭވްކުރެވިއްޖެ"), {
                   description: tr(
-                    `${placed.length} stops, ${formatDistance(sailed, t, locale.numberLocale)}`,
-                    `${placed.length} ސްޓޮޕް، ${formatDistance(sailed, t, locale.numberLocale)}`,
+                    `${placed.length} stops, ${formatDistance(sailed, t, numberLocale)}`,
+                    `${placed.length} ސްޓޮޕް، ${formatDistance(sailed, t, numberLocale)}`,
                   ),
                 })
               }}
@@ -187,7 +190,7 @@ export default function RoutePlannerPage() {
             size="sm"
             icon="route"
             label={tr("Distance", "ދުރުމިން")}
-            value={formatDistance(sailed, t, locale.numberLocale)}
+            value={formatDistance(sailed, t, numberLocale)}
             footer={tr(`${(sailed / NM).toFixed(1)} nautical miles`, `${(sailed / NM).toFixed(1)} ނޯޓިކަލް މޭލު`)}
           />
           <StatTile
@@ -260,8 +263,8 @@ export default function RoutePlannerPage() {
               {customised && stretch > 1.001 ? (
                 <Callout appearance="bordered" tone="info" icon="info">
                   {tr(
-                    `The detours add ${formatDistance(sailed - straight, t, locale.numberLocale)} to the trip.`,
-                    `މަގު ބަދަލުކުރުމުން ${formatDistance(sailed - straight, t, locale.numberLocale)} އިތުރުވޭ.`,
+                    `The detours add ${formatDistance(sailed - straight, t, numberLocale)} to the trip.`,
+                    `މަގު ބަދަލުކުރުމުން ${formatDistance(sailed - straight, t, numberLocale)} އިތުރުވޭ.`,
                   )}
                 </Callout>
               ) : null}
@@ -289,7 +292,7 @@ export default function RoutePlannerPage() {
                       <TableCell>{leg.from}</TableCell>
                       <TableCell>{leg.to}</TableCell>
                       <TableCell className="text-end tabular-nums">
-                        {formatDistance(leg.meters, t, locale.numberLocale)}
+                        {formatDistance(leg.meters, t, numberLocale)}
                       </TableCell>
                       <TableCell className="text-end tabular-nums">{leg.eta ? clock(leg.eta) : "—"}</TableCell>
                     </TableRow>

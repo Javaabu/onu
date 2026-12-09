@@ -1,22 +1,12 @@
-import { enUS } from "date-fns/locale/en-US"
-
-import type { OnuLocale } from "../../i18n/types"
+import type { OnuLines } from "../../i18n/types"
+import { onuLines } from "../lines"
 import { messages } from "./messages"
 
 /**
- * English with every built-in string and the date-fns `en-US` locale. `OnuProvider`
- * does not need it (components bring their own English text); use it to read or
- * copy the full message set, e.g. as the starting point of a new locale.
+ * Every built-in English line, as `onu::` lines for `@javaabu/i18n`. Apps don't need to load it:
+ * each component brings the English lines it uses. Use it to read or copy the full set, e.g. as
+ * the starting point of a new locale.
  */
-export const en: OnuLocale = {
-  code: "en",
-  name: "English",
-  dir: "ltr",
-  messages,
-  dateFns: enUS,
-  weekStartsOn: 0,
-  numberLocale: "en",
-  hourCycle: 12,
-}
+export const en: OnuLines = onuLines(messages)
 
 export { messages }

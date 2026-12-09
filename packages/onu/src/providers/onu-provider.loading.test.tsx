@@ -4,19 +4,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import type * as ProviderModule from "./onu-provider"
 import type * as IconModule from "../icons/icon"
+import type * as I18nModule from "../i18n/use-i18n"
 
-/** Fresh modules, so module-level caches (loaded locales, the default icon set) start empty. */
+/** Fresh modules, so module-level caches (registered English, the shared translator, the default icon set) start empty. */
 async function load() {
   vi.resetModules()
   const provider: typeof ProviderModule = await import("./onu-provider")
   const icon: typeof IconModule = await import("../icons/icon")
-  return { ...provider, ...icon }
+  const i18n: typeof I18nModule = await import("../i18n/use-i18n")
+  const { I18nProvider } = await import("@javaabu/i18n/react")
+  const { createTranslator, translator } = await import("@javaabu/i18n")
+  return { ...provider, ...icon, ...i18n, I18nProvider, createTranslator, translator }
 }
 
-/** Renders `t(k)` with the given provider module's hook. */
-function textOf(mod: typeof ProviderModule) {
+/** Renders `t(k)` with the given module's hook. */
+function textOf(mod: typeof I18nModule) {
   return function Text({ k }: { k: string }) {
-    return <>{mod.useTranslation().t(k)}</>
+    return <>{mod.useI18n().t(k)}</>
   }
 }
 
@@ -36,47 +40,41 @@ describe("OnuProvider locales", () => {
       </mod.OnuProvider>,
     )
     expect(screen.getByText("(optional)")).toBeInTheDocument()
+    expect(mod.translator.__("onu::form.optional")).toBe("(optional)")
+    // Namespaces of components not in use stay out.
+    expect(mod.translator.has("onu::map.map")).toBe(false)
   })
 
-  it('loads Dhivehi on demand for locale="dv", in RTL from the first render', async () => {
+  it("loads Dhivehi through an @javaabu/i18n loader, in RTL from the first render", async () => {
     const mod = await load()
     const Text = textOf(mod)
     await import("../components/form/label")
+    const translator = mod.createTranslator({
+      locale: "dv",
+      fallback: "en",
+      loader: (locale) => (locale === "dv" ? import("../locales/dv") : null),
+    })
     render(
-      <mod.OnuProvider locale="dv">
-        <Text k="form.optional" />
-      </mod.OnuProvider>,
+      <mod.I18nProvider translator={translator}>
+        <mod.OnuProvider>
+          <Text k="form.optional" />
+          <span data-testid="dir">
+            <Dir mod={mod} />
+          </span>
+        </mod.OnuProvider>
+      </mod.I18nProvider>,
     )
-    expect(document.documentElement).toHaveAttribute("dir", "rtl")
-    expect(document.documentElement).toHaveAttribute("lang", "dv")
+    expect(screen.getByTestId("dir")).toHaveTextContent("rtl")
+    // English until the Dhivehi lines arrive.
+    expect(screen.getByText("(optional)")).toBeInTheDocument()
     await waitFor(() => expect(screen.queryByText("(optional)")).not.toBeInTheDocument())
     expect(document.body.textContent).toMatch(/[ހ-޿]/)
   })
-
-  it("uses a locale object right away", async () => {
-    const mod = await load()
-    const Text = textOf(mod)
-    const { dv } = await import("../locales/dv")
-    render(
-      <mod.OnuProvider locale={dv}>
-        <Text k="form.submit" />
-      </mod.OnuProvider>,
-    )
-    expect(screen.getByText(dv.messages.form!.submit as string)).toBeInTheDocument()
-  })
-
-  it("keeps message overrides on top of component English text", async () => {
-    const mod = await load()
-    const Text = textOf(mod)
-    await import("../components/form/label")
-    render(
-      <mod.OnuProvider messages={{ form: { optional: "(not required)" } }}>
-        <Text k="form.optional" />
-      </mod.OnuProvider>,
-    )
-    expect(screen.getByText("(not required)")).toBeInTheDocument()
-  })
 })
+
+function Dir({ mod }: { mod: typeof ProviderModule }) {
+  return <>{mod.useDirection()}</>
+}
 
 describe("OnuProvider default icon set", () => {
   it("loads the default set on demand, with a same-sized placeholder until then", async () => {

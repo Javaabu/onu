@@ -6,11 +6,11 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { readStorage, writeStorage } from "./_utils"
 import { AppLink } from "./_link"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -86,7 +86,7 @@ export function AnnouncementBar({
   children,
   ...props
 }: AnnouncementBarProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const storageKey = id ? `${storagePrefix}${id}` : null
   const persisted = useDismissed(storageKey)
   const [dismissedNow, setDismissedNow] = React.useState(false)

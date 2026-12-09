@@ -4,7 +4,6 @@ import * as React from "react"
 import type { Matcher } from "react-day-picker"
 
 import { Icon } from "../../icons/icon"
-import { useOnu } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { DateCalendar } from "./date-calendar"
 import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
@@ -21,6 +20,7 @@ import { TimePanel } from "./time-panel"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -65,7 +65,7 @@ export function DateTimePicker({
   today,
   ...props
 }: DateTimePickerProps) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useDateI18n()
   const hourCycle = hourCycleProp ?? locale.hourCycle
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const [view, setView] = React.useState<"calendar" | "time">("calendar")

@@ -4,13 +4,13 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Progress as ProgressPrimitive } from "radix-ui"
 import { FileRow } from "./_file-row"
 import type { UploadItem, UploadStatus } from "./use-files"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
 
@@ -47,7 +47,7 @@ export function UploadProgressItem({
   classNames,
   ...props
 }: UploadProgressItemProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const busy = status === "uploading" || status === "queued"
 
   const statusContent: Record<UploadStatus, React.ReactNode> = {
@@ -156,7 +156,7 @@ export function UploadProgress({
   classNames,
   ...props
 }: UploadProgressProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <>
       {items.length ? (

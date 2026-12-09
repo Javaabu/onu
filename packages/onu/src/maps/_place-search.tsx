@@ -5,7 +5,6 @@ import * as React from "react"
 import { useAsyncSearch, type AsyncSearchStatus } from "../hooks/use-async-search"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { useThaanaField, type ThaanaProp } from "../thaana/use-thaana-field"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
 import { Spinner } from "../ui/spinner"
@@ -14,6 +13,7 @@ import type { PlaceResult, PlaceSearch } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { map as en_map } from "../locales/en/map"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, map: en_map })
 
@@ -86,7 +86,7 @@ export function PlaceSearchBox({
   debounce,
   "aria-label": ariaLabel,
 }: PlaceSearchBoxProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const inputRef = React.useRef<HTMLInputElement>(null)
   const { fieldProps } = useThaanaField(inputRef, thaana)
   const { query, setQuery, results, status, reset, retry } = usePlaceSearchBox({ search, minChars, debounce })

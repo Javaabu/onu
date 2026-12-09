@@ -19,12 +19,12 @@ import {
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useFormFieldControl } from "../form/form-field"
 import { PickerSurface } from "./_picker-surface"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -98,7 +98,7 @@ export function ColorPicker({
   classNames,
   ...props
 }: ColorPickerProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const [value, setValue] = useControllableState<string | null>(valueProp, defaultValue, (v) => {
     if (v) onValueChange?.(v)
   })

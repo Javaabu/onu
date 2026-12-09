@@ -1,5 +1,6 @@
 import * as React from "react"
-import { FormField, useTranslation } from "@javaabu/onu"
+import { useConventions, useTranslation } from "@javaabu/i18n/react"
+import { FormField, onuTranslate } from "@javaabu/onu"
 import { formatLatLng, MapPicker, type LatLng } from "@javaabu/onu/maps"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -14,7 +15,9 @@ export const meta = {
 }
 
 export default function MapPickerDemo() {
-  const { t, locale } = useTranslation()
+  const { translator } = useTranslation()
+  const t = onuTranslate(translator)
+  const { numberLocale } = useConventions()
   const [value, setValue] = React.useState<LatLng | null>(JAVAABU_OFFICE)
   return (
     <DemoPage>
@@ -26,9 +29,7 @@ export default function MapPickerDemo() {
         <FormField label="Business location" name="location" required help="Where customers can find you.">
           <MapPicker value={value} onValueChange={setValue} search={searchIslands} />
         </FormField>
-        <p className="text-sm text-muted-foreground">
-          Value: {value ? formatLatLng(value, t, locale.numberLocale, 5) : "—"}
-        </p>
+        <p className="text-sm text-muted-foreground">Value: {value ? formatLatLng(value, t, numberLocale, 5) : "—"}</p>
       </DemoSection>
       <DemoSection title="Empty, with Thaana search" className="grid">
         <FormField label="ތަން">

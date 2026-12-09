@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import {
   NavBadge,
   NavIcon,
@@ -16,6 +15,7 @@ import {
 } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -49,7 +49,7 @@ export function BottomNav({
   "aria-label": ariaLabel,
   ...props
 }: BottomNavProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const activeHref = React.useMemo(() => resolveActiveHref(items, currentHref, match), [items, currentHref, match])
 
   return (

@@ -1,9 +1,7 @@
 import { renderHook } from "@testing-library/react"
-import * as React from "react"
 import { describe, expect, it } from "vitest"
 
-import { dv } from "../locales/dv"
-import { OnuProvider } from "../providers/onu-provider"
+import { onuWrapper } from "../../test/utils"
 import {
   aggregate,
   axisFormat,
@@ -96,11 +94,7 @@ describe("aggregate", () => {
 })
 
 describe("useChartFormat", () => {
-  const wrapper =
-    (locale: "en" | "dv") =>
-    ({ children }: { children: React.ReactNode }) => (
-      <OnuProvider locale={locale === "dv" ? dv : locale}>{children}</OnuProvider>
-    )
+  const wrapper = (locale: "en" | "dv") => onuWrapper(locale)
 
   it("formats with the active locale in English", () => {
     const { result } = renderHook(() => useChartFormat("currency"), { wrapper: wrapper("en") })

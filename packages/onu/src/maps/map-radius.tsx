@@ -6,7 +6,6 @@ import { useAnnouncer } from "../a11y/use-announcer"
 import { useFormField, useFormFieldControl } from "../components/form/form-field"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
 import { Label } from "../ui/label"
@@ -19,6 +18,7 @@ import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { map as en_map } from "../locales/en/map"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, map: en_map })
 
@@ -75,7 +75,7 @@ function MapRadiusInner(props: MapRadiusProps) {
     classNames,
     ref,
   } = props
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const field = useFormField()
   const control = useFormFieldControl({
     id: props.id,

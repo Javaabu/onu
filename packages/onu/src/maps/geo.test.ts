@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { createTranslator } from "../i18n/translate"
-import { dv, en } from "../locales"
+import { testI18n } from "../../test/utils"
 import {
   bearingDegrees,
   boundsCenter,
@@ -42,8 +41,8 @@ import {
   type TrackFeature,
 } from "./geo"
 
-const t = createTranslator(en)
-const tdv = createTranslator(dv, en)
+const { t } = testI18n("en")
+const { t: tdv } = testI18n("dv")
 const strip = (s: string) => s.replace(/[⁦⁩]/g, "")
 
 const male = { lat: 4.1755, lng: 73.5093 }

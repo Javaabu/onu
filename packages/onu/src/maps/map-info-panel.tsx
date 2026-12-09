@@ -5,11 +5,11 @@ import * as React from "react"
 import { useIsMobile } from "../hooks/use-mobile"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "../ui/drawer"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common })
 
@@ -89,7 +89,7 @@ function SidePanel({
 }: Pick<MapInfoPanelProps, "title" | "description" | "children" | "actions" | "className" | "classNames" | "ref"> & {
   onClose: () => void
 }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const titleId = React.useId()
   const descriptionId = React.useId()
   const headingRef = React.useRef<HTMLHeadingElement>(null)

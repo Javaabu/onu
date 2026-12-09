@@ -5,12 +5,12 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import type { NavGroup, NavItem, NavMatch } from "./_nav"
 import { SideNav } from "./side-nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -55,7 +55,7 @@ export function OverlayMenu({
   classNames,
   ...props
 }: OverlayMenuProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [inner, setInner] = React.useState(defaultOpen)
   const open = openProp ?? inner
   const setOpen = (next: boolean) => {

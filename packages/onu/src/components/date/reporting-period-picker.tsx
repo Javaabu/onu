@@ -4,7 +4,6 @@ import * as React from "react"
 import { addMonths, endOfDay, endOfMonth, startOfDay, startOfMonth } from "date-fns"
 
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group"
 import { DateCalendar } from "./date-calendar"
 import { CalendarHeader } from "./_calendar-header"
@@ -14,6 +13,7 @@ import { DEFAULT_DATE_FORMAT, formatDate, toISODate, yearBlockStart, type DateRa
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -79,7 +79,7 @@ export function ReportingPeriodPicker({
   today: todayProp,
   ...props
 }: ReportingPeriodPickerProps) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useDateI18n()
   const today = todayProp ?? new Date()
   const fy = fiscalYear(fiscalYearStartMonth)
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
@@ -273,7 +273,7 @@ function YearlyGrid({
   outside: (from: Date, to: Date) => boolean
   onPick: (year: number) => void
 }) {
-  const { t } = useOnu()
+  const { t } = useDateI18n()
   const [block, setBlock] = React.useState(() => yearBlockStart(selectedYear ?? initialYear))
   const current = fy.yearOf(today)
   return (

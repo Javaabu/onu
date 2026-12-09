@@ -55,7 +55,7 @@ const filters: FilterDefinition[] = [
 
 ### Server-rendered filter forms
 
-For a classic filter bar that you render yourself (a `GET` form above a server-rendered table), end the form with a [`SubmitButton`](../form-scaffolding/submit-button) and a [`Button`](../form-scaffolding/button) (or a [`LinkButton`](../form-scaffolding/link-button) to the unfiltered URL) rather than a dedicated component:
+For a classic filter bar that you render yourself (a `GET` form above a server-rendered table), end the form with a [`SubmitButton`](../form-scaffolding/submit-button) and a [`Button`](../form-scaffolding/button) (or a [`LinkButton`](../form-scaffolding/link-button) to the unfiltered URL) rather than a dedicated component. `__` is from `useTranslation()` in `@javaabu/i18n/react`, and reads Onu's `onu::` lines:
 
 ```tsx
 <form method="get" action="/users" className="gap-3 flex flex-wrap items-end">
@@ -64,10 +64,10 @@ For a classic filter bar that you render yourself (a `GET` form above a server-r
   </FormField>
   <div className="gap-2 flex flex-wrap items-center">
     <SubmitButton processing={processing} startIcon="filter">
-      {t("listing.filterSubmit")}
+      {__("onu::listing.filterSubmit")}
     </SubmitButton>
     <Button variant="ghost" onClick={() => router.get("/users")}>
-      {t("listing.filterReset")}
+      {__("onu::listing.filterReset")}
     </Button>
   </div>
 </form>

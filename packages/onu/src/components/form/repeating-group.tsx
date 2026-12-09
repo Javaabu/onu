@@ -4,10 +4,10 @@ import * as React from "react"
 
 import { useControllableState } from "../../hooks/use-controllable-state"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "./button"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ form: en_form })
 
@@ -117,7 +117,7 @@ export function RepeatingGroup<T>({
   classNames,
   ...props
 }: RepeatingGroupProps<T>) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [plainItems, setPlainItems] = useControllableState(value, defaultValue, onValueChange)
   const items = itemsProp ?? plainItems
   const uncontrolled = itemsProp === undefined && value === undefined

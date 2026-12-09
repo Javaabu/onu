@@ -1,9 +1,9 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 
 export const display = {
   // Description list
   notSet: "Not set",
-  copyValue: "Copy {label}",
+  copyValue: "Copy :label",
   // Status badge
   statusSuccess: "Success",
   statusWarning: "Warning",
@@ -12,14 +12,14 @@ export const display = {
   statusNeutral: "Neutral",
   statusPending: "Pending",
   // Tag
-  removeTag: "Remove {label}",
+  removeTag: "Remove :label",
   // Avatar
   presenceOnline: "Online",
   presenceOffline: "Offline",
   presenceBusy: "Busy",
   presenceAway: "Away",
-  avatarGroup: { one: "{count} person", other: "{count} people" },
-  avatarGroupMore: { one: "Show {count} more person", other: "Show {count} more people" },
+  avatarGroup: ":count person|:count people",
+  avatarGroupMore: "Show :count more person|Show :count more people",
   // Alerts, notices, announcement bar
   dismiss: "Dismiss",
   announcement: "Announcement",
@@ -45,22 +45,22 @@ export const display = {
   justNow: "just now",
   // Countdown
   countdown: "Countdown",
-  days: { one: "day", other: "days" },
-  hours: { one: "hour", other: "hours" },
-  minutes: { one: "minute", other: "minutes" },
-  seconds: { one: "second", other: "seconds" },
-  daysCount: { one: "{count} day", other: "{count} days" },
-  hoursCount: { one: "{count} hour", other: "{count} hours" },
-  minutesCount: { one: "{count} minute", other: "{count} minutes" },
-  secondsCount: { one: "{count} second", other: "{count} seconds" },
-  timeRemaining: "{time} remaining",
+  days: "day|days",
+  hours: "hour|hours",
+  minutes: "minute|minutes",
+  seconds: "second|seconds",
+  daysCount: ":count day|:count days",
+  hoursCount: ":count hour|:count hours",
+  minutesCount: ":count minute|:count minutes",
+  secondsCount: ":count second|:count seconds",
+  timeRemaining: ":time remaining",
   countdownComplete: "Time's up",
   // Comment thread
   comments: "Comments",
   writeComment: "Write a comment…",
   postComment: "Comment",
   reply: "Reply",
-  replyTo: "Reply to {name}",
+  replyTo: "Reply to :name",
   writeReply: "Write a reply…",
   edited: "edited",
   editComment: "Edit comment",
@@ -78,7 +78,7 @@ export const display = {
   deleteNoteConfirm: "Delete this note?",
   // Share buttons
   share: "Share",
-  shareOn: "Share on {network}",
+  shareOn: "Share on :network",
   copyLink: "Copy link",
   linkCopied: "Link copied",
   shareByEmail: "Share by email",
@@ -89,7 +89,7 @@ export const display = {
   telegram: "Telegram",
   email: "Email",
   // Error pages
-  errorCode: "Error {code}",
+  errorCode: "Error :code",
   error403Title: "Access denied",
   error403Message:
     "You don't have permission to view this page. If you think this is a mistake, contact your administrator.",
@@ -102,4 +102,4 @@ export const display = {
   goHome: "Go home",
   goBack: "Go back",
   tryAgain: "Try again",
-} satisfies MessageDict
+} satisfies Lines

@@ -12,9 +12,9 @@ import { Button } from "./button"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
 // onu: direction and translated labels.
-import { useOnu } from "../providers/onu-provider"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common })
 
@@ -61,7 +61,7 @@ function Carousel({
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
   // onu: Embla needs the reading direction to lay out and swipe correctly in RTL.
-  const { dir } = useOnu()
+  const { dir } = useI18n()
   const [carouselRef, api] = useEmblaCarousel(
     {
       direction: dir,
@@ -176,7 +176,7 @@ function CarouselPrevious({
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
-  const { t } = useOnu()
+  const { t } = useI18n()
 
   return (
     <Button
@@ -209,7 +209,7 @@ function CarouselNext({
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
-  const { t } = useOnu()
+  const { t } = useI18n()
 
   return (
     <Button

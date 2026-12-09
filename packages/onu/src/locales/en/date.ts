@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 
 export const date = {
   // Placeholders
@@ -27,18 +27,18 @@ export const date = {
   nextMonth: "Next month",
   previousYear: "Previous year",
   nextYear: "Next year",
-  previousYears: "Previous {count} years",
-  nextYears: "Next {count} years",
-  showMonths: "{label}: choose a month",
-  showYears: "{label}: choose a year",
-  showDecades: "{label}: choose a range of years",
+  previousYears: "Previous :count years",
+  nextYears: "Next :count years",
+  showMonths: ":label: choose a month",
+  showYears: ":label: choose a year",
+  showDecades: ":label: choose a range of years",
   calendar: "Calendar",
   months: "Months",
   years: "Years",
   decades: "Ranges of years",
   today: "Today",
   weekend: "Weekend",
-  selected: "Selected: {value}",
+  selected: "Selected: :value",
   cleared: "Cleared",
 
   // Time
@@ -56,7 +56,7 @@ export const date = {
   am: "AM",
   pm: "PM",
   period: "AM or PM",
-  changeTime: "Change time, {time}",
+  changeTime: "Change time, :time",
   backToCalendar: "Back to calendar",
   clearTime: "Clear time",
 
@@ -65,12 +65,12 @@ export const date = {
   to: "To",
   dateRange: "Date range",
   endBeforeStart: "End date is before start date",
-  datesSelected: { one: "{count} date selected", other: "{count} dates selected" },
+  datesSelected: ":count date selected|:count dates selected",
 
   // Weeks
   week: "Week",
-  weekLabel: "Week {week}, {year}",
-  weekNumber: "Week {week}",
+  weekLabel: "Week :week, :year",
+  weekNumber: "Week :week",
 
   // Reporting periods
   periodType: "Period type",
@@ -78,10 +78,10 @@ export const date = {
   quarterly: "Quarterly",
   yearly: "Yearly",
   custom: "Custom range",
-  quarter: "Q{quarter}",
-  quarterLabel: "Q{quarter} {year}",
+  quarter: "Q:quarter",
+  quarterLabel: "Q:quarter :year",
   quarters: "Quarters",
-  fiscalYear: "FY {year}",
+  fiscalYear: "FY :year",
   fiscalYears: "Financial years",
 
   // Hijri
@@ -110,10 +110,10 @@ export const date = {
   nextPeriod: "Next",
   allDay: "All day",
   noEvents: "No events to show",
-  moreEvents: "+{count} more",
+  moreEvents: "+:count more",
   weekShort: "W",
 
   // Events on DateCalendar
-  events: { zero: "No events", one: "{count} event", other: "{count} events" },
-  eventsOn: "Events on {date}",
-} satisfies MessageDict
+  events: "{0} No events|{1} :count event|[2,*] :count events",
+  eventsOn: "Events on :date",
+} satisfies Lines

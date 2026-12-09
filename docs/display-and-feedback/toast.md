@@ -45,4 +45,4 @@ All other [sonner `Toaster` props](https://sonner.emilkowal.ski/toaster) are pas
 
 ## RTL and Dhivehi
 
-`dir` comes from `OnuProvider`, so `bottom-end` is bottom-left in RTL and swipe-to-dismiss follows. With `locale="dv"` toasts use the Thaana font.
+`dir` comes from `OnuProvider`, so `bottom-end` is bottom-left in RTL and swipe-to-dismiss follows. In Dhivehi toasts use the Thaana font.

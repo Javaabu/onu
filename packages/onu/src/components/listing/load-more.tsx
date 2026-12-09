@@ -3,13 +3,13 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Spinner } from "../../ui/spinner"
 import { useNoun } from "./_shared"
 import type { ListingNoun } from "./listing-types"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -44,7 +44,7 @@ export function LoadMore({
   classNames,
   ...props
 }: LoadMoreProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const nounFor = useNoun(noun)
   const format = new Intl.NumberFormat(locale.numberLocale)
   const [pending, setPending] = React.useState(false)

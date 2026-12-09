@@ -7,14 +7,14 @@ import { Slot } from "radix-ui"
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
-import { useTranslation } from "../providers/onu-provider"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common })
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
-  const { t } = useTranslation() // onu: translated labels
+  const { t } = useI18n() // onu: translated labels
   return <nav aria-label={t("common.breadcrumb")} data-slot="breadcrumb" className={cn(className)} {...props} />
 }
 
@@ -75,7 +75,7 @@ function BreadcrumbSeparator({ children, className, ...props }: React.ComponentP
 }
 
 function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<"span">) {
-  const { t } = useTranslation() // onu: translated labels
+  const { t } = useI18n() // onu: translated labels
   return (
     <span
       data-slot="breadcrumb-ellipsis"

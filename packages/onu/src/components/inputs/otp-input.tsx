@@ -5,13 +5,13 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "../../ui/input-otp"
 import { useFormFieldControl } from "../form/form-field"
 import { useMergedRef } from "../../hooks/use-merged-ref"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -74,7 +74,7 @@ export function OtpInput({
   ref,
   ...props
 }: OtpInputProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const local = React.useRef<HTMLInputElement>(null)
   const merged = useMergedRef(local, ref)
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)

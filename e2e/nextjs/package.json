@@ -8,6 +8,7 @@
     "test:ssr": "node scripts/ssr-check.mjs"
   },
   "dependencies": {
+    "@javaabu/i18n": "^0.2.0",
     "@javaabu/onu": "workspace:*",
     "@tanstack/react-query": "^5.104.1",
     "next": "^16.4.3",

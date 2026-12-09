@@ -6,7 +6,6 @@ import { Slider as SliderPrimitive } from "radix-ui"
 
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useOnu, useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { NativeSelect, NativeSelectOption } from "../ui/native-select"
 import { useMapEngine } from "./_context"
@@ -29,6 +28,7 @@ import type { MapHandle, MapTone } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { map as en_map } from "../locales/en/map"
 import { useControllableState } from "../hooks/use-controllable-state"
+import { useDateI18n } from "../i18n/use-date-i18n"
 
 registerEnglish({ map: en_map })
 
@@ -77,8 +77,8 @@ function MapReplayInner({
   classNames,
   ref,
 }: MapReplayProps) {
-  const { t, locale } = useTranslation()
-  const { dir } = useOnu()
+  const { t, locale } = useDateI18n()
+  const { dir } = useDateI18n()
   const { adapter } = useMapEngine()
   const Trail = adapter.Trail
   const track = React.useMemo(() => normalizeTrack(trackInput), [trackInput])

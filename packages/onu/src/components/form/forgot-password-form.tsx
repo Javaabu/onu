@@ -1,11 +1,11 @@
 "use client"
 
-import { useTranslation } from "../../providers/onu-provider"
 import { TextInput } from "../inputs/text-input"
 import { AuthLink, AuthShell, str, type AuthFormProps } from "./_auth-shell"
 import { FormField } from "./form-field"
 import { registerEnglish } from "../../i18n/english"
 import { auth as en_auth } from "../../locales/en/auth"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ auth: en_auth })
 
@@ -28,7 +28,7 @@ export function ForgotPasswordForm({
   extraFields,
   ...props
 }: ForgotPasswordFormProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <AuthShell<ForgotPasswordValues>
       title={title ?? t("auth.forgotTitle")}

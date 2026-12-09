@@ -9,10 +9,10 @@ import Suggestion, { type SuggestionProps } from "@tiptap/suggestion"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
 import type { Translate } from "../i18n/types"
-import { useTranslation } from "../providers/onu-provider"
 import type { BlockType } from "./_blocks"
 import { registerEnglish } from "../i18n/english"
 import { editor as en_editor } from "../locales/en/editor"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ editor: en_editor })
 
@@ -132,7 +132,7 @@ export function blockTitle(block: BlockType, t: Translate) {
  * the highlighted option is exposed with `aria-activedescendant` on the editor.
  */
 export function SlashMenuPopup({ store, editor }: { store: SlashMenuStore; editor: Editor }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { open, items, index, props } = useSlashMenu(store)
   const listId = React.useId()
   const ref = React.useRef<HTMLDivElement>(null)

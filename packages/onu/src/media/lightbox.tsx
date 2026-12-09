@@ -12,10 +12,10 @@ import "yet-another-react-lightbox/plugins/counter.css"
 import { useControllableState } from "../hooks/use-controllable-state"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { file as en_file } from "../locales/en/file"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, file: en_file })
 
@@ -90,7 +90,7 @@ export function Lightbox({
   className,
   classNames,
 }: LightboxProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange)
   const [index, setIndex] = useControllableState(indexProp, 0, onIndexChange)
 
@@ -103,7 +103,8 @@ export function Lightbox({
       Carousel: t("file.carousel"),
       Lightbox: t("file.lightbox"),
       "Photo gallery": t("file.photoGallery"),
-      "{index} of {total}": t("file.indexOfTotal"),
+      // The lightbox fills `{index}` and `{total}` itself.
+      "{index} of {total}": t("file.indexOfTotal", { index: "{index}", total: "{total}" }),
       "Zoom in": t("file.zoomIn"),
       "Zoom out": t("file.zoomOut"),
       Caption: t("file.caption"),

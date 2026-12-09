@@ -9,7 +9,7 @@ An `aria-live` region: screen readers read its text whenever it changes, without
 import { LiveRegion } from "@javaabu/onu"
 
 // Hidden: only screen readers hear it
-<LiveRegion>{copied ? t("input.copied") : null}</LiveRegion>
+<LiveRegion>{copied ? __("onu::input.copied") : null}</LiveRegion>
 
 // A visible status line whose changes are announced
 <LiveRegion role="status" visible as="p" className="text-sm text-muted-foreground">

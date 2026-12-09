@@ -2,13 +2,13 @@
 
 import * as React from "react"
 
-import { useOnu } from "../../providers/onu-provider"
 import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
 import { defaultTimeFormat, formatDate, getTimeValue, toISOTime, withTime } from "./_utils"
 import { TimePanel } from "./time-panel"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
@@ -42,7 +42,7 @@ export function TimePicker({
   placeholder,
   ...props
 }: TimePickerProps) {
-  const { locale, t } = useOnu()
+  const { locale, t } = useDateI18n()
   const hourCycle = hourCycleProp ?? locale.hourCycle
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const pattern = format ?? defaultTimeFormat(hourCycle)

@@ -4,7 +4,6 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
-import { en } from "../../locales"
 import { FormField } from "../form/form-field"
 import { PhoneInput } from "./phone-input"
 
@@ -110,10 +109,7 @@ describe("PhoneInput", () => {
   })
 
   it("falls back to English country names for unknown locales", () => {
-    const base = { code: "zz-invalid-locale-$", name: "x", dir: "ltr" as const }
-    renderWithOnu(<PhoneInput aria-label="Mobile" />, {
-      locale: { ...en, ...base },
-    })
+    renderWithOnu(<PhoneInput aria-label="Mobile" />, { locale: "zz-invalid-locale-$" })
     expect(screen.getByRole("button", { name: /Country: Maldives/ })).toBeInTheDocument()
   })
 

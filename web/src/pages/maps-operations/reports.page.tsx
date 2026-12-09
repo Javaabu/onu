@@ -1,5 +1,6 @@
 import * as React from "react"
-import { Button, Icon, PageTitle, SegmentedControl, toast, useOnu } from "@javaabu/onu"
+import { useConventions, useTranslation } from "@javaabu/i18n/react"
+import { Button, Icon, PageTitle, SegmentedControl, toast } from "@javaabu/onu"
 import { CategoryChart, MapChart, PieChart, StatTile, StatTiles, TimeSeriesChart } from "@javaabu/onu/charts"
 
 import { useTr } from "../_shared/i18n"
@@ -41,8 +42,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 export default function ReportsPage() {
   const tr = useTr()
-  const { locale } = useOnu()
-  const dv = locale.code === "dv"
+  const dv = useTranslation().locale === "dv"
+  const { numberLocale } = useConventions()
   const [period, setPeriod] = React.useState<Period>("90")
   const [exporting, setExporting] = React.useState(false)
 
@@ -68,11 +69,9 @@ export default function ReportsPage() {
   const now = bucketsOf(current, period)
   const before = bucketsOf(previous, period)
   const monthName = (m: number) =>
-    dv ? DV_MONTHS[m]! : new Intl.DateTimeFormat(locale.numberLocale, { month: "short" }).format(new Date(2026, m, 1))
+    dv ? DV_MONTHS[m]! : new Intl.DateTimeFormat(numberLocale, { month: "short" }).format(new Date(2026, m, 1))
   const dayName = (d: number) =>
-    dv
-      ? DV_DAYS[d]!
-      : new Intl.DateTimeFormat(locale.numberLocale, { weekday: "short" }).format(new Date(2026, 9, 4 + d))
+    dv ? DV_DAYS[d]! : new Intl.DateTimeFormat(numberLocale, { weekday: "short" }).format(new Date(2026, 9, 4 + d))
   const comparison = [...now.keys()]
     .sort((a, b) => a - b)
     .map((key) => ({
@@ -253,7 +252,7 @@ export default function ReportsPage() {
               variant="donut"
               data={byChannel}
               centerLabel={{
-                value: new Intl.NumberFormat(locale.numberLocale, { notation: "compact" }).format(applications),
+                value: new Intl.NumberFormat(numberLocale, { notation: "compact" }).format(applications),
                 label: tr("Total", "ޖުމްލަ"),
               }}
               height={300}

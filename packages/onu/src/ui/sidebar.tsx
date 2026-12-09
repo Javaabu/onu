@@ -18,12 +18,12 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tool
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { PanelLeftIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
-import { useTranslation } from "../providers/onu-provider"
 // onu: the app shell surface (Proton), shared with AppHeader and AppLayout.
 import { shellClasses } from "../components/layout/_shell"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { layout as en_layout } from "../locales/en/layout"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, layout: en_layout })
 
@@ -167,7 +167,7 @@ function Sidebar({
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   // onu: translated sheet title and description (R12.1).
-  const { t } = useTranslation()
+  const { t } = useI18n()
   // onu: resolve logical sides against the current direction.
   const contextDir = Direction.useDirection()
   const rtl = (dir ?? contextDir) === "rtl"
@@ -280,7 +280,7 @@ function Sidebar({
 function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<typeof Button>) {
   const { toggleSidebar } = useSidebar()
   // onu: translated label (R12.1).
-  const { t } = useTranslation()
+  const { t } = useI18n()
 
   return (
     <Button
@@ -305,7 +305,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar()
   // onu: translated label (R12.1).
-  const { t } = useTranslation()
+  const { t } = useI18n()
 
   return (
     <button

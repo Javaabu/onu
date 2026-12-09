@@ -5,11 +5,11 @@ import { formatDistanceToNowStrict } from "date-fns"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { Button } from "./button"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { form as en_form } from "../../locales/en/form"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ common: en_common, form: en_form })
 
@@ -45,7 +45,7 @@ export function AutosaveIndicator({
   classNames,
   ...props
 }: AutosaveIndicatorProps) {
-  const { t, locale } = useOnu()
+  const { t, locale } = useDateI18n()
   const [now, setNow] = React.useState(() => Date.now())
 
   React.useEffect(() => {

@@ -8,9 +8,9 @@ import { GoogleMapsOverlay } from "@deck.gl/google-maps"
 import { GeoJsonLayer } from "@deck.gl/layers"
 import { APIProvider, Map, useMap } from "@vis.gl/react-google-maps"
 
-import { useOnu } from "../providers/onu-provider"
 import { useTheme } from "../providers/theme-provider"
 import { stepOpacity, type ChoroplethRegion } from "./choropleth"
+import { useI18n } from "../i18n/use-i18n"
 
 type Rgba = [number, number, number, number]
 
@@ -118,7 +118,7 @@ export default function GoogleChoropleth({
   zoom,
   onSelect,
 }: GoogleChoroplethProps) {
-  const { locale } = useOnu()
+  const { locale } = useI18n()
   const { resolvedTheme } = useTheme()
   const hostRef = React.useRef<HTMLDivElement>(null)
   const dark = resolvedTheme === "dark"

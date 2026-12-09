@@ -1,9 +1,9 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 
 export const overlay = {
   close: "Close",
   confirmTitle: "Are you sure?",
-  typeToConfirm: "To confirm, type “{text}” below",
+  typeToConfirm: "To confirm, type “:text” below",
   working: "Working…",
   confirmFailed: "That didn't work. Please try again.",
   commandPalette: "Command palette",
@@ -12,7 +12,7 @@ export const overlay = {
   recent: "Recent",
   searching: "Searching…",
   searchFailed: "Search failed",
-  results: { zero: "No results", one: "{count} result", other: "{count} results" },
+  results: "{0} No results|{1} :count result|[2,*] :count results",
   hintNavigate: "Navigate",
   hintSelect: "Select",
   hintClose: "Close",
@@ -23,4 +23,4 @@ export const overlay = {
   loading: "Loading…",
   pageLoading: "Loading page",
   progress: "Progress",
-} satisfies MessageDict
+} satisfies Lines

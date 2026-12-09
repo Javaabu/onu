@@ -3,11 +3,11 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { NavIcon, NavLink } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -81,7 +81,7 @@ export function SiteFooter({
   children,
   ...props
 }: SiteFooterProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const uid = React.useId()
   const copyrightLine =
     copyright ?? (name ? t("layout.copyright", { year: String(year ?? new Date().getFullYear()), name }) : null)

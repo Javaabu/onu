@@ -14,7 +14,6 @@ import {
 } from "recharts"
 
 import { cn } from "../lib/utils"
-import { useOnu } from "../providers/onu-provider"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "../ui/chart"
 import {
   cartesianSummary,
@@ -44,6 +43,7 @@ import {
 import { useChartFormat } from "./format"
 import { registerEnglish } from "../i18n/english"
 import { chart as en_chart } from "../locales/en/chart"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ chart: en_chart })
 
@@ -125,7 +125,7 @@ export function CategoryChart({
   classNames,
   ...frameProps
 }: CategoryChartProps) {
-  const { t, dir } = useOnu()
+  const { t, dir } = useI18n()
   const fmt = useChartFormat(valueFormat)
   const isAnimationActive = useChartAnimation(animate)
   const trigger = useTooltipTrigger()

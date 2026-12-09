@@ -4,11 +4,11 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { useCopyToClipboard } from "../../hooks/use-copy-to-clipboard"
 import { registerEnglish } from "../../i18n/english"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ display: en_display })
 
@@ -103,7 +103,7 @@ export function ShareButtons({
   classNames,
   ...props
 }: ShareButtonsProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const { status, copy } = useCopyToClipboard()
   const copied = status === "copied"
   const hasNative = React.useSyncExternalStore(noopSubscribe, canNativeShare, () => false)

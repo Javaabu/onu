@@ -18,7 +18,7 @@ const columns: ExportColumn<Payment>[] = [
 ]
 
 function Payments() {
-  const exportRows = useExportRows() // uses the OnuProvider locale and direction
+  const exportRows = useExportRows() // uses the @javaabu/i18n locale and direction
   return (
     <ListingPage
       {...props}
@@ -56,7 +56,8 @@ The PDF is printed by the browser, not drawn by a PDF library: browser text shap
 | `filename`                     | `string`                              | `"export"`     | The extension is added; for PDF it is the document title the browser offers |
 | `title`                        | `string`                              |                | PDF heading; Excel sheet name unless `sheetName` is set                     |
 | `scope`                        | `string`                              |                | PDF line under the title, e.g. "Status: Approved · 312 applications"        |
-| `locale` / `dir`               | `OnuLocale \| "en" \| "dv"` / `"ltr" \| "rtl"` | `"en"` / the locale's | Dates, numbers, yes/no and built-in text; `useExportRows` fills them in |
+| `locale` / `dir`               | `string` / `"ltr" \| "rtl"` | the translator's locale / the locale's | Locale code (`"en"`, `"dv"`) for dates, numbers, yes/no and built-in text; `useExportRows` fills them in |
+| `translator`                   | `Translator` (`@javaabu/i18n`)         | the shared one | Where lines and conventions come from; load Onu's Dhivehi lines into it for `"dv"` |
 | `delimiter`, `bom`             | `string`, `boolean`                   | `","`, `true`  | CSV                                                                         |
 | `sheetName`, `fontFamily`      | `string`                              |                | Excel sheet name (31 characters); default font (Excel and PDF)              |
 | `orientation`, `generatedAt`   | `"portrait" \| "landscape"`, `Date`   |                | PDF                                                                         |

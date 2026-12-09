@@ -7,7 +7,6 @@ import { formatDistance } from "date-fns"
 import { useIsMobile } from "../../hooks/use-mobile"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger } from "../../ui/drawer"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../../ui/empty"
@@ -15,6 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
 import { NavIcon, NavLink, formatCount } from "./_nav"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -81,7 +81,7 @@ export function NotificationCenter({
   classNames,
   ...props
 }: NotificationCenterProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useDateI18n()
   const isMobile = useIsMobile()
   const [inner, setInner] = React.useState(defaultOpen)
   const open = openProp ?? inner

@@ -1,4 +1,4 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 
 export const file = {
   // Sizes
@@ -13,38 +13,35 @@ export const file = {
   chooseFiles: "Choose files",
   noFileChosen: "No file chosen",
   noFilesChosen: "No files chosen",
-  filesSelected: { one: "{count} file selected", other: "{count} files selected" },
+  filesSelected: ":count file selected|:count files selected",
   selectedFiles: "Selected files",
-  removeFile: "Remove {name}",
-  limitFiles: { one: "Up to {count} file", other: "Up to {count} files" },
-  limitSize: "{size} max each",
-  countOfMax: "{count} of {max}",
+  removeFile: "Remove :name",
+  limitFiles: "Up to :count file|Up to :count files",
+  limitSize: ":size max each",
+  countOfMax: ":count of :max",
 
   // Validation
-  errorTooLarge: "{name} is larger than {max}.",
-  errorTooSmall: "{name} is smaller than {min}.",
-  errorType: "{name} is not an accepted file type.",
-  errorTooMany: {
-    one: "{name} was not added: only {count} file is allowed.",
-    other: "{name} was not added: only {count} files are allowed.",
-  },
+  errorTooLarge: ":name is larger than :max.",
+  errorTooSmall: ":name is smaller than :min.",
+  errorType: ":name is not an accepted file type.",
+  errorTooMany: ":name was not added: only :count file is allowed.|:name was not added: only :count files are allowed.",
 
   // Uploads
   uploads: "Uploads",
   statusQueued: "Waiting…",
-  statusUploading: "Uploading… {progress}%",
+  statusUploading: "Uploading… :progress%",
   statusUploaded: "Uploaded",
   statusCancelled: "Cancelled",
   uploadFailed: "Upload failed",
-  cancelUpload: "Cancel upload of {name}",
-  retryUpload: "Retry upload of {name}",
-  uploadProgressLabel: "Upload progress for {name}",
-  uploadingFile: "Uploading {name}",
-  uploadedFile: "{name} uploaded",
-  cancelledFile: "Upload of {name} cancelled",
-  failedFile: "{name} failed to upload: {error}",
-  uploadingCount: { one: "Uploading {count} file…", other: "Uploading {count} files…" },
-  uploadedCount: { one: "{count} file uploaded", other: "{count} files uploaded" },
+  cancelUpload: "Cancel upload of :name",
+  retryUpload: "Retry upload of :name",
+  uploadProgressLabel: "Upload progress for :name",
+  uploadingFile: "Uploading :name",
+  uploadedFile: ":name uploaded",
+  cancelledFile: "Upload of :name cancelled",
+  failedFile: ":name failed to upload: :error",
+  uploadingCount: "Uploading :count file…|Uploading :count files…",
+  uploadedCount: ":count file uploaded|:count files uploaded",
 
   // Drop zone
   dropzoneTitle: "Drag and drop files here",
@@ -55,17 +52,17 @@ export const file = {
 
   // Additional files
   attachments: "Attachments",
-  attachmentCount: { one: "{count} attachment", other: "{count} attachments" },
+  attachmentCount: ":count attachment|:count attachments",
   noAttachments: "No attachments yet",
   addFiles: "Add files",
   new: "New",
   willBeRemoved: "Will be removed",
-  openFile: "Open {name}",
-  restoreFile: "Restore {name}",
-  markedForRemoval: "{name} will be removed when you save",
-  restoredFile: "{name} restored",
-  removedFile: "{name} removed",
-  filesAdded: { one: "{count} file added", other: "{count} files added" },
+  openFile: "Open :name",
+  restoreFile: "Restore :name",
+  markedForRemoval: ":name will be removed when you save",
+  restoredFile: ":name restored",
+  removedFile: ":name removed",
+  filesAdded: ":count file added|:count files added",
   displayName: "Display name",
   description: "Description",
 
@@ -77,13 +74,13 @@ export const file = {
   uploadPhoto: "Upload photo",
   removePhoto: "Remove photo",
   savePhoto: "Save photo",
-  photoOf: "Photo of {name}",
-  noPhotoFor: "{name} (no photo)",
+  photoOf: "Photo of :name",
+  noPhotoFor: ":name (no photo)",
   cropPhoto: "Crop photo",
   cropPhotoHint: "Drag to position the photo, and pinch or use the slider to zoom.",
 
   // Image cropper
-  cropArea: "Crop area for {name}",
+  cropArea: "Crop area for :name",
   cropHelp: "Use the arrow keys to move the image, and plus or minus to zoom.",
   zoom: "Zoom",
   zoomIn: "Zoom in",
@@ -95,18 +92,18 @@ export const file = {
   resetCrop: "Reset",
 
   // Carousel
-  slideOf: "Slide {index} of {total}",
+  slideOf: "Slide :index of :total",
   chooseSlide: "Choose slide",
-  goToSlide: "Go to slide {index}",
+  goToSlide: "Go to slide :index",
   pauseSlides: "Pause slides",
   playSlides: "Play slides",
 
   // Attachment preview and document download
-  previewFile: "Preview {name}",
-  previewOf: "Preview of {name}",
+  previewFile: "Preview :name",
+  previewOf: "Preview of :name",
   download: "Download",
-  downloadFile: "Download {name}",
-  downloadIn: "Download {name} in {language}",
+  downloadFile: "Download :name",
+  downloadIn: "Download :name in :language",
 
   // QR code
   qrCode: "QR code",
@@ -119,26 +116,26 @@ export const file = {
   qrTooLong: "This is too long to fit in a QR code.",
 
   // Video embed
-  playVideo: "Play video: {title}",
+  playVideo: "Play video: :title",
 
   // Media lister
   mediaLibrary: "Media library",
   searchMedia: "Search media",
   clearSelection: "Clear selection",
-  selectedCount: { zero: "Nothing selected", one: "{count} selected", other: "{count} selected" },
+  selectedCount: "{0} Nothing selected|[1,*] :count selected",
   view: "View",
   gridView: "Grid view",
   listView: "List view",
   noMedia: "No media yet",
   loadMore: "Load more",
-  pageOf: "Page {page} of {total}",
+  pageOf: "Page :page of :total",
 
   // Lightbox
   lightbox: "Image viewer",
   photoGallery: "Photo gallery",
   carousel: "Carousel",
   slide: "Slide",
-  indexOfTotal: "{index} of {total}",
+  indexOfTotal: ":index of :total",
   previousImage: "Previous image",
   nextImage: "Next image",
   caption: "Caption",
@@ -158,17 +155,17 @@ export const file = {
   playerFullscreenEnter: "Enter full screen",
   playerFullscreenExit: "Exit full screen",
   playerPlaybackRate: "Playback speed",
-  playerPlaybackRateValue: "Playback speed {playbackRate}",
+  playerPlaybackRateValue: "Playback speed :playbackRate",
   playerSeekBackward: "Seek backward",
   playerSeekForward: "Seek forward",
-  playerSeekBackSeconds: "Back {seekOffset} seconds",
-  playerSeekForwardSeconds: "Forward {seekOffset} seconds",
+  playerSeekBackSeconds: "Back :seekOffset seconds",
+  playerSeekForwardSeconds: "Forward :seekOffset seconds",
   playerTime: "Playback time",
   playerLoading: "Loading media",
   playerVideo: "Video player",
   playerAudio: "Audio player",
-  playerRemaining: "{time} remaining",
-  playerCurrentOfTotal: "{currentTime} of {totalTime}",
+  playerRemaining: ":time remaining",
+  playerCurrentOfTotal: ":currentTime of :totalTime",
   playerUnknownTime: "Media not loaded, unknown time.",
   playerHour: "hour",
   playerHours: "hours",
@@ -176,4 +173,4 @@ export const file = {
   playerMinutes: "minutes",
   playerSecond: "second",
   playerSeconds: "seconds",
-} satisfies MessageDict
+} satisfies Lines

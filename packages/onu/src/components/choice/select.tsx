@@ -5,7 +5,6 @@ import { Select as SelectPrimitive } from "radix-ui"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import {
   Select as SelectRoot,
   SelectContent,
@@ -21,6 +20,7 @@ import { groupOptions, normalizeOptions, type ChoiceOptionInput } from "./option
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice })
 
@@ -92,7 +92,7 @@ export function Select({
   ref,
   ...triggerRest
 }: SelectProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const mergedRef = useMergedRef(triggerRef, ref)
   const [value, setValue] = useControllableState<string>(valueProp, defaultValue ?? "", onValueChange)

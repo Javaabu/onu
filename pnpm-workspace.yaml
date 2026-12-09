@@ -3,3 +3,8 @@ packages:
   - web
   - figma
   - e2e/nextjs
+
+# Local development: use the sibling @javaabu/i18n checkout (like a Composer path repository).
+# Remove before releasing, once the needed i18n version is published, then run pnpm install.
+overrides:
+  "@javaabu/i18n": "link:../i18n"

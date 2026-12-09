@@ -1,11 +1,11 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { input as en } from "../en/input"
 
 export const input = {
   // Password
   showPassword: "ޕާސްވޯޑް ދައްކާ",
   capsLockOn: "ކެޕްސް ލޮކް ހުޅުވިފައި",
-  strength: "ޕާސްވޯޑުގެ ވަރުގަދަކަން: {level}",
+  strength: "ޕާސްވޯޑުގެ ވަރުގަދަކަން: :level",
   strengthVeryWeak: "ވަރަށް ބަލި",
   strengthWeak: "ބަލި",
   strengthFair: "މެދުމިނުގެ",
@@ -37,20 +37,14 @@ export const input = {
   slugPreview: "ފެންނާނެ ގޮތް",
   // Autocomplete and tags
   suggestions: "ހުށަހެޅުންތައް",
-  suggestionsCount: {
-    zero: "އެއްވެސް ހުށަހެޅުމެއް ނެތް",
-    one: "{count} ހުށަހެޅުމެއް ލިބެން އެބައޮތް",
-    other: "{count} ހުށަހެޅުން ލިބެން އެބައޮތް",
-  },
+  suggestionsCount:
+    "{0} އެއްވެސް ހުށަހެޅުމެއް ނެތް|{1} :count ހުށަހެޅުމެއް ލިބެން އެބައޮތް|[2,*] :count ހުށަހެޅުން ލިބެން އެބައޮތް",
   loadingSuggestions: "ހުށަހެޅުންތައް ލޯޑުވަނީ…",
   suggestionsError: "ހުށަހެޅުންތައް ލޯޑު ނުކުރެވުނު",
-  removeTag: "{tag} ނައްތާލާ",
-  tagAdded: "{tag} އިތުރުކުރެވިއްޖެ",
-  tagRemoved: "{tag} ނައްތާލެވިއްޖެ",
-  tagLimit: {
-    one: "އެންމެ ގިނަވެގެން {count} ޓެގް އިތުރުކުރެވޭނެ",
-    other: "އެންމެ ގިނަވެގެން {count} ޓެގް އިތުރުކުރެވޭނެ",
-  },
+  removeTag: ":tag ނައްތާލާ",
+  tagAdded: ":tag އިތުރުކުރެވިއްޖެ",
+  tagRemoved: ":tag ނައްތާލެވިއްޖެ",
+  tagLimit: "އެންމެ ގިނަވެގެން :count ޓެގް އިތުރުކުރެވޭނެ",
   // Colour picker
   pickColour: "ކުލައެއް ޚިޔާރުކުރޭ",
   colourArea: "ކުލައިގެ ފުރިހަމަކަމާއި އަލިކަން",
@@ -65,11 +59,7 @@ export const input = {
   iconSet: "އައިކަން ސެޓް",
   allIconSets: "ހުރިހާ ސެޓެއް",
   recentIcons: "ފަހުން ބޭނުންކުރި",
-  iconsCount: {
-    zero: "އެއްވެސް އައިކަނެއް ނެތް",
-    one: "{count} އައިކަން",
-    other: "{count} އައިކަން",
-  },
+  iconsCount: "{0} އެއްވެސް އައިކަނެއް ނެތް|[1,*] :count އައިކަން",
   noIcon: "އައިކަނެއް ނެތް",
   clearIcon: "އައިކަން ނައްތާލާ",
   // Signature pad
@@ -96,6 +86,6 @@ export const input = {
   scanTorchOff: "ޓޯޗު ނިއްވާ",
   scanManual: "ކޯޑު އަތުން ލިޔުއްވާ",
   scanManualSubmit: "ކޯޑު ބޭނުންކުރޭ",
-  scanFound: "ކޯޑު ސްކޭންކުރެވިއްޖެ: {value}",
+  scanFound: "ކޯޑު ސްކޭންކުރެވިއްޖެ: :value",
   scanVideo: "ކެމެރާއިން ފެންނަ ގޮތް",
-} satisfies Record<keyof typeof en, MessageDict[string]> & MessageDict
+} satisfies Record<keyof typeof en, string> & Lines

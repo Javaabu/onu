@@ -5,7 +5,7 @@ import type { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useDirection, useTranslation } from "../../providers/onu-provider"
+import { useDirection } from "../../providers/onu-provider"
 import { radixSide, type LogicalSide } from "./_side"
 import { Button } from "../../ui/button"
 import {
@@ -37,6 +37,7 @@ import { ConfirmDialog, type ConfirmOptions } from "./confirm-dialog"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
 import { overlay as en_overlay } from "../../locales/en/overlay"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing, overlay: en_overlay })
 
@@ -178,7 +179,7 @@ export function DropdownActionMenu({
   side,
   ...props
 }: ActionMenuProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const dir = useDirection()
   const triggerLabel = label ?? (name === undefined ? t("overlay.moreActions") : t("listing.actionsFor", { name }))
   const menu = useActionMenuItems({ items, name, itemClassName: classNames?.item })

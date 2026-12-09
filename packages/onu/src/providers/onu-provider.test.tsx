@@ -1,21 +1,25 @@
 import * as React from "react"
-import { render, screen, waitFor } from "@testing-library/react"
+import { act, render, screen, waitFor } from "@testing-library/react"
+import { createTranslator, translator as sharedTranslator, type Translator } from "@javaabu/i18n"
+import { I18nProvider } from "@javaabu/i18n/react"
 import { Direction } from "radix-ui"
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it } from "vitest"
 
 import { registerEnglish } from "../i18n/english"
 import { Icon } from "../icons/icon"
 import type { IconComponentProps } from "../icons/types"
-import { dv, en } from "../locales"
+import { dv } from "../locales"
 import { common as en_common } from "../locales/en/common"
-import { Density, OnuProvider, useDirection, useLinkComponent, useOnu, useTranslation } from "./onu-provider"
+import { messages as dvMessages } from "../locales/dv/messages"
+import { Density, OnuProvider, useDirection, useLinkComponent, useOnu } from "./onu-provider"
+import { useI18n } from "../i18n/use-i18n"
 
 // Like a component, the probe registers the English text it uses.
 registerEnglish({ common: en_common })
 
 function Probe() {
   const onu = useOnu()
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const dir = useDirection()
   const radixDir = Direction.useDirection()
   return (
@@ -39,6 +43,14 @@ function LinkProbe() {
 
 const text = (id: string) => screen.getByTestId(id).textContent
 
+function withI18n(translator: Translator, ui: React.ReactNode) {
+  return <I18nProvider translator={translator}>{ui}</I18nProvider>
+}
+
+afterEach(() => {
+  act(() => sharedTranslator.setLocale("en"))
+})
+
 describe("OnuProvider", () => {
   it("falls back to English, LTR and plain links without a provider", () => {
     render(<Probe />)
@@ -52,46 +64,94 @@ describe("OnuProvider", () => {
     expect(document.documentElement).not.toHaveAttribute("lang")
   })
 
-  it("takes a built-in locale by code and follows its direction", async () => {
+  it("follows the shared @javaabu/i18n translator's locale and direction, and re-renders when it changes", () => {
+    sharedTranslator.load(dv, { locale: "dv" })
     render(
-      <OnuProvider locale="dv">
+      <OnuProvider>
         <Probe />
       </OnuProvider>,
     )
+    expect(text("dir")).toBe("ltr")
+    act(() => sharedTranslator.setLocale("dv"))
     expect(text("locale")).toBe("dv")
     expect(text("dir")).toBe("rtl")
     expect(text("radix-dir")).toBe("rtl")
-    // The Dhivehi text loads on demand.
-    await waitFor(() => expect(text("yes")).toBe(dv.messages.common!.yes))
+    expect(text("yes")).toBe(dvMessages.common.yes)
   })
 
-  it("takes a locale object, a direction override and settings", () => {
+  it("uses an I18nProvider's translator", () => {
+    const translator = createTranslator({ locale: "dv", fallback: "en", messages: { dv } })
+    render(
+      withI18n(
+        translator,
+        <OnuProvider>
+          <Probe />
+        </OnuProvider>,
+      ),
+    )
+    expect(text("locale")).toBe("dv")
+    expect(text("dir")).toBe("rtl")
+    expect(text("yes")).toBe(dvMessages.common.yes)
+  })
+
+  it("takes a direction override and settings", () => {
     const maps = { googleMapsApiKey: "key" }
     render(
-      <OnuProvider locale={en} dir="rtl" density="compact" labelLayout="inline" maps={maps}>
+      <OnuProvider dir="rtl" density="compact" labelLayout="inline" maps={maps}>
         <Probe />
       </OnuProvider>,
     )
     expect(text("locale")).toBe("en")
     expect(text("dir")).toBe("rtl")
+    expect(text("radix-dir")).toBe("rtl")
     expect(text("density")).toBe("compact")
     expect(text("layout")).toBe("inline")
     expect(text("maps")).toBe(JSON.stringify(maps))
   })
 
-  it("overrides individual strings and falls back to English for missing ones", () => {
-    const { yes: _yes, ...common } = dv.messages.common!
-    const partial = { ...dv, messages: { ...dv.messages, common } }
-    const { rerender } = render(
-      <OnuProvider locale="en" messages={{ common: { yes: "Yep" } }}>
-        <Probe />
+  it("passes a direction override on to nested providers", () => {
+    render(
+      <OnuProvider dir="rtl">
+        <OnuProvider density="compact">
+          <Probe />
+        </OnuProvider>
       </OnuProvider>,
     )
+    expect(text("dir")).toBe("rtl")
+    expect(text("radix-dir")).toBe("rtl")
+  })
+
+  it("loads its English lines as onu:: lines, keeping lines the app loaded", async () => {
+    const translator = createTranslator({ locale: "en", fallback: "en" })
+    // An override loaded before Onu feeds its English lines stays.
+    translator.addLines({ "common.yes": "Yep" }, "en", "onu")
+    render(
+      withI18n(
+        translator,
+        <OnuProvider>
+          <Probe />
+        </OnuProvider>,
+      ),
+    )
     expect(text("yes")).toBe("Yep")
-    rerender(
-      <OnuProvider locale={partial}>
-        <Probe />
-      </OnuProvider>,
+    await waitFor(() => expect(translator.__("onu::common.no")).toBe("No"))
+    expect(translator.__("onu::common.yes")).toBe("Yep")
+    // One loaded later wins too.
+    act(() => translator.addLines({ "common.yes": "Yeah" }, "en", "onu"))
+    expect(text("yes")).toBe("Yeah")
+  })
+
+  it("falls back to English for lines a locale doesn't have", () => {
+    const { yes: _yes, ...common } = dvMessages.common
+    const translator = createTranslator({ locale: "dv", fallback: "en" })
+    translator.load({ "onu::common": common }, { locale: "dv" })
+    render(
+      withI18n(
+        translator,
+        <OnuProvider>
+          <Probe />
+        </OnuProvider>,
+      ),
     )
     expect(text("yes")).toBe("Yes")
   })
@@ -115,26 +175,28 @@ describe("OnuProvider", () => {
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("data-router-link")
   })
 
-  it("syncs lang, dir and density to <html> unless syncDocument is off", () => {
+  it("syncs density to <html> unless syncDocument is off, and leaves lang and dir to @javaabu/i18n", () => {
+    const translator = createTranslator({ locale: "dv", fallback: "en" })
     const { unmount } = render(
-      <OnuProvider locale="dv" density="touch">
-        <Probe />
-      </OnuProvider>,
+      withI18n(
+        translator,
+        <OnuProvider density="touch">
+          <Probe />
+        </OnuProvider>,
+      ),
     )
     const html = document.documentElement
-    expect(html).toHaveAttribute("lang", "dv")
-    expect(html).toHaveAttribute("dir", "rtl")
+    expect(html).not.toHaveAttribute("lang")
+    expect(html).not.toHaveAttribute("dir")
     expect(html).toHaveAttribute("data-density", "touch")
     unmount()
-    for (const name of ["lang", "dir", "data-density"]) html.removeAttribute(name)
+    html.removeAttribute("data-density")
 
     render(
-      <OnuProvider locale="dv" syncDocument={false}>
+      <OnuProvider syncDocument={false}>
         <Probe />
       </OnuProvider>,
     )
-    expect(html).not.toHaveAttribute("lang")
-    expect(html).not.toHaveAttribute("dir")
     expect(html).not.toHaveAttribute("data-density")
   })
 

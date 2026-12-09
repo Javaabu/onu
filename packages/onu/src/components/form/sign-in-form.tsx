@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { PasswordInput } from "../inputs/password-input"
 import { TextInput } from "../inputs/text-input"
 import { Divider } from "../layout/divider"
@@ -11,6 +10,7 @@ import { AuthLink, AuthShell, CheckboxRow, str, type AuthFormProps } from "./_au
 import { FormField } from "./form-field"
 import { registerEnglish } from "../../i18n/english"
 import { auth as en_auth } from "../../locales/en/auth"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ auth: en_auth })
 
@@ -45,7 +45,7 @@ export function SignInForm({
   classNames,
   ...props
 }: SignInFormProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <AuthShell<SignInValues>
       title={title ?? t("auth.signInTitle")}

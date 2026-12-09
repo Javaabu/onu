@@ -7,7 +7,6 @@ import { useIsMobile } from "../../hooks/use-mobile"
 import { Icon } from "../../icons/icon"
 import type { SemanticIconName } from "../../icons/types"
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger } from "../../ui/drawer"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
@@ -15,6 +14,7 @@ import { useFormField, useFormFieldControl } from "../form/form-field"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common })
 
@@ -125,7 +125,7 @@ export function PickerShell(props: PickerShellProps) {
     today: _today,
     ...rest
   } = props
-  const { t, dir } = useOnu()
+  const { t, dir } = useI18n()
   const detached = React.useContext(DetachedContext)
   const formField = useFormField()
   const field = detached ? null : formField

@@ -20,7 +20,7 @@ import { useAnnouncer } from "../../a11y/use-announcer"
 import { useIsMobile } from "../../hooks/use-mobile"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useLinkComponent, useTranslation } from "../../providers/onu-provider"
+import { useLinkComponent } from "../../providers/onu-provider"
 import { Skeleton } from "../../ui/skeleton"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../../ui/table"
 import { isInteractiveTarget } from "./_shared"
@@ -38,6 +38,7 @@ import { useListingState, type ListingController } from "./use-listing-state"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, listing: en_listing })
 
@@ -189,7 +190,7 @@ export function DataTable<T extends RowData>({
   classNames,
   ...props
 }: DataTableProps<T>) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const Link = useLinkComponent()
   const internal = useListingState({ url: false })
   const state = stateProp ?? internal

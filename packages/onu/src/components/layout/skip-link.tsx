@@ -3,9 +3,9 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -19,7 +19,7 @@ export interface SkipLinkProps extends React.ComponentProps<"a"> {
  * page: it is hidden until focused, then moves focus to the main content.
  */
 export function SkipLink({ href = "#main-content", className, children, onClick, ...props }: SkipLinkProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
 
   function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
     onClick?.(event)

@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { hasExactMatch } from "../choice/options"
 import { useFormFieldControl } from "../form/form-field"
 import {
@@ -23,6 +22,7 @@ import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { common as en_common } from "../../locales/en/common"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice, common: en_common })
 
@@ -99,7 +99,7 @@ export function Autocomplete({
   ref,
   ...props
 }: AutocompleteProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const local = React.useRef<HTMLInputElement>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
   const merged = useMergedRef(local, ref)

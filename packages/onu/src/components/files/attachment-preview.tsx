@@ -5,7 +5,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "../../ui/dialog"
 import { FileIcon } from "./file-icon"
@@ -14,6 +13,7 @@ import { useFormatFileSize } from "./use-files"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { file as en_file } from "../../locales/en/file"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, file: en_file })
 
@@ -102,7 +102,7 @@ export function AttachmentPreview({
   classNames,
   ...props
 }: AttachmentPreviewProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const format = useFormatFileSize()
   const [open, setOpen] = React.useState(false)
   const previewRef = React.useRef<HTMLButtonElement>(null)

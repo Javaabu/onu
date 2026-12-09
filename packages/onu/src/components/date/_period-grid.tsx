@@ -3,8 +3,8 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { wrap } from "./_utils"
+import { useI18n } from "../../i18n/use-i18n"
 
 export interface GridKeyboardOptions {
   count: number
@@ -124,7 +124,7 @@ export function PeriodGrid({
   className,
   cellClassName,
 }: PeriodGridProps) {
-  const { dir } = useOnu()
+  const { dir } = useI18n()
   const [focused, setFocusedState] = React.useState(() => activeIndex ?? initialIndex(items))
   const active = Math.min(focused, items.length - 1)
   const buttons = React.useRef<(HTMLButtonElement | null)[]>([])

@@ -5,7 +5,6 @@ import * as React from "react"
 import { useAnnouncer } from "../../a11y/use-announcer"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Button } from "../../ui/button"
 import { useFormField, useFormFieldControl } from "../form/form-field"
@@ -14,6 +13,7 @@ import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { common as en_common } from "../../locales/en/common"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice, common: en_common })
 
@@ -113,7 +113,7 @@ function Pane({
   describedBy,
   classNames,
 }: PaneProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [active, setActive] = React.useState(0)
   const [anchor, setAnchor] = React.useState<number | null>(null)
   const index = Math.min(active, Math.max(0, options.length - 1))
@@ -275,7 +275,7 @@ export function DualListbox({
   classNames,
   ...props
 }: DualListboxProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const field = useFormField()
   const control = useFormFieldControl({ ...props, name: nameProp, disabled: disabledProp } as Record<
     string,

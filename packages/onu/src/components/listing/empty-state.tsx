@@ -5,13 +5,14 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../../ui/empty"
+import type { Translate } from "../../i18n/types"
 import { useNoun } from "./_shared"
 import type { ListingNoun } from "./listing-types"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -78,7 +79,7 @@ export function EmptyState({
   children,
   ...props
 }: EmptyStateProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const nounFor = useNoun(noun)
   const plural = nounFor(2)
 
@@ -141,11 +142,7 @@ export function EmptyState({
   )
 }
 
-function noResultsText(
-  t: ReturnType<typeof useTranslation>["t"],
-  search: string | undefined,
-  filters: string[] | undefined,
-) {
+function noResultsText(t: Translate, search: string | undefined, filters: string[] | undefined) {
   const list = filters?.join(", ")
   if (search && list) return t("listing.noResultsSearchAndFilters", { search, filters: list })
   if (search) return t("listing.noResultsSearch", { search })

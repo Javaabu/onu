@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import type { ThaanaProp } from "../../thaana/use-thaana-field"
 import { Button } from "../../ui/button"
 import { Composer } from "./_composer"
@@ -15,6 +14,7 @@ import { UserAvatar } from "./user-avatar"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, display: en_display })
 
@@ -130,7 +130,7 @@ export function CommentThread({
   classNames,
   ...props
 }: CommentThreadProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const headingId = React.useId()
   const list = variant === "list"
   const replies = repliesProp ?? !list
@@ -232,7 +232,7 @@ function CommentList({ comments, depth, className }: { comments: CommentData[]; 
 }
 
 function CommentItem({ comment, depth }: { comment: CommentData; depth: number }) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const ctx = React.useContext(ThreadContext)
   const [mode, setMode] = React.useState<"view" | "edit" | "reply">("view")
   const own = ctx.currentUserId !== undefined && comment.author.id === ctx.currentUserId

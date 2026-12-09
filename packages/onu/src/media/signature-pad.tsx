@@ -7,11 +7,11 @@ import { LiveRegion } from "../a11y/live-region"
 import { TextInput } from "../components/inputs/text-input"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import type { ThaanaProp } from "../thaana/use-thaana-field"
 import { Button } from "../ui/button"
 import { registerEnglish } from "../i18n/english"
 import { input as en_input } from "../locales/en/input"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
@@ -98,12 +98,15 @@ export function SignaturePad({
   classNames,
   ...props
 }: SignaturePadProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const padRef = React.useRef<SignaturePadLib | null>(null)
   const onValueChangeRef = React.useRef(onValueChange)
+  // `t` changes with the locale and whenever lines load; the pad must outlive that.
+  const tRef = React.useRef(t)
   React.useEffect(() => {
     onValueChangeRef.current = onValueChange
+    tRef.current = t
   })
   const [innerMode, setInnerMode] = React.useState<SignatureMode>(defaultMode)
   const mode = modeProp ?? innerMode
@@ -132,7 +135,7 @@ export function SignaturePad({
     const onEnd = () => {
       setStrokes(pad.toData().length)
       emit(pad.toDataURL("image/png"))
-      setAnnounce(t("input.signatureCaptured"))
+      setAnnounce(tRef.current("input.signatureCaptured"))
     }
     pad.addEventListener("endStroke", onEnd)
 
@@ -166,7 +169,7 @@ export function SignaturePad({
       padRef.current = null
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- Pen settings are applied below without recreating the pad.
-  }, [mode, emit, t])
+  }, [mode, emit])
 
   React.useEffect(() => {
     const pad = padRef.current

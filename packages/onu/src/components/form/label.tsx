@@ -3,11 +3,11 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Label as BaseLabel } from "../../ui/label"
 import { RequiredMarker } from "./required-marker"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ form: en_form })
 
@@ -22,7 +22,7 @@ export interface LabelProps extends React.ComponentProps<typeof BaseLabel> {
 
 /** shadcn's `Label` with required / optional markers. Use `FormField` for a complete field. */
 export function Label({ required, optional, invalid, className, children, ...props }: LabelProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   return (
     <BaseLabel
       data-invalid={invalid || undefined}

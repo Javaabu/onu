@@ -5,7 +5,6 @@ import * as React from "react"
 import { useAnnouncer } from "../a11y/use-announcer"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
-import { useTranslation } from "../providers/onu-provider"
 import { Button } from "../ui/button"
 import { CoordinateFields } from "./_coordinate-fields"
 import { useMapEngine } from "./_context"
@@ -15,6 +14,7 @@ import type { DrawShape, LatLng, MapHandle, MapTone } from "./types"
 import { registerEnglish } from "../i18n/english"
 import { common as en_common } from "../locales/en/common"
 import { map as en_map } from "../locales/en/map"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, map: en_map })
 
@@ -109,7 +109,7 @@ export function ShapeEditor({
   ref,
   groupLabelledBy,
 }: ShapeEditorProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const { adapter } = useMapEngine()
   const Draw = adapter.Draw
   const [mode, setMode] = React.useState<Mode>("view")

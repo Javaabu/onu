@@ -1,10 +1,10 @@
-import type { MessageDict } from "../../i18n/types"
+import type { Lines } from "../../i18n/types"
 import type { overlay as en } from "../en/overlay"
 
 export const overlay = {
   close: "ބަންދުކުރޭ",
   confirmTitle: "ޔަޤީންތޯ؟",
-  typeToConfirm: "ކަށަވަރުކުރުމަށް، ތިރީގައި “{text}” ޖައްސަވާ",
+  typeToConfirm: "ކަށަވަރުކުރުމަށް، ތިރީގައި “:text” ޖައްސަވާ",
   working: "މަސައްކަތް ކުރަނީ…",
   confirmFailed: "ނުކުރެވުނު. އަލުން މަސައްކަތް ކޮށްލައްވާ.",
   commandPalette: "ކޮމާންޑް ޕެލެޓް",
@@ -13,7 +13,7 @@ export const overlay = {
   recent: "ފަހުން ބޭނުންކުރި",
   searching: "ހޯދަނީ…",
   searchFailed: "ހޯދުމުގައި މައްސަލައެއް ދިމާވެއްޖެ",
-  results: { zero: "އެއްވެސް ނަތީޖާއެއް ނުފެނުނު", other: "ނަތީޖާ {count}" },
+  results: "{0} އެއްވެސް ނަތީޖާއެއް ނުފެނުނު|[1,*] ނަތީޖާ :count",
   hintNavigate: "ދަތުރުކުރުމަށް",
   hintSelect: "ޚިޔާރުކުރުމަށް",
   hintClose: "ބަންދުކުރުމަށް",
@@ -24,4 +24,4 @@ export const overlay = {
   loading: "ލޯޑުވަނީ…",
   pageLoading: "ސަފްހާ ލޯޑުވަނީ",
   progress: "ކުރިއެރުން",
-} satisfies Record<keyof typeof en, MessageDict[string]> & MessageDict
+} satisfies Record<keyof typeof en, string> & Lines

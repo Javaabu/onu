@@ -1,11 +1,11 @@
 "use client"
 
 import { Icon } from "../../icons/icon"
-import { useTranslation } from "../../providers/onu-provider"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select"
 import type { ListingSort } from "./listing-types"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -22,7 +22,7 @@ export interface SortMenuProps {
  * phone cards and above list or grid views (§25.6).
  */
 export function SortMenu({ columns, sort, onSortChange, className }: SortMenuProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   if (!columns.length) return null
   const value = sort ? `${sort.id}:${sort.desc ? "desc" : "asc"}` : ""
   return (

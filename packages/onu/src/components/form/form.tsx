@@ -5,7 +5,6 @@ import { FormProvider, type FieldValues, type UseFormReturn } from "react-hook-f
 
 import { cn } from "../../lib/utils"
 import type { LabelLayout } from "../../providers/onu-provider"
-import { useTranslation } from "../../providers/onu-provider"
 import { FormErrorsProvider, FormLayoutProvider, toDotNotation, type FormErrors } from "./form-context"
 import {
   errorEntries,
@@ -17,6 +16,7 @@ import {
 import { ValidationSummary } from "./validation-summary"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ form: en_form })
 
@@ -119,7 +119,7 @@ export function Form<T extends FieldValues = FormValues>({
   noValidate,
   ...props
 }: FormProps<T>) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const formRef = React.useRef<HTMLFormElement>(null)
   const busy = React.useRef(false)
   const pendingFocus = React.useRef(false)

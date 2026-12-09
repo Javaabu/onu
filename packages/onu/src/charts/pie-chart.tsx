@@ -4,7 +4,6 @@ import * as React from "react"
 import { Label, Pie, PieChart as RechartsPieChart } from "recharts"
 
 import { cn } from "../lib/utils"
-import { useOnu } from "../providers/onu-provider"
 import {
   ChartContainer,
   ChartLegend,
@@ -27,6 +26,7 @@ import {
 import { useChartFormat, type ValueFormat } from "./format"
 import { registerEnglish } from "../i18n/english"
 import { chart as en_chart } from "../locales/en/chart"
+import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ chart: en_chart })
 
@@ -95,7 +95,7 @@ export function PieChart({
   classNames,
   ...frameProps
 }: PieChartProps) {
-  const { t, dir } = useOnu()
+  const { t, dir } = useI18n()
   const fmt = useChartFormat(valueFormat)
   const isAnimationActive = useChartAnimation(animate)
   const trigger = useTooltipTrigger()

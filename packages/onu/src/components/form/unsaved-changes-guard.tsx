@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-import { useTranslation } from "../../providers/onu-provider"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,6 +14,7 @@ import {
 } from "../../ui/alert-dialog"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ form: en_form })
 
@@ -109,7 +109,7 @@ export function useUnsavedChangesGuard(
     title,
   }: UnsavedChangesGuardOptions = {},
 ): UnsavedChangesGuard {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const [open, setOpen] = React.useState(false)
   const resolver = React.useRef<((leave: boolean) => void) | null>(null)
   const dirtyRef = React.useRef(dirty)

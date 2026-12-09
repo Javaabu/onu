@@ -4,12 +4,12 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { layout as en_layout } from "../../locales/en/layout"
 import { useControllableState } from "../../hooks/use-controllable-state"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, layout: en_layout })
 
@@ -112,7 +112,7 @@ export function Wizard({
   children,
   ...props
 }: WizardProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const [step, setStep] = useControllableState(stepProp, defaultStep, onStepChange)
   const index = Math.min(Math.max(step, 0), Math.max(steps.length - 1, 0))
   const [completed, setCompleted] = React.useState<Set<number>>(() => new Set())

@@ -73,7 +73,8 @@ Other props go to Radix `DropdownMenu.Content` (`sideOffset`, …), or `ContextM
 The ⋯ menu at the end of a table row or list item (REQUIREMENTS §25.6). Give the menu the record's `name` and listing-style [`RecordAction`](#recordaction) items: only permitted actions are listed (with none, there is no ⋯ button), and destructive ones close the menu and then ask "Delete Jane Doe?". `DataTable` and `ListView` render one per row.
 
 ```tsx
-import { ActionMenu, trashActions } from "@javaabu/onu"
+import { useTranslation } from "@javaabu/i18n/react"
+import { ActionMenu, onuTranslate, trashActions } from "@javaabu/onu"
 
 <ActionMenu
   name={user.name}
@@ -85,7 +86,7 @@ import { ActionMenu, trashActions } from "@javaabu/onu"
 />
 
 // Trash view: Restore, and Delete permanently (confirms first)
-const { t } = useTranslation()
+const t = onuTranslate(useTranslation().translator) // Onu's `t`, for its helpers
 <ActionMenu name={user.name} items={trashActions(t, { onRestore, onForceDelete })} />
 ```
 

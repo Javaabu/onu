@@ -5,11 +5,11 @@ import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type Toast
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useOnu } from "../../providers/onu-provider"
 import { useTheme } from "../../providers/theme-provider"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { display as en_display } from "../../locales/en/display"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ common: en_common, display: en_display })
 
@@ -40,7 +40,7 @@ export interface ToasterProps extends Omit<SonnerProps, "position" | "dir" | "th
  */
 export function Toaster({ position = "bottom-end", theme, className, toastOptions, icons, ...props }: ToasterProps) {
   const { resolvedTheme } = useTheme()
-  const { dir, locale, t } = useOnu()
+  const { dir, locale, t } = useI18n()
 
   return (
     <Sonner

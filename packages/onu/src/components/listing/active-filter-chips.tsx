@@ -4,12 +4,12 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { formatFilter, type FormattedFilter } from "./_filter-format"
 import type { FilterDefinition, FilterValue, FilterValues } from "./listing-types"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -26,7 +26,7 @@ export function formatFilterLabel(filter: FormattedFilter) {
  * For custom empty states and summaries; dates and Yes/No use the active locale.
  */
 export function useFormatFilter() {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useDateI18n()
   return React.useCallback(
     (definition: FilterDefinition, value: FilterValue | undefined): string | null => {
       const formatted = formatFilter(definition, value, t, locale.dateFns)
@@ -52,7 +52,7 @@ export interface ActiveFilterChip extends FormattedFilter {
 
 /** Pills for the applied filters, in the order of `filters`. */
 export function useActiveFilterChips(filters: FilterDefinition[], value: FilterValues): ActiveFilterChip[] {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useDateI18n()
   return React.useMemo(
     () =>
       filters.flatMap((definition) => {
@@ -88,7 +88,7 @@ export function ActiveFilterChips({
   classNames,
   ...props
 }: ActiveFilterChipsProps) {
-  const { t } = useTranslation()
+  const { t } = useDateI18n()
   const chips = useActiveFilterChips(filters, value)
   const listRef = React.useRef<HTMLUListElement>(null)
   if (chips.length === 0) return null

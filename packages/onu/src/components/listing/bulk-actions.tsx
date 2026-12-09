@@ -4,13 +4,13 @@ import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { Spinner } from "../../ui/spinner"
 import { ConfirmDialog, useNoun, type ConfirmOptions } from "./_shared"
 import type { ListingNoun } from "./listing-types"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
@@ -79,7 +79,7 @@ export function BulkActionBar({
   classNames,
   ...props
 }: BulkActionBarProps) {
-  const { t, locale } = useTranslation()
+  const { t, locale } = useI18n()
   const nounFor = useNoun(noun)
   const formId = React.useId()
   const [phase, setPhase] = React.useState<Phase>({ kind: "idle" })

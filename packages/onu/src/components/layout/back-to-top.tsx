@@ -6,10 +6,10 @@ import { Slot } from "radix-ui"
 import { useMediaQuery } from "../../hooks/use-media-query"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
-import { useTranslation } from "../../providers/onu-provider"
 import { Button } from "../../ui/button"
 import { registerEnglish } from "../../i18n/english"
 import { layout as en_layout } from "../../locales/en/layout"
+import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ layout: en_layout })
 
@@ -53,7 +53,7 @@ export function BackToTop({
   onClick,
   ...props
 }: BackToTopProps) {
-  const { t } = useTranslation()
+  const { t } = useI18n()
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
 
   const subscribe = (onChange: () => void) => {
