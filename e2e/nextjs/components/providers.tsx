@@ -3,7 +3,7 @@
 import * as React from "react"
 import { createTranslator } from "@javaabu/i18n"
 import { I18nProvider } from "@javaabu/i18n/react"
-import { OnuProvider, ThemeProvider, TooltipProvider } from "@javaabu/onu"
+import { OnuProvider, TooltipProvider } from "@javaabu/onu"
 import dv from "@javaabu/onu/locales/dv"
 import Link from "next/link"
 
@@ -16,12 +16,10 @@ export function Providers({ locale, children }: { locale: "en" | "dv"; children:
   const [translator] = React.useState(() => createTranslator({ locale, fallback: "en" }).load(dv, { locale: "dv" }))
   React.useEffect(() => translator.setLocale(locale), [translator, locale])
   return (
-    <ThemeProvider>
-      <I18nProvider translator={translator}>
-        <OnuProvider linkComponent={Link}>
-          <TooltipProvider>{children}</TooltipProvider>
-        </OnuProvider>
-      </I18nProvider>
-    </ThemeProvider>
+    <I18nProvider translator={translator}>
+      <OnuProvider linkComponent={Link}>
+        <TooltipProvider>{children}</TooltipProvider>
+      </OnuProvider>
+    </I18nProvider>
   )
 }
