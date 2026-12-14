@@ -480,7 +480,7 @@
     "figmaUrl": null
   },
   "form-scaffolding/validation-summary": {
-    "title": "ValidationSummary (AJAX validation errors)",
+    "title": "ValidationSummary",
     "component": "ValidationSummary",
     "import": "@javaabu/onu",
     "figmaUrl": null

@@ -1,9 +1,11 @@
 ---
-title: ValidationSummary (AJAX validation errors)
+title: ValidationSummary
 sidebar_position: 7
 ---
 
-An error summary for the top of a form. It lists every error, and each one is a link that moves focus to its field. Render it explicitly with the errors to display. `AjaxValidationErrors` is an alias.
+Pass field errors from client-side or server-side validation to `ValidationSummary`. It lists each error as a link that moves focus to the corresponding field.
+
+The `AjaxValidationErrors` alias is deprecated. Use `ValidationSummary` instead.
 
 ```tsx
 import { ValidationSummary } from "@javaabu/onu"

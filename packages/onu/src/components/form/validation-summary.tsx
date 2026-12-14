@@ -29,8 +29,7 @@ export interface ValidationSummaryProps extends Omit<React.ComponentProps<"div">
 }
 
 /**
- * An error summary for the top of a form (AJAX validation errors, R16.3):
- * lists every error, and each one links to (and focuses) its field.
+ * Lists validation errors at the top of a form and links each error to its field.
  */
 export function ValidationSummary({
   errors,
@@ -115,5 +114,5 @@ export function ValidationSummary({
   )
 }
 
-/** Alias matching the build-list name (R22, "AJAX validation errors"). */
+/** @deprecated Use ValidationSummary instead. */
 export const AjaxValidationErrors = ValidationSummary
