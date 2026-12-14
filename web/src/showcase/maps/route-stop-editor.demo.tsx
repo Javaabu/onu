@@ -1,5 +1,4 @@
 import * as React from "react"
-import { FormField } from "@javaabu/onu"
 import { RouteStopEditor, type RouteStop } from "@javaabu/onu/maps"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -29,9 +28,7 @@ export default function RouteStopEditorDemo() {
         description="Click the map to add a stop. Submits stops[0][label], stops[0][lat], stops[0][lng], …"
         className="block"
       >
-        <FormField label="Shuttle stops" name="stops">
-          <RouteStopEditor value={stops} onValueChange={setStops} name="stops" max={8} />
-        </FormField>
+        <RouteStopEditor fieldLabel="Shuttle stops" value={stops} onValueChange={setStops} name="stops" max={8} />
       </DemoSection>
       <DemoSection title="Empty, Thaana names" className="block">
         <RouteStopEditor center={JAVAABU_OFFICE} zoom={14} thaana />

@@ -10,14 +10,14 @@ import { PhoneInput } from "@javaabu/onu"
 
 const [phone, setPhone] = useState<string | undefined>()
 
-<FormField label="Mobile number" name="phone">
-  <PhoneInput value={phone} onValueChange={setPhone} />
-</FormField>
+<PhoneInput label="Mobile number" name="phone" value={phone} onValueChange={setPhone} />
 ```
 
 Validate on the server; `isValidPhoneNumber` from `react-phone-number-input` is handy for client-side checks.
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                 | Type                                              | Default | Description                                            |
 | -------------------- | ------------------------------------------------- | ------- | ------------------------------------------------------ |

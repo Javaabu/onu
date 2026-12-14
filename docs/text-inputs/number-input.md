@@ -13,6 +13,8 @@ import { NumberInput } from "@javaabu/onu"
 const [amount, setAmount] = useState<number | null>(1500)
 
 <NumberInput
+  label="Amount"
+  name="amount"
   value={amount}
   onValueChange={setAmount}
   min={0}
@@ -48,9 +50,7 @@ The selected unit is controlled with `unitValue` / `onUnitChange` (uncontrolled:
 ```tsx
 const [tickets, setTickets] = useState(1)
 
-<FormField label="Tickets">
-  <NumberInput stepper value={tickets} onValueChange={setTickets} min={1} max={20} />
-</FormField>
+<NumberInput label="Tickets" stepper value={tickets} onValueChange={setTickets} min={1} max={20} />
 ```
 
 A stepper always holds a number: `min` defaults to `0`, `defaultValue` to `min`, and clearing the field falls back to `min`, so `value` and `onValueChange` use `number` rather than `number | null`. `size="sm" | "default" | "lg"` sets its height and width (variants exported as `numberInputVariants`); on touch screens the buttons are at least 44px in every size, and `lg` suits kiosks. A `unit` can sit next to the number between the buttons.
@@ -60,6 +60,8 @@ A stepper always holds a number: `min` defaults to `0`, `defaultValue` to `min`,
 With a `name` (or inside a `FormField` with `name`), the raw number is submitted through a hidden input, so `1,234.5` is posted as `1234.5`. The visible input has no name.
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                      | Type                                                                             | Default            | Description                                                |
 | ------------------------- | -------------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------- |
@@ -97,7 +99,7 @@ Always `dir="ltr"` with tabular figures. No `thaana` prop. The unit and the step
 
 The input has `role="spinbutton"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` (the formatted value), following the WAI-ARIA spinbutton pattern.
 
-- The unit select is a shadcn `Select` (Radix) named "Unit" from the locale, or `unitLabel`. Label the number itself with a [`FormField`](../form-scaffolding/form-field).
+- The unit select is a shadcn `Select` (Radix) named "Unit" from the locale, or `unitLabel`. Use `label` for the number itself.
 - The stepper buttons are named "Decrease" / "Increase" from the locale. They are not in the tab order (the spinbutton's arrow keys do the same), but are clickable and work with voice control. At a limit they get `aria-disabled` and stop responding.
 - Press-and-hold uses pointer events, so it works with touch, pen and mouse; a click from the keyboard or assistive technology steps once.
 

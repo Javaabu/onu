@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Checkbox, FormField } from "@javaabu/onu"
+import { Checkbox } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -47,9 +47,12 @@ export default function CheckboxDemo() {
           <Checkbox aria-label="Default" defaultChecked />
           <Checkbox aria-label="Large" size="lg" defaultChecked />
         </div>
-        <FormField label="Consent" required error="You must agree to continue">
-          <Checkbox label="I confirm the information is correct" />
-        </FormField>
+        <Checkbox
+          fieldLabel="Consent"
+          required
+          error="You must agree to continue"
+          label="I confirm the information is correct"
+        />
         <Checkbox label="ޝަރުތުތައް ގަބޫލުކުރަން" description="ތިރީގައިވާ ޝަރުތުތައް ކިޔައި ގަބޫލުކުރަން." />
       </DemoSection>
     </DemoPage>

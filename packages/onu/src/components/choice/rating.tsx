@@ -6,6 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { useFormField, useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -25,7 +26,10 @@ export const ratingVariants = cva("inline-flex items-center", {
 })
 
 export interface RatingProps
-  extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange">, VariantProps<typeof ratingVariants> {
+  extends
+    InputFieldProps,
+    Omit<React.ComponentProps<"div">, "defaultValue" | "onChange">,
+    VariantProps<typeof ratingVariants> {
   value?: number
   defaultValue?: number
   onValueChange?: (value: number) => void
@@ -40,6 +44,7 @@ export interface RatingProps
   clearable?: boolean
   /** Name of a hidden input for form submission. */
   name?: string
+  required?: boolean
   /** Icon name for the symbol. Default `star`. */
   icon?: string
   classNames?: { star?: string; filled?: string }
@@ -79,7 +84,9 @@ function Star({
  * keys, Home/End, number keys); read-only ratings are an image with a text
  * alternative. Supports half stars and RTL (stars fill from the right).
  */
-export function Rating({
+export const Rating = /* @__PURE__ */ withFormField(RatingControl)
+
+function RatingControl({
   value: valueProp,
   defaultValue = 0,
   onValueChange,

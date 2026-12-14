@@ -1,9 +1,10 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import * as React from "react"
 
 import { useAnnouncer } from "../a11y/use-announcer"
-import { useFormField, useFormFieldControl } from "../components/form/form-field"
+import { FormFieldBoundary, useFormFieldGroup, useFormFieldControl } from "../components/form/form-field"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
 import type { ThaanaProp } from "../thaana/use-thaana-field"
@@ -24,7 +25,7 @@ import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ common: en_common, map: en_map })
 
-export interface MapPickerProps {
+export interface MapPickerProps extends InputFieldProps {
   /** Controlled value. `null` = nothing picked. */
   value?: LatLng | null
   defaultValue?: LatLng | null
@@ -80,7 +81,7 @@ function MapPickerInner(props: MapPickerProps) {
     ref,
   } = props
   const { t, locale } = useI18n()
-  const field = useFormField()
+  const group = useFormFieldGroup()
   const control = useFormFieldControl({
     id: props.id,
     name: props.name,
@@ -139,8 +140,8 @@ function MapPickerInner(props: MapPickerProps) {
     <div
       ref={ref}
       role="group"
-      aria-labelledby={field?.labelId}
-      aria-label={field ? undefined : (label ?? t("map.pickLocation"))}
+      {...group}
+      aria-label={group["aria-labelledby"] ? undefined : (label ?? t("map.pickLocation"))}
       data-slot="map-picker"
       data-disabled={disabled || undefined}
       className={cn("gap-2 min-w-0 @container/map-picker grid", classNames?.root, className)}
@@ -148,13 +149,15 @@ function MapPickerInner(props: MapPickerProps) {
       {searchFn || canLocate ? (
         <div className={cn("gap-2 @md/map-picker:flex-row flex flex-col", classNames?.toolbar)}>
           {searchFn ? (
-            <PlaceSearchBox
-              search={searchFn}
-              thaana={thaana}
-              disabled={disabled}
-              className={cn("min-w-0 flex-1", classNames?.search)}
-              onSelect={(place) => pick(place.position, true)}
-            />
+            <FormFieldBoundary>
+              <PlaceSearchBox
+                search={searchFn}
+                thaana={thaana}
+                disabled={disabled}
+                className={cn("min-w-0 flex-1", classNames?.search)}
+                onSelect={(place) => pick(place.position, true)}
+              />
+            </FormFieldBoundary>
           ) : null}
           {canLocate ? (
             <Button
@@ -232,7 +235,9 @@ function MapPickerInner(props: MapPickerProps) {
  * Pick a point: click the map, drag the marker, search a place, use the
  * device location, or type the coordinates. Submits `name[lat]` / `name[lng]`.
  */
-export function MapPicker(props: MapPickerProps) {
+export const MapPicker = /* @__PURE__ */ withFormField(MapPickerControl, { preserveLabel: true })
+
+function MapPickerControl(props: MapPickerProps) {
   return (
     <EnsureMapProvider>
       <MapPickerInner {...props} />

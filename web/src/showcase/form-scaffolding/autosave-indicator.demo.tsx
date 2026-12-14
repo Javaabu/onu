@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AutosaveIndicator, FormField, Textarea, useAutosave } from "@javaabu/onu"
+import { AutosaveIndicator, Textarea, useAutosave } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -29,9 +29,7 @@ export default function AutosaveIndicatorDemo() {
           <span className="text-sm font-medium">Draft announcement</span>
           <AutosaveIndicator {...autosave} />
         </div>
-        <FormField label="Body">
-          <Textarea value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Start typing…" />
-        </FormField>
+        <Textarea label="Body" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Start typing…" />
         <label className="gap-2 text-sm flex items-center">
           <input type="checkbox" checked={failNext} onChange={(e) => setFailNext(e.target.checked)} />
           Make saves fail

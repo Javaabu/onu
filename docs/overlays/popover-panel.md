@@ -14,9 +14,7 @@ import { Button, PopoverPanel } from "@javaabu/onu"
   closeButton
   footer={<Button size="sm">Save</Button>}
 >
-  <FormField label="Amount (MVR)">
-    <TextInput inputMode="decimal" />
-  </FormField>
+  <TextInput label="Amount (MVR)" inputMode="decimal" />
 </PopoverPanel>
 ```
 

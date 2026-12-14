@@ -7,7 +7,6 @@ import {
   DescriptionList,
   FileIcon,
   FileInput,
-  FormField,
   Icon,
   MediaLister,
   PageTitle,
@@ -112,41 +111,41 @@ export default function MediaLibraryPage() {
 
         {showUpload ? (
           <Card id="media-upload" title={tr("Upload files", "ފައިލް އަޕްލޯޑްކުރޭ")} headingLevel={2} size="sm">
-            <FormField label={tr("Files", "ފައިލްތައް")} hideLabel>
-              <FileInput
-                appearance="dropzone"
-                multiple
-                upload={fakeUpload}
-                accept="image/*,.pdf,.xlsx,.mp4,.mp3"
-                maxSize={20 * 1024 * 1024}
-                maxFiles={10}
-                description={tr(
-                  "Images, PDF, Excel, MP4 or MP3, up to 20 MB each. Paste a screenshot to upload it.",
-                  "ފޮޓޯ، PDF، Excel، MP4 ނުވަތަ MP3، ކޮންމެ ފައިލެއް 20 MB އަށްވުރެ ކުޑަކޮށް.",
-                )}
-                onUploaded={(item) => {
-                  const url = item.file.type.startsWith("image/") ? URL.createObjectURL(item.file) : undefined
-                  setItems((prev) => [
-                    {
-                      id: `up-${prev.length}-${item.file.name}`,
-                      name: item.file.name,
-                      title: { en: item.file.name, dv: item.file.name },
-                      type: item.file.type,
-                      kind: kindOf(item.file.type),
-                      size: item.file.size,
-                      url,
-                      thumbnailUrl: url,
-                      alt: "",
-                      uploadedBy: "Aishath Shifa",
-                      uploadedAt: new Date().toISOString().slice(0, 10),
-                      usedIn: 0,
-                    },
-                    ...prev,
-                  ])
-                  toast.success(tr(`${item.file.name} uploaded`, `${item.file.name} އަޕްލޯޑްކުރެވިއްޖެ`))
-                }}
-              />
-            </FormField>
+            <FileInput
+              label={tr("Files", "ފައިލްތައް")}
+              hideLabel
+              appearance="dropzone"
+              multiple
+              upload={fakeUpload}
+              accept="image/*,.pdf,.xlsx,.mp4,.mp3"
+              maxSize={20 * 1024 * 1024}
+              maxFiles={10}
+              description={tr(
+                "Images, PDF, Excel, MP4 or MP3, up to 20 MB each. Paste a screenshot to upload it.",
+                "ފޮޓޯ، PDF، Excel، MP4 ނުވަތަ MP3، ކޮންމެ ފައިލެއް 20 MB އަށްވުރެ ކުޑަކޮށް.",
+              )}
+              onUploaded={(item) => {
+                const url = item.file.type.startsWith("image/") ? URL.createObjectURL(item.file) : undefined
+                setItems((prev) => [
+                  {
+                    id: `up-${prev.length}-${item.file.name}`,
+                    name: item.file.name,
+                    title: { en: item.file.name, dv: item.file.name },
+                    type: item.file.type,
+                    kind: kindOf(item.file.type),
+                    size: item.file.size,
+                    url,
+                    thumbnailUrl: url,
+                    alt: "",
+                    uploadedBy: "Aishath Shifa",
+                    uploadedAt: new Date().toISOString().slice(0, 10),
+                    usedIn: 0,
+                  },
+                  ...prev,
+                ])
+                toast.success(tr(`${item.file.name} uploaded`, `${item.file.name} އަޕްލޯޑްކުރެވިއްޖެ`))
+              }}
+            />
           </Card>
         ) : null}
 
@@ -273,27 +272,23 @@ export default function MediaLibraryPage() {
                   ]}
                 />
                 {current.kind === "image" ? (
-                  <FormField
+                  <TextInput
                     label={tr("Alt text", "އޯލްޓް ޓެކްސްޓް")}
                     help={tr("Describe the image for screen readers.", "ސްކްރީން ރީޑަރަށް ފޮޓޯ ބަޔާންކުރައްވާ.")}
-                  >
-                    <TextInput
-                      dir="auto"
-                      value={alt[current.id as string] ?? current.alt ?? ""}
-                      onChange={(e) => setAlt((a) => ({ ...a, [current.id as string]: e.target.value }))}
-                      onBlur={() => toast.success(tr("Alt text saved", "އޯލްޓް ޓެކްސްޓް ސޭވްކުރެވިއްޖެ"))}
-                    />
-                  </FormField>
-                ) : null}
-                <FormField label={tr("File URL", "ފައިލްގެ ލިންކް")}>
-                  <SensitiveInput
-                    masked={false}
-                    mono={false}
-                    value={`${CDN}${current.name}`}
-                    dir="ltr"
-                    onCopy={() => toast.success(tr("Link copied", "ލިންކް ކޮޕީކުރެވިއްޖެ"))}
+                    dir="auto"
+                    value={alt[current.id as string] ?? current.alt ?? ""}
+                    onChange={(e) => setAlt((a) => ({ ...a, [current.id as string]: e.target.value }))}
+                    onBlur={() => toast.success(tr("Alt text saved", "އޯލްޓް ޓެކްސްޓް ސޭވްކުރެވިއްޖެ"))}
                   />
-                </FormField>
+                ) : null}
+                <SensitiveInput
+                  label={tr("File URL", "ފައިލްގެ ލިންކް")}
+                  masked={false}
+                  mono={false}
+                  value={`${CDN}${current.name}`}
+                  dir="ltr"
+                  onCopy={() => toast.success(tr("Link copied", "ލިންކް ކޮޕީކުރެވިއްޖެ"))}
+                />
                 <ConfirmDialog
                   trigger={
                     <Button variant="outline" className="text-destructive">

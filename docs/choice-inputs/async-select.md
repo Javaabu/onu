@@ -4,7 +4,13 @@ title: Async select
 
 `AsyncSelect` calls the supplied loader when the list opens and when the search changes. Page numbering starts at one. Return `hasMore: true` to load another page on scroll. Forward the abort signal to a network request when using one.
 
+```tsx
+<AsyncSelect name="island" label="Island" loadOptions={loadOptions} required />
+```
+
 ## Props
+
+Pass `label`, `help` and `error` directly to render a [form field](../form-scaffolding/form-field). It also accepts `required`, `labelLayout`, `labelAside` and `hideLabel`.
 
 | Prop | Type | Purpose |
 | --- | --- | --- |
@@ -28,4 +34,4 @@ Additional button attributes apply to the trigger. Multiple values submit as rep
 
 ## Accessibility
 
-Supply a visible FormField label or an accessible name. Keyboard users can open the list, search, move through options and select with Enter. Loading, empty and failure messages use the current locale. Retry repeats the failed page.
+Supply a visible `label` or an accessible name. Keyboard users can open the list, search, move through options and select with Enter. Loading, empty and failure messages use the current locale. Retry repeats the failed page.

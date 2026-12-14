@@ -20,6 +20,7 @@ import {
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { PickerSurface } from "./_picker-surface"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
@@ -54,10 +55,8 @@ export function toHex(value: string | null | undefined): string | null {
   }
 }
 
-export interface ColorPickerProps extends Omit<
-  React.ComponentProps<"button">,
-  "value" | "defaultValue" | "onChange" | "type"
-> {
+export interface ColorPickerProps
+  extends InputFieldProps, Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "onChange" | "type"> {
   /** Controlled value as a hex string (`#1f7a4d`), or `null` for none. */
   value?: string | null
   defaultValue?: string | null
@@ -69,6 +68,7 @@ export interface ColorPickerProps extends Omit<
   placeholder?: string
   /** Form field name; the hex value is submitted through a hidden input. */
   name?: string
+  required?: boolean
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
@@ -84,7 +84,9 @@ const thumb =
  * swatches (React Aria colour components). Opens as a bottom sheet on phones.
  * The value is a hex string.
  */
-export function ColorPicker({
+export const ColorPicker = /* @__PURE__ */ withFormField(ColorPickerControl)
+
+function ColorPickerControl({
   value: valueProp,
   defaultValue = null,
   onValueChange,
@@ -103,7 +105,7 @@ export function ColorPicker({
     if (v) onValueChange?.(v)
   })
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange)
-  const { name, ...control } = useFormFieldControl({ ...props, name: nameProp })
+  const { name, required: _required, ...control } = useFormFieldControl({ ...props, name: nameProp })
   const hex = toHex(value)
   const color = React.useMemo(() => parseColor(hex ?? "#1f7a4d").toFormat("hsb"), [hex])
   const label = hex ? hex.toUpperCase() : (placeholder ?? t("input.noColour"))
@@ -191,7 +193,9 @@ export function ColorPicker({
           ) : null}
         </PickerSurface>
       </AriaColorPicker>
-      {name ? <input type="hidden" name={name} value={hex ?? ""} /> : null}
+      {name ? (
+        <input type="hidden" name={name} disabled={control.disabled} form={control.form} value={hex ?? ""} />
+      ) : null}
     </I18nProvider>
   )
 }

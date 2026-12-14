@@ -4,7 +4,6 @@ import {
   Button,
   Callout,
   Card,
-  FormField,
   FormGroup,
   Icon,
   PageTitle,
@@ -173,15 +172,26 @@ export default function RoutePlannerPage() {
 
         <Card title={tr("Trip", "ދަތުރު")} headingLevel={2}>
           <FormGroup columns={3}>
-            <FormField label={tr("Route name", "ރޫޓުގެ ނަން")} name="name">
-              <TextInput defaultValue={tr("Malé – South Kaafu morning run", "މާލެ – ދެކުނު ކާފު ހެނދުނު ދަތުރު")} />
-            </FormField>
-            <FormField label={tr("Vessel", "އުޅަނދު")} name="vessel">
-              <Select value={vessel} onValueChange={(v) => setVessel(v as VesselType)} options={vessels} />
-            </FormField>
-            <FormField label={tr("Departure", "ފުރާ ގަޑި")} name="departure">
-              <TimePicker value={departure} onValueChange={setDeparture} hourCycle={24} minuteStep={15} />
-            </FormField>
+            <TextInput
+              label={tr("Route name", "ރޫޓުގެ ނަން")}
+              name="name"
+              defaultValue={tr("Malé – South Kaafu morning run", "މާލެ – ދެކުނު ކާފު ހެނދުނު ދަތުރު")}
+            />
+            <Select
+              label={tr("Vessel", "އުޅަނދު")}
+              name="vessel"
+              value={vessel}
+              onValueChange={(v) => setVessel(v as VesselType)}
+              options={vessels}
+            />
+            <TimePicker
+              label={tr("Departure", "ފުރާ ގަޑި")}
+              name="departure"
+              value={departure}
+              onValueChange={setDeparture}
+              hourCycle={24}
+              minuteStep={15}
+            />
           </FormGroup>
         </Card>
 
@@ -217,17 +227,17 @@ export default function RoutePlannerPage() {
             )}
             headingLevel={2}
           >
-            <FormField label={tr("Stops", "ސްޓޮޕްތައް")} name="stops" hideLabel>
-              <RouteStopEditor
-                value={stops}
-                onValueChange={changeStops}
-                name="stops"
-                max={8}
-                zoom={9}
-                center={{ lat: 4.04, lng: 73.49 }}
-                tone="primary"
-              />
-            </FormField>
+            <RouteStopEditor
+              fieldLabel={tr("Stops", "ސްޓޮޕްތައް")}
+              hideLabel
+              value={stops}
+              onValueChange={changeStops}
+              name="stops"
+              max={8}
+              zoom={9}
+              center={{ lat: 4.04, lng: 73.49 }}
+              tone="primary"
+            />
           </Card>
 
           <Card
@@ -247,19 +257,20 @@ export default function RoutePlannerPage() {
             }
           >
             <div className="gap-3 grid">
-              <FormField label={tr("Sailing path", "ދަތުރުކުރާ މަގު")} name="path" hideLabel>
-                <MapRoute
-                  key={pathKey}
-                  value={path}
-                  onValueChange={(next) => {
-                    setPath(next)
-                    setCustomised(true)
-                  }}
-                  tone="chart-4"
-                  zoom={9}
-                  center={{ lat: 4.04, lng: 73.49 }}
-                />
-              </FormField>
+              <MapRoute
+                fieldLabel={tr("Sailing path", "ދަތުރުކުރާ މަގު")}
+                name="path"
+                hideLabel
+                key={pathKey}
+                value={path}
+                onValueChange={(next) => {
+                  setPath(next)
+                  setCustomised(true)
+                }}
+                tone="chart-4"
+                zoom={9}
+                center={{ lat: 4.04, lng: 73.49 }}
+              />
               {customised && stretch > 1.001 ? (
                 <Callout appearance="bordered" tone="info" icon="info">
                   {tr(

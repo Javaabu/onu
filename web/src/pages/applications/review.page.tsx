@@ -7,7 +7,6 @@ import {
   Checkbox,
   ConfirmDialog,
   DescriptionList,
-  FormField,
   PageTitle,
   ProgressBar,
   RadioGroup,
@@ -282,21 +281,22 @@ export default function ApplicationReviewPage() {
                     if (validate()) setConfirmOpen(true)
                   }}
                 >
-                  <FormField label={tr("Outcome", "ނަތީޖާ")} error={errors.decision} required>
-                    <RadioGroup
-                      value={decision}
-                      onValueChange={(v) => {
-                        setDecision(v as Decision)
-                        setErrors({})
-                      }}
-                      options={[
-                        { value: "approve", label: tr("Approve", "ފާސްކުރޭ") },
-                        { value: "changes", label: tr("Request changes", "ބަދަލަށް އެދޭ") },
-                        { value: "reject", label: tr("Reject", "ރިޖެކްޓްކުރޭ") },
-                      ]}
-                    />
-                  </FormField>
-                  <FormField
+                  <RadioGroup
+                    label={tr("Outcome", "ނަތީޖާ")}
+                    error={errors.decision}
+                    required
+                    value={decision}
+                    onValueChange={(v) => {
+                      setDecision(v as Decision)
+                      setErrors({})
+                    }}
+                    options={[
+                      { value: "approve", label: tr("Approve", "ފާސްކުރޭ") },
+                      { value: "changes", label: tr("Request changes", "ބަދަލަށް އެދޭ") },
+                      { value: "reject", label: tr("Reject", "ރިޖެކްޓްކުރޭ") },
+                    ]}
+                  />
+                  <Textarea
                     label={tr("Remarks to the applicant", "އެޕްލިކަންޓަށް ރިމާކްސް")}
                     help={tr(
                       "Required when rejecting or requesting changes.",
@@ -304,20 +304,17 @@ export default function ApplicationReviewPage() {
                     )}
                     error={errors.remarks}
                     required={decision === "reject" || decision === "changes"}
-                  >
-                    <Textarea
-                      thaana
-                      thaanaToggle
-                      showCount
-                      maxLength={500}
-                      value={remarks}
-                      onChange={(e) => {
-                        setRemarks(e.target.value)
-                        setErrors((x) => ({ ...x, remarks: undefined }))
-                      }}
-                      placeholder="ސަބަބު ލިޔުއްވާ"
-                    />
-                  </FormField>
+                    thaana
+                    thaanaToggle
+                    showCount
+                    maxLength={500}
+                    value={remarks}
+                    onChange={(e) => {
+                      setRemarks(e.target.value)
+                      setErrors((x) => ({ ...x, remarks: undefined }))
+                    }}
+                    placeholder="ސަބަބު ލިޔުއްވާ"
+                  />
                   <Button
                     type="submit"
                     variant={decision === "reject" ? "destructive" : "default"}

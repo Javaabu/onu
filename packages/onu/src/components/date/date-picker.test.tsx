@@ -6,6 +6,10 @@ import { describe, expect, it, vi } from "vitest"
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
 import { FormField } from "../form/form-field"
 import { DatePicker } from "./date-picker"
+import { DateTimePicker } from "./date-time-picker"
+import { HijriDatePicker } from "./hijri-date-picker"
+import { ReportingPeriodPicker } from "./reporting-period-picker"
+import { TimePicker } from "./time-picker"
 
 // Calendars render many buttons; user-event runs slowly when the whole suite runs in parallel.
 vi.setConfig({ testTimeout: 30_000 })
@@ -24,6 +28,26 @@ const day = (name: RegExp | string) => within(dialog()).getByRole("button", { na
 const focusedDay = () => document.activeElement as HTMLElement
 
 describe("DatePicker — field (§25.1)", () => {
+  it.each([
+    ["DatePicker", DatePicker],
+    ["DateTimePicker", DateTimePicker],
+    ["HijriDatePicker", HijriDatePicker],
+    ["ReportingPeriodPicker", ReportingPeriodPicker],
+    ["TimePicker", TimePicker],
+  ] as const)("%s wires direct field props to its trigger", (_name, Picker) => {
+    const ref = React.createRef<HTMLButtonElement>()
+    const { container } = renderWithOnu(
+      <Picker ref={ref} id="start" label="Start" help="Business hours only." error="Too late." required />,
+    )
+    expect(container.querySelectorAll("[data-slot=form-field]")).toHaveLength(1)
+    expect(trigger()).toBe(ref.current)
+    expect(trigger()).toHaveAttribute("id", "start")
+    expect(trigger()).toHaveAccessibleName(/^Start /)
+    expect(trigger()).toHaveAccessibleDescription("Business hours only. Too late.")
+    expect(trigger()).toHaveAttribute("aria-invalid", "true")
+    expect(trigger()).toHaveAttribute("aria-required", "true")
+  })
+
   it("shows the selected date in the configured format, or a placeholder when empty", () => {
     const { rerender } = renderWithOnu(<DatePicker aria-label="Date" value={null} today={TODAY} />)
     expect(trigger()).toHaveTextContent("Select a date")

@@ -10,15 +10,15 @@ import { ColorPicker } from "@javaabu/onu"
 
 const [colour, setColour] = useState<string | null>("#1f7a4d")
 
-<FormField label="Brand colour" name="colour">
-  <ColorPicker value={colour} onValueChange={setColour} />
-</FormField>
+<ColorPicker label="Brand colour" name="colour" value={colour} onValueChange={setColour} />
 
 <ColorPicker presets={["#0f766e", "#0369a1", "#7c3aed"]} />
 <ColorPicker presets={[]} />  // no swatches
 ```
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                                    | Type                                                | Default                  | Description                             |
 | --------------------------------------- | --------------------------------------------------- | ------------------------ | --------------------------------------- |

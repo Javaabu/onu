@@ -6,6 +6,7 @@ import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { hasExactMatch } from "../choice/options"
 import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import {
   SuggestionList,
   suggestionsShown,
@@ -17,7 +18,7 @@ import {
   type SuggestionSource,
 } from "./_suggestions"
 import { useMergedRef } from "../../hooks/use-merged-ref"
-import { TextInput, type TextInputProps } from "./text-input"
+import { TextInput, type TextInputControlProps } from "./text-input"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { common as en_common } from "../../locales/en/common"
@@ -28,10 +29,8 @@ registerEnglish({ choice: en_choice, common: en_common })
 
 export type { NormalizedOption as AutocompleteOption, SuggestionOption, SuggestionSource }
 
-export interface AutocompleteProps extends Omit<
-  TextInputProps,
-  "value" | "defaultValue" | "onSelect" | "role" | "list"
-> {
+export interface AutocompleteProps
+  extends InputFieldProps, Omit<TextInputControlProps, "value" | "defaultValue" | "onSelect" | "role" | "list"> {
   /** Controlled text. */
   value?: string
   defaultValue?: string
@@ -63,7 +62,7 @@ export interface AutocompleteProps extends Omit<
   onOpenChange?: (open: boolean) => void
   /** Custom option rendering. `selected` is true for the suggestion whose value is the current text. */
   renderOption?: (option: NormalizedOption, state: { active: boolean; selected: boolean }) => React.ReactNode
-  classNames?: TextInputProps["classNames"] & { list?: string; option?: string }
+  classNames?: TextInputControlProps["classNames"] & { list?: string; option?: string }
 }
 
 /**
@@ -72,7 +71,9 @@ export interface AutocompleteProps extends Omit<
  * static lists, async search with debouncing and cancellation, and Thaana.
  * Matching uses `Intl.Collator` (case- and accent-insensitive).
  */
-export function Autocomplete({
+export const Autocomplete = /* @__PURE__ */ withFormField(AutocompleteControl)
+
+function AutocompleteControl({
   value: valueProp,
   defaultValue = "",
   onValueChange,

@@ -1,4 +1,4 @@
-import { FormField, Textarea } from "@javaabu/onu"
+import { Textarea } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -8,17 +8,11 @@ export default function TextareaDemo() {
   return (
     <DemoPage>
       <DemoSection title="Auto-resizing" className="max-w-md gap-4 grid">
-        <FormField label="Remarks" help="Grows as you type.">
-          <Textarea placeholder="Add your remarks" />
-        </FormField>
+        <Textarea label="Remarks" help="Grows as you type." placeholder="Add your remarks" />
       </DemoSection>
       <DemoSection title="Counter and Thaana" className="max-w-md gap-4 grid">
-        <FormField label="Summary">
-          <Textarea showCount maxLength={280} />
-        </FormField>
-        <FormField label="ތަފްސީލު">
-          <Textarea thaana thaanaToggle showCount />
-        </FormField>
+        <Textarea label="Summary" showCount maxLength={280} />
+        <Textarea label="ތަފްސީލު" thaana thaanaToggle showCount />
       </DemoSection>
     </DemoPage>
   )

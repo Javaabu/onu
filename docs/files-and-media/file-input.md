@@ -8,15 +8,21 @@ A file field built on a native `<input type="file">` that covers its trigger, so
 ```tsx
 import { FileInput } from "@javaabu/onu"
 
-<FileInput aria-label="Passport copy" accept=".pdf,image/*" maxSize={2 * 1024 * 1024} />
+<FileInput label="Passport copy" accept=".pdf,image/*" maxSize={2 * 1024 * 1024} />
 ```
 
-Inside a [`FormField`](../form-scaffolding/form-field) the input gets its `id`, `name`, `aria-describedby`, `aria-invalid`, `aria-required` and `disabled` from the field:
+Pass `label`, `help` and `error` directly. The control connects them to its accessible name and description.
 
 ```tsx
-<FormField label="National ID card" name="id_card" help="PDF or image, up to 2 MB." required>
-  <FileInput accept=".pdf,image/*" maxSize={2 * 1024 * 1024} />
-</FormField>
+<FileInput
+  label="National ID card"
+  name="id_card"
+  help="PDF or image, up to 2 MB."
+  error={errors.id_card}
+  required
+  accept=".pdf,image/*"
+  maxSize={2 * 1024 * 1024}
+/>
 ```
 
 ## Controlled
@@ -34,9 +40,7 @@ const [files, setFiles] = React.useState<File[]>([])
 `multiple` lets the user pick several files at once; each pick replaces the previous one, as a native input does. With `append`, each pick adds to the list instead (duplicates are skipped) and every file has a remove button. The drop zone and an uploader always add. `showLimits` adds a hint with the limits and a live count ("3 of 5"). When `maxFiles` is reached the picker is disabled until a file is removed; extra files from one pick are rejected with "x.pdf was not added: only 5 files are allowed." The count is announced politely as it changes, and the hint uses plural rules for both locales.
 
 ```tsx
-<FormField label="Tender documents">
-  <FileInput append showLimits accept=".pdf,.xlsx,.docx" maxFiles={5} maxSize={10 * 1024 * 1024} />
-</FormField>
+<FileInput label="Tender documents" append showLimits accept=".pdf,.xlsx,.docx" maxFiles={5} maxSize={10 * 1024 * 1024} />
 ```
 
 ## Drop zone
@@ -44,18 +48,18 @@ const [files, setFiles] = React.useState<File[]>([])
 `appearance="dropzone"` swaps the compact trigger for a large drop area with an icon, a title, a hint (`description`, which is also the input's description) and a "Browse files" button. The input still covers the whole area, so clicking or tapping anywhere opens the picker and the area is a single tab stop. While files are dragged over it, the area is highlighted and the title reads "Drop to upload". A file dropped just outside the zone is ignored instead of replacing the page. Everything else (value, uploads, lists, hidden inputs) works the same in both appearances.
 
 ```tsx
-<FormField label="Project photos" name="photos">
-  <FileInput
-    appearance="dropzone"
-    multiple
-    url="/api/uploads"
-    uploadOptions={{ headers: { "X-CSRF-TOKEN": token } }}
-    accept="image/*,.pdf"
-    maxFiles={6}
-    maxSize={8 * 1024 * 1024}
-    description="Images or PDF, up to 8 MB each"
-  />
-</FormField>
+<FileInput
+  label="Project photos"
+  name="photos"
+  appearance="dropzone"
+  multiple
+  url="/api/uploads"
+  uploadOptions={{ headers: { "X-CSRF-TOKEN": token } }}
+  accept="image/*,.pdf"
+  maxFiles={6}
+  maxSize={8 * 1024 * 1024}
+  description="Images or PDF, up to 8 MB each"
+/>
 ```
 
 Files dropped onto the compact trigger are taken too.
@@ -74,14 +78,14 @@ With `upload` or `url`, each file uploads as soon as it is added, with a progres
 
 ```tsx
 // Built-in XHR uploader (XHR is the only browser API that reports upload progress)
-<FormField label="Transfer slip" name="slip_id">
-  <FileInput
-    url="/api/uploads"
-    uploadOptions={{ headers: { "X-CSRF-TOKEN": csrfToken }, fieldName: "file" }}
-    accept="image/*,.pdf"
-    maxSize={5 * 1024 * 1024}
-  />
-</FormField>
+<FileInput
+  label="Transfer slip"
+  name="slip_id"
+  url="/api/uploads"
+  uploadOptions={{ headers: { "X-CSRF-TOKEN": csrfToken }, fieldName: "file" }}
+  accept="image/*,.pdf"
+  maxSize={5 * 1024 * 1024}
+/>
 ```
 
 Or bring your own uploader (axios, Inertia, S3 pre-signed URLs, …):
@@ -115,9 +119,7 @@ Pass the files already saved on the record as `defaultValue` (or `value` with `o
 ```tsx
 const [documents, setDocuments] = useState<FileInputEntry[]>(application.documents)
 
-<FormField label="Supporting documents" name="documents">
-  <FileInput appearance="dropzone" multiple url="/api/uploads" value={documents} onValueChange={setDocuments} />
-</FormField>
+<FileInput label="Supporting documents" name="documents" appearance="dropzone" multiple url="/api/uploads" value={documents} onValueChange={setDocuments} />
 ```
 
 - **With an uploader**, a finished upload is added to the value as `{ id, name, size, type, file, response }`. Uploads still in progress are not in the value. Removing a finished upload, or the parent dropping it from `value`, removes it from the list. Without `multiple`, a finished upload replaces the value.
@@ -131,6 +133,8 @@ Picked, dropped and pasted files are checked against `accept`, `maxSize`, `minSi
 The helpers are exported too: `validateFile`, `validateFiles`, `matchesAccept`, `formatFileSize`, `getFileKind`, and the `useFormatFileSize()` hook.
 
 ## Props
+
+Supports the [shared field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                                     | Type                                                                                              | Default     | Description                                                                         |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------- |
@@ -168,7 +172,7 @@ All other `<input>` props are passed to the input, and `ref` points at the `<inp
 
 ## Accessibility
 
-- The native file input is the only tab stop in either appearance, so it keeps the browser's own keyboard and screen reader behaviour. Give it a label: a `FormField`, a `<label>`, or `aria-label`. Without one, the button text ("Choose file", "Browse files") names it.
+- The native file input is the only tab stop in either appearance, so it keeps the browser's own keyboard and screen reader behaviour. Give it a name with the `label` prop, a `FormField`, a `<label>`, or `aria-label`. Without one, the button text ("Choose file", "Browse files") names it.
 - The summary ("2 files selected", "Uploading 1 file…"), or the drop zone's `description`, and any validation messages are linked with `aria-describedby`. Validation messages are announced politely.
 - While dragging, the drop zone shows "Drop to upload" with a highlighted border (not colour alone: the text changes too).
 - Every file has a "Remove {name}" button. After removing one, focus returns to the input and "{name} removed" is announced.

@@ -84,9 +84,7 @@ A form on a page, in a dialog or in a narrow column: give the card a `width` and
       </>
     }
   >
-    <FormField label="Email" name="email">
-      <TextInput type="email" />
-    </FormField>
+    <TextInput label="Email" name="email" type="email" />
   </Card>
 </Form>
 ```

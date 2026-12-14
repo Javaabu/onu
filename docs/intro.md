@@ -18,7 +18,7 @@ It is built on [shadcn/ui](https://ui.shadcn.com) and [Tailwind CSS](https://tai
 
 ```tsx
 import { load, setLocale } from "@javaabu/i18n"
-import { FormField, OnuProvider, TextInput } from "@javaabu/onu"
+import { OnuProvider, TextInput } from "@javaabu/onu"
 import dv from "@javaabu/onu/locales/dv"
 
 load(dv, { locale: "dv" })
@@ -27,9 +27,7 @@ setLocale("dv")
 export function NameField() {
   return (
     <OnuProvider>
-      <FormField label="ނަން" required>
-        <TextInput thaana />
-      </FormField>
+      <TextInput label="ނަން" required thaana />
     </OnuProvider>
   )
 }

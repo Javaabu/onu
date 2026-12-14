@@ -11,6 +11,7 @@ import { PeriodGrid } from "./_period-grid"
 import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
 import { DEFAULT_DATE_FORMAT, formatDate, isOutOfRange, toISODate, yearBlockStart } from "./_utils"
 import { formatHijriParts, hijriMonthName, type HijriFormat } from "./hijri-date"
+import { withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -341,7 +342,9 @@ export interface HijriDatePickerProps extends PickerFieldProps {
  * Picks a date on the Umm al-Qura Hijri calendar. The value and the hidden
  * input stay Gregorian (`yyyy-MM-dd`) so they store like any other date.
  */
-export function HijriDatePicker({
+export const HijriDatePicker = /* @__PURE__ */ withFormField(HijriDatePickerControl)
+
+function HijriDatePickerControl({
   value: valueProp,
   defaultValue = null,
   onValueChange,

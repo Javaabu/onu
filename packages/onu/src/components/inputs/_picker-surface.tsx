@@ -6,6 +6,7 @@ import { useIsMobile } from "../../hooks/use-mobile"
 import { cn } from "../../lib/utils"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "../../ui/drawer"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
+import { FormFieldBoundary } from "../form/form-field"
 
 export interface PickerSurfaceProps {
   open: boolean
@@ -34,6 +35,7 @@ export function PickerSurface({
   onOpenAutoFocus,
 }: PickerSurfaceProps) {
   const mobile = useIsMobile()
+  const panel = <FormFieldBoundary>{children}</FormFieldBoundary>
   if (mobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
@@ -42,7 +44,7 @@ export function PickerSurface({
           <DrawerHeader>
             <DrawerTitle>{title}</DrawerTitle>
           </DrawerHeader>
-          <div className={cn("gap-3 px-4 grid pb-[max(1rem,env(safe-area-inset-bottom))]", className)}>{children}</div>
+          <div className={cn("gap-3 px-4 grid pb-[max(1rem,env(safe-area-inset-bottom))]", className)}>{panel}</div>
         </DrawerContent>
       </Drawer>
     )
@@ -57,7 +59,7 @@ export function PickerSurface({
         onOpenAutoFocus={onOpenAutoFocus}
         className={cn("gap-3 grid", className)}
       >
-        {children}
+        {panel}
       </PopoverContent>
     </Popover>
   )

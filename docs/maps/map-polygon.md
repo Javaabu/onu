@@ -9,9 +9,7 @@ Draw and edit polygons (zones, plots, service areas). The value is a GeoJSON `Fe
 import { MapPolygon, type PolygonCollection } from "@javaabu/onu/maps"
 
 const [zones, setZones] = React.useState<PolygonCollection | null>(null)
-<FormField label="Collection zones" name="zones">
-  <MapPolygon value={zones} onValueChange={setZones} />
-</FormField>
+<MapPolygon fieldLabel="Collection zones" name="zones" value={zones} onValueChange={setZones} />
 ```
 
 - **Draw area**: click to add points; click the first point (or press **Done**) to finish.
@@ -28,6 +26,8 @@ Without a Google Maps API key the map renders a labelled **schematic preview** (
 Verified on the real Google Maps JavaScript API (see [MapProvider](./map-provider#verified-against-google-maps-js-api)): terra-draw draws a polygon by clicking, edit mode drags a vertex and updates the value, the initial value stays listed while terra-draw loads it, shapes survive a tone or colour-scheme change, and Fit to view fits the shapes.
 
 ## Props
+
+Use `fieldLabel` for the visible heading and `label` for the accessible name of the control. Pass `help` and `error` directly. See [field props](../form-scaffolding/form-field).
 
 | Prop                                  | Type                                    | Default        | Description                      |
 | ------------------------------------- | --------------------------------------- | -------------- | -------------------------------- |

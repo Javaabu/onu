@@ -9,9 +9,7 @@ A one-time code input built on shadcn's `input-otp`. It shows one slot per chara
 import { OtpInput } from "@javaabu/onu"
 
 <form onSubmit={verify}>
-  <FormField label="Verification code" help="Sent by SMS to +960 777-1234">
-    <OtpInput value={code} onValueChange={setCode} autoSubmit />
-  </FormField>
+  <OtpInput label="Verification code" help="Sent by SMS to +960 777-1234" value={code} onValueChange={setCode} autoSubmit />
 </form>
 
 <OtpInput length={4} size="lg" onComplete={(code) => verify(code)} />
@@ -24,6 +22,8 @@ import { OtpInput } from "@javaabu/onu"
 `size="sm" | "default" | "lg"` sets the slot size (variants exported as `otpSlotVariants`). Slots are at least 44px on touch screens.
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop            | Type                               | Default     | Description                               |
 | --------------- | ---------------------------------- | ----------- | ----------------------------------------- |
@@ -46,8 +46,8 @@ The slots are always left-to-right, so codes read the same as in the SMS. No `th
 
 ## Accessibility
 
-- A single real `<input>` holds the code, so screen readers read it as one field. It is labelled by its `FormField`, or "One-time code" from the locale when there is no label.
-- Errors from the `FormField` set `aria-invalid` on the input and outline every slot.
+- A single real `<input>` holds the code, so screen readers read it as one field. Pass `label` for a visible label. The default accessible name is "One-time code" from the locale.
+- Messages passed to `error` set `aria-invalid` on the input and outline every slot.
 
 | Key                                       | Action                        |
 | ----------------------------------------- | ----------------------------- |

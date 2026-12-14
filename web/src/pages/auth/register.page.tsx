@@ -1,7 +1,7 @@
 import { RegisterForm } from "./forms/register-form"
 import * as React from "react"
 import { useNavigate } from "react-router"
-import { FormField, PhoneInput, TextInput, toast } from "@javaabu/onu"
+import { PhoneInput, TextInput, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"
@@ -26,17 +26,17 @@ export default function RegisterPage() {
         formProps={{ noValidate: true, ref: formRef }}
         extraFields={
           <>
-            <FormField
+            <TextInput
               label={tr("National ID card number", "ދިވެހި ރައްޔިތެއްގެ ކާޑު ނަންބަރު")}
               name="id_card"
               required
               help={tr("For example A123456.", "މިސާލަކަށް A123456")}
-            >
-              <TextInput dir="ltr" autoComplete="off" autoCapitalize="characters" maxLength={7} />
-            </FormField>
-            <FormField label={tr("Mobile number", "މޯބައިލް ނަންބަރު")} name="phone" required>
-              <PhoneInput defaultCountry="MV" />
-            </FormField>
+              dir="ltr"
+              autoComplete="off"
+              autoCapitalize="characters"
+              maxLength={7}
+            />
+            <PhoneInput label={tr("Mobile number", "މޯބައިލް ނަންބަރު")} name="phone" required defaultCountry="MV" />
           </>
         }
         onSubmit={async (values) => {

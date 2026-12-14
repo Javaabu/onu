@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Button, Card, DatePicker, FormField, Locale, Modal, NumberInput, Select, TextInput } from "@javaabu/onu"
+import { Button, Card, DatePicker, Locale, Modal, NumberInput, Select, TextInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -30,28 +30,16 @@ export default function LocaleDemo() {
         className="max-w-xl gap-4 grid"
       >
         <form className="gap-4 grid" onSubmit={(event) => event.preventDefault()}>
-          <FormField label="Name (English)">
-            <TextInput name="name_en" />
-          </FormField>
-          <FormField label="Date of birth">
-            <DatePicker name="dob" />
-          </FormField>
+          <TextInput label="Name (English)" name="name_en" />
+          <DatePicker label="Date of birth" name="dob" />
 
           <Locale value="dv" asChild>
             <Card title="ދިވެހިން" description="ދިވެހި ބަހުން ފުރިހަމަކުރައްވާ">
               <div className="gap-4 grid">
-                <FormField label="ނަން">
-                  <TextInput name="name_dv" thaana />
-                </FormField>
-                <FormField label="އަތޮޅު">
-                  <Select name="atoll" options={ATOLLS} />
-                </FormField>
-                <FormField label="އުފަން ތާރީޚު">
-                  <DatePicker name="dob_dv" />
-                </FormField>
-                <FormField label="ފީ">
-                  <NumberInput name="fee" defaultValue={1250.5} />
-                </FormField>
+                <TextInput label="ނަން" name="name_dv" thaana />
+                <Select label="އަތޮޅު" name="atoll" options={ATOLLS} />
+                <DatePicker label="އުފަން ތާރީޚު" name="dob_dv" />
+                <NumberInput label="ފީ" name="fee" defaultValue={1250.5} />
                 <Modal
                   title="ޔަގީންތޯ؟"
                   description="މި މަޢުލޫމާތު ފޮނުވާނަން"
@@ -79,16 +67,10 @@ export default function LocaleDemo() {
         className="max-w-xl"
       >
         <Locale value="dv" className="gap-4 p-4 grid rounded-lg border">
-          <FormField label="ނަން">
-            <TextInput name="name" thaana />
-          </FormField>
+          <TextInput label="ނަން" name="name" thaana />
           <Locale value="en" className="gap-4 p-4 grid rounded-md bg-muted">
-            <FormField label="Address in English">
-              <TextInput name="address_en" />
-            </FormField>
-            <FormField label="Moving date">
-              <DatePicker name="moving" />
-            </FormField>
+            <TextInput label="Address in English" name="address_en" />
+            <DatePicker label="Moving date" name="moving" />
           </Locale>
         </Locale>
       </DemoSection>

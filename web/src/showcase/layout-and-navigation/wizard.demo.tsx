@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, TextInput, Wizard } from "@javaabu/onu"
+import { TextInput, Wizard } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { useDhivehi } from "./_demo-nav"
@@ -30,14 +30,16 @@ export default function WizardDemo() {
         return ok
       },
       content: (
-        <FormField label={dv ? "ފުރިހަމަ ނަން" : "Full name"} error={error} required className="max-w-sm">
-          <TextInput
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            thaana={dv}
-            placeholder={dv ? "އަޙްމަދު ޢަލީ" : "Ahmed Ali"}
-          />
-        </FormField>
+        <TextInput
+          label={dv ? "ފުރިހަމަ ނަން" : "Full name"}
+          error={error}
+          required
+          fieldClassName="max-w-sm"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          thaana={dv}
+          placeholder={dv ? "އަޙްމަދު ޢަލީ" : "Ahmed Ali"}
+        />
       ),
     },
     {
@@ -46,12 +48,8 @@ export default function WizardDemo() {
       description: dv ? "ރަށާއި ގެ" : "Island and house",
       content: (
         <div className="gap-4 max-w-sm grid">
-          <FormField label={dv ? "ރަށް" : "Island"}>
-            <TextInput defaultValue={dv ? "ހުޅުމާލެ" : "Hulhumalé"} />
-          </FormField>
-          <FormField label={dv ? "ގޭގެ ނަން" : "House"}>
-            <TextInput defaultValue="Lot 10234" />
-          </FormField>
+          <TextInput label={dv ? "ރަށް" : "Island"} defaultValue={dv ? "ހުޅުމާލެ" : "Hulhumalé"} />
+          <TextInput label={dv ? "ގޭގެ ނަން" : "House"} defaultValue="Lot 10234" />
         </div>
       ),
     },

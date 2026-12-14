@@ -1,14 +1,5 @@
 import * as React from "react"
-import {
-  Button,
-  FormField,
-  SkeletonCard,
-  SkeletonField,
-  SkeletonTable,
-  SkeletonText,
-  TextInput,
-  Textarea,
-} from "@javaabu/onu"
+import { Button, SkeletonCard, SkeletonField, SkeletonTable, SkeletonText, TextInput, Textarea } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -45,7 +36,7 @@ export default function SkeletonDemo() {
       </DemoSection>
       <DemoSection
         title="Form fields"
-        description="Shaped like a FormField, so forms don't jump when their values arrive."
+        description="Shaped like a so forms don't jump when their values arrive."
         className="max-w-md gap-4 grid"
       >
         <SkeletonField />
@@ -70,12 +61,8 @@ export default function SkeletonDemo() {
           </>
         ) : (
           <>
-            <FormField label="Full name">
-              <TextInput defaultValue="Hawwa Ibrahim" />
-            </FormField>
-            <FormField label="Address">
-              <Textarea defaultValue="H. Seaview, Fuvahmulah" />
-            </FormField>
+            <TextInput label="Full name" defaultValue="Hawwa Ibrahim" />
+            <Textarea label="Address" defaultValue="H. Seaview, Fuvahmulah" />
           </>
         )}
       </DemoSection>

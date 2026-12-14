@@ -1,5 +1,5 @@
 import * as React from "react"
-import { DateRangePicker, FormField, type DateRangeValue } from "@javaabu/onu"
+import { DateRangePicker, type DateRangeValue } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { Dhivehi } from "./_dhivehi"
@@ -16,36 +16,36 @@ export default function DateRangePickerDemo() {
   return (
     <DemoPage>
       <DemoSection title="Dates" className="max-w-xl gap-4 grid">
-        <FormField
+        <DateRangePicker
           label="Leave period"
           help={`From ${range.from?.toLocaleString() ?? "—"} to ${range.to?.toLocaleString() ?? "—"}`}
-        >
-          <DateRangePicker value={range} onValueChange={setRange} name="leave" />
-        </FormField>
-        <FormField label="Reversed range" help="Shows the error message under the fields.">
-          <DateRangePicker defaultValue={{ from: new Date(2026, 2, 20), to: new Date(2026, 2, 10) }} />
-        </FormField>
+          value={range}
+          onValueChange={setRange}
+          name="leave"
+        />
+        <DateRangePicker
+          label="Reversed range"
+          help="Shows the error message under the fields."
+          defaultValue={{ from: new Date(2026, 2, 20), to: new Date(2026, 2, 10) }}
+        />
       </DemoSection>
       <DemoSection title="Date-time range" className="max-w-xl gap-4 grid">
-        <FormField label="Exam window">
-          <DateRangePicker withTime hourCycle={24} />
-        </FormField>
+        <DateRangePicker label="Exam window" withTime hourCycle={24} />
       </DemoSection>
       <DemoSection
         title="Narrow column"
         description="Stacks when its container is narrow."
         className="max-w-56 gap-4 grid"
       >
-        <FormField label="Period">
-          <DateRangePicker labels={{ from: "Check-in", to: "Check-out" }} />
-        </FormField>
+        <DateRangePicker label="Period" labels={{ from: "Check-in", to: "Check-out" }} />
       </DemoSection>
       <DemoSection title="ދިވެހި" className="max-w-xl gap-4 grid">
         <Dhivehi>
           <div dir="rtl" lang="dv">
-            <FormField label="ޗުއްޓީގެ މުއްދަތު">
-              <DateRangePicker defaultValue={{ from: new Date(2026, 2, 1), to: new Date(2026, 2, 5) }} />
-            </FormField>
+            <DateRangePicker
+              label="ޗުއްޓީގެ މުއްދަތު"
+              defaultValue={{ from: new Date(2026, 2, 1), to: new Date(2026, 2, 5) }}
+            />
           </div>
         </Dhivehi>
       </DemoSection>

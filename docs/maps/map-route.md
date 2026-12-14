@@ -8,9 +8,7 @@ Draw a route as a line (patrol path, ferry line, delivery route). The value is a
 ```tsx
 import { MapRoute } from "@javaabu/onu/maps"
 
-<FormField label="Patrol route" name="route">
-  <MapRoute onDistanceChange={(m) => setMeters(m)} />
-</FormField>
+<MapRoute fieldLabel="Patrol route" name="route" onDistanceChange={(m) => setMeters(m)} />
 ```
 
 Draw with **Draw route** (double-click the last point or press **Done**), edit with **Edit points**, or type points below the map. Points can be moved up and down in the list.
@@ -22,6 +20,8 @@ Without a Google Maps API key the map renders a labelled **schematic preview** (
 Verified on the real Google Maps JavaScript API (see [MapProvider](./map-provider#verified-against-google-maps-js-api)): terra-draw draws a line by clicking and finishing on the last point.
 
 ## Props
+
+Use `fieldLabel` for the visible heading and `label` for the accessible name of the control. Pass `help` and `error` directly. See [field props](../form-scaffolding/form-field).
 
 | Prop                                  | Type                                    | Default        | Description                |
 | ------------------------------------- | --------------------------------------- | -------------- | -------------------------- |

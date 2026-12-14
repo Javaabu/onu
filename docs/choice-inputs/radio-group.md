@@ -8,7 +8,7 @@ A set of radios where one can be chosen (shadcn radio group). Give `options` or 
 ```tsx
 import { RadioGroup } from '@javaabu/onu';
 
-<RadioGroup options={['Female', 'Male']} orientation="horizontal" />
+<RadioGroup label="Gender" name="gender" options={['Female', 'Male']} orientation="horizontal" />
 <RadioGroup
   variant="card"
   options={[
@@ -39,6 +39,8 @@ import { RadioGroup } from '@javaabu/onu';
 
 ## Props
 
+Pass `label`, `help` and `error` directly to render a [form field](../form-scaffolding/form-field). It also accepts `required`, `labelLayout`, `labelAside` and `hideLabel`.
+
 All Radix radio group props (`value`, `defaultValue`, `onValueChange`, `name`, `required`, `disabled`, `loop`), plus:
 
 | Prop          | Type                                      | Default      | Description                                      |
@@ -59,7 +61,7 @@ All Radix radio group props (`value`, `defaultValue`, `onValueChange`, `name`, `
 
 ## Accessibility
 
-A `radiogroup`, labelled by its [`FormField`](../form-scaffolding/form-field) label (or `aria-label`). Errors set `aria-invalid` on the group and its items.
+A `radiogroup`, labelled by `label` or `aria-label`. Errors set `aria-invalid` on the group and its items.
 
 | Key        | Action                                                |
 | ---------- | ----------------------------------------------------- |

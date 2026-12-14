@@ -1,4 +1,4 @@
-import { Button, FormField, SlideOver, SlideOverClose, TextInput, type SlideOverSize } from "@javaabu/onu"
+import { Button, SlideOver, SlideOverClose, TextInput, type SlideOverSize } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -34,15 +34,9 @@ export default function SlideOverDemo() {
           footer={footer}
         >
           <div className="gap-4 grid">
-            <FormField label="Vessel name">
-              <TextInput defaultValue="Hithadhoo Express" />
-            </FormField>
-            <FormField label="Home port">
-              <TextInput defaultValue="Addu City" />
-            </FormField>
-            <FormField label="Capacity">
-              <TextInput defaultValue="120" inputMode="numeric" />
-            </FormField>
+            <TextInput label="Vessel name" defaultValue="Hithadhoo Express" />
+            <TextInput label="Home port" defaultValue="Addu City" />
+            <TextInput label="Capacity" defaultValue="120" inputMode="numeric" />
           </div>
         </SlideOver>
         <SlideOver side="start" trigger={<Button variant="outline">Open at start</Button>} title="Navigation">
@@ -77,9 +71,7 @@ export default function SlideOverDemo() {
           title="މުވައްޒަފުގެ ތަފްސީލު"
           description="އައިޝަތު ޢަލީ، ހުޅުމާލެ"
         >
-          <FormField label="ނަން">
-            <TextInput thaana defaultValue="އައިޝަތު ޢަލީ" />
-          </FormField>
+          <TextInput label="ނަން" thaana defaultValue="އައިޝަތު ޢަލީ" />
         </SlideOver>
       </DemoSection>
     </DemoPage>

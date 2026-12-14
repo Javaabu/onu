@@ -9,9 +9,7 @@ An ordered list of stops synced with numbered markers. Add stops by clicking the
 import { RouteStopEditor, type RouteStop } from "@javaabu/onu/maps"
 
 const [stops, setStops] = React.useState<RouteStop[]>([])
-<FormField label="Shuttle stops">
-  <RouteStopEditor value={stops} onValueChange={setStops} name="stops" max={8} />
-</FormField>
+<RouteStopEditor fieldLabel="Shuttle stops" value={stops} onValueChange={setStops} name="stops" max={8} />
 ```
 
 Each stop: `{ id, label, position: LatLng | null }`. Submits `stops[0][label]`, `stops[0][lat]`, `stops[0][lng]`, … in order. The total straight-line distance is shown.
@@ -23,6 +21,8 @@ Without a Google Maps API key the map renders a labelled **schematic preview** (
 Verified on the real Google Maps JavaScript API (see [MapProvider](./map-provider#verified-against-google-maps-js-api)): clicking the map adds a stop, and the stops and path render.
 
 ## Props
+
+Use `fieldLabel` for the visible heading and `label` for the accessible name of the control. Pass `help` and `error` directly. See [field props](../form-scaffolding/form-field).
 
 | Prop                                          | Type                                | Default | Description                  |
 | --------------------------------------------- | ----------------------------------- | ------- | ---------------------------- |

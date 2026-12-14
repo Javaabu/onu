@@ -10,6 +10,7 @@ import { CalendarHeader } from "./_calendar-header"
 import { PeriodGrid } from "./_period-grid"
 import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
 import { DEFAULT_DATE_FORMAT, formatDate, toISODate, yearBlockStart, type DateRangeValue } from "./_utils"
+import { withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -65,7 +66,9 @@ export function fiscalYear(startMonth: number) {
  * configurable financial-year start (§22). With `name`, posts `name[type]`,
  * `name[from]` and `name[to]` (`yyyy-MM-dd`).
  */
-export function ReportingPeriodPicker({
+export const ReportingPeriodPicker = /* @__PURE__ */ withFormField(ReportingPeriodPickerControl)
+
+function ReportingPeriodPickerControl({
   value: valueProp,
   defaultValue = null,
   onValueChange,

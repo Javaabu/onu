@@ -1,5 +1,6 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
@@ -37,6 +38,7 @@ export const avatarUploadVariants = cva("", {
 
 export interface AvatarUploadProps
   extends
+    InputFieldProps,
     Omit<React.ComponentProps<"input">, "type" | "value" | "defaultValue" | "onChange" | "size">,
     VariantProps<typeof avatarUploadVariants> {
   /** The avatar: a picked `File`, an existing image URL, or `null` (controlled). */
@@ -58,7 +60,9 @@ export interface AvatarUploadProps
 }
 
 /** Circular avatar picker with preview, a crop step (react-easy-crop), replace and remove. */
-export function AvatarUpload({
+export const AvatarUpload = /* @__PURE__ */ withFormField(AvatarUploadControl)
+
+function AvatarUploadControl({
   value,
   defaultValue,
   onValueChange,
@@ -157,7 +161,9 @@ export function AvatarUpload({
           className="sr-only"
           {...control}
           aria-describedby={describedBy}
-          aria-label={(props["aria-label"] as string | undefined) ?? (field ? undefined : t("file.uploadPhoto"))}
+          aria-label={
+            (props["aria-label"] as string | undefined) ?? (field?.labelId ? undefined : t("file.uploadPhoto"))
+          }
         />
         <div className="gap-2 flex flex-wrap">
           <Button

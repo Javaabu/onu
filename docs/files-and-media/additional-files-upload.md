@@ -10,15 +10,14 @@ import { AdditionalFilesUpload, type AdditionalFilesValue } from "@javaabu/onu"
 
 const [value, setValue] = React.useState<AdditionalFilesValue>({ removed: [], added: [] })
 
-<FormField label="Attachments">
-  <AdditionalFilesUpload
-    existing={[{ id: 11, name: "Lease agreement.pdf", url: "/media/11", size: 482_000 }]}
-    value={value}
-    onValueChange={setValue}
-    maxFiles={6}
-    thaana
-  />
-</FormField>
+<AdditionalFilesUpload
+  label="Attachments"
+  existing={[{ id: 11, name: "Lease agreement.pdf", url: "/media/11", size: 482_000 }]}
+  value={value}
+  onValueChange={setValue}
+  maxFiles={6}
+  thaana
+/>
 ```
 
 `value.removed` holds the ids of existing files to delete and `value.added` the new files as `{ key, file, name, description }`.
@@ -28,6 +27,8 @@ const [value, setValue] = React.useState<AdditionalFilesValue>({ removed: [], ad
 Set `name` to also render native fields: `name[removed][]` (hidden ids), `name[added][0][file]` (a hidden file input holding the file), `name[added][0][name]` and `name[added][0][description]`. Laravel reads these as nested arrays.
 
 ## Props
+
+Supports the [shared field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                                       | Type                                    | Default | Description                                                     |
 | ------------------------------------------ | --------------------------------------- | ------- | --------------------------------------------------------------- |
@@ -40,10 +41,11 @@ Set `name` to also render native fields: `name[removed][]` (hidden ids), `name[a
 | `thaana`                                   | `boolean \| ThaanaOptions`              |         | Thaana typing in the name and description fields                |
 | `accept`, `maxSize`, `minSize`, `onReject` |                                         |         | Validation                                                      |
 | `maxFiles`                                 | `number`                                |         | Most attachments in total (kept + new)                          |
+| `required`                                 | `boolean`                               | `false` | Require at least one kept or newly added attachment             |
 | `disabled`                                 | `boolean`                               |         | Disable all actions                                             |
 | `name`                                     | `string`                                |         | Prefix for native form fields                                   |
 | `classNames`                               | `{ list, item, fields, picker, empty }` |         | Classes for each part                                           |
-| `aria-label`                               | `string`                                |         | Name of the add-file picker; default from the locale            |
+| `aria-label`                               | `string`                                |         | Picker name, defaults to the field label or translated action   |
 
 ## Accessibility
 

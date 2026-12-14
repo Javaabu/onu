@@ -17,6 +17,7 @@ import {
   type TimeValue,
 } from "./_utils"
 import { TimePanel } from "./time-panel"
+import { withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -48,7 +49,9 @@ const MIDNIGHT: TimeValue = { hours: 0, minutes: 0 }
  * Calendar plus a time chip that swaps in the time steppers (§25.3). The hidden
  * input (with `name`) holds a local ISO date-time (`yyyy-MM-ddTHH:mm:ss`).
  */
-export function DateTimePicker({
+export const DateTimePicker = /* @__PURE__ */ withFormField(DateTimePickerControl)
+
+function DateTimePickerControl({
   value: valueProp,
   defaultValue = null,
   onValueChange,

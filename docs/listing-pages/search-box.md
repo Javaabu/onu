@@ -14,6 +14,8 @@ import { SearchBox } from "@javaabu/onu"
 
 ## Props
 
+Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `error` and `labelLayout` directly.
+
 | Prop            | Type                           | Default | Description                                |
 | --------------- | ------------------------------ | ------- | ------------------------------------------ |
 | `value`         | `string`                       |         | The applied search; the box resets to it   |

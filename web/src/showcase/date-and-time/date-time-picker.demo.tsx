@@ -1,4 +1,4 @@
-import { DateTimePicker, FormField } from "@javaabu/onu"
+import { DateTimePicker } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { Dhivehi } from "./_dhivehi"
@@ -14,32 +14,25 @@ export default function DateTimePickerDemo() {
   return (
     <DemoPage>
       <DemoSection title="Basic" className="max-w-md gap-4 grid">
-        <FormField label="Council meeting starts" help="Pick a day, then the clock chip for the time.">
-          <DateTimePicker />
-        </FormField>
-        <FormField label="Vessel arrival" name="arrives_at" help="Posts 2026-03-12T14:30:00">
-          <DateTimePicker defaultValue={new Date(2026, 2, 12, 14, 30)} />
-        </FormField>
+        <DateTimePicker label="Council meeting starts" help="Pick a day, then the clock chip for the time." />
+        <DateTimePicker
+          label="Vessel arrival"
+          name="arrives_at"
+          help="Posts 2026-03-12T14:30:00"
+          defaultValue={new Date(2026, 2, 12, 14, 30)}
+        />
       </DemoSection>
       <DemoSection title="24-hour and custom format" className="max-w-md gap-4 grid">
-        <FormField label="Flight departs (MLE)">
-          <DateTimePicker hourCycle={24} minuteStep={10} format="d MMM yyyy, HH:mm" />
-        </FormField>
+        <DateTimePicker label="Flight departs (MLE)" hourCycle={24} minuteStep={10} format="d MMM yyyy, HH:mm" />
       </DemoSection>
       <DemoSection title="States" className="max-w-md gap-4 grid">
-        <FormField label="Required" required error="Choose when the exam starts.">
-          <DateTimePicker />
-        </FormField>
-        <FormField label="Disabled" disabled>
-          <DateTimePicker defaultValue={new Date(2026, 2, 12, 9, 0)} />
-        </FormField>
+        <DateTimePicker label="Required" required error="Choose when the exam starts." />
+        <DateTimePicker label="Disabled" disabled defaultValue={new Date(2026, 2, 12, 9, 0)} />
       </DemoSection>
       <DemoSection title="ދިވެހި" className="max-w-md gap-4 grid">
         <Dhivehi>
           <div dir="rtl" lang="dv">
-            <FormField label="ބައްދަލުވުން ފަށާ ވަގުތު">
-              <DateTimePicker defaultValue={new Date(2026, 2, 12, 10, 0)} />
-            </FormField>
+            <DateTimePicker label="ބައްދަލުވުން ފަށާ ވަގުތު" defaultValue={new Date(2026, 2, 12, 10, 0)} />
           </div>
         </Dhivehi>
       </DemoSection>

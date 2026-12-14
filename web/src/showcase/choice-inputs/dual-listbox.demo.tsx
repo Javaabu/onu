@@ -1,5 +1,5 @@
 import * as React from "react"
-import { DualListbox, FormField } from "@javaabu/onu"
+import { DualListbox } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { permissions } from "./_data"
@@ -16,25 +16,24 @@ export default function DualListboxDemo() {
   return (
     <DemoPage>
       <DemoSection title="Role permissions" className="gap-4 grid w-full">
-        <FormField label="Permissions" help={`${value.length} granted`}>
-          <DualListbox
-            options={permissions}
-            value={value}
-            onValueChange={setValue}
-            availableLabel="Available"
-            selectedLabel="Granted"
-            name="permissions"
-          />
-        </FormField>
+        <DualListbox
+          label="Permissions"
+          help={`${value.length} granted`}
+          options={permissions}
+          value={value}
+          onValueChange={setValue}
+          availableLabel="Available"
+          selectedLabel="Granted"
+          name="permissions"
+        />
       </DemoSection>
       <DemoSection title="Narrow column and Dhivehi" className="max-w-sm gap-4 grid w-full">
-        <FormField label="ހުއްދަތައް">
-          <DualListbox
-            options={["ބެލުން", "އުފެއްދުން", "ބަދަލުކުރުން", "ފޮހެލުން"]}
-            defaultValue={["ބެލުން"]}
-            thaana
-          />
-        </FormField>
+        <DualListbox
+          label="ހުއްދަތައް"
+          options={["ބެލުން", "އުފެއްދުން", "ބަދަލުކުރުން", "ފޮހެލުން"]}
+          defaultValue={["ބެލުން"]}
+          thaana
+        />
       </DemoSection>
     </DemoPage>
   )

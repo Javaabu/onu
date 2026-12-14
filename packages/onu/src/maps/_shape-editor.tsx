@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useFormFieldGroup } from "../components/form/form-field"
 import { useAnnouncer } from "../a11y/use-announcer"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
@@ -50,7 +51,6 @@ export interface ShapeEditorProps {
   className?: string
   classNames?: ShapeEditorClassNames
   ref?: React.Ref<HTMLDivElement>
-  groupLabelledBy?: string
 }
 
 /** Keeps editable shapes (including unfinished ones) in sync with a GeoJSON value. */
@@ -107,8 +107,8 @@ export function ShapeEditor({
   className,
   classNames,
   ref,
-  groupLabelledBy,
 }: ShapeEditorProps) {
+  const group = useFormFieldGroup()
   const { t, locale } = useI18n()
   const { adapter } = useMapEngine()
   const Draw = adapter.Draw
@@ -207,8 +207,8 @@ export function ShapeEditor({
     <div
       ref={ref}
       role="group"
-      aria-labelledby={groupLabelledBy}
-      aria-label={groupLabelledBy ? undefined : label}
+      {...group}
+      aria-label={group["aria-labelledby"] ? undefined : label}
       data-slot={kind === "polygon" ? "map-polygon" : "map-route"}
       data-mode={effectiveMode}
       className={cn("gap-2 min-w-0 @container/shape-editor grid", classNames?.root, className)}

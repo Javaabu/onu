@@ -21,6 +21,8 @@ Verified on the real Google Maps JavaScript API (see [MapProvider](./map-provide
 
 ## Props
 
+Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `error` and `labelLayout` directly.
+
 | Prop                                  | Type                                                                                          | Default   | Description                                       |
 | ------------------------------------- | --------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------- |
 | `value` / `defaultValue` / `onValueChange` | `MaldivesAddress`                                                                             | `{}`      | `{ atoll?, island?, road?, house?, location? }`   |

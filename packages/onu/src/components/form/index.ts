@@ -5,6 +5,7 @@ export {
   type FormErrors,
   type FormLayoutProviderProps,
 } from "./form-context"
+export type { InputFieldProps } from "./with-form-field"
 export { FormField, useFormField, useFormFieldControl, type FormFieldProps } from "./form-field"
 export { FieldErrors, type FieldErrorsProps } from "./field-errors"
 export { HelpText } from "./help-text"

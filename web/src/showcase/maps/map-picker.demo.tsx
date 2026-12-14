@@ -1,6 +1,6 @@
 import * as React from "react"
 import { useConventions, useTranslation } from "@javaabu/i18n/react"
-import { FormField, onuTranslate } from "@javaabu/onu"
+import { onuTranslate } from "@javaabu/onu"
 import { formatLatLng, MapPicker, type LatLng } from "@javaabu/onu/maps"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -26,25 +26,37 @@ export default function MapPickerDemo() {
         description="Submits location[lat] and location[lng]. The search box here searches a demo island list (try “Maafushi” or “ހިތަދޫ”)."
         className="grid"
       >
-        <FormField label="Business location" name="location" required help="Where customers can find you.">
-          <MapPicker value={value} onValueChange={setValue} search={searchIslands} />
-        </FormField>
+        <MapPicker
+          fieldLabel="Business location"
+          name="location"
+          required
+          help="Where customers can find you."
+          value={value}
+          onValueChange={setValue}
+          search={searchIslands}
+        />
         <p className="text-sm text-muted-foreground">Value: {value ? formatLatLng(value, t, numberLocale, 5) : "—"}</p>
       </DemoSection>
       <DemoSection title="Empty, with Thaana search" className="grid">
-        <FormField label="ތަން">
-          <MapPicker search={searchIslands} thaana center={JAVAABU_OFFICE} />
-        </FormField>
+        <MapPicker fieldLabel="ތަން" search={searchIslands} thaana center={JAVAABU_OFFICE} />
       </DemoSection>
       <DemoSection title="Disabled" className="grid">
-        <FormField label="Registered address" disabled>
-          <MapPicker defaultValue={{ lat: 4.2105, lng: 73.5402 }} search={false} />
-        </FormField>
+        <MapPicker
+          fieldLabel="Registered address"
+          disabled
+          defaultValue={{ lat: 4.2105, lng: 73.5402 }}
+          search={false}
+        />
       </DemoSection>
       <DemoSection title="Error" className="grid">
-        <FormField label="Site location" error="Pick the site location on the map." required>
-          <MapPicker search={false} locate={false} center={JAVAABU_OFFICE} />
-        </FormField>
+        <MapPicker
+          fieldLabel="Site location"
+          error="Pick the site location on the map."
+          required
+          search={false}
+          locate={false}
+          center={JAVAABU_OFFICE}
+        />
       </DemoSection>
     </DemoPage>
   )

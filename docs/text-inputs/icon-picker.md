@@ -10,9 +10,7 @@ import { DynamicIcon, IconPicker } from "@javaabu/onu"
 
 const [icon, setIcon] = useState<string | null>("lucide:ship")
 
-<FormField label="Menu icon" name="icon">
-  <IconPicker value={icon} onValueChange={setIcon} />
-</FormField>
+<IconPicker label="Menu icon" name="icon" value={icon} onValueChange={setIcon} />
 
 {icon && <DynamicIcon id={icon} />}
 ```
@@ -31,6 +29,8 @@ import { iconifySource } from "@javaabu/onu/icons/iconify"
 Restrict a picker to some sets with `sets={["lucide"]}`.
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                                    | Type                                     | Default   | Description                                                  |
 | --------------------------------------- | ---------------------------------------- | --------- | ------------------------------------------------------------ |

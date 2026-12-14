@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, SlugInput, TextInput } from "@javaabu/onu"
+import { SlugInput, TextInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -20,32 +20,25 @@ export default function SlugInputDemo() {
         description="The slug follows the title until you edit it. The lock button generates it again."
         className="max-w-lg gap-4 grid"
       >
-        <FormField label="Title">
-          <TextInput value={title} onChange={(e) => setTitle(e.target.value)} />
-        </FormField>
-        <FormField label="Slug">
-          <SlugInput source={title} prefix="https://example.mv/news/" />
-        </FormField>
+        <TextInput label="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <SlugInput label="Slug" source={title} prefix="https://example.mv/news/" />
       </DemoSection>
       <DemoSection title="Thaana title" className="max-w-lg gap-4 grid">
-        <FormField label="ސުރުޚީ">
-          <TextInput thaana thaanaToggle value={dvTitle} onChange={(e) => setDvTitle(e.target.value)} />
-        </FormField>
-        <FormField label="ސްލަގް">
-          <SlugInput source={dvTitle} prefix="https://example.mv/dv/news/" />
-        </FormField>
+        <TextInput label="ސުރުޚީ" thaana thaanaToggle value={dvTitle} onChange={(e) => setDvTitle(e.target.value)} />
+        <SlugInput label="ސްލަގް" source={dvTitle} prefix="https://example.mv/dv/news/" />
       </DemoSection>
       <DemoSection
         title="Edit page"
         description="An existing slug is kept until you unlock it."
         className="max-w-lg gap-4 grid"
       >
-        <FormField label="Slug">
-          <SlugInput source="Annual report 2025 (revised)" defaultValue="annual-report-2025" prefix="/reports/" />
-        </FormField>
-        <FormField label="Disabled">
-          <SlugInput source="Archived page" disabled prefix="/pages/" />
-        </FormField>
+        <SlugInput
+          label="Slug"
+          source="Annual report 2025 (revised)"
+          defaultValue="annual-report-2025"
+          prefix="/reports/"
+        />
+        <SlugInput label="Disabled" source="Archived page" disabled prefix="/pages/" />
       </DemoSection>
     </DemoPage>
   )

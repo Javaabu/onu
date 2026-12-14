@@ -1,25 +1,64 @@
 ---
 title: FormField
 sidebar_position: 2
-covers: label, help-text, required-marker, field-errors
+covers: label, help-text, required-marker, field-errors, with-form-field
 ---
 
 A label, a control, help text and error messages, laid out **stacked** (label above) or **inline** (label beside). Inline labels fall back to stacked when the field is narrow.
 
 ```tsx
-import { FormField, TextInput } from "@javaabu/onu"
+import { TextInput } from "@javaabu/onu"
 
-<FormField label="Email" name="email" help="We'll send the receipt here." required>
-  <TextInput type="email" />
-</FormField>
+<TextInput label="Email" name="email" type="email" help="We'll send the receipt here." required />
 ```
 
-The control inside receives `id`, `name`, `aria-describedby` (help and errors), `aria-invalid`, `aria-required`, `required` and `disabled`. Props set directly on the control win.
+Pass field props directly to Onu controls. A control renders its own `FormField` when you supply `label`, `help`, `error` or `fieldLabel`. With only native props such as `name` and `required`, it stays bare. Keep `error={errors.email}` in place as the value changes so validation never replaces the input or loses focus.
+
+```tsx
+import { DatePicker, Form, Select, SubmitButton, Textarea, TextInput } from "@javaabu/onu"
+
+<Form labelLayout="inline" onSubmit={save}>
+  <TextInput name="name" label="Full name" error={errors.name} required />
+  <Select name="office" label="Office" options={["Malé", "Addu"]} required />
+  <DatePicker name="start" label="Start date" help="Your first day at work." />
+  <Textarea name="notes" label="Notes" labelLayout="stacked" />
+  <SubmitButton>Save</SubmitButton>
+</Form>
+```
+
+The field connects the control's ID and name, help and error descriptions, invalid state, required marker and disabled state. An explicit `FormField` still works for a custom control or an adapter that already provides its own wrapper. The outer field owns the presentation in that case.
+
+### Controls with their own captions
+
+`Checkbox` and `Switch` keep `label` beside the control. Signature and map controls that already use `label` for an accessible name keep that meaning too. Use `fieldLabel` for a separate field heading.
+
+```tsx
+<Checkbox
+  name="updates"
+  fieldLabel="Notifications"
+  label="Email me about changes"
+  help="You can change this later."
+/>
+```
+
+### Styling a field
+
+Use `fieldClassName` for the field wrapper and `fieldClassNames` for its parts. The control keeps its own `className` and `classNames`.
+
+```tsx
+<Textarea
+  name="notes"
+  label="Notes"
+  fieldClassName="col-span-full"
+  fieldClassNames={{ label: "font-semibold", help: "italic" }}
+  help="Include delivery instructions."
+/>
+```
 
 ## Label layouts
 
 ```tsx
-<FormField label="Name" labelLayout="inline">…</FormField>
+<TextInput label="Name" name="name" labelLayout="inline" />
 
 // For a whole form or section
 <FormLayoutProvider labelLayout="inline">…</FormLayoutProvider>
@@ -35,9 +74,7 @@ The inline label column is `--onu-label-width` wide (12rem by default). Below ab
 Pass each field its own message or array of messages.
 
 ```tsx
-<FormField label="Item" name="items[0][name]" error={errors["items.0.name"]}>
-  <TextInput />
-</FormField>
+<TextInput label="Item" name="items[0][name]" error={errors["items.0.name"]} />
 ```
 
 ## Props

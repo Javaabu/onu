@@ -35,6 +35,14 @@ const button = (name: string | RegExp) => within(toolbar()).getByRole("button", 
 vi.setConfig({ testTimeout: 30_000 })
 
 describe("WysiwygEditor", () => {
+  it("labels the editable area and connects validation directly", async () => {
+    renderWithOnu(<WysiwygEditor label="Body" help="Write a summary." error="Too short." required />)
+    const body = await screen.findByRole("textbox", { name: "Body" })
+    expect(body).toHaveAccessibleDescription("Write a summary. Too short.")
+    expect(body).toHaveAttribute("aria-required", "true")
+    expect(body).toHaveAttribute("aria-invalid", "true")
+  })
+
   it("renders an accessible editor with a toolbar and placeholder", async () => {
     const { textbox, container } = await setup({ placeholder: "Write the news…", className: "root-x" })
     expect(textbox).toHaveAttribute("contenteditable", "true")

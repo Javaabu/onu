@@ -1,13 +1,5 @@
 import * as React from "react"
-import {
-  Button,
-  Checkbox,
-  ConditionalDisplay,
-  FormField,
-  NativeSelect,
-  NativeSelectOption,
-  TextInput,
-} from "@javaabu/onu"
+import { Button, Checkbox, ConditionalDisplay, NativeSelect, NativeSelectOption, TextInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -39,30 +31,33 @@ export default function ConditionalDisplayDemo() {
             setSubmitted(JSON.stringify(data, null, 2))
           }}
         >
-          <FormField label="Applicant type" name="applicant_type">
-            <NativeSelect value={type} onChange={(e) => setType(e.target.value)}>
-              <NativeSelectOption value="person">Person</NativeSelectOption>
-              <NativeSelectOption value="company">Company</NativeSelectOption>
-            </NativeSelect>
-          </FormField>
+          <NativeSelect
+            label="Applicant type"
+            name="applicant_type"
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+          >
+            <NativeSelectOption value="person">Person</NativeSelectOption>
+            <NativeSelectOption value="company">Company</NativeSelectOption>
+          </NativeSelect>
+
           <ConditionalDisplay value={type} when="company">
-            <FormField label="Company name" name="company_name">
-              <TextInput placeholder="Javaabu Pvt Ltd" />
-            </FormField>
+            <TextInput label="Company name" name="company_name" placeholder="Javaabu Pvt Ltd" />
           </ConditionalDisplay>
           <ConditionalDisplay value={type} when="person">
-            <FormField label="ID card number" name="id_card">
-              <TextInput placeholder="A123456" />
-            </FormField>
+            <TextInput label="ID card number" name="id_card" placeholder="A123456" />
           </ConditionalDisplay>
           <div className="gap-2 text-sm flex items-center">
             <Checkbox id="has-vehicle" checked={hasVehicle} onCheckedChange={(v) => setHasVehicle(v === true)} />
             <label htmlFor="has-vehicle">I have a registered vehicle</label>
           </div>
           <ConditionalDisplay value={hasVehicle} action="enable">
-            <FormField label="Plate number" name="plate" help="Enabled when the box above is ticked.">
-              <TextInput placeholder="P-1234" />
-            </FormField>
+            <TextInput
+              label="Plate number"
+              name="plate"
+              help="Enabled when the box above is ticked."
+              placeholder="P-1234"
+            />
           </ConditionalDisplay>
           <ConditionalDisplay value={type} when="company" action="hide">
             <p className="text-sm text-muted-foreground">Individuals pay MVR 100; companies pay MVR 500.</p>

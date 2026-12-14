@@ -23,6 +23,14 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers())
 
 describe("ImageInput", () => {
+  it("links direct help and errors to the input and its visible button", () => {
+    renderWithOnu(<ImageInput label="Logo" name="logo" help="PNG only." error="Too large." alt="Logo" />)
+    const photo = screen.getByLabelText("Logo")
+    expect(photo).toHaveAttribute("name", "logo")
+    expect(photo).toHaveAccessibleDescription("PNG only. Too large.")
+    expect(screen.getByRole("button", { name: "Choose an image" })).toHaveAccessibleDescription("PNG only. Too large.")
+  })
+
   it("picks an image and shows a preview with replace and remove", async () => {
     const onChange = vi.fn()
     const { container } = renderWithOnu(

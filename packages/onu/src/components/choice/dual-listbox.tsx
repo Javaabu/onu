@@ -8,6 +8,8 @@ import { cn } from "../../lib/utils"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Button } from "../../ui/button"
 import { useFormField, useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
+import { joinIds } from "./_choice-label"
 import { filterOptions, normalizeOptions, type ChoiceOption, type ChoiceOptionInput } from "./options"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
@@ -17,7 +19,8 @@ import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ choice: en_choice, common: en_common })
 
-export interface DualListboxProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange" | "dir"> {
+export interface DualListboxProps
+  extends InputFieldProps, Omit<React.ComponentProps<"div">, "defaultValue" | "onChange" | "dir"> {
   options: ReadonlyArray<ChoiceOptionInput>
   /** Values in the "Selected" list. */
   value?: string[]
@@ -34,6 +37,7 @@ export interface DualListboxProps extends Omit<React.ComponentProps<"div">, "def
   disabled?: boolean
   /** Submits the chosen values as `name[]`. */
   name?: string
+  required?: boolean
   classNames?: { pane?: string; heading?: string; search?: string; list?: string; item?: string; actions?: string }
 }
 
@@ -94,6 +98,8 @@ interface PaneProps {
   thaana?: ThaanaProp
   disabled?: boolean
   describedBy?: string
+  required?: React.AriaAttributes["aria-required"]
+  invalid?: React.AriaAttributes["aria-invalid"]
   classNames?: DualListboxProps["classNames"]
 }
 
@@ -111,6 +117,8 @@ function Pane({
   thaana,
   disabled,
   describedBy,
+  required,
+  invalid,
   classNames,
 }: PaneProps) {
   const { t } = useI18n()
@@ -118,6 +126,7 @@ function Pane({
   const [anchor, setAnchor] = React.useState<number | null>(null)
   const index = Math.min(active, Math.max(0, options.length - 1))
   const activeOption = options[index]
+  const emptyId = options.length === 0 ? `${id}-${side}-empty` : undefined
   const optionId = (o: ChoiceOption) => `${id}-${side}-${o.value}`
 
   const toggle = (o: ChoiceOption) => {
@@ -183,7 +192,9 @@ function Pane({
         role="listbox"
         aria-multiselectable="true"
         aria-labelledby={`${id}-${side}-heading`}
-        aria-describedby={describedBy}
+        aria-describedby={joinIds(describedBy, emptyId)}
+        aria-required={required}
+        aria-invalid={invalid}
         aria-activedescendant={activeOption ? optionId(activeOption) : undefined}
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : 0}
@@ -195,7 +206,8 @@ function Pane({
         )}
       >
         {options.length === 0 ? (
-          <div className="py-6 text-sm text-center text-muted-foreground">
+          // Describe the empty list without exposing this message as a listbox child.
+          <div id={emptyId} aria-hidden="true" className="py-6 text-sm text-center text-muted-foreground">
             {query ? t("common.noResultsFor", { query }) : t("choice.emptyList")}
           </div>
         ) : (
@@ -260,7 +272,9 @@ function Pane({
  * Space marks, Shift+arrows extend, Ctrl+A marks all, Enter moves.
  * Stacks vertically in narrow containers.
  */
-export function DualListbox({
+export const DualListbox = /* @__PURE__ */ withFormField(DualListboxControl)
+
+function DualListboxControl({
   options: optionsInput,
   value: valueProp,
   defaultValue,
@@ -287,8 +301,8 @@ export function DualListbox({
     required: _required,
     id: controlId,
     "aria-describedby": describedBy,
-    "aria-invalid": _invalid,
-    "aria-required": _ariaRequired,
+    "aria-invalid": invalid,
+    "aria-required": ariaRequired,
     ...rest
   } = control
   const generated = React.useId()
@@ -358,6 +372,8 @@ export function DualListbox({
       thaana={thaana}
       disabled={disabled}
       describedBy={describedBy}
+      required={side === "chosen" ? ariaRequired : undefined}
+      invalid={invalid}
       classNames={classNames}
     />
   )
@@ -382,6 +398,7 @@ export function DualListbox({
     <div
       role="group"
       data-slot="dual-listbox"
+      id={controlId}
       aria-labelledby={rest["aria-labelledby"] ?? (field && !rest["aria-label"] ? field.labelId : undefined)}
       {...rest}
       className={cn("@container/dual-listbox w-full", className)}

@@ -18,4 +18,4 @@ import { SignInForm } from "@javaabu/forms/onu"
 
 `username` sets the username input's name, label and type for apps that don't sign in with an email address. `labels` overrides any of the forms' text. See [Auth forms in @javaabu/forms](https://github.com/Javaabu/react-forms/blob/main/docs/advanced-usage/auth-forms.md).
 
-For a custom auth form, compose it inside [AuthShell](auth-shell.md) and pass messages to each `FormField` with its `error` prop.
+For a custom auth form, compose it inside [AuthShell](auth-shell.md) and pass messages to each control with its `error` prop.

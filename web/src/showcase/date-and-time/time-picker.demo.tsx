@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, TimePanel, TimePicker, type TimeValue } from "@javaabu/onu"
+import { TimePanel, TimePicker, type TimeValue } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { Dhivehi } from "./_dhivehi"
@@ -17,30 +17,27 @@ export default function TimePickerDemo() {
   return (
     <DemoPage>
       <DemoSection title="12-hour" className="max-w-md gap-4 grid">
-        <FormField label="Prayer room opens at" help="Click the hour or the minute for a grid. A and P switch AM/PM.">
-          <TimePicker value={value} onValueChange={setValue} />
-        </FormField>
-        <FormField label="Ferry departs" help="15-minute grid">
-          <TimePicker minuteStep={15} />
-        </FormField>
+        <TimePicker
+          label="Prayer room opens at"
+          help="Click the hour or the minute for a grid. A and P switch AM/PM."
+          value={value}
+          onValueChange={setValue}
+        />
+        <TimePicker label="Ferry departs" help="15-minute grid" minuteStep={15} />
       </DemoSection>
 
       <DemoSection title="24-hour" className="max-w-md gap-4 grid">
-        <FormField label="Shift starts">
-          <TimePicker hourCycle={24} defaultValue={new Date(2026, 2, 12, 6, 0)} />
-        </FormField>
+        <TimePicker label="Shift starts" hourCycle={24} defaultValue={new Date(2026, 2, 12, 6, 0)} />
       </DemoSection>
 
       <DemoSection title="States" className="max-w-md gap-4 grid">
-        <FormField label="Required" required>
-          <TimePicker defaultValue={new Date(2026, 2, 12, 9, 0)} />
-        </FormField>
-        <FormField label="With an error" error="Closing time must be after opening time.">
-          <TimePicker defaultValue={new Date(2026, 2, 12, 8, 0)} />
-        </FormField>
-        <FormField label="Disabled" disabled>
-          <TimePicker defaultValue={new Date(2026, 2, 12, 17, 45)} />
-        </FormField>
+        <TimePicker label="Required" required defaultValue={new Date(2026, 2, 12, 9, 0)} />
+        <TimePicker
+          label="With an error"
+          error="Closing time must be after opening time."
+          defaultValue={new Date(2026, 2, 12, 8, 0)}
+        />
+        <TimePicker label="Disabled" disabled defaultValue={new Date(2026, 2, 12, 17, 45)} />
       </DemoSection>
 
       <DemoSection
@@ -52,9 +49,7 @@ export default function TimePickerDemo() {
       <DemoSection title="ދިވެހި" className="max-w-md gap-4 grid">
         <Dhivehi>
           <div dir="rtl" lang="dv">
-            <FormField label="ހުޅުވާ ގަޑި">
-              <TimePicker defaultValue={new Date(2026, 2, 12, 20, 15)} />
-            </FormField>
+            <TimePicker label="ހުޅުވާ ގަޑި" defaultValue={new Date(2026, 2, 12, 20, 15)} />
           </div>
         </Dhivehi>
       </DemoSection>

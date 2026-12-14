@@ -21,9 +21,7 @@ import { Button, Modal, ModalClose } from "@javaabu/onu"
     </>
   }
 >
-  <FormField label="Full name">
-    <TextInput defaultValue="Aishath Ali" />
-  </FormField>
+  <TextInput label="Full name" defaultValue="Aishath Ali" />
 </Modal>
 ```
 

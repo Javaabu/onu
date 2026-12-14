@@ -9,6 +9,7 @@ Two lists, "Available" and "Selected", with buttons to move items between them. 
 import { DualListbox } from "@javaabu/onu"
 
 <DualListbox
+  label="Permissions"
   options={permissions}
   value={granted}
   onValueChange={setGranted}
@@ -18,6 +19,8 @@ import { DualListbox } from "@javaabu/onu"
 ```
 
 ## Props
+
+Pass `label`, `help` and `error` directly to render a [form field](../form-scaffolding/form-field). It also accepts `required`, `labelLayout`, `labelAside` and `hideLabel`.
 
 | Prop                               | Type                                             | Default                  | Description                 |
 | ---------------------------------- | ------------------------------------------------ | ------------------------ | --------------------------- |

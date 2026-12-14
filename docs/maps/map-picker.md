@@ -8,9 +8,7 @@ Pick a point: click the map, drag the pin, search a place, use the device locati
 ```tsx
 import { MapPicker } from "@javaabu/onu/maps"
 
-<FormField label="Business location" name="location" required>
-  <MapPicker />
-</FormField>
+<MapPicker fieldLabel="Business location" name="location" required />
 ```
 
 Controlled:
@@ -37,6 +35,8 @@ Without a Google Maps API key the map renders a labelled **schematic preview** (
 Verified on the real Google Maps JavaScript API (see [MapProvider](./map-provider#verified-against-google-maps-js-api)): clicking the map moves the pin and the value, and an empty picker places a pin on click.
 
 ## Props
+
+Use `fieldLabel` for the visible heading and `label` for the accessible name of the control. Pass `help` and `error` directly. See [field props](../form-scaffolding/form-field).
 
 | Prop                                  | Type                                     | Default        | Description                                 |
 | ------------------------------------- | ---------------------------------------- | -------------- | ------------------------------------------- |

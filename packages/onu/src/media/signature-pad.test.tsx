@@ -99,6 +99,15 @@ describe("renderTypedSignature", () => {
 })
 
 describe("SignaturePad", () => {
+  it("submits just the signature, not the typed name", () => {
+    const { container } = renderWithOnu(
+      <SignaturePad fieldLabel="Sign here" name="signature" help="Type a name." defaultMode="type" />,
+    )
+    expect(screen.getByRole("group", { name: "Sign here" })).toHaveAccessibleDescription("Type a name.")
+    expect(container.querySelectorAll('[name="signature"]')).toHaveLength(1)
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("name")
+  })
+
   it("captures strokes as a PNG data URL, with undo and clear", async () => {
     const onValueChange = vi.fn()
     renderWithOnu(<SignaturePad label="Applicant signature" onValueChange={onValueChange} name="signature" />)

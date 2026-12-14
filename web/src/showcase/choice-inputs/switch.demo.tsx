@@ -1,4 +1,4 @@
-import { FormField, Switch } from "@javaabu/onu"
+import { Switch } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -34,9 +34,7 @@ export default function SwitchDemo() {
           <Switch aria-label="Small" size="sm" defaultChecked />
           <Switch aria-label="Default" defaultChecked />
         </div>
-        <FormField label="Publish">
-          <Switch />
-        </FormField>
+        <Switch fieldLabel="Publish" />
         <Switch label="ނޯޓިފިކޭޝަން ފޮނުވާ" description="ކޮންމެ ދުވަހަކު އީމެއިލެއް" />
       </DemoSection>
     </DemoPage>

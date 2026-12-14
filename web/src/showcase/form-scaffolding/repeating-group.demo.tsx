@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, FormGroup, RepeatingGroup, TextInput } from "@javaabu/onu"
+import { FormGroup, RepeatingGroup, TextInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -47,26 +47,29 @@ export default function RepeatingGroupDemo() {
         >
           {({ item, index, name }) => (
             <FormGroup columns={3}>
-              <FormField label="Item" name={name("item")}>
-                <TextInput value={item.item} onChange={(e) => update(setItems, index, { item: e.target.value })} />
-              </FormField>
-              <FormField label="Quantity" name={name("qty")}>
-                <TextInput
-                  inputMode="numeric"
-                  dir="ltr"
-                  value={item.qty}
-                  onChange={(e) => update(setItems, index, { qty: e.target.value })}
-                />
-              </FormField>
-              <FormField label="Unit price" name={name("price")}>
-                <TextInput
-                  inputMode="decimal"
-                  dir="ltr"
-                  endAddon="MVR"
-                  value={item.price}
-                  onChange={(e) => update(setItems, index, { price: e.target.value })}
-                />
-              </FormField>
+              <TextInput
+                label="Item"
+                name={name("item")}
+                value={item.item}
+                onChange={(e) => update(setItems, index, { item: e.target.value })}
+              />
+              <TextInput
+                label="Quantity"
+                name={name("qty")}
+                inputMode="numeric"
+                dir="ltr"
+                value={item.qty}
+                onChange={(e) => update(setItems, index, { qty: e.target.value })}
+              />
+              <TextInput
+                label="Unit price"
+                name={name("price")}
+                inputMode="decimal"
+                dir="ltr"
+                endAddon="MVR"
+                value={item.price}
+                onChange={(e) => update(setItems, index, { price: e.target.value })}
+              />
             </FormGroup>
           )}
         </RepeatingGroup>
@@ -88,20 +91,20 @@ export default function RepeatingGroupDemo() {
           >
             {({ item, index, name }) => (
               <FormGroup columns={2}>
-                <FormField label="ނަން" name={name("name")}>
-                  <TextInput
-                    thaana
-                    value={item.name}
-                    onChange={(e) => update(setMembers, index, { name: e.target.value })}
-                  />
-                </FormField>
-                <FormField label="ގާތްކަން" name={name("relation")}>
-                  <TextInput
-                    thaana
-                    value={item.relation}
-                    onChange={(e) => update(setMembers, index, { relation: e.target.value })}
-                  />
-                </FormField>
+                <TextInput
+                  label="ނަން"
+                  name={name("name")}
+                  thaana
+                  value={item.name}
+                  onChange={(e) => update(setMembers, index, { name: e.target.value })}
+                />
+                <TextInput
+                  label="ގާތްކަން"
+                  name={name("relation")}
+                  thaana
+                  value={item.relation}
+                  onChange={(e) => update(setMembers, index, { relation: e.target.value })}
+                />
               </FormGroup>
             )}
           </RepeatingGroup>

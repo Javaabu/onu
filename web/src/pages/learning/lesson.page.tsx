@@ -3,7 +3,6 @@ import {
   AutosaveIndicator,
   Button,
   Card,
-  FormField,
   LinkButton,
   ProgressBar,
   SideNav,
@@ -175,16 +174,18 @@ export default function LessonPlayerPage() {
                 label: tr("My notes", "ނޯޓު"),
                 content: (
                   <div className="gap-2 pt-2 max-w-2xl grid">
-                    <FormField
+                    <Textarea
                       label={tr("Notes for this lesson", "މި ފިލާވަޅުގެ ނޯޓު")}
                       help={tr(
                         "Only you can see your notes. They save as you type.",
                         "ނޯޓު ފެންނާނީ ހަމައެކަނި ތިބާއަށް. ލިޔަމުން ދާއިރު ސޭވްވާނެ.",
                       )}
                       labelAside={<AutosaveIndicator {...autosave} />}
-                    >
-                      <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} thaanaToggle rows={6} />
-                    </FormField>
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      thaanaToggle
+                      rows={6}
+                    />
                   </div>
                 ),
               },

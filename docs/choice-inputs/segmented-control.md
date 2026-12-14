@@ -8,7 +8,7 @@ Pick one of a few options shown side by side (shadcn toggle group, single mode).
 ```tsx
 import { SegmentedControl, Icon } from '@javaabu/onu';
 
-<SegmentedControl options={['Day', 'Week', 'Month']} value={period} onValueChange={setPeriod} />
+<SegmentedControl label="Period" options={['Day', 'Week', 'Month']} value={period} onValueChange={setPeriod} />
 <SegmentedControl
   aria-label="View"
   iconOnly
@@ -20,6 +20,8 @@ import { SegmentedControl, Icon } from '@javaabu/onu';
 ```
 
 ## Props
+
+Pass `label`, `help` and `error` directly to render a [form field](../form-scaffolding/form-field). It also accepts `required`, `labelLayout`, `labelAside` and `hideLabel`.
 
 | Prop                     | Type                         | Default      | Description                                     |
 | ------------------------ | ---------------------------- | ------------ | ----------------------------------------------- |
@@ -69,7 +71,7 @@ It returns `ChoiceOption[]`. `__('onu::listing.view')` names the group "View" ("
 
 ## Accessibility
 
-A `radiogroup` of `radio` buttons (Radix toggle group, single mode), labelled by its FormField or `aria-label`. With `iconOnly`, each segment keeps its label as its accessible name.
+A `radiogroup` of `radio` buttons (Radix toggle group, single mode), labelled by `label` or `aria-label`. With `iconOnly`, each segment keeps its label as its accessible name.
 
 | Key           | Action                                            |
 | ------------- | ------------------------------------------------- |

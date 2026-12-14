@@ -8,7 +8,7 @@ A list of repeated rows of fields (line items, family members, contact numbers) 
 ## With a plain array
 
 ```tsx
-import { RepeatingGroup, FormField, TextInput } from "@javaabu/onu"
+import { RepeatingGroup, TextInput } from "@javaabu/onu"
 
 const [members, setMembers] = useState([{ name: "" }])
 
@@ -21,12 +21,10 @@ const [members, setMembers] = useState([{ name: "" }])
   max={5}
 >
   {({ item, index, name }) => (
-    <FormField label="Name" name={name("name")} error={errors[`members.${index}.name`]}>
-      <TextInput
+    <TextInput label="Name" name={name("name")} error={errors[`members.${index}.name`]}
         value={item.name}
         onChange={(e) => setMembers((m) => m.map((x, i) => (i === index ? { ...x, name: e.target.value } : x)))}
       />
-    </FormField>
   )}
 </RepeatingGroup>
 ```

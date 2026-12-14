@@ -6,6 +6,7 @@ import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
 
 import { cn } from "../../lib/utils"
 import { useFormField, useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { normalizeOptions, type ChoiceOptionInput } from "./options"
 import { useControllableState } from "../../hooks/use-controllable-state"
 
@@ -36,6 +37,7 @@ const itemClasses = [
 
 export interface SegmentedControlProps
   extends
+    InputFieldProps,
     Omit<
       React.ComponentProps<typeof ToggleGroupPrimitive.Root>,
       "type" | "value" | "defaultValue" | "onValueChange" | "children"
@@ -43,6 +45,7 @@ export interface SegmentedControlProps
     Omit<VariantProps<typeof segmentedControlVariants>, "fullWidth"> {
   /** Field name; adds a hidden input so the value is submitted with a form. */
   name?: string
+  required?: boolean
   options: ReadonlyArray<ChoiceOptionInput>
   value?: string
   defaultValue?: string
@@ -62,7 +65,9 @@ export interface SegmentedControlProps
  * mode). One segment is always selected; arrow keys move between segments in
  * visual order, also in RTL.
  */
-export function SegmentedControl({
+export const SegmentedControl = /* @__PURE__ */ withFormField(SegmentedControlRoot)
+
+function SegmentedControlRoot({
   options,
   value: valueProp,
   defaultValue,

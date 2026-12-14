@@ -10,9 +10,7 @@ import { TagsInput } from "@javaabu/onu"
 
 const [tags, setTags] = useState<string[]>([])
 
-<FormField label="Topics" name="topics">
-  <TagsInput value={tags} onValueChange={setTags} suggestions={["Transport", "Tourism", "Health"]} />
-</FormField>
+<TagsInput label="Topics" name="topics" value={tags} onValueChange={setTags} suggestions={["Transport", "Tourism", "Health"]} />
 
 <TagsInput thaana thaanaToggle />
 <TagsInput max={3} />
@@ -22,6 +20,8 @@ const [tags, setTags] = useState<string[]>([])
 With a `name`, each tag is submitted as `name[]`.
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop              | Type                                                   | Default          | Description                                |
 | ----------------- | ------------------------------------------------------ | ---------------- | ------------------------------------------ |

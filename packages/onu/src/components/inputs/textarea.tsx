@@ -6,10 +6,11 @@ import { cn } from "../../lib/utils"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Textarea as BaseTextarea } from "../../ui/textarea"
 import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { ThaanaToggle } from "./thaana-toggle"
 import { useMergedRef } from "../../hooks/use-merged-ref"
 
-export interface TextareaProps extends React.ComponentProps<"textarea"> {
+export interface TextareaProps extends InputFieldProps, React.ComponentProps<"textarea"> {
   thaana?: ThaanaProp
   thaanaToggle?: boolean
   /** Grow with the content (CSS `field-sizing: content` where supported). Default `true`. */
@@ -20,7 +21,9 @@ export interface TextareaProps extends React.ComponentProps<"textarea"> {
 }
 
 /** Multi-line text input with Thaana support, auto-resize and an optional counter. */
-export function Textarea({
+export const Textarea = /* @__PURE__ */ withFormField(TextareaControl)
+
+function TextareaControl({
   thaana,
   thaanaToggle = false,
   autoResize = true,

@@ -21,6 +21,19 @@ const dialog = () => screen.getByRole("dialog")
 const button = (name: string | RegExp) => within(dialog()).getByRole("button", { name })
 
 describe("DateRangePicker (§25.4)", () => {
+  it("labels both triggers and shares validation without nesting fields", () => {
+    const { container } = setup(
+      <DateRangePicker label="Leave" name="leave" help="Choose dates." error="Unavailable." />,
+    )
+    expect(container.querySelectorAll("[data-slot=form-field]")).toHaveLength(1)
+    expect(screen.getByRole("group", { name: "Leave" })).toBeInTheDocument()
+    for (const end of ["From", "To"]) {
+      const trigger = screen.getByRole("combobox", { name: new RegExp("Leave " + end) })
+      expect(trigger).toHaveAccessibleDescription("Choose dates. Unavailable.")
+      expect(trigger).toHaveAttribute("aria-invalid", "true")
+    }
+  })
+
   it("shows From and To side by side, each opening a date picker", async () => {
     const { user } = setup(<DateRangePicker today={TODAY} aria-label="Leave" />)
     expect(screen.getByRole("group", { name: "Leave" })).toBeInTheDocument()

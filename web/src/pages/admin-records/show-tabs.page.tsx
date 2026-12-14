@@ -5,7 +5,6 @@ import {
   Card,
   CommentThread,
   FileInput,
-  FormField,
   LinkButton,
   Timeline,
   toast,
@@ -143,18 +142,19 @@ export default function ShowTabsPage() {
               )}
               headingLevel={2}
             >
-              <FormField label={tr("Files", "ފައިލްތައް")} name="files" hideLabel>
-                <FileInput
-                  appearance="dropzone"
-                  multiple
-                  accept=".pdf,image/*"
-                  maxSize={8 * 1024 * 1024}
-                  description={tr("PDF or images, up to 8 MB each", "PDF ނުވަތަ ފޮޓޯ، ކޮންމެ އެއްޗެއް 8 MB އަށް")}
-                  onValueChange={(files) => {
-                    if (files.length) toast.success(tr("Document added", "ލިޔުން އިތުރުކުރެވިއްޖެ"))
-                  }}
-                />
-              </FormField>
+              <FileInput
+                label={tr("Files", "ފައިލްތައް")}
+                name="files"
+                hideLabel
+                appearance="dropzone"
+                multiple
+                accept=".pdf,image/*"
+                maxSize={8 * 1024 * 1024}
+                description={tr("PDF or images, up to 8 MB each", "PDF ނުވަތަ ފޮޓޯ، ކޮންމެ އެއްޗެއް 8 MB އަށް")}
+                onValueChange={(files) => {
+                  if (files.length) toast.success(tr("Document added", "ލިޔުން އިތުރުކުރެވިއްޖެ"))
+                }}
+              />
             </Card>
           </div>
         ) : null}

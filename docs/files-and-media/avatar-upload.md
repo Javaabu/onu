@@ -14,14 +14,14 @@ pnpm add react-easy-crop signature_pad yet-another-react-lightbox media-chrome
 ```tsx
 import { AvatarUpload } from "@javaabu/onu/media"
 
-<FormField label="Profile photo" name="avatar">
-  <AvatarUpload personName="Aishath Shifa" defaultValue={user.avatarUrl} maxSize={5 * 1024 * 1024} />
-</FormField>
+<AvatarUpload label="Profile photo" name="avatar" personName="Aishath Shifa" defaultValue={user.avatarUrl} maxSize={5 * 1024 * 1024} />
 ```
 
 The cropped image is a square JPEG, 512px by default (`cropOptions`), returned as a `File` through `onValueChange` and kept on the hidden file input for plain form submits. If cropping fails (for example a cross-origin image), the original file is used.
 
 ## Props
+
+Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `error` and `labelLayout` directly.
 
 | Prop           | Type                                 | Default     | Description                             |
 | -------------- | ------------------------------------ | ----------- | --------------------------------------- |

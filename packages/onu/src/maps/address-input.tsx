@@ -2,7 +2,8 @@
 
 import * as React from "react"
 
-import { FormField, useFormFieldControl } from "../components/form/form-field"
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
+import { FormField, useFormField, useFormFieldGroup } from "../components/form/form-field"
 import { useFormDisabled } from "../components/form/form-context"
 import { TextInput } from "../components/inputs/text-input"
 import { cn } from "../lib/utils"
@@ -46,7 +47,8 @@ export interface AddressIsland {
 
 export type AddressPart = "atoll" | "island" | "road" | "house" | "location"
 
-export interface AddressInputProps {
+export interface AddressInputProps extends InputFieldProps {
+  id?: string
   value?: MaldivesAddress
   defaultValue?: MaldivesAddress
   onValueChange?: (value: MaldivesAddress) => void
@@ -77,11 +79,18 @@ export interface AddressInputProps {
  * Maldivian address fields: atoll, island, road and house name, with an
  * optional map pin.
  */
-export function AddressInput({
+export function AddressInput(props: AddressInputProps) {
+  return <AddressField {...props} partLayout={props.labelLayout} />
+}
+
+const AddressField = /* @__PURE__ */ withFormField(AddressControl)
+
+function AddressControl({
   value: valueProp,
   defaultValue = {},
   onValueChange,
-  name,
+  name: nameProp,
+  id: idProp,
   islands,
   pin = false,
   search = false,
@@ -90,14 +99,17 @@ export function AddressInput({
   disabled: disabledProp,
   errors,
   legend,
-  labelLayout,
+  partLayout: labelLayout,
   className,
   classNames,
   ref,
-}: AddressInputProps) {
+}: AddressInputProps & { partLayout?: LabelLayout }) {
   const { t, locale } = useI18n()
+  const field = useFormField()
+  const group = useFormFieldGroup()
+  const name = nameProp ?? field?.name
   const formDisabled = useFormDisabled()
-  const disabled = disabledProp ?? formDisabled
+  const disabled = disabledProp ?? field?.disabled ?? formDisabled
   const [value, setValue] = useControllableState<MaldivesAddress>(valueProp, defaultValue, onValueChange)
   const id = React.useId()
   const fieldName = (part: string) => (name ? `${name}[${part}]` : undefined)
@@ -112,13 +124,17 @@ export function AddressInput({
   return (
     <fieldset
       ref={ref}
+      {...group}
+      id={idProp ?? field?.id}
       data-slot="address-input"
       disabled={disabled}
       className={cn("min-w-0 gap-3 @container/address grid", className)}
     >
-      <legend className={cn("mb-1 text-sm font-medium", legend === null && "sr-only", classNames?.legend)}>
-        {legend ?? t("map.address")}
-      </legend>
+      {(!field?.labelId || legend != null) && (
+        <legend className={cn("mb-1 text-sm font-medium", legend === null && "sr-only", classNames?.legend)}>
+          {legend ?? t("map.address")}
+        </legend>
+      )}
       <div className={cn("gap-3 @lg/address:grid-cols-2 grid", classNames?.grid)}>
         <FormField
           id={`${id}-atoll`}
@@ -236,10 +252,8 @@ function AddressSelect({
   id?: string
   name?: string
 }) {
-  // Picks up id, name and ARIA wiring from the surrounding FormField.
-  const control = useFormFieldControl(props)
   return (
-    <NativeSelect className="w-full" value={value} onChange={(e) => onValueChange(e.target.value)} {...control}>
+    <NativeSelect className="w-full" value={value} onChange={(e) => onValueChange(e.target.value)} {...props}>
       <NativeSelectOption value="">{placeholder}</NativeSelectOption>
       {options.map((o) => (
         <NativeSelectOption key={o.value} value={o.value}>

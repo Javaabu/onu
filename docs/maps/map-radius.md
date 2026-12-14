@@ -8,9 +8,7 @@ A centre and a radius in metres: click to place the centre, drag the handles, or
 ```tsx
 import { MapRadius } from "@javaabu/onu/maps"
 
-<FormField label="Delivery area" name="area">
-  <MapRadius min={100} max={5000} step={50} defaultRadius={800} />
-</FormField>
+<MapRadius fieldLabel="Delivery area" name="area" min={100} max={5000} step={50} defaultRadius={800} />
 ```
 
 On Google Maps the handles are the editable `google.maps.Circle` (core Maps API, not the deprecated Drawing Library).
@@ -22,6 +20,8 @@ Without a Google Maps API key the map renders a labelled **schematic preview** (
 Verified on the real Google Maps JavaScript API (see [MapProvider](./map-provider#verified-against-google-maps-js-api)): the editable circle renders with drag handles, and clicking an empty map places the centre.
 
 ## Props
+
+Use `fieldLabel` for the visible heading and `label` for the accessible name of the control. Pass `help` and `error` directly. See [field props](../form-scaffolding/form-field).
 
 | Prop                                  | Type                                         | Default               | Description                          |
 | ------------------------------------- | -------------------------------------------- | --------------------- | ------------------------------------ |

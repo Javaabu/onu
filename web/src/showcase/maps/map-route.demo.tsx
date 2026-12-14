@@ -1,6 +1,6 @@
 import * as React from "react"
 import { useConventions, useTranslation } from "@javaabu/i18n/react"
-import { FormField, onuTranslate } from "@javaabu/onu"
+import { onuTranslate } from "@javaabu/onu"
 import { formatDistance, MapRoute, type RouteFeature } from "@javaabu/onu/maps"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -37,17 +37,19 @@ export default function MapRouteDemo() {
   return (
     <DemoPage>
       <DemoSection title="Patrol route" description="Move points, reorder them, or remove them." className="grid">
-        <FormField label="Night patrol" name="route">
-          <MapRoute defaultValue={patrol} onDistanceChange={setMeters} tone="chart-4" />
-        </FormField>
+        <MapRoute
+          fieldLabel="Night patrol"
+          name="route"
+          defaultValue={patrol}
+          onDistanceChange={setMeters}
+          tone="chart-4"
+        />
         {meters !== null ? (
           <p className="text-sm text-muted-foreground">onDistanceChange: {formatDistance(meters, t, numberLocale)}</p>
         ) : null}
       </DemoSection>
       <DemoSection title="Empty" className="grid">
-        <FormField label="Ferry line" required>
-          <MapRoute center={{ lat: 4.1, lng: 73.5 }} zoom={11} />
-        </FormField>
+        <MapRoute fieldLabel="Ferry line" required center={{ lat: 4.1, lng: 73.5 }} zoom={11} />
       </DemoSection>
     </DemoPage>
   )

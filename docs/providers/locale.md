@@ -7,20 +7,16 @@ Scopes a locale to part of a page, as [`Density`](../guides/design-and-density) 
 
 ```tsx
 import { load } from "@javaabu/i18n"
-import { Card, DatePicker, FormField, Locale, TextInput } from "@javaabu/onu"
+import { Card, DatePicker, Locale, TextInput } from "@javaabu/onu"
 import dv from "@javaabu/onu/locales/dv"
 
 load(dv, { locale: "dv" }) // the scoped locale's Onu lines must be in the translator
 
 <form>
-  <FormField label="Name in English">
-    <TextInput name="name_en" />
-  </FormField>
+  <TextInput label="Name in English" name="name_en" />
   <Locale value="dv" asChild>
     <Card title="ދިވެހި">
-      <FormField label="ނަން">
-        <TextInput name="name_dv" thaana />
-      </FormField>
+      <TextInput label="ނަން" name="name_dv" thaana />
       <DatePicker name="date_dv" />
     </Card>
   </Locale>

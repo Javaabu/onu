@@ -8,7 +8,7 @@ A select for short lists, built on shadcn's select (Radix). Pass an `options` ar
 ```tsx
 import { Select, SelectGroup, SelectItem, SelectLabel } from '@javaabu/onu';
 
-<Select options={[{ value: 'K', label: 'Kaafu' }, { value: 'S', label: 'Seenu' }]} placeholder="Select an atoll" />
+<Select name="atoll" label="Atoll" required options={[{ value: 'K', label: 'Kaafu' }, { value: 'S', label: 'Seenu' }]} placeholder="Select an atoll" />
 
 <Select options={['Female', 'Male']} value={gender} onValueChange={setGender} clearable />
 
@@ -23,6 +23,8 @@ import { Select, SelectGroup, SelectItem, SelectLabel } from '@javaabu/onu';
 Options with the same `group` are listed under that heading. Options may be plain strings (value = label).
 
 ## Props
+
+Pass `label`, `help` and `error` directly to render a [form field](../form-scaffolding/form-field). It also accepts `required`, `labelLayout`, `labelAside` and `hideLabel`.
 
 | Prop                                    | Type                                      | Default            | Description                                                   |
 | --------------------------------------- | ----------------------------------------- | ------------------ | ------------------------------------------------------------- |
@@ -48,7 +50,7 @@ Other button props (`aria-label`, `id`, …) and `ref` go to the trigger button.
 
 ## Accessibility
 
-Radix select: the trigger is a `combobox` with a listbox popup. Wrap it in a [`FormField`](../form-scaffolding/form-field) or give it `aria-label`.
+Radix select: the trigger is a `combobox` with a listbox popup. Give it a `label` or `aria-label`.
 
 | Key                | Action                                         |
 | ------------------ | ---------------------------------------------- |

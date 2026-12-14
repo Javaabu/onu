@@ -1,4 +1,4 @@
-import { FormField, PasswordInput } from "@javaabu/onu"
+import { PasswordInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -17,28 +17,16 @@ export default function PasswordInputDemo() {
         description="Turn Caps Lock on while typing to see the warning."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Password">
-          <PasswordInput placeholder="Your password" />
-        </FormField>
+        <PasswordInput label="Password" placeholder="Your password" />
       </DemoSection>
       <DemoSection title="New password with strength meter" className="max-w-md gap-4 grid">
-        <FormField label="New password" help="At least 12 characters. Mix words, numbers and symbols.">
-          <PasswordInput strength />
-        </FormField>
-        <FormField label="އާ ޕާސްވޯޑް">
-          <PasswordInput strength defaultValue="Hulhumale-2026" />
-        </FormField>
+        <PasswordInput label="New password" help="At least 12 characters. Mix words, numbers and symbols." strength />
+        <PasswordInput label="އާ ޕާސްވޯޑް" strength defaultValue="Hulhumale-2026" />
       </DemoSection>
       <DemoSection title="States" className="max-w-md gap-4 grid">
-        <FormField label="Disabled">
-          <PasswordInput disabled defaultValue="secret" />
-        </FormField>
-        <FormField label="With error" error="The password is incorrect">
-          <PasswordInput defaultValue="wrong" />
-        </FormField>
-        <FormField label="No toggle">
-          <PasswordInput toggleable={false} />
-        </FormField>
+        <PasswordInput label="Disabled" disabled defaultValue="secret" />
+        <PasswordInput label="With error" error="The password is incorrect" defaultValue="wrong" />
+        <PasswordInput label="No toggle" toggleable={false} />
       </DemoSection>
     </DemoPage>
   )

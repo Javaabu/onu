@@ -1,9 +1,10 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import * as React from "react"
 
 import { useAnnouncer } from "../a11y/use-announcer"
-import { useFormField, useFormFieldControl } from "../components/form/form-field"
+import { useFormFieldGroup, useFormFieldControl } from "../components/form/form-field"
 import { Icon } from "../icons/icon"
 import { cn } from "../lib/utils"
 import { Button } from "../ui/button"
@@ -28,7 +29,7 @@ export interface MapRadiusValue {
   radius: number
 }
 
-export interface MapRadiusProps {
+export interface MapRadiusProps extends InputFieldProps {
   value?: MapRadiusValue | null
   defaultValue?: MapRadiusValue | null
   onValueChange?: (value: MapRadiusValue | null) => void
@@ -76,7 +77,7 @@ function MapRadiusInner(props: MapRadiusProps) {
     ref,
   } = props
   const { t, locale } = useI18n()
-  const field = useFormField()
+  const group = useFormFieldGroup()
   const control = useFormFieldControl({
     id: props.id,
     name: props.name,
@@ -111,8 +112,8 @@ function MapRadiusInner(props: MapRadiusProps) {
     <div
       ref={ref}
       role="group"
-      aria-labelledby={field?.labelId}
-      aria-label={field ? undefined : (label ?? t("map.radiusLabel"))}
+      {...group}
+      aria-label={group["aria-labelledby"] ? undefined : (label ?? t("map.radiusLabel"))}
       data-slot="map-radius"
       className={cn("gap-2 min-w-0 @container/map-radius grid", classNames?.root, className)}
     >
@@ -203,7 +204,9 @@ function MapRadiusInner(props: MapRadiusProps) {
 }
 
 /** A centre and a radius: click to place, drag the handles, or type the numbers. */
-export function MapRadius(props: MapRadiusProps) {
+export const MapRadius = /* @__PURE__ */ withFormField(MapRadiusControl, { preserveLabel: true })
+
+function MapRadiusControl(props: MapRadiusProps) {
   return (
     <EnsureMapProvider>
       <MapRadiusInner {...props} />

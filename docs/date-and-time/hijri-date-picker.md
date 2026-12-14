@@ -8,9 +8,7 @@ Picks a date on the Umm al-Qura Hijri calendar. The panel shows the Hijri month 
 ```tsx
 import { HijriDatePicker, HijriCalendar } from "@javaabu/onu"
 
-<FormField label="Date of the event" name="event_date">
-  <HijriDatePicker />
-</FormField>
+<HijriDatePicker label="Date of the event" name="event_date" />
 
 <HijriCalendar selected={date} onSelect={setDate} />
 ```
@@ -18,6 +16,8 @@ import { HijriDatePicker, HijriCalendar } from "@javaabu/onu"
 The field shows "23 Ramadan 1447 (12/03/2026)" by default.
 
 ## Props
+
+Supports the [shared field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 ### HijriDatePicker
 

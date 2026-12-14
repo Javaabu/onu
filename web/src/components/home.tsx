@@ -12,7 +12,6 @@ import {
   Checkbox,
   DatePicker,
   FeatureGrid,
-  FormField,
   Hero,
   Icon,
   PasswordInput,
@@ -111,12 +110,8 @@ function LoginCard() {
         <CardDescription>Use your eFaas or staff account.</CardDescription>
       </CardHeader>
       <CardContent className="gap-4 grid">
-        <FormField label="Email">
-          <TextInput type="email" placeholder="aishath@example.mv" />
-        </FormField>
-        <FormField label="Password">
-          <PasswordInput />
-        </FormField>
+        <TextInput label="Email" type="email" placeholder="aishath@example.mv" />
+        <PasswordInput label="Password" />
         <Checkbox label="Keep me signed in" />
       </CardContent>
       <CardFooter className="gap-2 flex-col">
@@ -139,12 +134,8 @@ function ThaanaCard() {
         <CardDescription>Type on a Latin keyboard; Onu writes Thaana, right to left.</CardDescription>
       </CardHeader>
       <CardContent className="gap-4 grid">
-        <FormField label="ނަން">
-          <TextInput thaana thaanaToggle defaultValue="އައިޝަތު ޙަސަން" />
-        </FormField>
-        <FormField label="English name">
-          <TextInput defaultValue="Aishath Hassan" />
-        </FormField>
+        <TextInput label="ނަން" thaana thaanaToggle defaultValue="އައިޝަތު ޙަސަން" />
+        <TextInput label="English name" defaultValue="Aishath Hassan" />
       </CardContent>
     </Card>
   )
@@ -158,12 +149,8 @@ function AppointmentCard() {
         <CardDescription>Date and time pickers with Dhivehi month names.</CardDescription>
       </CardHeader>
       <CardContent className="gap-4 grid">
-        <FormField label="Date">
-          <DatePicker />
-        </FormField>
-        <FormField label="Time">
-          <TimePicker />
-        </FormField>
+        <DatePicker label="Date" />
+        <TimePicker label="Time" />
       </CardContent>
     </Card>
   )

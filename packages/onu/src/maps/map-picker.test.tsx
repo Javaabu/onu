@@ -33,6 +33,14 @@ afterEach(() => {
 })
 
 describe("MapPicker", () => {
+  it("connects the map group without assigning the location name to its search box", () => {
+    renderWithOnu(<MapPicker fieldLabel="Site" name="site" help="Choose a point." error="Missing." search={search} />)
+    const group = screen.getByRole("group", { name: "Site" })
+    expect(group).toHaveAccessibleDescription("Choose a point. Missing.")
+    expect(group).toHaveAttribute("aria-invalid", "true")
+    expect(screen.getByRole("combobox")).not.toHaveAttribute("name")
+  })
+
   it("picks a point by clicking the map (uncontrolled) and submits hidden inputs", async () => {
     const onChange = vi.fn()
     const { container } = renderWithOnu(

@@ -6,7 +6,6 @@ import {
   DataTable,
   DescriptionList,
   FileInput,
-  FormField,
   LinkButton,
   PageTitle,
   ProgressBar,
@@ -272,7 +271,7 @@ export default function ImportPage() {
                   },
                   content: (
                     <div className="gap-4 grid">
-                      <FormField
+                      <FileInput
                         label={tr("CSV file", "CSV ފައިލް")}
                         name="file"
                         error={uploadError}
@@ -280,18 +279,15 @@ export default function ImportPage() {
                           "The first row must hold the column names. Up to 5 MB.",
                           "ފުރަތަމަ ލައިނުގައި ކޮލަމްގެ ނަންތައް. 5 MB އަށް.",
                         )}
-                      >
-                        <FileInput
-                          appearance="dropzone"
-                          accept=".csv,text/csv"
-                          maxSize={5 * 1024 * 1024}
-                          onValueChange={async (next) => {
-                            const file = next[0] as File | undefined
-                            if (file) load(file.name, await file.text())
-                            else setCsv(null)
-                          }}
-                        />
-                      </FormField>
+                        appearance="dropzone"
+                        accept=".csv,text/csv"
+                        maxSize={5 * 1024 * 1024}
+                        onValueChange={async (next) => {
+                          const file = next[0] as File | undefined
+                          if (file) load(file.name, await file.text())
+                          else setCsv(null)
+                        }}
+                      />
                       <div className="gap-2 flex flex-wrap items-center">
                         <Button
                           variant="outline"
@@ -334,7 +330,7 @@ export default function ImportPage() {
                       {mapError ? <Callout tone="danger" title={mapError} /> : null}
                       <div className="gap-4 sm:grid-cols-2 grid">
                         {csv?.headers.map((h) => (
-                          <FormField
+                          <Select
                             key={h}
                             label={h}
                             name={`map_${h}`}
@@ -342,19 +338,16 @@ export default function ImportPage() {
                               `e.g. ${csv.rows[0]?.[csv.headers.indexOf(h)] ?? ""}`,
                               `މިސާލު: ${csv.rows[0]?.[csv.headers.indexOf(h)] ?? ""}`,
                             )}
-                          >
-                            <Select
-                              value={mapping[h] ?? "skip"}
-                              onValueChange={(v) => setMapping((m) => ({ ...m, [h]: v }))}
-                              options={[
-                                { value: "skip", label: tr("Don't import", "އިމްޕޯޓް ނުކުރާ") },
-                                ...(Object.keys(fieldLabels) as FieldKey[]).map((f) => ({
-                                  value: f,
-                                  label: `${fieldLabels[f]}${REQUIRED.includes(f) ? " *" : ""}`,
-                                })),
-                              ]}
-                            />
-                          </FormField>
+                            value={mapping[h] ?? "skip"}
+                            onValueChange={(v) => setMapping((m) => ({ ...m, [h]: v }))}
+                            options={[
+                              { value: "skip", label: tr("Don't import", "އިމްޕޯޓް ނުކުރާ") },
+                              ...(Object.keys(fieldLabels) as FieldKey[]).map((f) => ({
+                                value: f,
+                                label: `${fieldLabels[f]}${REQUIRED.includes(f) ? " *" : ""}`,
+                              })),
+                            ]}
+                          />
                         ))}
                       </div>
                     </div>
@@ -409,22 +402,22 @@ export default function ImportPage() {
                           { label: tr("New status", "ސްޓޭޓަސް"), value: labels.status("submitted") },
                         ]}
                       />
-                      <FormField label={tr("Rows with errors", "މައްސަލަ ހުރި ލައިންތައް")} name="on_invalid">
-                        <RadioGroup
-                          value={onInvalid}
-                          onValueChange={setOnInvalid}
-                          options={[
-                            {
-                              value: "skip",
-                              label: tr("Skip them and import the rest", "އެ ލައިންތައް ދޫކޮށް ބާކީ އެއްޗެހި ވައްދާ"),
-                            },
-                            {
-                              value: "stop",
-                              label: tr("Don't import anything", "އެއްވެސް އެއްޗެއް ނުވައްދާ"),
-                            },
-                          ]}
-                        />
-                      </FormField>
+                      <RadioGroup
+                        label={tr("Rows with errors", "މައްސަލަ ހުރި ލައިންތައް")}
+                        name="on_invalid"
+                        value={onInvalid}
+                        onValueChange={setOnInvalid}
+                        options={[
+                          {
+                            value: "skip",
+                            label: tr("Skip them and import the rest", "އެ ލައިންތައް ދޫކޮށް ބާކީ އެއްޗެހި ވައްދާ"),
+                          },
+                          {
+                            value: "stop",
+                            label: tr("Don't import anything", "އެއްވެސް އެއްޗެއް ނުވައްދާ"),
+                          },
+                        ]}
+                      />
                       {progress !== null ? (
                         <ProgressBar label={tr("Importing…", "އިމްޕޯޓްކުރަނީ…")} value={progress} />
                       ) : null}

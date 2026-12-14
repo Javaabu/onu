@@ -1,5 +1,6 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import * as React from "react"
 import type { Editor, Extensions } from "@tiptap/core"
 import { EditorContent } from "@tiptap/react"
@@ -38,6 +39,7 @@ export const editorVariants = cva(
 
 export interface WysiwygEditorProps
   extends
+    InputFieldProps,
     Omit<React.ComponentProps<"div">, "onChange" | "defaultValue" | "children">,
     VariantProps<typeof editorVariants> {
   /** Controlled content: an HTML string or Tiptap JSON. */
@@ -79,7 +81,9 @@ export interface WysiwygEditorProps
  * images, tables, logical alignment and undo/redo. Every block gets
  * `dir="auto"`, so mixed Dhivehi and English paragraphs read correctly.
  */
-export function WysiwygEditor({
+export const WysiwygEditor = /* @__PURE__ */ withFormField(WysiwygEditorControl)
+
+function WysiwygEditorControl({
   value,
   defaultValue,
   onValueChange,

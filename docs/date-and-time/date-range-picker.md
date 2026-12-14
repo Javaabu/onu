@@ -9,9 +9,7 @@ Two fields side by side, **From** and **To**, each opening a [DatePicker](./date
 import { DateRangePicker, type DateRangeValue } from "@javaabu/onu"
 
 const [range, setRange] = React.useState<DateRangeValue>({ from: null, to: null })
-<FormField label="Leave period" name="leave">
-  <DateRangePicker value={range} onValueChange={setRange} />
-</FormField>
+<DateRangePicker label="Leave period" name="leave" value={range} onValueChange={setRange} />
 ```
 
 - Either end may be `null` for an open-ended range ("from 1 March onwards", "up to 31 March").
@@ -21,6 +19,8 @@ const [range, setRange] = React.useState<DateRangeValue>({ from: null, to: null 
 - The fields stack in narrow containers (container query).
 
 ## Props
+
+Supports the [shared field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                                                                                              | Type                                       | Default                    | Description              |
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------------------------- | ------------------------ |

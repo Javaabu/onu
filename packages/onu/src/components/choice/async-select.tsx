@@ -3,6 +3,7 @@
 import * as React from "react"
 import { useDebouncedValue } from "../../hooks/use-async-search"
 import { useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { ComboboxCore, type ComboboxPresentationProps } from "./_combobox"
 import { useChoiceSelection, useOpenState, type SelectionProps } from "./_selection"
 import { useQuickCreate, type QuickCreateProps } from "./_create"
@@ -19,7 +20,8 @@ type TriggerProps = Omit<
   "value" | "defaultValue" | "onChange" | "children" | "name" | "disabled" | "className" | "ref"
 >
 
-export type AsyncSelectProps = SelectionProps &
+export type AsyncSelectProps = InputFieldProps &
+  SelectionProps &
   ComboboxPresentationProps &
   TriggerProps &
   QuickCreateProps & {
@@ -37,7 +39,9 @@ export type AsyncSelectProps = SelectionProps &
     maxVisibleChips?: number
   }
 
-export function AsyncSelect(props: AsyncSelectProps) {
+export const AsyncSelect = /* @__PURE__ */ withFormField(AsyncSelectControl)
+
+function AsyncSelectControl(props: AsyncSelectProps) {
   const {
     multiple,
     value,

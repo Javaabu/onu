@@ -9,9 +9,7 @@ A time field that opens large hour and minute steppers with ▲/▼, an AM/PM sw
 ```tsx
 import { TimePicker } from "@javaabu/onu"
 
-<FormField label="Opens at" name="opens_at">
-  <TimePicker />
-</FormField>
+<TimePicker label="Opens at" name="opens_at" />
 ```
 
 ## Values
@@ -28,6 +26,8 @@ The value is a `Date` (its date part is kept; changing the hour never changes th
 - Clicking the hour opens 12 cells laid out like a clock (00–23 on two rings in 24-hour mode); clicking the minute opens one cell per `minuteStep`. A minute off the grid (07 with a 5-minute step) highlights no cell. **Back** returns without changing anything.
 
 ## Props
+
+Supports the [shared field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                     | Type                            | Default          | Description                               |
 | ------------------------ | ------------------------------- | ---------------- | ----------------------------------------- |

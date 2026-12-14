@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AdditionalFilesUpload, FormField, type AdditionalFilesValue } from "@javaabu/onu"
+import { AdditionalFilesUpload, type AdditionalFilesValue } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { scene } from "./_mock"
@@ -23,18 +23,15 @@ export default function AdditionalFilesUploadDemo() {
   return (
     <DemoPage>
       <DemoSection title="Existing and new attachments" className="max-w-2xl gap-4 grid">
-        <FormField
+        <AdditionalFilesUpload
           label="Attachments"
           help="Remove (and restore) saved files, or add new ones with a name and description."
-        >
-          <AdditionalFilesUpload
-            existing={existing}
-            value={value}
-            onValueChange={setValue}
-            maxFiles={6}
-            name="attachments"
-          />
-        </FormField>
+          existing={existing}
+          value={value}
+          onValueChange={setValue}
+          maxFiles={6}
+          name="attachments"
+        />
         <pre className="text-xs p-3 overflow-x-auto rounded-lg bg-muted">
           {JSON.stringify(
             {

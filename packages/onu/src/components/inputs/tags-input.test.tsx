@@ -128,6 +128,17 @@ describe("TagsInput", () => {
     expect(await screen.findByRole("option", { name: "x-1" })).toBeInTheDocument()
   })
 
+  it("accepts a committed tag for a required field with an empty draft", async () => {
+    renderWithOnu(<TagsInput label="Keywords" required />)
+    const input = screen.getByRole("combobox")
+    expect(input).toBeInvalid()
+    await userEvent.type(input, "one{Enter}")
+    expect(input).toBeValid()
+    expect(input).toHaveAttribute("aria-required", "true")
+    await userEvent.keyboard("{Backspace}")
+    expect(input).toBeInvalid()
+  })
+
   it("is controlled, submits name[] and is wired by a FormField", async () => {
     function Controlled() {
       const [tags, setTags] = React.useState(["one"])

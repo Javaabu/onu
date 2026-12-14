@@ -10,7 +10,7 @@ A styled native form. Pass native attributes, events and a ref directly to the f
   event.preventDefault()
   save(new FormData(event.currentTarget))
 }}>
-  <FormField name="name" label="Name"><TextInput /></FormField>
+  <TextInput name="name" label="Name" />
   <SubmitButton>Save</SubmitButton>
 </Form>
 ```
@@ -25,7 +25,7 @@ A styled native form. Pass native attributes, events and a ref directly to the f
 
 ## Accessibility
 
-Use a labelled form and pass field messages to `FormField error`. To provide links to the fields, render a [ValidationSummary](./validation-summary) with explicit errors.
+Use a labelled form and pass field messages to each control’s `error` prop. To provide links to the fields, render a [ValidationSummary](./validation-summary) with explicit errors.
 
 ## With Inertia
 
@@ -33,15 +33,13 @@ Inertia owns the request. Pass each field its message and pass the submit button
 
 ```tsx
 import { Form as InertiaForm } from "@inertiajs/react"
-import { FormField, SubmitButton, TextInput, ValidationSummary } from "@javaabu/onu"
+import { SubmitButton, TextInput, ValidationSummary } from "@javaabu/onu"
 
 <InertiaForm action="/users" method="post">
   {({ errors, processing }) => (
     <>
       <ValidationSummary errors={errors} />
-      <FormField name="email" label="Email" error={errors.email}>
-        <TextInput type="email" />
-      </FormField>
+      <TextInput name="email" label="Email" error={errors.email} type="email" />
       <SubmitButton processing={processing}>Save</SubmitButton>
     </>
   )}

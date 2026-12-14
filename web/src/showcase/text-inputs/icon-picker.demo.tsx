@@ -1,13 +1,5 @@
 import * as React from "react"
-import {
-  DynamicIcon,
-  FormField,
-  Icon,
-  IconContext,
-  IconPicker,
-  SEMANTIC_ICON_NAMES,
-  type IconSource,
-} from "@javaabu/onu"
+import { DynamicIcon, Icon, IconContext, IconPicker, SEMANTIC_ICON_NAMES, type IconSource } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -39,9 +31,7 @@ export default function IconPickerDemo() {
         description="Search, arrow keys to move, Enter to pick."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Menu icon" help={`Stored id: ${icon ?? "—"}`}>
-          <IconPicker value={icon} onValueChange={setIcon} />
-        </FormField>
+        <IconPicker label="Menu icon" help={`Stored id: ${icon ?? "—"}`} value={icon} onValueChange={setIcon} />
         {icon ? (
           <div className="gap-2 text-sm flex items-center text-muted-foreground">
             <DynamicIcon id={icon} className="size-6 text-foreground" /> rendered with &lt;DynamicIcon id=&quot;{icon}
@@ -51,18 +41,12 @@ export default function IconPickerDemo() {
       </DemoSection>
       <DemoSection title="Several sources" description="Filter by set with the select." className="max-w-md gap-4 grid">
         <IconContext.Provider value={sources}>
-          <FormField label="އައިކަން">
-            <IconPicker defaultValue="onu:home" />
-          </FormField>
+          <IconPicker label="އައިކަން" defaultValue="onu:home" />
         </IconContext.Provider>
       </DemoSection>
       <DemoSection title="States" className="max-w-md gap-4 grid">
-        <FormField label="Disabled">
-          <IconPicker defaultValue="lucide:anchor" disabled />
-        </FormField>
-        <FormField label="With error" error="Choose an icon">
-          <IconPicker />
-        </FormField>
+        <IconPicker label="Disabled" defaultValue="lucide:anchor" disabled />
+        <IconPicker label="With error" error="Choose an icon" />
       </DemoSection>
     </DemoPage>
   )

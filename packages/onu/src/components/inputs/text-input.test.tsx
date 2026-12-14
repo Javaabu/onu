@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
 import { Icon } from "../../icons/icon"
+import { FormLayoutProvider } from "../form/form-context"
 import { FormField } from "../form/form-field"
 import { TextInput } from "./text-input"
 import { Textarea } from "./textarea"
@@ -31,6 +32,81 @@ describe("TextInput", () => {
     expect(input).toHaveClass("extra")
     expect(input).not.toHaveAttribute("dir")
     await expectNoA11yViolations()
+  })
+
+  it("renders a complete field with addons, a ref and accessible validation", async () => {
+    const ref = React.createRef<HTMLInputElement>()
+    renderWithOnu(
+      <TextInput
+        ref={ref}
+        id="email"
+        name="email"
+        type="email"
+        label="Email"
+        required
+        startAddon="@"
+        help="Receipt address."
+        error={["Invalid.", "Try again."]}
+        classNames={{ field: "field-x", label: "label-x", input: "input-x" }}
+      />,
+    )
+    const input = screen.getByRole("textbox", { name: "Email" })
+    expect(input).toBe(ref.current)
+    expect(input).toHaveClass("input-x")
+    expect(input).toHaveAttribute("id", "email")
+    expect(input).toHaveAttribute("name", "email")
+    expect(input).toBeRequired()
+    expect(input).toHaveAttribute("aria-required", "true")
+    expect(input).toHaveAttribute("aria-invalid", "true")
+    expect(input).toHaveAccessibleDescription("Receipt address. Invalid. Try again.")
+    expect(input.closest("[data-slot=form-field]")).toHaveClass("field-x")
+    expect(screen.getByText("Email")).toHaveClass("label-x")
+    await expectNoA11yViolations()
+  })
+
+  it("keeps the input, focus and live region when an error appears without a visible label", async () => {
+    const field = (error?: string) => <TextInput aria-label="Search" error={error} />
+    const { rerender } = renderWithOnu(field())
+    const input = screen.getByRole("textbox")
+    const region = document.querySelector("[data-slot=field-errors]")
+    await userEvent.type(input, "abc")
+    rerender(field("Try again."))
+    expect(screen.getByText("Try again.").closest("[aria-live]")).toBe(region)
+    expect(input).toHaveAccessibleDescription("Try again.")
+    rerender(field())
+    expect(input).toHaveFocus()
+    expect(input).toHaveValue("abc")
+    expect(input).not.toHaveAttribute("aria-invalid")
+  })
+
+  it("inherits layout and disabled state and supports per-field overrides", () => {
+    renderWithOnu(
+      <FormLayoutProvider labelLayout="inline" disabled>
+        <TextInput label="Name" hideLabel />
+        <TextInput label="Alias" labelAside="Optional" labelLayout="stacked" disabled={false} />
+      </FormLayoutProvider>,
+    )
+    const name = screen.getByLabelText("Name")
+    expect(name).toBeDisabled()
+    expect(name.closest("[data-label-layout]")).toHaveAttribute("data-label-layout", "inline")
+    expect(screen.getByText("Name").parentElement).toHaveClass("sr-only")
+    expect(screen.getByLabelText("Alias")).toBeEnabled()
+    expect(screen.getByText("Optional").closest("[data-label-layout]")).toHaveAttribute("data-label-layout", "stacked")
+  })
+
+  it("leaves bare and hidden inputs unwrapped and respects an explicit field", () => {
+    const { container } = renderWithOnu(
+      <>
+        <TextInput name="query" aria-label="Search" required />
+        <TextInput type="hidden" name="key" label="Key" />
+        <FormField label="Outer" help="Outer help">
+          <TextInput label="Inner" help="Inner help" />
+        </FormField>
+      </>,
+    )
+    expect(container.querySelectorAll("[data-slot=form-field]")).toHaveLength(1)
+    expect(screen.getByLabelText("Outer")).toHaveAccessibleDescription("Outer help")
+    expect(screen.queryByText("Inner")).not.toBeInTheDocument()
   })
 
   it("forwards refs (object and callback)", () => {

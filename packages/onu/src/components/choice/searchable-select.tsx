@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { ComboboxCore, type ComboboxPresentationProps } from "./_combobox"
 import { useQuickCreate, type QuickCreateProps } from "./_create"
 import { useOnChange, useParentField, type ParentFieldProps } from "./_hooks"
@@ -42,7 +43,7 @@ export type SearchableSelectBaseProps = ComboboxPresentationProps &
 
 export type { CreateDialogRenderProps, QuickCreateProps } from "./_create"
 
-export type SearchableSelectProps = SelectionProps & SearchableSelectBaseProps & QuickCreateProps
+export type SearchableSelectProps = InputFieldProps & SelectionProps & SearchableSelectBaseProps & QuickCreateProps
 
 /**
  * A select with a search field: a button that opens a searchable list
@@ -58,7 +59,9 @@ export type SearchableSelectProps = SelectionProps & SearchableSelectBaseProps &
  * - `parentValue`: a field that depends on another (atoll → island), with
  *   `options` per parent value. For remote options use `AsyncSelect`.
  */
-export function SearchableSelect(props: SearchableSelectProps) {
+export const SearchableSelect = /* @__PURE__ */ withFormField(SearchableSelectControl)
+
+function SearchableSelectControl(props: SearchableSelectProps) {
   const {
     multiple,
     value,

@@ -5,6 +5,7 @@ import * as React from "react"
 import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
 import { defaultTimeFormat, formatDate, getTimeValue, toISOTime, withTime } from "./_utils"
 import { TimePanel } from "./time-panel"
+import { withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -31,7 +32,9 @@ export interface TimePickerProps extends PickerFieldProps {
  * A time field that opens steppers, an hour clock and a minute grid (§25.2).
  * The hidden input (with `name`) holds `HH:mm`.
  */
-export function TimePicker({
+export const TimePicker = /* @__PURE__ */ withFormField(TimePickerControl)
+
+function TimePickerControl({
   value: valueProp,
   defaultValue = null,
   onValueChange,

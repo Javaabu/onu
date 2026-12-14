@@ -77,6 +77,26 @@ describe("Select", () => {
     expect(onValueChange).toHaveBeenCalledWith("a")
   })
 
+  it("wires the field to a custom trigger inside a fragment", () => {
+    renderWithOnu(
+      <Select label="Letter" help="Pick one." error="Required." required>
+        <>
+          <SelectTrigger aria-describedby="extra">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="a">A</SelectItem>
+          </SelectContent>
+        </>
+        <span id="extra">Extra.</span>
+      </Select>,
+    )
+    const trigger = screen.getByRole("combobox", { name: "Letter" })
+    expect(trigger).toHaveAccessibleDescription("Extra. Pick one. Required.")
+    expect(trigger).toHaveAttribute("aria-invalid", "true")
+    expect(trigger).toHaveAttribute("aria-required", "true")
+  })
+
   it("clears optional fields, controlled", async () => {
     function Controlled() {
       const [value, setValue] = React.useState("K")

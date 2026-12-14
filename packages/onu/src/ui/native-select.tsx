@@ -6,14 +6,18 @@ import { cn } from "../lib/utils"
 // onu: fixed glyphs passed as Icon fallbacks, so primitives work without OnuProvider and the full icon map.
 import { ChevronDownIcon } from "lucide-react"
 import { Icon } from "../icons/icon"
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import { useFormFieldControl } from "../components/form/form-field"
 
-type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
+type NativeSelectProps = InputFieldProps & Omit<React.ComponentProps<"select">, "size"> & {
   size?: "sm" | "default"
 }
 
 // onu: Ant field: card background, colorBorder outline, brand border on hover, brand border and a 2px glow on focus.
-function NativeSelect({
+// onu: allow field props on the native control.
+const NativeSelect = /* @__PURE__ */ withFormField(NativeSelectControl)
+
+function NativeSelectControl({
   className,
   size = "default",
   ...rest

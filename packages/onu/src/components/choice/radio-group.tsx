@@ -6,6 +6,7 @@ import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 
 import { cn } from "../../lib/utils"
 import { useFormField, useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import {
   RadioGroupStyleContext,
   type RadioGroupContextValue,
@@ -43,7 +44,8 @@ export interface RadioGroupOption extends ChoiceOption {
   aside?: React.ReactNode
 }
 
-export interface RadioGroupProps extends Omit<React.ComponentProps<typeof RadioGroupPrimitive.Root>, "orientation"> {
+export interface RadioGroupProps
+  extends InputFieldProps, Omit<React.ComponentProps<typeof RadioGroupPrimitive.Root>, "orientation"> {
   /** Options as an array. Alternatively pass `Radio` (or shadcn `RadioGroupItem`) children. */
   options?: ReadonlyArray<RadioGroupOption | ChoiceOptionInput>
   /** `default` radios with labels, selectable `card`s, or a grid of `image` tiles. */
@@ -64,7 +66,9 @@ export interface RadioGroupProps extends Omit<React.ComponentProps<typeof RadioG
  * given as an array or as `Radio` children, in a `default` or `card` variant,
  * stacked or side by side. Arrow keys move between options and follow RTL.
  */
-export function RadioGroup({
+export const RadioGroup = /* @__PURE__ */ withFormField(RadioGroupControl)
+
+function RadioGroupControl({
   options,
   variant = "default",
   orientation = "vertical",

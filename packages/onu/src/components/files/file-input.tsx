@@ -13,6 +13,7 @@ import type { ExistingAttachment } from "./additional-files-upload"
 import { fileKey, syncInputFiles, validateFiles, type FileRejection, type FileValidationOptions } from "./file-utils"
 import { UploadProgress } from "./upload-progress"
 import { useFormatFileSize, useRejectionMessage, useUploadQueue, type UploadItem, type UploadSource } from "./use-files"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect"
@@ -76,6 +77,7 @@ const hasFiles = (data: DataTransfer | null | undefined) => Array.from(data?.typ
 
 export interface FileInputProps<R = unknown>
   extends
+    InputFieldProps,
     Omit<React.ComponentProps<"input">, "type" | "value" | "defaultValue" | "onChange" | "onError" | "size" | "title">,
     Omit<VariantProps<typeof fileInputVariants>, "appearance">,
     UploadSource<R> {
@@ -165,7 +167,9 @@ export interface FileInputProps<R = unknown>
  * progress list, and finished uploads are submitted as ids in hidden inputs.
  * `appearance="dropzone"` shows a large drop area instead of the compact trigger.
  */
-export function FileInput<R = unknown>({
+export const FileInput = /* @__PURE__ */ withFormField(FileInputControl)
+
+function FileInputControl<R = unknown>({
   appearance = "input",
   value,
   defaultValue,
@@ -295,7 +299,7 @@ export function FileInput<R = unknown>({
   const blocked = disabled || pickDisabled || full
   const name = control.name
   // Without a label from a FormField, an id (`<label for>`) or ARIA, the button text names the input.
-  const labelled = !!(field || props.id || props["aria-label"] || props["aria-labelledby"])
+  const labelled = !!(field?.labelId || props.id || props["aria-label"] || props["aria-labelledby"])
 
   React.useEffect(() => {
     syncInputFiles(local.current, uploads ? NO_FILES : entries.filter(isLocalFile))

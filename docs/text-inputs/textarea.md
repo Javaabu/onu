@@ -8,13 +8,15 @@ A multi-line text input that grows with its content, with [Thaana](../guides/dhi
 ```tsx
 import { Textarea } from '@javaabu/onu';
 
-<Textarea placeholder="Remarks" />
+<Textarea label="Remarks" name="remarks" help="Include delivery instructions." />
 <Textarea thaana thaanaToggle />
 <Textarea showCount maxLength={500} />
 <Textarea autoResize={false} rows={6} />
 ```
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop           | Type                         | Default | Description                                         |
 | -------------- | ---------------------------- | ------- | --------------------------------------------------- |
@@ -34,4 +36,4 @@ All other `<textarea>` props are passed through, and `ref` points at the `<texta
 
 ## Accessibility
 
-The counter is announced politely as it changes. Wrap the textarea in a [`FormField`](../form-scaffolding/form-field) or give it a label.
+The counter is announced politely as it changes. Use `label` for a visible label or `aria-label` for a screen reader label.

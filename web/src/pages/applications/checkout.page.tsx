@@ -8,7 +8,6 @@ import {
   DescriptionListItem,
   Divider,
   FileInput,
-  FormField,
   Icon,
   LinkButton,
   Modal,
@@ -119,40 +118,37 @@ export default function CheckoutPage() {
               />
             ) : (
               <form noValidate onSubmit={pay} className="gap-6 grid">
-                <FormField
+                <RadioGroup
                   label={tr("How would you like to pay?", "ފައިސާ ދައްކާނީ ކިހިނެއް؟")}
                   error={methodError}
                   required
-                >
-                  <RadioGroup
-                    variant="card"
-                    value={method}
-                    onValueChange={(m) => {
-                      setMethod(m as PaymentMethodId)
-                      setMethodError(null)
-                    }}
-                    options={[
-                      {
-                        value: "bml-transfer",
-                        label: tr("Bank transfer", "ބޭންކް ޓްރާންސްފަރ"),
-                        description: tr(
-                          "Transfer to the Ministry's BML account, then upload the slip.",
-                          "ވުޒާރާގެ ބީއެމްއެލް އެކައުންޓަށް ޓްރާންސްފަރކޮށް، ސްލިޕް އަޕްލޯޑްކުރައްވާ.",
-                        ),
-                        media: <Icon name="bank" className="size-6 text-muted-foreground" />,
-                      },
-                      {
-                        value: "bml-connect",
-                        label: tr("Card", "ކާޑު"),
-                        description: tr(
-                          "Pay online by Visa, Mastercard or Amex through BML Connect.",
-                          "ބީއެމްއެލް ކަނެކްޓް މެދުވެރިކޮށް ކާޑުން އޮންލައިންކޮށް ދައްކަވާ.",
-                        ),
-                        media: <Icon name="credit-card" className="size-6 text-muted-foreground" />,
-                      },
-                    ]}
-                  />
-                </FormField>
+                  variant="card"
+                  value={method}
+                  onValueChange={(m) => {
+                    setMethod(m as PaymentMethodId)
+                    setMethodError(null)
+                  }}
+                  options={[
+                    {
+                      value: "bml-transfer",
+                      label: tr("Bank transfer", "ބޭންކް ޓްރާންސްފަރ"),
+                      description: tr(
+                        "Transfer to the Ministry's BML account, then upload the slip.",
+                        "ވުޒާރާގެ ބީއެމްއެލް އެކައުންޓަށް ޓްރާންސްފަރކޮށް، ސްލިޕް އަޕްލޯޑްކުރައްވާ.",
+                      ),
+                      media: <Icon name="bank" className="size-6 text-muted-foreground" />,
+                    },
+                    {
+                      value: "bml-connect",
+                      label: tr("Card", "ކާޑު"),
+                      description: tr(
+                        "Pay online by Visa, Mastercard or Amex through BML Connect.",
+                        "ބީއެމްއެލް ކަނެކްޓް މެދުވެރިކޮށް ކާޑުން އޮންލައިންކޮށް ދައްކަވާ.",
+                      ),
+                      media: <Icon name="credit-card" className="size-6 text-muted-foreground" />,
+                    },
+                  ]}
+                />
 
                 {method === "bml-transfer" ? (
                   <div className="gap-5 grid">
@@ -189,7 +185,7 @@ export default function CheckoutPage() {
                         {order.ref}
                       </DescriptionListItem>
                     </DescriptionList>
-                    <FormField
+                    <FileInput
                       label={tr("Transfer slip", "ޓްރާންސްފަރ ސްލިޕް")}
                       help={tr(
                         "Screenshot or PDF from BML mobile banking.",
@@ -197,31 +193,25 @@ export default function CheckoutPage() {
                       )}
                       error={slipError}
                       required
-                    >
-                      <FileInput
-                        upload={fakeUpload}
-                        accept="image/*,.pdf"
-                        maxSize={5 * 1024 * 1024}
-                        onUploaded={(item) => {
-                          setSlip(item.file.name)
-                          setSlipError(null)
-                        }}
-                        onItemsChange={(items) => {
-                          if (!items.some((i) => i.status === "success")) setSlip(null)
-                        }}
-                      />
-                    </FormField>
-                    <FormField
+                      upload={fakeUpload}
+                      accept="image/*,.pdf"
+                      maxSize={5 * 1024 * 1024}
+                      onUploaded={(item) => {
+                        setSlip(item.file.name)
+                        setSlipError(null)
+                      }}
+                      onItemsChange={(items) => {
+                        if (!items.some((i) => i.status === "success")) setSlip(null)
+                      }}
+                    />
+                    <TextInput
                       label={tr("Transaction reference", "ޓްރާންޒެކްޝަން ރެފަރެންސް")}
                       help={tr("Optional. Speeds up verification.", "ލާޒިމެއް ނޫން. އަވަހަށް ޗެކްކުރެވޭނެ.")}
-                    >
-                      <TextInput
-                        value={transferRef}
-                        onChange={(e) => setTransferRef(e.target.value)}
-                        dir="ltr"
-                        placeholder="BLAZ12345678"
-                      />
-                    </FormField>
+                      value={transferRef}
+                      onChange={(e) => setTransferRef(e.target.value)}
+                      dir="ltr"
+                      placeholder="BLAZ12345678"
+                    />
                     <div>
                       <Button type="submit" loading={submitting} startIcon="send">
                         {tr("I've made the transfer", "ޓްރާންސްފަރ ކޮށްފީމު")}

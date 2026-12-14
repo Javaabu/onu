@@ -105,7 +105,7 @@ import { Link } from "@inertiajs/react"
 <OnuProvider linkComponent={Link}>…</OnuProvider>
 ```
 
-Pass each field its message with `FormField error`. See [Displaying form errors](./guides/forms-and-laravel).
+Pass each field its message using its `error` prop. See [Displaying form errors](./guides/forms-and-laravel).
 
 ## Avoiding a theme flash (SSR)
 

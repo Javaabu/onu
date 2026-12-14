@@ -1,6 +1,6 @@
 import * as React from "react"
 import { useTranslation } from "@javaabu/i18n/react"
-import { FormField, Icon, SegmentedControl, useListingViewOptions } from "@javaabu/onu"
+import { Icon, SegmentedControl, useListingViewOptions } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -20,18 +20,18 @@ export default function SegmentedControlDemo() {
   return (
     <DemoPage>
       <DemoSection title="Basic" className="max-w-md gap-4 grid">
-        <FormField label="Period" help={`Showing: ${period}`}>
-          <SegmentedControl
-            options={[
-              { value: "day", label: "Day" },
-              { value: "week", label: "Week" },
-              { value: "month", label: "Month" },
-              { value: "year", label: "Year" },
-            ]}
-            value={period}
-            onValueChange={setPeriod}
-          />
-        </FormField>
+        <SegmentedControl
+          label="Period"
+          help={`Showing: ${period}`}
+          options={[
+            { value: "day", label: "Day" },
+            { value: "week", label: "Week" },
+            { value: "month", label: "Month" },
+            { value: "year", label: "Year" },
+          ]}
+          value={period}
+          onValueChange={setPeriod}
+        />
         <SegmentedControl
           aria-label="View"
           iconOnly

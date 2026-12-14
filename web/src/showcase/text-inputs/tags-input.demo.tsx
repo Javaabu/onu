@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, TagsInput } from "@javaabu/onu"
+import { TagsInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -22,28 +22,27 @@ export default function TagsInputDemo() {
         description="Try pasting: Health, Housing, Climate"
         className="max-w-lg gap-4 grid"
       >
-        <FormField label="Topics" help={`${tags.length} selected`}>
-          <TagsInput value={tags} onValueChange={setTags} suggestions={TOPICS} placeholder="Add a topic" />
-        </FormField>
-        <FormField label="ޓެގްތައް">
-          <TagsInput thaana thaanaToggle suggestions={DV_TOPICS} defaultValue={["ދަތުރުފަތުރު"]} />
-        </FormField>
+        <TagsInput
+          label="Topics"
+          help={`${tags.length} selected`}
+          value={tags}
+          onValueChange={setTags}
+          suggestions={TOPICS}
+          placeholder="Add a topic"
+        />
+        <TagsInput label="ޓެގްތައް" thaana thaanaToggle suggestions={DV_TOPICS} defaultValue={["ދަތުރުފަތުރު"]} />
       </DemoSection>
       <DemoSection title="Options" className="max-w-lg gap-4 grid">
-        <FormField label="Up to 3 keywords">
-          <TagsInput max={3} defaultValue={["ferry", "schedule"]} />
-        </FormField>
-        <FormField label="Atoll codes" help="Upper-cased; at least 2 characters">
-          <TagsInput transform={(t) => (t.trim().length >= 2 ? t.trim().toUpperCase() : null)} />
-        </FormField>
+        <TagsInput label="Up to 3 keywords" max={3} defaultValue={["ferry", "schedule"]} />
+        <TagsInput
+          label="Atoll codes"
+          help="Upper-cased; at least 2 characters"
+          transform={(t) => (t.trim().length >= 2 ? t.trim().toUpperCase() : null)}
+        />
       </DemoSection>
       <DemoSection title="States" className="max-w-lg gap-4 grid">
-        <FormField label="Disabled">
-          <TagsInput disabled defaultValue={["archived", "2024"]} />
-        </FormField>
-        <FormField label="With error" error="Add at least one tag">
-          <TagsInput />
-        </FormField>
+        <TagsInput label="Disabled" disabled defaultValue={["archived", "2024"]} />
+        <TagsInput label="With error" error="Add at least one tag" />
       </DemoSection>
     </DemoPage>
   )

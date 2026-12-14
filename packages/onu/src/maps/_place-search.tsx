@@ -1,5 +1,7 @@
 "use client"
 
+import { useFormField, useFormFieldControl } from "../components/form/form-field"
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import * as React from "react"
 
 import { useAsyncSearch, type AsyncSearchStatus } from "../hooks/use-async-search"
@@ -61,7 +63,10 @@ export function usePlaceSearchBox({ search, minChars = 2, debounce }: UsePlaceSe
   return { query, setQuery, results, status, reset, retry }
 }
 
-export interface PlaceSearchBoxProps {
+export interface PlaceSearchBoxProps extends InputFieldProps {
+  id?: string
+  name?: string
+  required?: boolean
   search: PlaceSearch | null
   onSelect: (place: PlaceResult) => void
   placeholder?: string
@@ -75,18 +80,26 @@ export interface PlaceSearchBoxProps {
 }
 
 /** A combobox that searches places and reports the chosen one (WAI-ARIA combobox pattern). */
-export function PlaceSearchBox({
+export const PlaceSearchBox = /* @__PURE__ */ withFormField(PlaceSearchBoxControl)
+
+function PlaceSearchBoxControl({
+  name,
+  id,
+  required,
   search,
   onSelect,
   placeholder,
   thaana,
-  disabled,
+  disabled: disabledProp,
   className,
   minChars,
   debounce,
   "aria-label": ariaLabel,
 }: PlaceSearchBoxProps) {
   const { t } = useI18n()
+  const field = useFormField()
+  const control = useFormFieldControl({ id, name, required, disabled: disabledProp })
+  const disabled = control.disabled
   const inputRef = React.useRef<HTMLInputElement>(null)
   const { fieldProps } = useThaanaField(inputRef, thaana)
   const { query, setQuery, results, status, reset, retry } = usePlaceSearchBox({ search, minChars, debounce })
@@ -147,7 +160,8 @@ export function PlaceSearchBox({
           ref={inputRef}
           role="combobox"
           type="search"
-          aria-label={ariaLabel ?? t("map.searchPlaces")}
+          {...control}
+          aria-label={ariaLabel ?? (field?.labelId ? undefined : t("map.searchPlaces"))}
           aria-expanded={expanded}
           aria-controls={listId}
           aria-autocomplete="list"
@@ -155,7 +169,6 @@ export function PlaceSearchBox({
           autoComplete="off"
           placeholder={placeholder ?? t("map.searchPlaceholder")}
           value={query}
-          disabled={disabled}
           {...fieldProps}
           onChange={(e) => {
             setQuery(e.target.value)

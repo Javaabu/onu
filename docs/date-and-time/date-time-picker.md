@@ -8,14 +8,14 @@ A calendar with a **time chip** underneath (REQUIREMENTS §25.3). Clicking the c
 ```tsx
 import { DateTimePicker } from "@javaabu/onu"
 
-<FormField label="Meeting starts" name="starts_at">
-  <DateTimePicker />
-</FormField>
+<DateTimePicker label="Meeting starts" name="starts_at" />
 ```
 
 The field shows both parts, e.g. `12/03/2026 2:30 PM`. With `name`, a hidden input posts a local ISO date-time, `yyyy-MM-ddTHH:mm:ss`. The panel stays open after picking a day so the time can still be set; **Done** closes it.
 
 ## Props
+
+Supports the [shared field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                                                             | Type                            | Default             | Description                                               |
 | ---------------------------------------------------------------- | ------------------------------- | ------------------- | --------------------------------------------------------- |

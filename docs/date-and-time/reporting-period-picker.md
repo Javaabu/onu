@@ -9,9 +9,7 @@ Picks a **monthly**, **quarterly**, **yearly** or **custom** reporting period, w
 import { ReportingPeriodPicker, type ReportingPeriod } from "@javaabu/onu"
 
 const [period, setPeriod] = React.useState<ReportingPeriod | null>(null)
-<FormField label="Period" name="period">
-  <ReportingPeriodPicker value={period} onValueChange={setPeriod} fiscalYearStartMonth={6} />
-</FormField>
+<ReportingPeriodPicker label="Period" name="period" value={period} onValueChange={setPeriod} fiscalYearStartMonth={6} />
 ```
 
 The value is `{ type, from, to }` where `from` is the first day and `to` the end of the last day. Hidden inputs post `name[type]`, `name[from]` and `name[to]` (`yyyy-MM-dd`).
@@ -24,6 +22,8 @@ The value is `{ type, from, to }` where `from` is the first day and `to` the end
 `fiscalYear(startMonth)` is exported for the same maths elsewhere (`yearOf`, `label`, `quarter`, `quarterOf`, `range`).
 
 ## Props
+
+Supports the [shared field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop                     | Type                                       | Default       | Description                       |
 | ------------------------ | ------------------------------------------ | ------------- | --------------------------------- |

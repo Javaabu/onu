@@ -8,6 +8,7 @@ import { cn } from "../../lib/utils"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Badge } from "../../ui/badge"
 import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import {
   SuggestionList,
   suggestionsShown,
@@ -24,10 +25,8 @@ import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ input: en_input })
 
-export interface TagsInputProps extends Omit<
-  React.ComponentProps<"input">,
-  "value" | "defaultValue" | "onChange" | "size" | "max"
-> {
+export interface TagsInputProps
+  extends InputFieldProps, Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "size" | "max"> {
   value?: string[]
   defaultValue?: string[]
   onValueChange?: (tags: string[]) => void
@@ -56,7 +55,9 @@ const DEFAULT_DELIMITERS = [",", "Enter"]
  * the last one, pasting a comma or newline separated list adds them all.
  * Suggestions, a maximum and Thaana typing are supported.
  */
-export function TagsInput({
+export const TagsInput = /* @__PURE__ */ withFormField(TagsInputControl)
+
+function TagsInputControl({
   value: valueProp,
   defaultValue = [],
   onValueChange,
@@ -202,6 +203,7 @@ export function TagsInput({
             {...combobox.inputProps(combobox.open && !full && suggestionsShown(items.length, loading, error))}
             {...fieldProps}
             disabled={disabled}
+            required={control.required && !tags.length}
             readOnly={readOnly}
             placeholder={tags.length ? undefined : placeholder}
             aria-describedby={
@@ -255,7 +257,16 @@ export function TagsInput({
           />
           {thaanaActive && thaanaToggle ? <ThaanaToggle enabled={thaanaOn} onToggle={toggle} /> : null}
           {name
-            ? tags.map((tag, i) => <input key={`${i}-${tag}`} type="hidden" name={`${name}[]`} value={tag} />)
+            ? tags.map((tag, i) => (
+                <input
+                  key={`${i}-${tag}`}
+                  type="hidden"
+                  name={`${name}[]`}
+                  disabled={disabled}
+                  form={control.form}
+                  value={tag}
+                />
+              ))
             : null}
           {full ? (
             <span id={`${combobox.listId}-max`} className="sr-only">

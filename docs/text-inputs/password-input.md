@@ -8,7 +8,7 @@ A password input with a show/hide button, a Caps Lock warning and an optional st
 ```tsx
 import { PasswordInput } from "@javaabu/onu"
 
-<PasswordInput />
+<PasswordInput label="Password" name="password" required />
 ```
 
 ## Strength meter
@@ -16,9 +16,7 @@ import { PasswordInput } from "@javaabu/onu"
 `strength` shows a four-step meter with a text label ("Weak", "Strong", …), so colour is never the only signal. The built-in scorer (`scorePassword`) is a small, dependency-free estimate based on length, character variety, repeats and common sequences. Pass your own scorer (for example zxcvbn) for stricter checks, and always enforce the real rules on the server.
 
 ```tsx
-<FormField label="New password" help="At least 12 characters">
-  <PasswordInput strength />
-</FormField>
+<PasswordInput label="New password" help="At least 12 characters" strength />
 
 <PasswordInput strength={(pw) => myScorer(pw)} /> // returns 0–4
 ```
@@ -26,6 +24,8 @@ import { PasswordInput } from "@javaabu/onu"
 With `strength`, `autoComplete` defaults to `"new-password"`; otherwise `"current-password"`.
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop              | Type                                                     | Default | Description                                     |
 | ----------------- | -------------------------------------------------------- | ------- | ----------------------------------------------- |

@@ -8,12 +8,14 @@ shadcn's switch plus a label and description. Use it for settings that take effe
 ```tsx
 import { Switch } from '@javaabu/onu';
 
-<Switch label="Email notifications" description="A daily digest." />
+<Switch fieldLabel="Notifications" label="Email notifications" description="A daily digest." />
 <Switch label="SMS" labelPosition="start" classNames={{ root: 'justify-between w-full' }} />
 <Switch aria-label="Dark mode" size="sm" />
 ```
 
 ## Props
+
+Keep `label` beside the control. Use `fieldLabel` for a separate [field label](../form-scaffolding/form-field), and pass `help` and `error` directly. Use `labelLayout`, `labelAside` and `hideLabel` for the field label. `labelPosition` still controls the caption beside the control.
 
 All shadcn/Radix switch props (`checked`, `defaultChecked`, `onCheckedChange`, `size`, `name`, `disabled`), plus:
 

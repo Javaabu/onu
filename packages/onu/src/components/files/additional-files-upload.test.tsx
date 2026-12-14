@@ -19,6 +19,24 @@ const existing: ExistingAttachment[] = [
 ]
 
 describe("AdditionalFilesUpload", () => {
+  it("labels the picker and counts new attachments towards the required field", async () => {
+    const { container } = renderWithOnu(
+      <AdditionalFilesUpload label="Documents" name="docs" id="docs" help="PDF only." error="Missing." required />,
+    )
+    const input = picker(container)
+    expect(container.querySelectorAll("#docs")).toHaveLength(1)
+    expect(input).toHaveAttribute("id", "docs")
+    expect(input).toHaveAccessibleName("Documents")
+    expect(input).toHaveAccessibleDescription("0 attachments PDF only. Missing.")
+    expect(input).toHaveAttribute("required")
+    await user().upload(input, file("lease.pdf"))
+    expect(input).not.toHaveAttribute("required")
+    expect(screen.getByLabelText("Display name")).toHaveAttribute("name", "docs[added][0][name]")
+    expect(screen.getByLabelText("Description")).not.toHaveAttribute("aria-invalid")
+    await user().click(screen.getByRole("button", { name: "Remove lease.pdf" }))
+    expect(input).toHaveAttribute("required")
+  })
+
   it("lists existing attachments with open and remove/restore", async () => {
     const onChange = vi.fn()
     const { container } = renderWithOnu(

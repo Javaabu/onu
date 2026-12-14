@@ -16,6 +16,7 @@ import type { Matcher } from "react-day-picker"
 import { DateCalendar } from "./date-calendar"
 import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
 import { DEFAULT_DATE_FORMAT, formatDate, toISODate } from "./_utils"
+import { withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -106,7 +107,9 @@ export type DatePickerProps =
  * - `mode="month"` / `"year"`: a 12-month (or 12-year) grid; the value is the
  *   first day of the period and the hidden input holds `yyyy-MM` (or `yyyy`).
  */
-export function DatePicker(props: DatePickerProps) {
+export const DatePicker = /* @__PURE__ */ withFormField(DatePickerControl)
+
+function DatePickerControl(props: DatePickerProps) {
   switch (props.mode) {
     case "multiple":
       return <MultipleDates {...props} />

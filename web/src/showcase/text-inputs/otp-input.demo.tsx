@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, OtpInput } from "@javaabu/onu"
+import { OtpInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -26,35 +26,24 @@ export default function OtpInputDemo() {
             setVerified(code)
           }}
         >
-          <FormField
+          <OtpInput
             label="Verification code"
             help={verified ? `Submitted ${verified}` : "Sent by SMS to +960 777-1234"}
-          >
-            <OtpInput value={code} onValueChange={setCode} autoSubmit />
-          </FormField>
+            value={code}
+            onValueChange={setCode}
+            autoSubmit
+          />
         </form>
       </DemoSection>
       <DemoSection title="Variants" className="gap-4 grid">
-        <FormField label="Grouped (3–3)">
-          <OtpInput groupSize={3} />
-        </FormField>
-        <FormField label="4 digits, large (kiosk)">
-          <OtpInput length={4} size="lg" />
-        </FormField>
-        <FormField label="Voucher (letters and digits)">
-          <OtpInput length={8} groupSize={4} alphanumeric size="sm" />
-        </FormField>
-        <FormField label="ކޯޑު">
-          <OtpInput length={6} />
-        </FormField>
+        <OtpInput label="Grouped (3–3)" groupSize={3} />
+        <OtpInput label="4 digits, large (kiosk)" length={4} size="lg" />
+        <OtpInput label="Voucher (letters and digits)" length={8} groupSize={4} alphanumeric size="sm" />
+        <OtpInput label="ކޯޑު" length={6} />
       </DemoSection>
       <DemoSection title="States" className="gap-4 grid">
-        <FormField label="Disabled">
-          <OtpInput disabled defaultValue="123" />
-        </FormField>
-        <FormField label="With error" error="This code has expired">
-          <OtpInput defaultValue="999999" />
-        </FormField>
+        <OtpInput label="Disabled" disabled defaultValue="123" />
+        <OtpInput label="With error" error="This code has expired" defaultValue="999999" />
       </DemoSection>
     </DemoPage>
   )

@@ -3,7 +3,7 @@
 import * as React from "react"
 import type { Editor } from "@tiptap/core"
 
-import { FormField } from "../components/form/form-field"
+import { FormFieldBoundary } from "../components/form/form-field"
 import { TextInput } from "../components/inputs/text-input"
 import { Button } from "../ui/button"
 import { Checkbox } from "../ui/checkbox"
@@ -69,7 +69,7 @@ function EditorDialog({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription className="sr-only">{title}</DialogDescription>
         </DialogHeader>
-        {children}
+        <FormFieldBoundary>{children}</FormFieldBoundary>
       </DialogContent>
     </Dialog>
   )
@@ -174,20 +174,21 @@ function LinkForm({
         </>
       }
     >
-      <FormField label={t("editor.linkUrl")} error={error} required>
-        <TextInput
-          type="url"
-          inputMode="url"
-          autoComplete="url"
-          dir="ltr"
-          placeholder={t("editor.linkUrlPlaceholder")}
-          value={url}
-          onChange={(event) => {
-            setUrl(event.target.value)
-            setError(null)
-          }}
-        />
-      </FormField>
+      <TextInput
+        label={t("editor.linkUrl")}
+        error={error}
+        required
+        type="url"
+        inputMode="url"
+        autoComplete="url"
+        dir="ltr"
+        placeholder={t("editor.linkUrlPlaceholder")}
+        value={url}
+        onChange={(event) => {
+          setUrl(event.target.value)
+          setError(null)
+        }}
+      />
       <div className="gap-2 flex items-center">
         <Checkbox id={checkboxId} checked={blank} onCheckedChange={(value) => setBlank(value === true)} />
         <Label htmlFor={checkboxId}>{t("editor.linkNewTab")}</Label>
@@ -261,19 +262,20 @@ function ImageForm({
   }
 
   const urlField = (
-    <FormField label={t("editor.imageUrl")} error={error} required>
-      <TextInput
-        type="url"
-        inputMode="url"
-        dir="ltr"
-        placeholder="https://"
-        value={src}
-        onChange={(event) => {
-          setSrc(event.target.value)
-          setError(null)
-        }}
-      />
-    </FormField>
+    <TextInput
+      label={t("editor.imageUrl")}
+      error={error}
+      required
+      type="url"
+      inputMode="url"
+      dir="ltr"
+      placeholder="https://"
+      value={src}
+      onChange={(event) => {
+        setSrc(event.target.value)
+        setError(null)
+      }}
+    />
   )
 
   return (
@@ -296,24 +298,28 @@ function ImageForm({
             {urlField}
           </TabsContent>
           <TabsContent value="upload" className="pt-2">
-            <FormField label={t("editor.imageFile")} required>
-              <TextInput
-                type="file"
-                accept="image/*"
-                onChange={(event) => {
-                  setFile(event.target.files?.[0] ?? null)
-                  setStatus("idle")
-                }}
-              />
-            </FormField>
+            <TextInput
+              label={t("editor.imageFile")}
+              required
+              type="file"
+              accept="image/*"
+              onChange={(event) => {
+                setFile(event.target.files?.[0] ?? null)
+                setStatus("idle")
+              }}
+            />
           </TabsContent>
         </Tabs>
       ) : (
         urlField
       )}
-      <FormField label={t("editor.imageAlt")} help={t("editor.imageAltHelp")}>
-        <TextInput value={alt} thaana={thaana} onChange={(event) => setAlt(event.target.value)} />
-      </FormField>
+      <TextInput
+        label={t("editor.imageAlt")}
+        help={t("editor.imageAltHelp")}
+        value={alt}
+        thaana={thaana}
+        onChange={(event) => setAlt(event.target.value)}
+      />
       <p role="status" aria-live="polite" className="text-sm text-destructive empty:hidden">
         {status === "error" ? t("editor.imageUploadFailed") : null}
       </p>
@@ -356,19 +362,21 @@ function EmbedForm({ onSubmit, close }: Pick<EmbedDialogProps, "onSubmit"> & { c
       }}
       actions={<Button type="submit">{t("editor.insert")}</Button>}
     >
-      <FormField label={t("editor.embedUrl")} help={t("editor.embedHelp")} error={error} required>
-        <TextInput
-          type="url"
-          inputMode="url"
-          dir="ltr"
-          placeholder="https://www.youtube.com/watch?v="
-          value={src}
-          onChange={(event) => {
-            setSrc(event.target.value)
-            setError(null)
-          }}
-        />
-      </FormField>
+      <TextInput
+        label={t("editor.embedUrl")}
+        help={t("editor.embedHelp")}
+        error={error}
+        required
+        type="url"
+        inputMode="url"
+        dir="ltr"
+        placeholder="https://www.youtube.com/watch?v="
+        value={src}
+        onChange={(event) => {
+          setSrc(event.target.value)
+          setError(null)
+        }}
+      />
     </DialogForm>
   )
 }

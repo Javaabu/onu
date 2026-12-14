@@ -6,7 +6,8 @@ import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 
 import { cn } from "../../lib/utils"
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "../../ui/input-otp"
-import { useFormFieldControl } from "../form/form-field"
+import { useFormField, useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { useMergedRef } from "../../hooks/use-merged-ref"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
@@ -28,6 +29,7 @@ export const otpSlotVariants = cva("", {
 
 export interface OtpInputProps
   extends
+    InputFieldProps,
     Omit<
       React.ComponentProps<"input">,
       "value" | "defaultValue" | "onChange" | "maxLength" | "size" | "pattern" | "children"
@@ -59,7 +61,9 @@ export function cleanOtpPaste(text: string) {
  * numeric keyboard on phones, `autocomplete="one-time-code"` so SMS codes are
  * offered, paste support, and an optional auto-submit when complete.
  */
-export function OtpInput({
+export const OtpInput = /* @__PURE__ */ withFormField(OtpInputControl)
+
+function OtpInputControl({
   length = 6,
   groupSize,
   value: valueProp,
@@ -78,8 +82,10 @@ export function OtpInput({
   const local = React.useRef<HTMLInputElement>(null)
   const merged = useMergedRef(local, ref)
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
+  const field = useFormField()
   const control = useFormFieldControl(props)
-  const label = control["aria-label"] ?? (control["aria-labelledby"] || control.id ? undefined : t("input.otp"))
+  const label =
+    control["aria-label"] ?? (control["aria-labelledby"] || props.id || field?.labelId ? undefined : t("input.otp"))
 
   const groups: number[][] = []
   const per = groupSize && groupSize > 0 ? groupSize : length

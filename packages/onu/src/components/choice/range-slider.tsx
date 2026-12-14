@@ -5,6 +5,7 @@ import { Slider as SliderPrimitive } from "radix-ui"
 
 import { cn } from "../../lib/utils"
 import { useFormField, useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -21,10 +22,9 @@ export interface RangeSliderMark {
 
 type RootProps = React.ComponentProps<typeof SliderPrimitive.Root>
 
-export interface RangeSliderProps<T extends RangeSliderValue = RangeSliderValue> extends Omit<
-  RootProps,
-  "value" | "defaultValue" | "onValueChange" | "onValueCommit"
-> {
+export interface RangeSliderProps<T extends RangeSliderValue = RangeSliderValue>
+  extends InputFieldProps, Omit<RootProps, "value" | "defaultValue" | "onValueChange" | "onValueCommit"> {
+  required?: boolean
   /** A number for a single thumb, or `[from, to]` for a range. */
   value?: T
   defaultValue?: T
@@ -59,7 +59,9 @@ function percent(value: number, min: number, max: number) {
  * and locale number formatting. It mirrors in RTL and arrow keys follow the
  * visual direction.
  */
-export function RangeSlider<T extends RangeSliderValue = RangeSliderValue>({
+export const RangeSlider = /* @__PURE__ */ withFormField(RangeSliderControl)
+
+function RangeSliderControl<T extends RangeSliderValue = RangeSliderValue>({
   value: valueProp,
   defaultValue,
   onValueChange,
@@ -147,7 +149,7 @@ export function RangeSlider<T extends RangeSliderValue = RangeSliderValue>({
         {values.map((v, i) => {
           const thumbLabel = labels[i]
           const labelId = `${labelIdBase}-thumb-${i}`
-          const named = field && !ariaLabel
+          const named = field?.labelId && !ariaLabel
           return (
             <SliderPrimitive.Thumb
               key={i}

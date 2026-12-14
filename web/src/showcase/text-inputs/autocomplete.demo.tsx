@@ -1,4 +1,4 @@
-import { Autocomplete, FormField } from "@javaabu/onu"
+import { Autocomplete } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -65,61 +65,58 @@ export default function AutocompleteDemo() {
         description="Type, then use ↑/↓ and Enter. Anything else you type is kept."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Island">
-          <Autocomplete suggestions={ISLANDS} placeholder="Start typing an island" />
-        </FormField>
-        <FormField label="ރަށް">
-          <Autocomplete thaana thaanaToggle suggestions={DV_ISLANDS} openOnFocus />
-        </FormField>
+        <Autocomplete label="Island" suggestions={ISLANDS} placeholder="Start typing an island" />
+        <Autocomplete label="ރަށް" thaana thaanaToggle suggestions={DV_ISLANDS} openOnFocus />
       </DemoSection>
       <DemoSection
         title="Async search"
         description="Debounced, cancels stale requests, shows loading."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Job title">
-          <Autocomplete suggestions={searchJobs} placeholder="e.g. engineer" />
-        </FormField>
+        <Autocomplete label="Job title" suggestions={searchJobs} placeholder="e.g. engineer" />
       </DemoSection>
       <DemoSection
         title="Editable select"
         description="showToggleButton opens the full list; showCustomOption offers “Use …” for typed text; autoHighlight lets Enter pick the first row."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Job title" help="Pick a suggestion or type your own.">
-          <Autocomplete
-            suggestions={TITLES}
-            showToggleButton
-            showCustomOption
-            autoHighlight
-            emptyMessage="No options"
-            placeholder="e.g. Director"
-          />
-        </FormField>
-        <FormField label="Disabled" disabled>
-          <Autocomplete suggestions={TITLES} showToggleButton defaultValue="Director" />
-        </FormField>
-        <FormField label="With error" error="Job title is required">
-          <Autocomplete suggestions={TITLES} showToggleButton showCustomOption autoHighlight />
-        </FormField>
-        <FormField label="މަޤާމު">
-          <Autocomplete
-            suggestions={["ޑިރެކްޓަރ", "ޑެޕިއުޓީ ޑިރެކްޓަރ", "ޕްރޮޖެކްޓް އޮފިސަރ"]}
-            thaana
-            thaanaToggle
-            showToggleButton
-            showCustomOption
-            autoHighlight
-          />
-        </FormField>
+        <Autocomplete
+          label="Job title"
+          help="Pick a suggestion or type your own."
+          suggestions={TITLES}
+          showToggleButton
+          showCustomOption
+          autoHighlight
+          emptyMessage="No options"
+          placeholder="e.g. Director"
+        />
+        <Autocomplete label="Disabled" disabled suggestions={TITLES} showToggleButton defaultValue="Director" />
+        <Autocomplete
+          label="With error"
+          error="Job title is required"
+          suggestions={TITLES}
+          showToggleButton
+          showCustomOption
+          autoHighlight
+        />
+        <Autocomplete
+          label="މަޤާމު"
+          suggestions={["ޑިރެކްޓަރ", "ޑެޕިއުޓީ ޑިރެކްޓަރ", "ޕްރޮޖެކްޓް އޮފިސަރ"]}
+          thaana
+          thaanaToggle
+          showToggleButton
+          showCustomOption
+          autoHighlight
+        />
       </DemoSection>
       <DemoSection title="States" className="max-w-md gap-4 grid">
-        <FormField label="Disabled">
-          <Autocomplete suggestions={ISLANDS} disabled defaultValue="Malé" />
-        </FormField>
-        <FormField label="With error" error="Choose an inhabited island">
-          <Autocomplete suggestions={ISLANDS} defaultValue="Kuda Bandos" />
-        </FormField>
+        <Autocomplete label="Disabled" suggestions={ISLANDS} disabled defaultValue="Malé" />
+        <Autocomplete
+          label="With error"
+          error="Choose an inhabited island"
+          suggestions={ISLANDS}
+          defaultValue="Kuda Bandos"
+        />
       </DemoSection>
     </DemoPage>
   )

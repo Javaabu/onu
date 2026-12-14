@@ -15,6 +15,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../../ui/input-group"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
 import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -24,10 +25,10 @@ registerEnglish({ input: en_input })
 
 export type { Country as PhoneCountry }
 
-export interface PhoneInputProps extends Omit<
-  React.ComponentProps<"input">,
-  "value" | "defaultValue" | "onChange" | "type" | "size"
-> {
+export interface PhoneInputProps
+  extends
+    InputFieldProps,
+    Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type" | "size"> {
   /** Controlled value in E.164 format, e.g. `"+9607771234"`. */
   value?: string
   defaultValue?: string
@@ -187,7 +188,9 @@ function Container({ className, style, children }: React.ComponentProps<"div">) 
  * searchable country picker. Defaults to the Maldives (+960), formats as you
  * type, is always left-to-right, and gives an E.164 value (`+9607771234`).
  */
-export function PhoneInput({
+export const PhoneInput = /* @__PURE__ */ withFormField(PhoneInputControl)
+
+function PhoneInputControl({
   value: valueProp,
   defaultValue,
   onValueChange,

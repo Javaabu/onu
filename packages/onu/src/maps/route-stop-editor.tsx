@@ -1,12 +1,13 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import * as React from "react"
 import { move } from "@dnd-kit/helpers"
 import { DragDropProvider } from "@dnd-kit/react"
 import { useSortable } from "@dnd-kit/react/sortable"
 
 import { useAnnouncer } from "../a11y/use-announcer"
-import { useFormField } from "../components/form/form-field"
+import { FormFieldBoundary, useFormFieldGroup, useFormField } from "../components/form/form-field"
 import { useFormDisabled } from "../components/form/form-context"
 import { TextInput } from "../components/inputs/text-input"
 import { Icon } from "../icons/icon"
@@ -32,12 +33,14 @@ export interface RouteStop {
   position: LatLng | null
 }
 
-export interface RouteStopEditorProps {
+export interface RouteStopEditorProps extends InputFieldProps {
   value?: RouteStop[]
   defaultValue?: RouteStop[]
   onValueChange?: (stops: RouteStop[]) => void
   /** Submits `name[0][label]`, `name[0][lat]`, `name[0][lng]`, … in order. */
   name?: string
+  required?: boolean
+  id?: string
   /** Maximum number of stops. */
   max?: number
   disabled?: boolean
@@ -117,16 +120,18 @@ function StopRow({
           >
             {number}
           </span>
-          <TextInput
-            aria-label={t("map.stopNameLabel", { index: number })}
-            value={stop.label}
-            placeholder={t("map.stopNumber", { index: number })}
-            onChange={(e) => onRename(e.target.value)}
-            disabled={disabled}
-            thaana={thaana}
-            dir={thaana ? undefined : "auto"}
-            className="min-w-0 flex-1"
-          />
+          <FormFieldBoundary>
+            <TextInput
+              aria-label={t("map.stopNameLabel", { index: number })}
+              value={stop.label}
+              placeholder={t("map.stopNumber", { index: number })}
+              onChange={(e) => onRename(e.target.value)}
+              disabled={disabled}
+              thaana={thaana}
+              dir={thaana ? undefined : "auto"}
+              className="min-w-0 flex-1"
+            />
+          </FormFieldBoundary>
           {disabled ? null : (
             <div className="gap-0.5 flex shrink-0">
               <Button
@@ -192,7 +197,8 @@ function RouteStopEditorInner({
   value: valueProp,
   defaultValue = [],
   onValueChange,
-  name,
+  name: nameProp,
+  id,
   max,
   disabled: disabledProp,
   addOnMapClick = true,
@@ -208,6 +214,8 @@ function RouteStopEditorInner({
 }: RouteStopEditorProps) {
   const { t, locale } = useI18n()
   const field = useFormField()
+  const name = nameProp ?? field?.name
+  const group = useFormFieldGroup()
   const formDisabled = useFormDisabled()
   const disabled = disabledProp ?? field?.disabled ?? formDisabled
   const [stops, setStops] = useControllableState<RouteStop[]>(valueProp, defaultValue, onValueChange)
@@ -244,8 +252,9 @@ function RouteStopEditorInner({
     <div
       ref={ref}
       role="group"
-      aria-labelledby={field?.labelId}
-      aria-label={field ? undefined : (label ?? t("map.stopsLabel"))}
+      {...group}
+      aria-label={group["aria-labelledby"] ? undefined : (label ?? t("map.stopsLabel"))}
+      id={id ?? field?.id}
       data-slot="route-stop-editor"
       className={cn("gap-3 min-w-0 @container/stops grid", classNames?.root, className)}
     >
@@ -357,7 +366,9 @@ function RouteStopEditorInner({
  * map or with coordinates, rename, drag (or use the arrow buttons) to reorder,
  * and remove.
  */
-export function RouteStopEditor(props: RouteStopEditorProps) {
+export const RouteStopEditor = /* @__PURE__ */ withFormField(RouteStopEditorControl, { preserveLabel: true })
+
+function RouteStopEditorControl(props: RouteStopEditorProps) {
   return (
     <EnsureMapProvider>
       <RouteStopEditorInner {...props} />

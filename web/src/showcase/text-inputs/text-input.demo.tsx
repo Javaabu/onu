@@ -1,4 +1,4 @@
-import { FormField, Icon, TextInput } from "@javaabu/onu"
+import { Icon, TextInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -8,74 +8,65 @@ export default function TextInputDemo() {
   return (
     <DemoPage>
       <DemoSection title="Basic" className="max-w-md gap-4 grid">
-        <FormField label="Name">
-          <TextInput placeholder="Ahmed Ali" />
-        </FormField>
-        <FormField label="Disabled">
-          <TextInput disabled defaultValue="Read only value" />
-        </FormField>
+        <TextInput label="Name" placeholder="Ahmed Ali" />
+        <TextInput label="Disabled" disabled defaultValue="Read only value" />
       </DemoSection>
       <DemoSection title="Addons" className="max-w-md gap-4 grid">
-        <FormField label="Search">
-          <TextInput startAddon={<Icon name="search" />} placeholder="Search records" />
-        </FormField>
-        <FormField label="Amount">
-          <TextInput inputMode="decimal" endAddon="MVR" placeholder="0.00" />
-        </FormField>
+        <TextInput label="Search" startAddon={<Icon name="search" />} placeholder="Search records" />
+        <TextInput label="Amount" inputMode="decimal" endAddon="MVR" placeholder="0.00" />
       </DemoSection>
       <DemoSection
         title="Thaana"
         description="Type on a Latin keyboard; Alt+Shift+T or the button switches to Latin."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="ނަން">
-          <TextInput thaana thaanaToggle placeholder="ނަން ލިޔުއްވާ" />
-        </FormField>
-        <FormField label="Phonetic (Hassan Hameed)">
-          <TextInput thaana={{ keymap: "phonetic-hh" }} thaanaToggle />
-        </FormField>
-        <FormField label="Typewriter layout">
-          <TextInput thaana={{ keymap: "typewriter" }} thaanaToggle />
-        </FormField>
-        <FormField label="Paste converts Latin text">
-          <TextInput thaana={{ paste: "transliterate" }} thaanaToggle />
-        </FormField>
+        <TextInput label="ނަން" thaana thaanaToggle placeholder="ނަން ލިޔުއްވާ" />
+        <TextInput label="Phonetic (Hassan Hameed)" thaana={{ keymap: "phonetic-hh" }} thaanaToggle />
+        <TextInput label="Typewriter layout" thaana={{ keymap: "typewriter" }} thaanaToggle />
+        <TextInput label="Paste converts Latin text" thaana={{ paste: "transliterate" }} thaanaToggle />
       </DemoSection>
       <DemoSection
         title="Email"
         description='type="email": email keyboard on phones, browser autofill, always LTR.'
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Email" help="We send the receipt here.">
-          <TextInput type="email" placeholder="aishath@example.mv" />
-        </FormField>
-        <FormField label="Work email">
-          <TextInput type="email" startAddon={<Icon name="mail" />} placeholder="ahmed.ali@javaabu.com" />
-        </FormField>
-        <FormField label="އީމެއިލް" help="The label is Thaana, but the address is still typed LTR." required>
-          <TextInput type="email" startAddon={<Icon name="mail" />} defaultValue="mariyam@gov.mv" />
-        </FormField>
-        <FormField label="With error" error="Enter a valid email address">
-          <TextInput type="email" defaultValue="hassan@" />
-        </FormField>
+        <TextInput label="Email" help="We send the receipt here." type="email" placeholder="aishath@example.mv" />
+        <TextInput
+          label="Work email"
+          type="email"
+          startAddon={<Icon name="mail" />}
+          placeholder="ahmed.ali@javaabu.com"
+        />
+        <TextInput
+          label="އީމެއިލް"
+          help="The label is Thaana, but the address is still typed LTR."
+          required
+          type="email"
+          startAddon={<Icon name="mail" />}
+          defaultValue="mariyam@gov.mv"
+        />
+        <TextInput label="With error" error="Enter a valid email address" type="email" defaultValue="hassan@" />
       </DemoSection>
       <DemoSection
         title="URL"
         description='type="url": type “javaabu.com” and leave the field to get https://. Always LTR.'
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Website">
-          <TextInput type="url" placeholder="example.mv" />
-        </FormField>
-        <FormField label="ވެބްސައިޓް">
-          <TextInput type="url" startAddon={<Icon name="link" />} defaultValue="https://gov.mv" />
-        </FormField>
-        <FormField label="Internal link" help="No protocol is added (urlProtocol={false}).">
-          <TextInput type="url" urlProtocol={false} placeholder="/news/ferry-schedule" />
-        </FormField>
-        <FormField label="With error" error="The URL must start with https://">
-          <TextInput type="url" defaultValue="ftp://files.example.mv" />
-        </FormField>
+        <TextInput label="Website" type="url" placeholder="example.mv" />
+        <TextInput label="ވެބްސައިޓް" type="url" startAddon={<Icon name="link" />} defaultValue="https://gov.mv" />
+        <TextInput
+          label="Internal link"
+          help="No protocol is added (urlProtocol={false})."
+          type="url"
+          urlProtocol={false}
+          placeholder="/news/ferry-schedule"
+        />
+        <TextInput
+          label="With error"
+          error="The URL must start with https://"
+          type="url"
+          defaultValue="ftp://files.example.mv"
+        />
       </DemoSection>
     </DemoPage>
   )

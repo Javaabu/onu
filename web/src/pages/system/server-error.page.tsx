@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, SensitiveInput, ServerErrorPage, toast } from "@javaabu/onu"
+import { SensitiveInput, ServerErrorPage, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"
@@ -35,12 +35,13 @@ export default function ServerErrorSamplePage() {
         }}
       />
       <div className="max-w-sm gap-2 mx-auto grid w-full">
-        <FormField
+        <SensitiveInput
           label={tr("Error reference", "މައްސަލައިގެ ރެފަރެންސް")}
           help={tr("Quote this when you call 1500.", "1500 އަށް ގުޅުއްވާއިރު މި ނަންބަރު ދެއްވާ.")}
-        >
-          <SensitiveInput masked={false} value={REFERENCE} dir="ltr" />
-        </FormField>
+          masked={false}
+          value={REFERENCE}
+          dir="ltr"
+        />
       </div>
     </SystemShell>
   )

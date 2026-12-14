@@ -1,6 +1,6 @@
 import * as React from "react"
 import { useNavigate } from "react-router"
-import { Button, Card, DynamicIcon, FormField, LinkButton, RadioGroup } from "@javaabu/onu"
+import { Button, Card, DynamicIcon, LinkButton, RadioGroup } from "@javaabu/onu"
 
 import { KioskShell } from "../_shared/shells"
 import { useTr } from "../_shared/i18n"
@@ -59,41 +59,42 @@ export default function KioskPaymentMethodPage() {
             navigate(routes.kiosk.paymentProgress)
           }}
         >
-          <FormField label={tr("Payment method", "ފައިސާ ދައްކާ ގޮތް")} hideLabel error={error}>
-            <RadioGroup
-              variant="card"
-              size="lg"
-              value={method}
-              onValueChange={(v) => {
-                setMethod(v)
-                setError(null)
-              }}
-              classNames={{ item: "min-h-24 p-5 text-lg" }}
-              options={[
-                {
-                  value: "card",
-                  label: tr("Bank card", "ބޭންކް ކާޑު"),
-                  description: tr(
-                    "BML Connect · tap, insert or swipe Visa, Mastercard or Amex",
-                    "ބީއެމްއެލް ކަނެކްޓް · ވިސާ، މާސްޓަކާޑް ނުވަތަ އެމެކްސް",
-                  ),
-                  media: <MethodIcon id="lucide:credit-card" />,
-                },
-                {
-                  value: "qr",
-                  label: tr("BML MobilePay QR", "ބީއެމްއެލް މޯބައިލްޕޭ ކިއުއާރް"),
-                  description: tr("Scan with the BML app on your phone", "ފޯނުގައިވާ ބީއެމްއެލް އެޕުން ސްކޭންކުރޭ"),
-                  media: <MethodIcon id="lucide:qr-code" />,
-                },
-                {
-                  value: "cash",
-                  label: tr("Cash", "ނަގުދު ފައިސާ"),
-                  description: tr("MVR notes only · change is printed as a voucher", "ރުފިޔާ ނޯޓު · ބާކީ ވައުޗަރަކަށް"),
-                  media: <MethodIcon id="lucide:banknote" />,
-                },
-              ]}
-            />
-          </FormField>
+          <RadioGroup
+            label={tr("Payment method", "ފައިސާ ދައްކާ ގޮތް")}
+            hideLabel
+            error={error}
+            variant="card"
+            size="lg"
+            value={method}
+            onValueChange={(v) => {
+              setMethod(v)
+              setError(null)
+            }}
+            classNames={{ item: "min-h-24 p-5 text-lg" }}
+            options={[
+              {
+                value: "card",
+                label: tr("Bank card", "ބޭންކް ކާޑު"),
+                description: tr(
+                  "BML Connect · tap, insert or swipe Visa, Mastercard or Amex",
+                  "ބީއެމްއެލް ކަނެކްޓް · ވިސާ، މާސްޓަކާޑް ނުވަތަ އެމެކްސް",
+                ),
+                media: <MethodIcon id="lucide:credit-card" />,
+              },
+              {
+                value: "qr",
+                label: tr("BML MobilePay QR", "ބީއެމްއެލް މޯބައިލްޕޭ ކިއުއާރް"),
+                description: tr("Scan with the BML app on your phone", "ފޯނުގައިވާ ބީއެމްއެލް އެޕުން ސްކޭންކުރޭ"),
+                media: <MethodIcon id="lucide:qr-code" />,
+              },
+              {
+                value: "cash",
+                label: tr("Cash", "ނަގުދު ފައިސާ"),
+                description: tr("MVR notes only · change is printed as a voucher", "ރުފިޔާ ނޯޓު · ބާކީ ވައުޗަރަކަށް"),
+                media: <MethodIcon id="lucide:banknote" />,
+              },
+            ]}
+          />
 
           <div className="gap-4 sm:grid-cols-[1fr_2fr] grid">
             <LinkButton href={routes.kiosk.start} variant="outline" className={BIG} startIcon="back">

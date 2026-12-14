@@ -1,4 +1,4 @@
-import { AsyncSelect, FormField } from "@javaabu/onu"
+import { AsyncSelect } from "@javaabu/onu"
 import { DemoPage, DemoSection } from "../../components/demo"
 import { islands } from "./_data"
 
@@ -19,9 +19,7 @@ export default function AsyncSelectDemo() {
   return (
     <DemoPage>
       <DemoSection title="Paged search">
-        <FormField label="Island">
-          <AsyncSelect multiple clearable loadOptions={loadOptions} />
-        </FormField>
+        <AsyncSelect label="Island" multiple clearable loadOptions={loadOptions} />
       </DemoSection>
     </DemoPage>
   )

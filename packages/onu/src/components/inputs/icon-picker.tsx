@@ -10,6 +10,7 @@ import { useIconContext, type IconSource } from "../../icons/icon-context"
 import { cn } from "../../lib/utils"
 import { NativeSelect, NativeSelectOption } from "../../ui/native-select"
 import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { PickerSurface } from "./_picker-surface"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
@@ -51,10 +52,8 @@ export function filterIconIds(ids: readonly string[], query: string): string[] {
   return ids.filter((id) => id.toLowerCase().includes(q))
 }
 
-export interface IconPickerProps extends Omit<
-  React.ComponentProps<"button">,
-  "value" | "defaultValue" | "onChange" | "type"
-> {
+export interface IconPickerProps
+  extends InputFieldProps, Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "onChange" | "type"> {
   /** Controlled value: a portable icon id such as `lucide:house` or `tabler:home`. */
   value?: string | null
   defaultValue?: string | null
@@ -68,6 +67,7 @@ export interface IconPickerProps extends Omit<
   placeholder?: string
   /** Form field name; the id is submitted through a hidden input. */
   name?: string
+  required?: boolean
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
@@ -98,7 +98,9 @@ function useIconSets(sets: string[] | undefined): SetInfo[] {
  * registered on `OnuProvider` (Iconify, FontAwesome). The value is a portable
  * id (`lucide:house`) that `DynamicIcon` renders. Opens as a bottom sheet on phones.
  */
-export function IconPicker({
+export const IconPicker = /* @__PURE__ */ withFormField(IconPickerControl)
+
+function IconPickerControl({
   value: valueProp,
   defaultValue = null,
   onValueChange,
@@ -118,7 +120,7 @@ export function IconPicker({
   const { dir } = useI18n()
   const [value, setValue] = useControllableState<string | null>(valueProp, defaultValue, onValueChange)
   const [open, setOpenState] = useControllableState(openProp, defaultOpen, onOpenChange)
-  const { name, ...control } = useFormFieldControl({ ...props, name: nameProp })
+  const { name, required: _required, ...control } = useFormFieldControl({ ...props, name: nameProp })
   const sets = useIconSets(setsProp)
   const [setKey, setSetKey] = React.useState("all")
   const [loaded, setLoaded] = React.useState<Record<string, string[]>>({})
@@ -423,7 +425,9 @@ export function IconPicker({
           <p className="text-sm text-center text-muted-foreground">{t("input.noIcons")}</p>
         ) : null}
       </PickerSurface>
-      {name ? <input type="hidden" name={name} value={value ?? ""} /> : null}
+      {name ? (
+        <input type="hidden" name={name} disabled={control.disabled} form={control.form} value={value ?? ""} />
+      ) : null}
     </>
   )
 }

@@ -26,18 +26,14 @@ setLocale('dv'); // Onu's components switch to RTL
 For a Dhivehi part of an English page (a Dhivehi card in a multilingual form), wrap it in [`<Locale value="dv">`](../providers/locale) rather than changing the page's direction:
 
 ```tsx
-import { Card, FormField, Locale, TextInput } from '@javaabu/onu';
+import { Card, Locale, TextInput } from '@javaabu/onu';
 
 <form>
-    <FormField label="Name">
-        <TextInput name="name_en" />
-    </FormField>
+    <TextInput label="Name" name="name_en" />
 
     <Locale value="dv" asChild>
         <Card title="ދިވެހި">
-            <FormField label="ނަން">
-                <TextInput name="name_dv" thaana />
-            </FormField>
+            <TextInput label="ނަން" name="name_dv" thaana />
         </Card>
     </Locale>
 </form>;

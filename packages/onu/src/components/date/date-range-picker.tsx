@@ -11,6 +11,7 @@ import { DatePicker } from "./date-picker"
 import { DateTimePicker } from "./date-time-picker"
 import { DetachFromFormField, HiddenInput, type PickerFieldProps } from "./_picker-shell"
 import { toISODate, toISODateTime, type DateRangeValue } from "./_utils"
+import { withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { date as en_date } from "../../locales/en/date"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -53,7 +54,9 @@ const EMPTY: DateRangeValue = { from: null, to: null }
  * picker (§25.4). Either end may be empty; an end before the start shows
  * "End date is before start date".
  */
-export function DateRangePicker({
+export const DateRangePicker = /* @__PURE__ */ withFormField(DateRangePickerControl)
+
+function DateRangePickerControl({
   value: valueProp,
   defaultValue = EMPTY,
   onValueChange,
@@ -123,7 +126,7 @@ export function DateRangePicker({
     const pickerProps = {
       ...common,
       id,
-      "aria-labelledby": field ? `${field.labelId} ${labelId}` : labelId,
+      "aria-labelledby": field?.labelId ? `${field.labelId} ${labelId}` : labelId,
       placeholder: placeholders?.[end] ?? t(withTime ? "date.selectDateTime" : "date.selectDate"),
       value: value[end],
       onValueChange: (d: Date | null) => update({ [end]: d }),
@@ -151,7 +154,7 @@ export function DateRangePicker({
       ref={ref}
       role="group"
       aria-labelledby={field?.labelId}
-      aria-label={field ? undefined : (props["aria-label"] ?? t("date.dateRange"))}
+      aria-label={field?.labelId ? undefined : (props["aria-label"] ?? t("date.dateRange"))}
       data-slot="date-range-picker"
       data-invalid={invalid || undefined}
       className={cn("@container/date-range w-full", classNames?.root, className)}

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, Tabs, TabsContent, TabsList, TabsTrigger } from "@javaabu/onu"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@javaabu/onu"
 import { BlockEditor, BlockRenderer, type JSONContent } from "@javaabu/onu/editor"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -33,9 +33,14 @@ export default function BlockEditorDemo() {
             <TabsTrigger value="json">JSON</TabsTrigger>
           </TabsList>
           <TabsContent value="edit" className="pt-2">
-            <FormField label="Page content" hideLabel>
-              <BlockEditor value={doc} onValueChange={setDoc} onImageUpload={fakeUpload} name="content" />
-            </FormField>
+            <BlockEditor
+              label="Page content"
+              hideLabel
+              value={doc}
+              onValueChange={setDoc}
+              onImageUpload={fakeUpload}
+              name="content"
+            />
           </TabsContent>
           <TabsContent value="preview" className="pt-2">
             <BlockRenderer content={doc} />
@@ -49,13 +54,13 @@ export default function BlockEditorDemo() {
       </DemoSection>
 
       <DemoSection title="Thaana and limited blocks" className="gap-4 grid">
-        <FormField label="ސަފްހާ" help="Only text, headings, lists and callouts are offered.">
-          <BlockEditor
-            thaana
-            blockTypes={["paragraph", "heading1", "heading2", "bulletList", "orderedList", "callout"]}
-            placeholder="ލިޔަން ފައްޓަވާ، ނުވަތަ “/” ޖަހާ"
-          />
-        </FormField>
+        <BlockEditor
+          label="ސަފްހާ"
+          help="Only text, headings, lists and callouts are offered."
+          thaana
+          blockTypes={["paragraph", "heading1", "heading2", "bulletList", "orderedList", "callout"]}
+          placeholder="ލިޔަން ފައްޓަވާ، ނުވަތަ “/” ޖަހާ"
+        />
       </DemoSection>
 
       <DemoSection title="Read only and disabled" className="gap-4 grid">

@@ -1,5 +1,7 @@
 "use client"
 
+import { FormFieldBoundary, useFormField, useFormFieldGroup } from "../components/form/form-field"
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import * as React from "react"
 import SignaturePadLib from "signature_pad"
 
@@ -48,7 +50,8 @@ export function renderTypedSignature(
 
 export type SignatureMode = "draw" | "type"
 
-export interface SignaturePadProps extends Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
+export interface SignaturePadProps
+  extends InputFieldProps, Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> {
   /** Called with a PNG data URL after each stroke (or typed change), or `null` when cleared. */
   onValueChange?: (dataUrl: string | null) => void
   /** A data URL to start from, e.g. a saved signature. */
@@ -60,6 +63,7 @@ export interface SignaturePadProps extends Omit<React.ComponentProps<"div">, "de
   minWidth?: number
   maxWidth?: number
   disabled?: boolean
+  required?: boolean
   /** Offer "type your name" as a keyboard and screen-reader alternative. Default `true`. */
   allowTyped?: boolean
   mode?: SignatureMode
@@ -79,26 +83,33 @@ export interface SignaturePadProps extends Omit<React.ComponentProps<"div">, "de
  * clear, export as a PNG data URL. Resizes without losing the drawing, and
  * offers "type your name" as an accessible alternative.
  */
-export function SignaturePad({
+export const SignaturePad = /* @__PURE__ */ withFormField(SignaturePadControl, { preserveLabel: true })
+
+function SignaturePadControl({
   onValueChange,
   defaultValue = null,
   penColor,
   backgroundColor = "rgba(0,0,0,0)",
   minWidth = 0.75,
   maxWidth = 2.75,
-  disabled = false,
+  disabled: disabledProp,
+  required: _required,
   allowTyped = true,
   mode: modeProp,
   defaultMode = "draw",
   onModeChange,
   thaana,
-  name,
+  name: nameProp,
   label,
   className,
   classNames,
   ...props
 }: SignaturePadProps) {
   const { t } = useI18n()
+  const field = useFormField()
+  const group = useFormFieldGroup()
+  const name = nameProp ?? field?.name
+  const disabled = disabledProp ?? field?.disabled ?? false
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const padRef = React.useRef<SignaturePadLib | null>(null)
   const onValueChangeRef = React.useRef(onValueChange)
@@ -214,7 +225,8 @@ export function SignaturePad({
   return (
     <div
       role="group"
-      aria-label={label}
+      {...group}
+      aria-label={group["aria-labelledby"] ? undefined : label}
       data-slot="signature-pad"
       data-mode={mode}
       data-disabled={disabled || undefined}
@@ -263,18 +275,20 @@ export function SignaturePad({
         </div>
       ) : (
         <div className={cn("gap-2 grid", classNames?.typed)}>
-          <TextInput
-            aria-label={t("input.signatureTypedName")}
-            placeholder={t("input.signatureTypedName")}
-            autoComplete="name"
-            disabled={disabled}
-            thaana={thaana}
-            value={typed}
-            onChange={(e) => {
-              setTyped(e.target.value)
-              emit(renderTypedSignature(e.target.value, { color: ink() || "#000" }))
-            }}
-          />
+          <FormFieldBoundary>
+            <TextInput
+              aria-label={t("input.signatureTypedName")}
+              placeholder={t("input.signatureTypedName")}
+              autoComplete="name"
+              disabled={disabled}
+              thaana={thaana}
+              value={typed}
+              onChange={(e) => {
+                setTyped(e.target.value)
+                emit(renderTypedSignature(e.target.value, { color: ink() || "#000" }))
+              }}
+            />
+          </FormFieldBoundary>
           <div
             aria-hidden="true"
             className="h-24 px-4 text-4xl flex items-center justify-center overflow-hidden rounded-lg border border-input text-foreground"
@@ -311,7 +325,7 @@ export function SignaturePad({
           {t("input.signatureClear")}
         </Button>
       </div>
-      {name ? <input type="hidden" name={name} value={dataUrl ?? ""} /> : null}
+      {name ? <input type="hidden" disabled={disabled} name={name} value={dataUrl ?? ""} /> : null}
       <LiveRegion>{announce}</LiveRegion>
     </div>
   )

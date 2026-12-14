@@ -6,12 +6,10 @@ sidebar_position: 3.4
 A titled section of a form: a real `<fieldset>` with a `<legend>`, an optional description, and an optional collapse toggle. `FormSection` is an alias.
 
 ```tsx
-import { Fieldset, FormField, TextInput } from "@javaabu/onu"
+import { Fieldset, TextInput } from "@javaabu/onu"
 
 <Fieldset legend="Permanent address" description="As registered with the Department of National Registration.">
-  <FormField label="Island" name="island">
-    <TextInput />
-  </FormField>
+  <TextInput label="Island" name="island" />
 </Fieldset>
 ```
 

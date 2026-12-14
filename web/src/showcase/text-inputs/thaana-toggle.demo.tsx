@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, TextInput, Textarea, ThaanaToggle } from "@javaabu/onu"
+import { TextInput, Textarea, ThaanaToggle } from "@javaabu/onu"
 import { useThaanaInput } from "@javaabu/onu/thaana"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -37,12 +37,8 @@ export default function ThaanaToggleDemo() {
         description="thaanaToggle adds the button inside the field. Type “dhivehi”, then switch to Latin."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Name">
-          <TextInput thaana thaanaToggle />
-        </FormField>
-        <FormField label="Address">
-          <Textarea thaana thaanaToggle />
-        </FormField>
+        <TextInput label="Name" thaana thaanaToggle />
+        <Textarea label="Address" thaana thaanaToggle />
       </DemoSection>
 
       <DemoSection

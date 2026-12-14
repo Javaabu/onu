@@ -1,4 +1,4 @@
-import { FormField, TextInput, ValidationSummary } from "@javaabu/onu"
+import { TextInput, ValidationSummary } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -24,15 +24,16 @@ export default function ValidationSummaryDemo() {
       <DemoSection title="Field errors" className="max-w-xl gap-4 grid">
         <form className="gap-4 grid" onSubmit={(e) => e.preventDefault()}>
           <ValidationSummary errors={response.errors} />
-          <FormField label="Email" name="email" error={response.errors.email}>
-            <TextInput defaultValue="ali@example.mv" dir="ltr" />
-          </FormField>
-          <FormField label="ID card" name="id_card" error={response.errors.id_card}>
-            <TextInput defaultValue="A12345" dir="ltr" />
-          </FormField>
-          <FormField label="Contact phone" name="contacts[0][phone]" error={response.errors["contacts.0.phone"]}>
-            <TextInput type="tel" defaultValue="77712" dir="ltr" />
-          </FormField>
+          <TextInput label="Email" name="email" error={response.errors.email} defaultValue="ali@example.mv" dir="ltr" />
+          <TextInput label="ID card" name="id_card" error={response.errors.id_card} defaultValue="A12345" dir="ltr" />
+          <TextInput
+            label="Contact phone"
+            name="contacts[0][phone]"
+            error={response.errors["contacts.0.phone"]}
+            type="tel"
+            defaultValue="77712"
+            dir="ltr"
+          />
         </form>
       </DemoSection>
 

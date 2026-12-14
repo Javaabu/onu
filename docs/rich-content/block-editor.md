@@ -16,9 +16,7 @@ import { BlockEditor, BlockRenderer } from '@javaabu/onu/editor';
 
 const [doc, setDoc] = useState<JSONContent>();
 
-<FormField label="Content" name="content">
-  <BlockEditor value={doc} onValueChange={setDoc} />
-</FormField>
+<BlockEditor label="Content" name="content" value={doc} onValueChange={setDoc} />
 
 <BlockRenderer content={doc} />
 ```
@@ -40,6 +38,8 @@ Ids: `paragraph`, `heading1`, `heading2`, `heading3`, `bulletList`, `orderedList
 - Moves are announced, e.g. "Block moved to position 3".
 
 ## Props
+
+Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `error` and `labelLayout` directly.
 
 | Prop            | Type                              | Default               | Description                                  |
 | --------------- | --------------------------------- | --------------------- | -------------------------------------------- |

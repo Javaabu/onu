@@ -19,7 +19,7 @@ What you get out of the box:
 
 What you still need to do:
 
-- Give every control a label (a `FormField`, a `<label>`, or `aria-label`).
+- Give every control a label (the `label` prop, a `FormField`, a `<label>`, or `aria-label`).
 - Give meaningful icons a `label`, and images real `alt` text.
 - Add a [`SkipLink`](../layout-and-navigation/skip-link) at the top of each layout.
 - Keep your own colours to the token palette, or check their contrast.

@@ -8,12 +8,14 @@ shadcn's checkbox plus a label, description and an indeterminate (mixed) state. 
 ```tsx
 import { Checkbox } from '@javaabu/onu';
 
-<Checkbox label="Send me SMS updates" description="We text you when your status changes." />
+<Checkbox fieldLabel="Notifications" label="Send me SMS updates" description="We text you when your status changes." />
 <Checkbox label="All utilities" checked={all} indeterminate={some} onCheckedChange={toggleAll} />
 <Checkbox aria-label="Select row" size="sm" />
 ```
 
 ## Props
+
+Keep `label` beside the control. Use `fieldLabel` for a separate [field label](../form-scaffolding/form-field), and pass `help` and `error` directly. Use `labelLayout`, `labelAside` and `hideLabel` for the field label. `labelPosition` still controls the caption beside the control.
 
 All Radix checkbox props (`checked`, `defaultChecked`, `onCheckedChange`, `name`, `value`, `required`, `disabled`), plus:
 

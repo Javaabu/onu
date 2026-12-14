@@ -11,6 +11,11 @@ import { SearchBox } from "./search-box"
 vi.setConfig({ testTimeout: 30_000 })
 
 describe("SearchBox", () => {
+  it("uses the field label instead of the default search name", () => {
+    renderWithOnu(<SearchBox label="Find records" help="Search by title." />)
+    expect(screen.getByRole("searchbox", { name: "Find records" })).toHaveAccessibleDescription("Search by title.")
+  })
+
   it("does nothing while typing and submits on Enter (§25.6)", async () => {
     const onSearch = vi.fn()
     const onValueChange = vi.fn()

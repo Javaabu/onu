@@ -1,4 +1,4 @@
-import { Fieldset, FormField, FormGroup, Label, TextInput, Textarea } from "@javaabu/onu"
+import { Fieldset, FormGroup, Label, TextInput, Textarea } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -18,64 +18,40 @@ export default function FormLayoutDemo() {
         className="grid"
       >
         <FormGroup columns={3}>
-          <FormField label="First name" required>
-            <TextInput defaultValue="Mohamed" />
-          </FormField>
-          <FormField label="Middle name">
-            <TextInput />
-          </FormField>
-          <FormField label="Last name" required>
-            <TextInput defaultValue="Ibrahim" />
-          </FormField>
-          <FormField label="Address" className="col-span-full">
-            <TextInput defaultValue="H. Seaview, Majeedhee Magu, Malé" />
-          </FormField>
+          <TextInput label="First name" required defaultValue="Mohamed" />
+          <TextInput label="Middle name" />
+          <TextInput label="Last name" required defaultValue="Ibrahim" />
+          <TextInput label="Address" fieldClassName="col-span-full" defaultValue="H. Seaview, Majeedhee Magu, Malé" />
         </FormGroup>
       </DemoSection>
 
       <DemoSection title="Fieldset variants" className="gap-6 grid">
         <Fieldset legend="Plain section" description="Default look, for simple forms.">
-          <FormField label="Island">
-            <TextInput defaultValue="Fuvahmulah" />
-          </FormField>
+          <TextInput label="Island" defaultValue="Fuvahmulah" />
         </Fieldset>
         <Fieldset legend="Card section" variant="card" labelLayout="inline">
-          <FormField label="Atoll">
-            <TextInput defaultValue="Gnaviyani" />
-          </FormField>
-          <FormField label="Notes" help="Shown to the reviewer.">
-            <Textarea />
-          </FormField>
+          <TextInput label="Atoll" defaultValue="Gnaviyani" />
+          <Textarea label="Notes" help="Shown to the reviewer." />
         </Fieldset>
         <div className="gap-6 grid">
           <Fieldset legend="Separated 1" variant="separated">
-            <FormField label="Phone">
-              <TextInput type="tel" defaultValue="+960 7771234" dir="ltr" />
-            </FormField>
+            <TextInput label="Phone" type="tel" defaultValue="+960 7771234" dir="ltr" />
           </Fieldset>
           <Fieldset legend="Separated 2" variant="separated">
-            <FormField label="Email">
-              <TextInput type="email" dir="ltr" />
-            </FormField>
+            <TextInput label="Email" type="email" dir="ltr" />
           </Fieldset>
         </div>
       </DemoSection>
 
       <DemoSection title="Collapsible and disabled sections" className="gap-6 grid">
         <Fieldset legend="Advanced settings" collapsible defaultOpen={false} variant="card">
-          <FormField label="Webhook URL">
-            <TextInput type="url" dir="ltr" placeholder="https://" />
-          </FormField>
+          <TextInput label="Webhook URL" type="url" dir="ltr" placeholder="https://" />
         </Fieldset>
         <Fieldset legend="ދިވެހި ބައި" collapsible variant="card">
-          <FormField label="ނަން">
-            <TextInput thaana />
-          </FormField>
+          <TextInput label="ނަން" thaana />
         </Fieldset>
         <Fieldset legend="Locked section" disabled variant="card">
-          <FormField label="Licence number">
-            <TextInput defaultValue="TL-2026-118" />
-          </FormField>
+          <TextInput label="Licence number" defaultValue="TL-2026-118" />
         </Fieldset>
       </DemoSection>
 

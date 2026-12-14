@@ -9,9 +9,7 @@ Shows/hides or enables/disables part of a form depending on another field's valu
 import { ConditionalDisplay } from "@javaabu/onu"
 
 <ConditionalDisplay value={type} when="company">
-  <FormField label="Company name" name="company_name">
-    <TextInput />
-  </FormField>
+  <TextInput label="Company name" name="company_name" />
 </ConditionalDisplay>
 
 // Any value (state, watch(), props)

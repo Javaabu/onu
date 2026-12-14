@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FormField, ReportingPeriodPicker, type ReportingPeriod } from "@javaabu/onu"
+import { ReportingPeriodPicker, type ReportingPeriod } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { Dhivehi } from "./_dhivehi"
@@ -16,32 +16,26 @@ export default function ReportingPeriodPickerDemo() {
   return (
     <DemoPage>
       <DemoSection title="Calendar year" className="max-w-md gap-4 grid">
-        <FormField
+        <ReportingPeriodPicker
           label="Revenue report (MVR)"
           name="period"
           help={period ? `${period.type}: ${period.from.toDateString()} – ${period.to.toDateString()}` : "No period"}
-        >
-          <ReportingPeriodPicker value={period} onValueChange={setPeriod} />
-        </FormField>
+          value={period}
+          onValueChange={setPeriod}
+        />
       </DemoSection>
       <DemoSection
         title="Financial year from July"
         description="Quarters and years follow the financial year."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Budget period">
-          <ReportingPeriodPicker fiscalYearStartMonth={6} defaultType="quarterly" />
-        </FormField>
-        <FormField label="Yearly only">
-          <ReportingPeriodPicker fiscalYearStartMonth={6} types={["yearly"]} />
-        </FormField>
+        <ReportingPeriodPicker label="Budget period" fiscalYearStartMonth={6} defaultType="quarterly" />
+        <ReportingPeriodPicker label="Yearly only" fiscalYearStartMonth={6} types={["yearly"]} />
       </DemoSection>
       <DemoSection title="ދިވެހި" className="max-w-md gap-4 grid">
         <Dhivehi>
           <div dir="rtl" lang="dv">
-            <FormField label="ރިޕޯޓުގެ މުއްދަތު">
-              <ReportingPeriodPicker />
-            </FormField>
+            <ReportingPeriodPicker label="ރިޕޯޓުގެ މުއްދަތު" />
           </div>
         </Dhivehi>
       </DemoSection>

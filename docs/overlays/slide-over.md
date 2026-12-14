@@ -21,9 +21,7 @@ import { Button, SlideOver, SlideOverClose } from "@javaabu/onu"
     </>
   }
 >
-  <FormField label="Vessel name">
-    <TextInput defaultValue="Hithadhoo Express" />
-  </FormField>
+  <TextInput label="Vessel name" defaultValue="Hithadhoo Express" />
 </SlideOver>
 ```
 

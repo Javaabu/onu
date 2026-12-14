@@ -6,7 +6,6 @@ import {
   Card,
   DateRangePicker,
   DualListbox,
-  FormField,
   FormGroup,
   Icon,
   PageTitle,
@@ -166,31 +165,32 @@ export default function ExportPage() {
         />
 
         <Card headingLevel={2} title={tr("1. Format", "1. ފޯމެޓް")}>
-          <FormField label={tr("File format", "ފައިލްގެ ފޯމެޓް")} name="format" hideLabel>
-            <RadioGroup
-              variant="card"
-              value={format}
-              onValueChange={setFormat}
-              className="sm:grid-cols-2"
-              options={[
-                {
-                  value: "csv",
-                  label: "CSV",
-                  description: tr(
-                    "Opens in Excel, Numbers or Google Sheets",
-                    "އެކްސެލް، ނަމްބަރސް ނުވަތަ ގޫގުލް ޝީޓްސްގައި ހުޅުވޭ",
-                  ),
-                  icon: <Icon name="file-spreadsheet" />,
-                },
-                {
-                  value: "json",
-                  label: "JSON",
-                  description: tr("For developers and other systems", "ޑިވެލޮޕަރުންނާއި އެހެން ސިސްޓަމްތަކަށް"),
-                  icon: <Icon name="code" />,
-                },
-              ]}
-            />
-          </FormField>
+          <RadioGroup
+            label={tr("File format", "ފައިލްގެ ފޯމެޓް")}
+            name="format"
+            hideLabel
+            variant="card"
+            value={format}
+            onValueChange={setFormat}
+            className="sm:grid-cols-2"
+            options={[
+              {
+                value: "csv",
+                label: "CSV",
+                description: tr(
+                  "Opens in Excel, Numbers or Google Sheets",
+                  "އެކްސެލް، ނަމްބަރސް ނުވަތަ ގޫގުލް ޝީޓްސްގައި ހުޅުވޭ",
+                ),
+                icon: <Icon name="file-spreadsheet" />,
+              },
+              {
+                value: "json",
+                label: "JSON",
+                description: tr("For developers and other systems", "ޑިވެލޮޕަރުންނާއި އެހެން ސިސްޓަމްތަކަށް"),
+                icon: <Icon name="code" />,
+              },
+            ]}
+          />
         </Card>
 
         <Card
@@ -202,48 +202,48 @@ export default function ExportPage() {
           )}
         >
           <FormGroup columns={2}>
-            <FormField
+            <SearchableSelect
               label={tr("Status", "ސްޓޭޓަސް")}
               name="status"
               help={tr("Leave empty for all", "ހުރިހާ އެއްޗަކަށް ހުސްކޮށް ބާއްވާ")}
-            >
-              <SearchableSelect
-                multiple
-                options={labels.options.statuses}
-                value={statuses}
-                onValueChange={(v) => setStatuses(v)}
-                placeholder={tr("All statuses", "ހުރިހާ ސްޓޭޓަހެއް")}
-              />
-            </FormField>
-            <FormField
+              multiple
+              options={labels.options.statuses}
+              value={statuses}
+              onValueChange={(v) => setStatuses(v)}
+              placeholder={tr("All statuses", "ހުރިހާ ސްޓޭޓަހެއް")}
+            />
+            <SearchableSelect
               label={tr("Island", "ރަށް")}
               name="island"
               help={tr("Leave empty for all", "ހުރިހާ އެއްޗަކަށް ހުސްކޮށް ބާއްވާ")}
-            >
-              <SearchableSelect
-                multiple
-                options={labels.options.islands}
-                value={islands}
-                onValueChange={(v) => setIslands(v)}
-                placeholder={tr("All islands", "ހުރިހާ ރަށެއް")}
-              />
-            </FormField>
+              multiple
+              options={labels.options.islands}
+              value={islands}
+              onValueChange={(v) => setIslands(v)}
+              placeholder={tr("All islands", "ހުރިހާ ރަށެއް")}
+            />
           </FormGroup>
-          <FormField label={tr("Submitted between", "ހުށަހެޅި މުއްދަތު")} name="submitted" className="mt-4">
-            <DateRangePicker value={range} onValueChange={setRange} />
-          </FormField>
+          <DateRangePicker
+            label={tr("Submitted between", "ހުށަހެޅި މުއްދަތު")}
+            name="submitted"
+            fieldClassName="mt-4"
+            value={range}
+            onValueChange={setRange}
+          />
         </Card>
 
         <Card headingLevel={2} title={tr("3. Columns", "3. ކޮލަމްތައް")}>
-          <FormField label={tr("Columns to include", "ހިމަނާ ކޮލަމްތައް")} name="columns" hideLabel error={error}>
-            <DualListbox
-              options={(Object.keys(columnLabels) as Column[]).map((c) => ({ value: c, label: columnLabels[c] }))}
-              value={columns}
-              onValueChange={(v) => setColumns(v)}
-              availableLabel={tr("Available", "ލިބެން ހުރި")}
-              selectedLabel={tr("In the file", "ފައިލުގައި")}
-            />
-          </FormField>
+          <DualListbox
+            label={tr("Columns to include", "ހިމަނާ ކޮލަމްތައް")}
+            name="columns"
+            hideLabel
+            error={error}
+            options={(Object.keys(columnLabels) as Column[]).map((c) => ({ value: c, label: columnLabels[c] }))}
+            value={columns}
+            onValueChange={(v) => setColumns(v)}
+            availableLabel={tr("Available", "ލިބެން ހުރި")}
+            selectedLabel={tr("In the file", "ފައިލުގައި")}
+          />
         </Card>
 
         <Card headingLevel={2} title={tr("4. Export", "4. އެކްސްޕޯޓް")}>

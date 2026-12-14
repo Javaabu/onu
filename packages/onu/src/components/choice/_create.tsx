@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { FormFieldBoundary } from "../form/form-field"
 import { useAnnouncer } from "../../a11y/use-announcer"
 import { hasExactMatch, type ChoiceOption } from "./options"
 import { registerEnglish } from "../../i18n/english"
@@ -117,5 +118,10 @@ export function useQuickCreate({
         })
       : null
 
-  return { createItem, dialog, announcement, created }
+  return {
+    createItem,
+    dialog: dialog == null ? null : <FormFieldBoundary>{dialog}</FormFieldBoundary>,
+    announcement,
+    created,
+  }
 }

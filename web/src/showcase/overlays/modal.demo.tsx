@@ -1,7 +1,6 @@
 import * as React from "react"
 import {
   Button,
-  FormField,
   Modal,
   ModalBody,
   ModalClose,
@@ -49,15 +48,9 @@ export default function ModalDemo() {
           }
         >
           <div className="gap-4 grid">
-            <FormField label="Full name" required>
-              <TextInput defaultValue="Aishath Ali" />
-            </FormField>
-            <FormField label="ނަން">
-              <TextInput thaana defaultValue="އައިޝަތު ޢަލީ" />
-            </FormField>
-            <FormField label="Island">
-              <TextInput defaultValue="Hulhumalé" />
-            </FormField>
+            <TextInput label="Full name" required defaultValue="Aishath Ali" />
+            <TextInput label="ނަން" thaana defaultValue="އައިޝަތު ޢަލީ" />
+            <TextInput label="Island" defaultValue="Hulhumalé" />
           </div>
         </Modal>
       </DemoSection>

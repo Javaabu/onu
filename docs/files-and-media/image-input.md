@@ -8,19 +8,21 @@ Picks one image with a preview, and Replace / Remove buttons. The value can be a
 ```tsx
 import { ImageInput } from "@javaabu/onu"
 
-<FormField label="Guest house photo" name="photo">
-  <ImageInput
-    alt="Guest house in Maafushi"
-    defaultValue={guestHouse.photoUrl}
-    removeName="remove_photo"
-    maxSize={2 * 1024 * 1024}
-  />
-</FormField>
+<ImageInput
+  label="Guest house photo"
+  name="photo"
+  alt="Guest house in Maafushi"
+  defaultValue={guestHouse.photoUrl}
+  removeName="remove_photo"
+  maxSize={2 * 1024 * 1024}
+/>
 ```
 
 When an existing image is removed, `removeName` renders a hidden input set to `1` so the server knows to delete it.
 
 ## Props
+
+Supports the [shared field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop           | Type                                              | Default                | Description                                               |
 | -------------- | ------------------------------------------------- | ---------------------- | --------------------------------------------------------- |

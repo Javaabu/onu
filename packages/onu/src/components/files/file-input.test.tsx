@@ -77,6 +77,23 @@ function Controlled({
 }
 
 describe("FileInput", () => {
+  it("wires a labelled dropzone and infers its upload response", () => {
+    renderWithOnu(
+      <FileInput
+        appearance="dropzone"
+        label="Passport"
+        help="PDF only."
+        error="Missing."
+        upload={async () => ({ key: 1 })}
+        getValue={(result) => result.key}
+      />,
+    )
+    const input = screen.getByLabelText("Passport")
+    expect(input).toHaveAttribute("type", "file")
+    expect(input).toHaveAttribute("aria-invalid", "true")
+    expect(input).toHaveAccessibleDescription(/PDF only. Missing./)
+  })
+
   it("is a labelled native file input with a summary", async () => {
     const onValueChange = vi.fn()
     const { container } = renderWithOnu(

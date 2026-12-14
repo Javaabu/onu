@@ -1,5 +1,4 @@
 import * as React from "react"
-import { FormField } from "@javaabu/onu"
 import { MapPolygon, type PolygonCollection } from "@javaabu/onu/maps"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -18,9 +17,7 @@ export default function MapPolygonDemo() {
   return (
     <DemoPage>
       <DemoSection title="Zones" description="Two wards in Malé. Select one to see its points." className="grid">
-        <FormField label="Collection zones" name="zones">
-          <MapPolygon value={value} onValueChange={setValue} tone="chart-2" />
-        </FormField>
+        <MapPolygon fieldLabel="Collection zones" name="zones" value={value} onValueChange={setValue} tone="chart-2" />
         <details className="text-sm">
           <summary className="cursor-pointer text-muted-foreground">GeoJSON value</summary>
           <pre className="mt-2 max-h-56 p-3 text-xs overflow-auto rounded-md bg-muted" dir="ltr">
@@ -29,14 +26,17 @@ export default function MapPolygonDemo() {
         </details>
       </DemoSection>
       <DemoSection title="Single polygon, empty" className="grid">
-        <FormField label="Plot boundary" required help="Draw the plot on the map, or add its corners below.">
-          <MapPolygon multiple={false} center={{ lat: 4.2105, lng: 73.5402 }} zoom={16} />
-        </FormField>
+        <MapPolygon
+          fieldLabel="Plot boundary"
+          required
+          help="Draw the plot on the map, or add its corners below."
+          multiple={false}
+          center={{ lat: 4.2105, lng: 73.5402 }}
+          zoom={16}
+        />
       </DemoSection>
       <DemoSection title="Read only" className="grid">
-        <FormField label="Approved zones" disabled>
-          <MapPolygon defaultValue={ZONES} />
-        </FormField>
+        <MapPolygon fieldLabel="Approved zones" disabled defaultValue={ZONES} />
       </DemoSection>
     </DemoPage>
   )

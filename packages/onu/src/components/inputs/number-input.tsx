@@ -8,7 +8,8 @@ import { cn } from "../../lib/utils"
 import { InputGroupButton } from "../../ui/input-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select"
 import { useFormFieldControl } from "../form/form-field"
-import { TextInput, type TextInputProps } from "./text-input"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
+import { TextInput, type TextInputControlProps } from "./text-input"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -40,10 +41,13 @@ export interface NumberInputUnitOption {
   disabled?: boolean
 }
 
-interface NumberInputBaseProps extends Omit<
-  TextInputProps,
-  "type" | "thaana" | "thaanaToggle" | "value" | "defaultValue" | "min" | "max" | "step" | "inputMode"
-> {
+interface NumberInputBaseProps
+  extends
+    InputFieldProps,
+    Omit<
+      TextInputControlProps,
+      "type" | "thaana" | "thaanaToggle" | "value" | "defaultValue" | "min" | "max" | "step" | "inputMode"
+    > {
   min?: number
   max?: number
   /** Arrow key step. Default `1`. */
@@ -69,7 +73,7 @@ interface NumberInputBaseProps extends Omit<
   unitLabel?: string
   /** Which side the unit sits on. Default `"end"`. */
   unitPosition?: "start" | "end"
-  classNames?: TextInputProps["classNames"] & {
+  classNames?: TextInputControlProps["classNames"] & {
     unit?: string
     unitTrigger?: string
     decrement?: string
@@ -201,7 +205,9 @@ function usePressRepeat(action: () => boolean, delay: number, interval: number) 
  * `unit` / `units` add a fixed unit or a unit select; `stepper` adds large
  * − and + buttons with press-and-hold repeat (cart quantities, guest counts).
  */
-export function NumberInput(allProps: NumberInputProps) {
+export const NumberInput = /* @__PURE__ */ withFormField(NumberInputControl)
+
+function NumberInputControl(allProps: NumberInputProps) {
   const {
     value: valueProp,
     defaultValue,
@@ -252,7 +258,7 @@ export function NumberInput(allProps: NumberInputProps) {
   // While focused, the raw text being edited and the value it stood for. If the value changes
   // from outside (a stepper button, a controlled parent), the text follows the new value.
   const [editing, setEditing] = React.useState<{ text: string; value: number | null } | null>(null)
-  const { name } = useFormFieldControl({ name: nameProp })
+  const { name, disabled } = useFormFieldControl({ name: nameProp, disabled: props.disabled })
 
   const scale = formatOptions?.style === "percent" ? 100 : 1
   const precision = Math.max(decimalsOf(step), decimalsOf(min), decimalsOf(max))
@@ -312,7 +318,7 @@ export function NumberInput(allProps: NumberInputProps) {
   let incrementButton: React.ReactNode = null
   if (stepper) {
     // Buttons at a limit use aria-disabled, not disabled: a disabled descendant would grey out the whole group.
-    const inactive = props.disabled || props.readOnly
+    const inactive = disabled || props.readOnly
     const button = cn(stepperButtonSizes[size], "aria-disabled:pointer-events-none aria-disabled:opacity-40")
     decrementButton = (
       <InputGroupButton
@@ -347,7 +353,7 @@ export function NumberInput(allProps: NumberInputProps) {
   }
 
   const unitAddon = units?.length ? (
-    <Select value={selectedUnit} onValueChange={setSelectedUnit} name={unitName} disabled={props.disabled}>
+    <Select value={selectedUnit} onValueChange={setSelectedUnit} name={unitName} disabled={disabled}>
       <SelectTrigger
         size="sm"
         data-slot="unit-select"
@@ -452,9 +458,7 @@ export function NumberInput(allProps: NumberInputProps) {
         className={cn("tabular-nums", stepper && [numberInputVariants({ size }), "touch:h-12"], props.className)}
         classNames={stepper ? { ...classNames, input: cn("font-medium text-center", classNames?.input) } : classNames}
       />
-      {name ? (
-        <input type="hidden" name={name} value={value ?? ""} form={props.form} disabled={props.disabled} />
-      ) : null}
+      {name ? <input type="hidden" name={name} value={value ?? ""} form={props.form} disabled={disabled} /> : null}
     </>
   )
 }

@@ -15,9 +15,7 @@ pnpm add @tiptap/core @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/exten
 import { WysiwygEditor } from "@javaabu/onu/editor"
 
 export const Example = (
-  <FormField label="Body" name="body">
-    <WysiwygEditor />
-  </FormField>
+  <WysiwygEditor label="Body" name="body" />
 )
 ```
 
@@ -73,6 +71,8 @@ The image dialog takes a URL and alt text. Pass `onImageUpload` to add an **Uplo
 ```
 
 ## Props
+
+Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `error` and `labelLayout` directly.
 
 | Prop                | Type                              | Default           | Description                                                                |
 | ------------------- | --------------------------------- | ----------------- | -------------------------------------------------------------------------- |

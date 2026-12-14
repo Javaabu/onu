@@ -1,8 +1,9 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import type * as React from "react"
 
-import { useFormField, useFormFieldControl } from "../components/form/form-field"
+import { useFormFieldControl } from "../components/form/form-field"
 import { ShapeEditor, useShapesValue, type ShapeEditorClassNames } from "./_shape-editor"
 import {
   formatDistance,
@@ -23,7 +24,7 @@ registerEnglish({ map: en_map })
 
 export type RouteFeature = GeoJsonFeature<GeoJsonLineString>
 
-export interface MapRouteProps {
+export interface MapRouteProps extends InputFieldProps {
   /** GeoJSON LineString feature. `null` when no route is drawn. */
   value?: RouteFeature | null
   defaultValue?: RouteFeature | null
@@ -66,7 +67,6 @@ function MapRouteInner(props: MapRouteProps) {
     ref,
   } = props
   const { t, locale } = useI18n()
-  const field = useFormField()
   const control = useFormFieldControl({ name: props.name, disabled: props.disabled, required: props.required })
   const [value, setValue] = useControllableState<RouteFeature | null>(valueProp, defaultValue, (v) => {
     onValueChange?.(v)
@@ -91,7 +91,6 @@ function MapRouteInner(props: MapRouteProps) {
         disabled={!!control.disabled}
         tone={tone}
         label={label ?? t("map.routeLabel")}
-        groupLabelledBy={field?.labelId}
         center={center}
         zoom={zoom}
         minPoints={2}
@@ -108,7 +107,9 @@ function MapRouteInner(props: MapRouteProps) {
 }
 
 /** Draw a route as a line (patrol path, ferry line, delivery route). Its length is measured with turf. */
-export function MapRoute(props: MapRouteProps) {
+export const MapRoute = /* @__PURE__ */ withFormField(MapRouteControl, { preserveLabel: true })
+
+function MapRouteControl(props: MapRouteProps) {
   return (
     <EnsureMapProvider>
       <MapRouteInner {...props} />

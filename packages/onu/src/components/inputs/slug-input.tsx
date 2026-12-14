@@ -9,7 +9,9 @@ import { cn } from "../../lib/utils"
 import { InputGroupButton } from "../../ui/input-group"
 import { thaanaToLatin } from "./_thaana-latin"
 import { useMergedRef } from "../../hooks/use-merged-ref"
-import { TextInput, type TextInputProps } from "./text-input"
+import { TextInput, type TextInputControlProps } from "./text-input"
+import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -34,10 +36,10 @@ export function toSlug(text: string, { separator = "-", preserveTrailing = false
   return slugify(thaanaToLatin(text), { separator, preserveTrailingDash: preserveTrailing && separator === "-" })
 }
 
-export interface SlugInputProps extends Omit<
-  TextInputProps,
-  "thaana" | "thaanaToggle" | "value" | "defaultValue" | "prefix"
-> {
+export interface SlugInputProps
+  extends
+    InputFieldProps,
+    Omit<TextInputControlProps, "thaana" | "thaanaToggle" | "value" | "defaultValue" | "prefix"> {
   /** Text the slug is generated from, usually the title field's value. */
   source?: string
   /** Controlled slug. */
@@ -58,14 +60,16 @@ export interface SlugInputProps extends Omit<
   separator?: string
   /** Custom slug function. Defaults to `toSlug`. */
   slugify?: (text: string) => string
-  classNames?: TextInputProps["classNames"] & { wrapper?: string; toggle?: string; preview?: string }
+  classNames?: TextInputControlProps["classNames"] & { wrapper?: string; toggle?: string; preview?: string }
 }
 
 /**
  * Slug generator: follows a source value (e.g. the title) while locked, can be
  * unlocked to edit by hand, and shows a URL preview. Works with Thaana titles.
  */
-export function SlugInput({
+export const SlugInput = /* @__PURE__ */ withFormField(SlugInputControl)
+
+function SlugInputControl({
   source = "",
   value: valueProp,
   defaultValue,
@@ -85,6 +89,7 @@ export function SlugInput({
   ...props
 }: SlugInputProps) {
   const { t } = useI18n()
+  const { disabled } = useFormFieldControl({ disabled: props.disabled })
   const local = React.useRef<HTMLInputElement>(null)
   const merged = useMergedRef(local, ref)
   const previewId = React.useId()
@@ -145,7 +150,7 @@ export function SlugInput({
                 aria-label={t("input.slugAuto")}
                 aria-pressed={auto}
                 title={t("input.slugAuto")}
-                disabled={props.disabled}
+                disabled={disabled}
                 onClick={toggle}
                 className={cn("touch:size-11", classNames?.toggle)}
               >

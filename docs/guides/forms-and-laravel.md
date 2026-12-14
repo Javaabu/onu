@@ -7,15 +7,13 @@ Inertia owns the request. Pass each field its message and pass the submit button
 
 ```tsx
 import { Form as InertiaForm } from "@inertiajs/react"
-import { FormField, SubmitButton, TextInput, ValidationSummary } from "@javaabu/onu"
+import { SubmitButton, TextInput, ValidationSummary } from "@javaabu/onu"
 
 <InertiaForm action="/users" method="post">
   {({ errors, processing }) => (
     <>
       <ValidationSummary errors={errors} />
-      <FormField name="email" label="Email" error={errors.email}>
-        <TextInput type="email" />
-      </FormField>
+      <TextInput name="email" label="Email" error={errors.email} type="email" />
       <SubmitButton processing={processing}>Save</SubmitButton>
     </>
   )}

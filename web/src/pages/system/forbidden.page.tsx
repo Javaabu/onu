@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Button, ForbiddenPage, Icon, Modal, FormField, Textarea, toast } from "@javaabu/onu"
+import { Button, ForbiddenPage, Icon, Modal, Textarea, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"
@@ -69,15 +69,15 @@ export default function ForbiddenSamplePage() {
           </>
         }
       >
-        <FormField label={tr("Why do you need access?", "ހުއްދަ ބޭނުންވާ ސަބަބު")} name="reason">
-          <Textarea
-            rows={3}
-            defaultValue={tr(
-              "I cover the roles desk on Thursdays.",
-              "ބުރާސްފަތި ދުވަހު ރޯލްތަކުގެ މަސައްކަތް ކުރަނީ އަހަރެން.",
-            )}
-          />
-        </FormField>
+        <Textarea
+          label={tr("Why do you need access?", "ހުއްދަ ބޭނުންވާ ސަބަބު")}
+          name="reason"
+          rows={3}
+          defaultValue={tr(
+            "I cover the roles desk on Thursdays.",
+            "ބުރާސްފަތި ދުވަހު ރޯލްތަކުގެ މަސައްކަތް ކުރަނީ އަހަރެން.",
+          )}
+        />
       </Modal>
     </AdminShell>
   )

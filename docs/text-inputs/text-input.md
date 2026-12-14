@@ -8,16 +8,12 @@ A single-line text input with optional addons and [Thaana keyboard](../guides/dh
 ```tsx
 import { TextInput } from "@javaabu/onu"
 
-<TextInput placeholder="Full name" />
+<TextInput label="Name" name="name" help="As shown on your ID card" required />
 ```
 
-Inside a [`FormField`](../form-scaffolding/form-field) the input gets its `id`, `name`, `aria-describedby`, `aria-invalid`, `aria-required` and `disabled` from the field:
+Pass `label`, `help` or `error` to render a [FormField](../form-scaffolding/form-field) automatically. The field connects the label, help and errors to the input and inherits the form's layout and disabled state. Keep `error={errors.email}` in place even when the value is undefined so the input and its live region stay mounted.
 
-```tsx
-<FormField label="Name" name="name" help="As shown on your ID card" required>
-  <TextInput />
-</FormField>
-```
+Without these props, the input stays bare. A surrounding `FormField` takes precedence over field props on the input. Hidden inputs always stay bare.
 
 ## Thaana
 
@@ -43,9 +39,7 @@ Addons sit at the inline start and end, so they swap sides in RTL.
 `type="email"` and `type="url"` set the matching keyboard on phones (`inputMode`), browser autofill (`autoComplete="email"` / `"url"`), turn off auto-capitalisation, autocorrect and spell check, and keep the input left-to-right even on a Dhivehi page (R11.7). Any of those attributes you pass yourself wins, except `dir`, which is always `ltr`. `thaana` and `thaanaToggle` are ignored for these types: addresses are Latin.
 
 ```tsx
-<FormField label="Email" name="email" required>
-  <TextInput type="email" startAddon={<Icon name="mail" />} />
-</FormField>
+<TextInput label="Email" name="email" type="email" startAddon={<Icon name="mail" />} error={errors.email} required />
 
 <TextInput type="url" placeholder="example.mv" />
 <TextInput type="url" urlProtocol={false} placeholder="/news/ferry-schedule" />
@@ -59,13 +53,19 @@ A URL without a scheme gets `urlProtocol` (default `https://`) when the user lea
 
 | Prop           | Type                                    | Default | Description                                               |
 | -------------- | --------------------------------------- | ------- | --------------------------------------------------------- |
+| `label` | `ReactNode` | | Label linked to the input |
+| `help` | `ReactNode` | | Supporting text below the input |
+| `error` | `string \| string[] \| null` | | Validation messages |
+| `labelLayout` | `"stacked" \| "inline"` | inherited | Label position |
+| `hideLabel` | `boolean` | `false` | Keep the label accessible but visually hidden |
+| `labelAside` | `ReactNode` | | Beside a stacked label or below an inline control |
 | `thaana`       | `boolean \| ThaanaOptions`              | `false` | Type Thaana from a Latin keyboard (not for email and URL) |
 | `thaanaToggle` | `boolean`                               | `false` | Show a Thaana/Latin toggle button                         |
 | `size` | `"sm" \| "default" \| "lg"` | `"default"` | Field height: 28, 32 or 40 px |
 | `urlProtocol`  | `string \| false`                       | `"https://"` | `type="url"`: added on blur when the scheme is missing; `false` turns it off |
 | `startAddon`   | `ReactNode`                             |         | Content before the input                                  |
 | `endAddon`     | `ReactNode`                             |         | Content after the input                                   |
-| `classNames`   | `{ root, input, startAddon, endAddon }` |         | Classes for each part                                     |
+| `classNames`   | `{ field, label, control, help, error, root, input, startAddon, endAddon }` |         | Classes for each part                                     |
 | `className`    | `string`                                |         | Classes for the input (or the group when addons are used) |
 
 All other `<input>` props are passed to the input, and `ref` points at the `<input>`.
@@ -74,7 +74,7 @@ All other `<input>` props are passed to the input, and `ref` points at the `<inp
 
 ## Accessibility
 
-- Always give the input a label: a `FormField`, a `<label>`, or `aria-label`.
+- Always give the input a label: the `label` prop, a `FormField`, a `<label>`, or `aria-label`.
 - Email and URL inputs are always `dir="ltr"`, so the caret and text stay left-to-right inside an RTL form.
 - While Thaana is on, the input has `dir="rtl"` and `lang="dv"`, so screen readers can pick a Dhivehi voice and the caret moves right to left. In Latin mode it has `dir="auto"` and no `lang`.
 - The keyboard inserts text the way typing does, so the browser's undo and `onChange` keep working. Text composed by a native Thaana keyboard or another IME passes through untouched.

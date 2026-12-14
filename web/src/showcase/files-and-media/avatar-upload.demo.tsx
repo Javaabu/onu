@@ -1,4 +1,3 @@
-import { FormField } from "@javaabu/onu"
 import { AvatarUpload } from "@javaabu/onu/media"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -10,12 +9,14 @@ export default function AvatarUploadDemo() {
   return (
     <DemoPage>
       <DemoSection title="With crop step" className="gap-6 grid">
-        <FormField label="Profile photo" help="You can crop the photo after choosing it.">
-          <AvatarUpload personName="Aishath Shifa" size="lg" maxSize={5 * 1024 * 1024} />
-        </FormField>
-        <FormField label="ފޮޓޯ">
-          <AvatarUpload personName="އަޙްމަދު ނާޒިމް" defaultValue={scene("", 25, 400, 400)} />
-        </FormField>
+        <AvatarUpload
+          label="Profile photo"
+          help="You can crop the photo after choosing it."
+          personName="Aishath Shifa"
+          size="lg"
+          maxSize={5 * 1024 * 1024}
+        />
+        <AvatarUpload label="ފޮޓޯ" personName="އަޙްމަދު ނާޒިމް" defaultValue={scene("", 25, 400, 400)} />
       </DemoSection>
       <DemoSection title="Sizes" className="gap-6 flex flex-wrap items-center">
         <AvatarUpload personName="Ali Shareef" size="sm" crop={false} />

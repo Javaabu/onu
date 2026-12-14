@@ -1,12 +1,13 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import * as React from "react"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../../ui/input-group"
-import { useFormFieldControl } from "../form/form-field"
+import { useFormField, useFormFieldControl } from "../form/form-field"
 import { useMergedRef } from "../../hooks/use-merged-ref"
 import { registerEnglish } from "../../i18n/english"
 import { listing as en_listing } from "../../locales/en/listing"
@@ -14,10 +15,10 @@ import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ listing: en_listing })
 
-export interface SearchBoxProps extends Omit<
-  React.ComponentProps<"input">,
-  "value" | "defaultValue" | "onChange" | "size" | "type"
-> {
+export interface SearchBoxProps
+  extends
+    InputFieldProps,
+    Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "size" | "type"> {
   /** The applied search. The box shows it and resets to it when it changes. */
   value?: string
   defaultValue?: string
@@ -44,7 +45,9 @@ export interface SearchBoxProps extends Omit<
  * Enter or leaves the box after changing the text, so every keystroke does not
  * trigger a request (§25.6).
  */
-export function SearchBox({
+export const SearchBox = /* @__PURE__ */ withFormField(SearchBoxControl)
+
+function SearchBoxControl({
   value,
   defaultValue = "",
   onSearch,
@@ -65,6 +68,7 @@ export function SearchBox({
   const local = React.useRef<HTMLInputElement>(null)
   const merged = useMergedRef(local, ref)
   const { fieldProps } = useThaanaField(local, thaana)
+  const field = useFormField()
   const controlProps = useFormFieldControl(props)
 
   const [applied, setApplied] = React.useState(value ?? defaultValue)
@@ -100,7 +104,9 @@ export function SearchBox({
         type="search"
         enterKeyHint="search"
         autoComplete="off"
-        aria-label={props["aria-label"] ?? (props["aria-labelledby"] ? undefined : t("listing.search"))}
+        aria-label={
+          props["aria-label"] ?? (field?.labelId || props["aria-labelledby"] ? undefined : t("listing.search"))
+        }
         placeholder={placeholder ?? t("listing.searchPlaceholder")}
         value={draft}
         className={cn("[&::-webkit-search-cancel-button]:appearance-none", classNames?.input)}

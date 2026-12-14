@@ -3,7 +3,6 @@ import {
   Form,
   ValidationSummary,
   Fieldset,
-  FormField,
   FormGroup,
   SubmitButton,
   TextInput,
@@ -59,24 +58,22 @@ export default function FormDemo() {
         >
           <ValidationSummary errors={fields} />
           <FormGroup columns={2}>
-            <FormField label="Full name" name="name" error={fields.name} required>
-              <TextInput placeholder="Aishath Shifa" />
-            </FormField>
-            <FormField label="Email" name="email" error={fields.email} required>
-              <TextInput type="email" defaultValue="shifa@taken.mv" dir="ltr" />
-            </FormField>
-            <FormField label="ނަން (ދިވެހިން)" name="name_dv" className="col-span-full">
-              <TextInput thaana />
-            </FormField>
+            <TextInput label="Full name" name="name" error={fields.name} required placeholder="Aishath Shifa" />
+            <TextInput
+              label="Email"
+              name="email"
+              error={fields.email}
+              required
+              type="email"
+              defaultValue="shifa@taken.mv"
+              dir="ltr"
+            />
+            <TextInput label="ނަން (ދިވެހިން)" name="name_dv" fieldClassName="col-span-full" thaana />
           </FormGroup>
           <Fieldset legend="Address" description="Permanent address as registered." collapsible defaultOpen={false}>
             <FormGroup columns={2}>
-              <FormField label="Island" name="island">
-                <TextInput defaultValue="Hulhumalé" />
-              </FormField>
-              <FormField label="House" name="house">
-                <TextInput defaultValue="Ma. Fehi Villa" />
-              </FormField>
+              <TextInput label="Island" name="island" defaultValue="Hulhumalé" />
+              <TextInput label="House" name="house" defaultValue="Ma. Fehi Villa" />
             </FormGroup>
           </Fieldset>
           <div className="gap-3 flex flex-wrap items-center">
@@ -107,12 +104,16 @@ export default function FormDemo() {
             setInertiaErrors({ amount: "The amount must be at least MVR 100." })
           }}
         >
-          <FormField label="Amount (MVR)" name="amount" error={inertiaErrors?.amount} help="Minimum MVR 100.">
-            <TextInput inputMode="decimal" defaultValue="50" dir="ltr" />
-          </FormField>
-          <FormField label="Remarks" name="remarks">
-            <Textarea placeholder="Optional" />
-          </FormField>
+          <TextInput
+            label="Amount (MVR)"
+            name="amount"
+            error={inertiaErrors?.amount}
+            help="Minimum MVR 100."
+            inputMode="decimal"
+            defaultValue="50"
+            dir="ltr"
+          />
+          <Textarea label="Remarks" name="remarks" placeholder="Optional" />
           <div>
             <SubmitButton processing={processing}>Pay</SubmitButton>
           </div>
@@ -121,9 +122,7 @@ export default function FormDemo() {
 
       <DemoSection title="Nested field errors" className="max-w-2xl grid">
         <Form>
-          <FormField error="The item name is required." label="First item" name="items[0][name]">
-            <TextInput />
-          </FormField>
+          <TextInput error="The item name is required." label="First item" name="items[0][name]" />
           <div>
             <SubmitButton />
           </div>
@@ -132,9 +131,7 @@ export default function FormDemo() {
 
       <DemoSection title="Disabled" className="max-w-2xl grid">
         <Form disabled>
-          <FormField label="Reference" name="ref">
-            <TextInput defaultValue="APP-2026-0042" />
-          </FormField>
+          <TextInput label="Reference" name="ref" defaultValue="APP-2026-0042" />
         </Form>
       </DemoSection>
     </DemoPage>

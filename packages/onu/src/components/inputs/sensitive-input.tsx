@@ -7,7 +7,9 @@ import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { InputGroupButton } from "../../ui/input-group"
 import { CopyButton } from "./_shared"
-import { TextInput, type TextInputProps } from "./text-input"
+import { TextInput, type TextInputControlProps } from "./text-input"
+import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -22,10 +24,13 @@ export function maskSecret(value: string, visibleChars = 4, maskLength = 8, mask
   return maskChar.repeat(maskLength) + tail
 }
 
-export interface SensitiveInputProps extends Omit<
-  TextInputProps,
-  "type" | "thaana" | "thaanaToggle" | "value" | "defaultValue" | "onChange" | "readOnly" | "onCopy"
-> {
+export interface SensitiveInputProps
+  extends
+    InputFieldProps,
+    Omit<
+      TextInputControlProps,
+      "type" | "thaana" | "thaanaToggle" | "value" | "defaultValue" | "onChange" | "readOnly" | "onCopy"
+    > {
   /** The secret, e.g. an API key or token. */
   value: string
   /**
@@ -56,7 +61,9 @@ export interface SensitiveInputProps extends Omit<
  * the DOM while masked. With `masked={false}` it is a plain read-only value
  * with a copy button.
  */
-export function SensitiveInput({
+export const SensitiveInput = /* @__PURE__ */ withFormField(SensitiveInputControl)
+
+function SensitiveInputControl({
   value,
   masked = true,
   visibleChars = 4,
@@ -75,6 +82,7 @@ export function SensitiveInput({
   ...props
 }: SensitiveInputProps) {
   const { t } = useI18n()
+  const { disabled } = useFormFieldControl({ disabled: props.disabled })
   const [revealed, setRevealed] = useControllableState(revealedProp, defaultRevealed, onRevealedChange)
   const [announced, setAnnounced] = React.useState<string | null>(null)
   const shown = !masked || revealed
@@ -97,7 +105,7 @@ export function SensitiveInput({
                 aria-label={t("input.reveal")}
                 aria-pressed={revealed}
                 title={t("input.reveal")}
-                disabled={props.disabled}
+                disabled={disabled}
                 className="touch:size-11"
                 onClick={() => {
                   setRevealed(!revealed)
@@ -107,7 +115,7 @@ export function SensitiveInput({
                 <Icon name={revealed ? "eye-off" : "eye"} />
               </InputGroupButton>
             ) : null}
-            {copyable ? <CopyButton value={value} onCopy={onCopy} disabled={props.disabled} /> : null}
+            {copyable ? <CopyButton value={value} onCopy={onCopy} disabled={disabled} /> : null}
           </>
         }
         {...props}

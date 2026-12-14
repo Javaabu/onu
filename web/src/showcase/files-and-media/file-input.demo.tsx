@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FileInput, FormField, type FileInputEntry } from "@javaabu/onu"
+import { FileInput, type FileInputEntry } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { fakeUpload, scene } from "./_mock"
@@ -22,18 +22,19 @@ function EditPageDemo() {
   const [documents, setDocuments] = React.useState<FileInputEntry[]>(saved)
   return (
     <>
-      <FormField label="Supporting documents" name="documents" help="Saved files are listed; remove or add more.">
-        <FileInput
-          appearance="dropzone"
-          multiple
-          upload={fakeUpload}
-          value={documents}
-          onValueChange={setDocuments}
-          accept="image/*,.pdf"
-          maxFiles={5}
-          size="sm"
-        />
-      </FormField>
+      <FileInput
+        label="Supporting documents"
+        name="documents"
+        help="Saved files are listed; remove or add more."
+        appearance="dropzone"
+        multiple
+        upload={fakeUpload}
+        value={documents}
+        onValueChange={setDocuments}
+        accept="image/*,.pdf"
+        maxFiles={5}
+        size="sm"
+      />
       <p className="text-xs text-muted-foreground">
         Submitted ids: <span className="font-mono">{documents.map((d) => ("id" in d ? d.id : d.name)).join(", ")}</span>
       </p>
@@ -45,12 +46,15 @@ export default function FileInputDemo() {
   return (
     <DemoPage>
       <DemoSection title="Basic" className="max-w-md gap-4 grid">
-        <FormField label="National ID card" help="PDF or image, up to 2 MB." name="id_card" required>
-          <FileInput accept=".pdf,image/*" maxSize={2 * 1024 * 1024} />
-        </FormField>
-        <FormField label="Supporting documents" help="Choose several at once.">
-          <FileInput multiple accept=".pdf,.docx" />
-        </FormField>
+        <FileInput
+          label="National ID card"
+          help="PDF or image, up to 2 MB."
+          name="id_card"
+          required
+          accept=".pdf,image/*"
+          maxSize={2 * 1024 * 1024}
+        />
+        <FileInput label="Supporting documents" help="Choose several at once." multiple accept=".pdf,.docx" />
       </DemoSection>
       <DemoSection title="Sizes" className="max-w-md gap-4 grid">
         <FileInput aria-label="Small" size="sm" />
@@ -58,44 +62,47 @@ export default function FileInputDemo() {
         <FileInput aria-label="Large" size="lg" />
       </DemoSection>
       <DemoSection title="States" className="max-w-md gap-4 grid">
-        <FormField label="Disabled" disabled>
-          <FileInput />
-        </FormField>
-        <FormField label="With a server error" error="The trade licence field is required.">
-          <FileInput />
-        </FormField>
-        <FormField label="Photos only, 200 KB max" help="Try a larger file or a PDF to see the messages.">
-          <FileInput accept="image/*" maxSize={200 * 1024} multiple />
-        </FormField>
+        <FileInput label="Disabled" disabled />
+        <FileInput label="With a server error" error="The trade licence field is required." />
+        <FileInput
+          label="Photos only, 200 KB max"
+          help="Try a larger file or a PDF to see the messages."
+          accept="image/*"
+          maxSize={200 * 1024}
+          multiple
+        />
       </DemoSection>
       <DemoSection
         title="Several files"
         description="append adds each pick to the list; duplicates are skipped. showLimits shows the limits and a count."
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Tender documents">
-          <FileInput append showLimits accept=".pdf,.xlsx,.docx" maxFiles={5} maxSize={10 * 1024 * 1024} />
-        </FormField>
-        <FormField label="Site photos">
-          <FileInput append accept="image/*" />
-        </FormField>
+        <FileInput
+          label="Tender documents"
+          append
+          showLimits
+          accept=".pdf,.xlsx,.docx"
+          maxFiles={5}
+          maxSize={10 * 1024 * 1024}
+        />
+        <FileInput label="Site photos" append accept="image/*" />
       </DemoSection>
       <DemoSection
         title="Drop zone with uploads"
         description="Drop files, click the zone, or focus it and paste an image from the clipboard."
         className="max-w-xl gap-4 grid"
       >
-        <FormField label="Project photos" name="photos">
-          <FileInput
-            appearance="dropzone"
-            multiple
-            upload={fakeUpload}
-            accept="image/*,.pdf"
-            maxFiles={6}
-            maxSize={8 * 1024 * 1024}
-            description="Images or PDF, up to 8 MB each, 6 files"
-          />
-        </FormField>
+        <FileInput
+          label="Project photos"
+          name="photos"
+          appearance="dropzone"
+          multiple
+          upload={fakeUpload}
+          accept="image/*,.pdf"
+          maxFiles={6}
+          maxSize={8 * 1024 * 1024}
+          description="Images or PDF, up to 8 MB each, 6 files"
+        />
       </DemoSection>
       <DemoSection
         title="Edit page: controlled value with saved files"
@@ -109,16 +116,15 @@ export default function FileInputDemo() {
         description="With upload or url each file uploads as soon as it is chosen. Name a file with “fail” to see an error and retry."
         className="max-w-md gap-4 grid"
       >
-        <FormField
+        <FileInput
           label="BML transfer slip"
           name="slip_id"
           help="Uploaded straight away; the form submits the file id."
-        >
-          <FileInput upload={fakeUpload} accept="image/*,.pdf" maxSize={5 * 1024 * 1024} />
-        </FormField>
-        <FormField label="Supporting documents" name="supporting_documents">
-          <FileInput multiple upload={fakeUpload} />
-        </FormField>
+          upload={fakeUpload}
+          accept="image/*,.pdf"
+          maxSize={5 * 1024 * 1024}
+        />
+        <FileInput label="Supporting documents" name="supporting_documents" multiple upload={fakeUpload} />
       </DemoSection>
       <DemoSection title="Built-in XHR uploader" className="max-w-md gap-4 grid">
         <pre
@@ -154,9 +160,7 @@ export default function FileInputDemo() {
         className="max-w-md gap-4 grid"
         description="Switch the locale to Dhivehi in the toolbar."
       >
-        <FormField label="ކާޑުގެ ކޮޕީ">
-          <FileInput accept="image/*,.pdf" />
-        </FormField>
+        <FileInput label="ކާޑުގެ ކޮޕީ" accept="image/*,.pdf" />
       </DemoSection>
     </DemoPage>
   )

@@ -21,6 +21,8 @@ import { SignaturePad } from "@javaabu/onu/media"
 
 ## Props
 
+Use `fieldLabel` for the visible heading and `label` for the accessible name of the control. Pass `help` and `error` directly. See [field props](../form-scaffolding/form-field).
+
 | Prop                                    | Type                                | Default         | Description                                                   |
 | --------------------------------------- | ----------------------------------- | --------------- | ------------------------------------------------------------- |
 | `onValueChange`                         | `(dataUrl: string \| null) => void` |                 | Called after each stroke or typed change; `null` when cleared |

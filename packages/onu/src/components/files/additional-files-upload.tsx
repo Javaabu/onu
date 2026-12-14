@@ -7,11 +7,12 @@ import { cn } from "../../lib/utils"
 import type { ThaanaProp } from "../../thaana/use-thaana-field"
 import { Badge } from "../../ui/badge"
 import { Button } from "../../ui/button"
-import { FormField } from "../form/form-field"
+import { FormField, useFormField } from "../form/form-field"
 import { TextInput } from "../inputs/text-input"
 import { FileRow } from "./_file-row"
 import { FileInput, type FileInputProps } from "./file-input"
 import { syncInputFiles } from "./file-utils"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -47,6 +48,7 @@ export interface AdditionalFilesValue {
 
 export interface AdditionalFilesUploadProps
   extends
+    InputFieldProps,
     Omit<React.ComponentProps<"div">, "defaultValue" | "onChange">,
     Pick<FileInputProps, "accept" | "maxSize" | "minSize" | "onReject"> {
   /** Attachments already saved on the record. */
@@ -62,6 +64,7 @@ export interface AdditionalFilesUploadProps
   thaana?: ThaanaProp
   /** Most attachments in total (existing that are kept + new). */
   maxFiles?: number
+  required?: boolean
   disabled?: boolean
   /**
    * Prefix for native form fields, so a plain form submit works:
@@ -81,7 +84,9 @@ let nextKey = 0
  * Manages a record's attachments: keeps existing ones (each can be removed and restored)
  * and adds new files, each with an optional display name and description.
  */
-export function AdditionalFilesUpload({
+export const AdditionalFilesUpload = /* @__PURE__ */ withFormField(AdditionalFilesUploadControl)
+
+function AdditionalFilesUploadControl({
   existing = [],
   value,
   defaultValue,
@@ -94,14 +99,20 @@ export function AdditionalFilesUpload({
   minSize,
   onReject,
   maxFiles,
-  disabled,
-  name,
+  disabled: disabledProp,
+  name: nameProp,
+  required: requiredProp,
+  id,
   "aria-label": ariaLabel,
   className,
   classNames,
   ...props
 }: AdditionalFilesUploadProps) {
   const { t } = useI18n()
+  const field = useFormField()
+  const name = nameProp ?? field?.name
+  const disabled = disabledProp ?? field?.disabled
+  const required = requiredProp ?? field?.required
   const [state, setState] = useControllableState<AdditionalFilesValue>(value, defaultValue ?? EMPTY, onValueChange)
   const pickerRef = React.useRef<HTMLInputElement>(null)
   const rootRef = React.useRef<HTMLDivElement>(null)
@@ -149,6 +160,7 @@ export function AdditionalFilesUpload({
   return (
     <div
       ref={rootRef}
+      id={field ? undefined : id}
       data-slot="additional-files-upload"
       className={cn("gap-3 @container/attachments grid w-full", className)}
       {...props}
@@ -204,7 +216,9 @@ export function AdditionalFilesUpload({
                     >
                       <Icon name={removed ? "restore" : "trash"} />
                     </Button>
-                    {removed && name ? <input type="hidden" name={`${name}[removed][]`} value={attachment.id} /> : null}
+                    {removed && name ? (
+                      <input type="hidden" disabled={disabled} name={`${name}[removed][]`} value={attachment.id} />
+                    ) : null}
                   </>
                 }
               />
@@ -235,6 +249,7 @@ export function AdditionalFilesUpload({
                 <input
                   type="file"
                   hidden
+                  disabled={disabled}
                   tabIndex={-1}
                   aria-hidden
                   name={`${name}[added][${index}][file]`}
@@ -275,6 +290,7 @@ export function AdditionalFilesUpload({
       <FileInput
         ref={pickerRef}
         name=""
+        required={required && total === 0}
         append
         value={NO_FILES}
         onFilesAdded={addFiles}
@@ -287,7 +303,7 @@ export function AdditionalFilesUpload({
         disabled={disabled}
         pickDisabled={remaining === 0}
         showList={false}
-        aria-label={ariaLabel ?? t("file.addFiles")}
+        aria-label={ariaLabel ?? (field?.labelId ? undefined : t("file.addFiles"))}
         buttonLabel={t("file.addFiles")}
         summary={
           maxFiles !== undefined

@@ -10,6 +10,7 @@ import { useFormField, useFormFieldControl } from "../form/form-field"
 import { useMergedRef } from "../../hooks/use-merged-ref"
 import { syncInputFiles, validateFile, type FileRejection } from "./file-utils"
 import { useObjectUrl, useRejectionMessage } from "./use-files"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -33,6 +34,7 @@ export const imageInputVariants = cva(
 
 export interface ImageInputProps
   extends
+    InputFieldProps,
     Omit<React.ComponentProps<"input">, "type" | "value" | "defaultValue" | "onChange" | "alt" | "placeholder">,
     VariantProps<typeof imageInputVariants> {
   /** The image: a picked `File`, an existing image URL, or `null` (controlled). */
@@ -56,7 +58,9 @@ export interface ImageInputProps
 }
 
 /** Picks one image with a preview, and buttons to replace or remove it. */
-export function ImageInput({
+export const ImageInput = /* @__PURE__ */ withFormField(ImageInputControl)
+
+function ImageInputControl({
   value,
   defaultValue,
   onValueChange,
@@ -134,7 +138,7 @@ export function ImageInput({
         className="sr-only"
         {...control}
         aria-describedby={describedBy}
-        aria-label={props["aria-label"] ?? (field ? undefined : t("file.chooseImage"))}
+        aria-label={props["aria-label"] ?? (field?.labelId ? undefined : t("file.chooseImage"))}
       />
       {src ? (
         <>

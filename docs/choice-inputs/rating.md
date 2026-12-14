@@ -8,12 +8,14 @@ A star rating with optional half steps, a read-only display mode and full keyboa
 ```tsx
 import { Rating } from '@javaabu/onu';
 
-<Rating aria-label="Service" value={value} onValueChange={setValue} allowHalf />
+<Rating label="Service" value={value} onValueChange={setValue} allowHalf />
 <Rating readOnly value={4.5} size="sm" />
 <Rating max={10} icon="heart" name="score" />
 ```
 
 ## Props
+
+Pass `label`, `help` and `error` directly to render a [form field](../form-scaffolding/form-field). It also accepts `required`, `labelLayout`, `labelAside` and `hideLabel`.
 
 | Prop                     | Type                        | Default     | Description                                |
 | ------------------------ | --------------------------- | ----------- | ------------------------------------------ |

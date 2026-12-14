@@ -10,12 +10,8 @@ import { SlugInput, TextInput } from "@javaabu/onu"
 
 const [title, setTitle] = useState("")
 
-<FormField label="Title">
-  <TextInput value={title} onChange={(e) => setTitle(e.target.value)} />
-</FormField>
-<FormField label="Slug" name="slug">
-  <SlugInput source={title} prefix="https://example.mv/news/" />
-</FormField>
+<TextInput label="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
+<SlugInput label="Slug" name="slug" source={title} prefix="https://example.mv/news/" />
 ```
 
 On an edit page, pass the saved slug as `defaultValue` (or `value`). It then starts unlocked, so editing the title does not change a published URL until the user locks it again.
@@ -33,6 +29,8 @@ Slugs are generated with [`@sindresorhus/slugify`](https://github.com/sindresorh
 `toSlug(text, { separator })` and `thaanaToLatin(text)` are exported for use elsewhere (for example on the server through a shared module).
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop            | Type                                        | Default                     | Description                              |
 | --------------- | ------------------------------------------- | --------------------------- | ---------------------------------------- |

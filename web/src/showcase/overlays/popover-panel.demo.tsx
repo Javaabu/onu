@@ -1,4 +1,4 @@
-import { Button, FormField, Icon, PopoverPanel, TextInput } from "@javaabu/onu"
+import { Button, Icon, PopoverPanel, TextInput } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -41,9 +41,7 @@ export default function PopoverPanelDemo() {
           closeButton
           footer={<Button size="sm">Save</Button>}
         >
-          <FormField label="Amount (MVR)">
-            <TextInput inputMode="decimal" defaultValue="15,000.00" />
-          </FormField>
+          <TextInput label="Amount (MVR)" inputMode="decimal" defaultValue="15,000.00" />
         </PopoverPanel>
       </DemoSection>
 
@@ -59,9 +57,7 @@ export default function PopoverPanelDemo() {
           title="Filters"
           footer={<Button size="sm">Apply</Button>}
         >
-          <FormField label="Island">
-            <TextInput placeholder="e.g. Fuvahmulah" />
-          </FormField>
+          <TextInput label="Island" placeholder="e.g. Fuvahmulah" />
         </PopoverPanel>
       </DemoSection>
 

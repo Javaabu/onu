@@ -8,12 +8,13 @@ import { cn } from "../../lib/utils"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Input } from "../../ui/input"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../../ui/input-group"
-import { useFormFieldControl } from "../form/form-field"
+import { type FormFieldProps, useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { ThaanaToggle } from "./thaana-toggle"
 
 const FIELD_SIZES = { sm: "h-7 text-xs", default: "h-8", lg: "h-10 text-base" } as const
 
-export interface TextInputProps extends Omit<React.ComponentProps<"input">, "size"> {
+export interface TextInputControlProps extends Omit<React.ComponentProps<"input">, "size"> {
   /** Field height, shared with `NumberInput` and `Select`. Default `default`. */
   size?: keyof typeof FIELD_SIZES
   /** Type Thaana from a Latin keyboard (R13.3). `true` or keyboard options. Ignored for `type="email"` and `type="url"`. */
@@ -32,9 +33,13 @@ export interface TextInputProps extends Omit<React.ComponentProps<"input">, "siz
   classNames?: { root?: string; input?: string; startAddon?: string; endAddon?: string }
 }
 
+export interface TextInputProps extends TextInputControlProps, InputFieldProps {
+  classNames?: TextInputControlProps["classNames"] & FormFieldProps["classNames"] & { field?: string }
+}
+
 /** The props `TextInput` passes on to the `<input>`. */
 type InputProps = Omit<
-  TextInputProps,
+  TextInputControlProps,
   "thaana" | "thaanaToggle" | "urlProtocol" | "startAddon" | "endAddon" | "className" | "classNames" | "ref"
 >
 
@@ -77,12 +82,13 @@ function latinProps(props: InputProps, urlProtocol: string | false): InputProps 
   }
 }
 
-/**
- * Single-line text input with optional addons and Thaana keyboard support.
- * Inside a `FormField` it wires id, name and ARIA automatically. With
- * `type="email"` or `type="url"` it is always Latin and left-to-right.
- */
-export function TextInput({
+/** Supply field props for a complete field, or use the control on its own. */
+export const TextInput = /* @__PURE__ */ withFormField<TextInputProps>(TextInputControl, {
+  useClassNames: true,
+  skipHidden: true,
+})
+
+function TextInputControl({
   thaana,
   thaanaToggle = false,
   urlProtocol = "https://",
@@ -93,7 +99,7 @@ export function TextInput({
   classNames,
   ref,
   ...props
-}: TextInputProps) {
+}: TextInputControlProps) {
   const local = React.useRef<HTMLInputElement>(null)
   const merged = useMergedRef(local, ref)
   const latin = props.type === "email" || props.type === "url"

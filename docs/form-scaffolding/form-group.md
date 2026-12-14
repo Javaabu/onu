@@ -6,18 +6,12 @@ sidebar_position: 3.2
 Lays out related fields in a responsive grid and sets their label layout. Columns respond to the group's own width (container queries), so a two-column group inside a narrow card stacks to one column.
 
 ```tsx
-import { FormGroup, FormField, TextInput } from "@javaabu/onu"
+import { FormGroup, TextInput } from "@javaabu/onu"
 
 <FormGroup columns={2}>
-  <FormField label="First name">
-    <TextInput />
-  </FormField>
-  <FormField label="Last name">
-    <TextInput />
-  </FormField>
-  <FormField label="Address" className="col-span-full">
-    <TextInput />
-  </FormField>
+  <TextInput label="First name" />
+  <TextInput label="Last name" />
+  <TextInput label="Address" fieldClassName="col-span-full" />
 </FormGroup>
 ```
 

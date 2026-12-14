@@ -7,6 +7,7 @@ import { Checkbox as CheckboxPrimitive } from "radix-ui"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { ChoiceLabelLayout, joinIds, type ChoiceLabelClassNames } from "./_choice-label"
 
 /** The checkbox box (extends shadcn's checkbox styles). */
@@ -34,7 +35,7 @@ export const checkboxVariants = cva(
 )
 
 export interface CheckboxProps
-  extends React.ComponentProps<typeof CheckboxPrimitive.Root>, VariantProps<typeof checkboxVariants> {
+  extends InputFieldProps, React.ComponentProps<typeof CheckboxPrimitive.Root>, VariantProps<typeof checkboxVariants> {
   /** Visible label beside the box. */
   label?: React.ReactNode
   /** Secondary text under the label. */
@@ -51,7 +52,9 @@ export interface CheckboxProps
  * shadcn's checkbox plus a label, description and an indeterminate (mixed)
  * state. Without `label` it renders just the box, exactly like the primitive.
  */
-export function Checkbox({
+export const Checkbox = /* @__PURE__ */ withFormField(CheckboxControl, { preserveLabel: true })
+
+function CheckboxControl({
   label,
   description,
   indeterminate,
@@ -100,6 +103,7 @@ export function Checkbox({
       description={description}
       descriptionId={descriptionId}
       disabled={control.disabled}
+      required={control.required}
       position={labelPosition}
       classNames={classNames}
     />

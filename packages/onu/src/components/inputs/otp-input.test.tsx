@@ -29,6 +29,12 @@ describe("OtpInput", () => {
     await expectNoA11yViolations()
   })
 
+  it("keeps its translated name with help and errors but no label", () => {
+    renderWithOnu(<OtpInput help="Check your phone." error="Try again." />)
+    expect(getInput()).toHaveAccessibleName("One-time code")
+    expect(getInput()).toHaveAccessibleDescription("Check your phone. Try again.")
+  })
+
   it("accepts digits only and calls onComplete", async () => {
     const onComplete = vi.fn()
     const onValueChange = vi.fn()

@@ -1,4 +1,4 @@
-import { FormField, RadioGroup, type RadioGroupOption } from "@javaabu/onu"
+import { RadioGroup, type RadioGroupOption } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -33,43 +33,43 @@ export default function RadioGroupDemo() {
   return (
     <DemoPage>
       <DemoSection title="Default" className="max-w-md gap-6 grid">
-        <FormField label="Delivery method">
-          <RadioGroup options={delivery} defaultValue="post" />
-        </FormField>
-        <FormField label="Gender" required error="Select one">
-          <RadioGroup options={["Female", "Male"]} orientation="horizontal" />
-        </FormField>
+        <RadioGroup label="Delivery method" options={delivery} defaultValue="post" />
+        <RadioGroup label="Gender" required error="Select one" options={["Female", "Male"]} orientation="horizontal" />
       </DemoSection>
       <DemoSection title="Cards" className="max-w-2xl gap-6 grid w-full">
-        <FormField label="Delivery method">
-          <RadioGroup options={delivery} variant="card" defaultValue="courier" />
-        </FormField>
-        <FormField label="Horizontal (wraps on phones)">
-          <RadioGroup options={delivery} variant="card" orientation="horizontal" defaultValue="post" />
-        </FormField>
-        <FormField label="Large (kiosk)">
-          <RadioGroup options={delivery.slice(0, 2)} variant="card" size="lg" />
-        </FormField>
+        <RadioGroup label="Delivery method" options={delivery} variant="card" defaultValue="courier" />
+        <RadioGroup
+          label="Horizontal (wraps on phones)"
+          options={delivery}
+          variant="card"
+          orientation="horizontal"
+          defaultValue="post"
+        />
+        <RadioGroup label="Large (kiosk)" options={delivery.slice(0, 2)} variant="card" size="lg" />
       </DemoSection>
       <DemoSection
         title="Images"
         description="Tiles fit the container width; all arrow keys move between them."
         className="max-w-2xl gap-6 grid w-full"
       >
-        <FormField label="Portal theme">
-          <RadioGroup options={themes} variant="image" defaultValue="lagoon" />
-        </FormField>
-        <FormField label="Wide tiles">
-          <RadioGroup options={themes} variant="image" aspectRatio="video" minItemWidth="10rem" />
-        </FormField>
-        <FormField label="Labels hidden visually" error="Choose a colour">
-          <RadioGroup options={themes} variant="image" minItemWidth="4rem" classNames={{ label: "sr-only" }} />
-        </FormField>
+        <RadioGroup label="Portal theme" options={themes} variant="image" defaultValue="lagoon" />
+        <RadioGroup label="Wide tiles" options={themes} variant="image" aspectRatio="video" minItemWidth="10rem" />
+        <RadioGroup
+          label="Labels hidden visually"
+          error="Choose a colour"
+          options={themes}
+          variant="image"
+          minItemWidth="4rem"
+          classNames={{ label: "sr-only" }}
+        />
       </DemoSection>
       <DemoSection title="Dhivehi" className="max-w-md gap-6 grid">
-        <FormField label="ޖިންސު">
-          <RadioGroup options={["އަންހެން", "ފިރިހެން"]} orientation="horizontal" defaultValue="އަންހެން" />
-        </FormField>
+        <RadioGroup
+          label="ޖިންސު"
+          options={["އަންހެން", "ފިރިހެން"]}
+          orientation="horizontal"
+          defaultValue="އަންހެން"
+        />
       </DemoSection>
     </DemoPage>
   )

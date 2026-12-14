@@ -8,12 +8,14 @@ A slider for one value or a range (shadcn slider), with marks, value labels and 
 ```tsx
 import { RangeSlider } from '@javaabu/onu';
 
-<RangeSlider aria-label="Volume" defaultValue={40} />
+<RangeSlider label="Volume" defaultValue={40} />
 <RangeSlider min={0} max={20000} step={500} defaultValue={[1500, 6000]} formatValue={(v) => `MVR ${v}`} showValue="always" />
 <RangeSlider min={1} max={10} defaultValue={4} marks={[{ value: 1, label: '1' }, { value: 10, label: '10+' }]} />
 ```
 
 ## Props
+
+Pass `label`, `help` and `error` directly to render a [form field](../form-scaffolding/form-field). It also accepts `required`, `labelLayout`, `labelAside` and `hideLabel`.
 
 All Radix slider props (`min`, `max`, `step`, `minStepsBetweenThumbs`, `orientation`, `disabled`, `name`, `inverted`), plus:
 

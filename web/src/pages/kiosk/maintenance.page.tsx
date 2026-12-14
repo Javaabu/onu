@@ -6,7 +6,6 @@ import {
   ConfirmDialog,
   DescriptionList,
   DynamicIcon,
-  FormField,
   LinkButton,
   OtpInput,
   ProgressBar,
@@ -103,16 +102,18 @@ export default function KioskMaintenancePage() {
               void verify(pin)
             }}
           >
-            <FormField
+            <OtpInput
               label={tr("Staff PIN", "މުވައްޒަފު ޕިން")}
               hideLabel
               error={pinError}
               help={tr(`For this demo the PIN is ${PIN}.`, `މި ޑެމޯގައި ޕިން އަކީ ${PIN}`)}
               disabled={locked}
-              classNames={{ control: "justify-items-center" }}
-            >
-              <OtpInput length={6} value={pin} onValueChange={setPin} onComplete={(code) => void verify(code)} />
-            </FormField>
+              fieldClassNames={{ control: "justify-items-center" }}
+              length={6}
+              value={pin}
+              onValueChange={setPin}
+              onComplete={(code) => void verify(code)}
+            />
             <div className="gap-4 sm:grid-cols-2 grid w-full">
               <LinkButton href={routes.kiosk.start} variant="outline" className={BIG} startIcon="back">
                 {tr("Back", "ފަހަތަށް")}

@@ -5,7 +5,9 @@ import * as React from "react"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { InputGroupButton } from "../../ui/input-group"
-import { TextInput, type TextInputProps } from "./text-input"
+import { TextInput, type TextInputControlProps } from "./text-input"
+import { useFormFieldControl } from "../form/form-field"
+import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -38,7 +40,8 @@ export function scorePassword(password: string): PasswordScore {
 const LEVELS = ["strengthVeryWeak", "strengthWeak", "strengthFair", "strengthGood", "strengthStrong"] as const
 const BAR_COLOURS = ["bg-destructive", "bg-destructive", "bg-warning", "bg-success", "bg-success"] as const
 
-export interface PasswordInputProps extends Omit<TextInputProps, "type" | "thaana" | "thaanaToggle"> {
+export interface PasswordInputProps
+  extends InputFieldProps, Omit<TextInputControlProps, "type" | "thaana" | "thaanaToggle"> {
   /** Show the show/hide button. Default `true`. */
   toggleable?: boolean
   /** Controlled visibility. */
@@ -49,14 +52,16 @@ export interface PasswordInputProps extends Omit<TextInputProps, "type" | "thaan
   capsLockWarning?: boolean
   /** Show a strength meter. Pass a function to use your own scorer (e.g. zxcvbn). */
   strength?: boolean | ((password: string) => PasswordScore)
-  classNames?: TextInputProps["classNames"] & { wrapper?: string; capsLock?: string; strength?: string }
+  classNames?: TextInputControlProps["classNames"] & { wrapper?: string; capsLock?: string; strength?: string }
 }
 
 /**
  * Password input with a show/hide toggle, a Caps Lock warning and an optional
  * strength meter. Always left-to-right; never Thaana.
  */
-export function PasswordInput({
+export const PasswordInput = /* @__PURE__ */ withFormField(PasswordInputControl)
+
+function PasswordInputControl({
   toggleable = true,
   visible: visibleProp,
   defaultVisible = false,
@@ -74,6 +79,7 @@ export function PasswordInput({
   ...props
 }: PasswordInputProps) {
   const { t } = useI18n()
+  const { disabled } = useFormFieldControl({ disabled: props.disabled })
   const id = React.useId()
   const [visible, setVisible] = useControllableState(visibleProp, defaultVisible, onVisibleChange)
   const [capsLock, setCapsLock] = React.useState(false)
@@ -109,7 +115,7 @@ export function PasswordInput({
             aria-label={t("input.showPassword")}
             aria-pressed={visible}
             title={t("input.showPassword")}
-            disabled={props.disabled}
+            disabled={disabled}
             onClick={toggle}
             className="touch:size-11"
           >

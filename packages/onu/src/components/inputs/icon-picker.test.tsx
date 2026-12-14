@@ -90,11 +90,13 @@ describe("IconPicker", () => {
 
   it("includes icon sources from OnuProvider and filters by set", async () => {
     const onValueChange = vi.fn()
-    renderWithOnu(<IconPicker aria-label="Icon" onValueChange={onValueChange} />, {
+    renderWithOnu(<IconPicker id="menu-icon" name="menu_icon" label="Icon" onValueChange={onValueChange} />, {
       provider: { iconSources: [tabler] },
     })
     const search = await openPicker()
     const set = screen.getByRole("combobox", { name: "Icon set" })
+    expect(set).not.toHaveAttribute("name")
+    expect(set).not.toHaveAttribute("id", "menu-icon")
     await userEvent.selectOptions(set, "tabler")
     const grid = screen.getByRole("listbox", { name: "Choose an icon" })
     await waitFor(() => expect(within(grid).getAllByRole("option")).toHaveLength(3))

@@ -8,7 +8,7 @@ A free-text input with suggestions. The typed text is the value; suggestions onl
 ```tsx
 import { Autocomplete } from "@javaabu/onu"
 
-<Autocomplete suggestions={["Malé", "Hulhumalé", "Addu City"]} />
+<Autocomplete label="City" name="city" suggestions={["Malé", "Hulhumalé", "Addu City"]} />
 
 <Autocomplete thaana suggestions={["މާލެ", "ހުޅުމާލެ", "ވިލިމާލެ"]} />
 ```
@@ -47,6 +47,8 @@ Together they make a field where people pick from a list or type their own value
 The toggle button is named "Show options", is skipped by Tab (`tabIndex={-1}`) and does not take focus, so focus stays in the input.
 
 ## Props
+
+Supports [field props](../form-scaffolding/form-field) including `label`, `help`, `error`, `labelLayout`, `hideLabel` and `labelAside`.
 
 | Prop               | Type                                                                       | Default                  | Description                                               |
 | ------------------ | -------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------- |

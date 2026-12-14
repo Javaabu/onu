@@ -8,7 +8,7 @@ A select with a search field: a field that opens a searchable list (shadcn Popov
 ```tsx
 import { SearchableSelect } from '@javaabu/onu';
 
-<SearchableSelect options={islands} placeholder="Select an island" clearable />
+<SearchableSelect name="island" label="Island" help="Search by name." options={islands} placeholder="Select an island" clearable />
 <SearchableSelect options={dhivehiIslands} thaana />
 <SearchableSelect options={islands} multiple defaultValue={['male']} />
 <SearchableSelect options={categories} onCreate={createCategory} />
@@ -32,6 +32,8 @@ interface ChoiceOption {
 ```
 
 ## Props
+
+Pass `label`, `help` and `error` directly to render a [form field](../form-scaffolding/form-field). It also accepts `required`, `labelLayout`, `labelAside` and `hideLabel`.
 
 | Prop                                    | Type                                                                                      | Default            | Description                                               |
 | --------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------ | --------------------------------------------------------- |

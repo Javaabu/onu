@@ -1,5 +1,6 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import * as React from "react"
 import type { Editor, Extensions, JSONContent } from "@tiptap/core"
 import { EditorContent } from "@tiptap/react"
@@ -59,7 +60,8 @@ export const BLOCK_TOOLBAR: ToolbarItem[] = [
   "thaana",
 ]
 
-export interface BlockEditorProps extends Omit<React.ComponentProps<"div">, "onChange" | "defaultValue" | "children"> {
+export interface BlockEditorProps
+  extends InputFieldProps, Omit<React.ComponentProps<"div">, "onChange" | "defaultValue" | "children"> {
   /** Controlled content as Tiptap JSON. */
   value?: JSONContent
   /** Initial content when uncontrolled (JSON, or HTML to import). */
@@ -94,7 +96,9 @@ export interface BlockEditorProps extends Omit<React.ComponentProps<"div">, "onC
  * with Ctrl/⌘+Shift+↑/↓. Content is Tiptap JSON, rendered anywhere with
  * `BlockRenderer`.
  */
-export function BlockEditor({
+export const BlockEditor = /* @__PURE__ */ withFormField(BlockEditorControl)
+
+function BlockEditorControl({
   value,
   defaultValue,
   onValueChange,

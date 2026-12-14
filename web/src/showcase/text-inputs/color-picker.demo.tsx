@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ColorPicker, FormField } from "@javaabu/onu"
+import { ColorPicker } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -15,9 +15,12 @@ export default function ColorPickerDemo() {
   return (
     <DemoPage>
       <DemoSection title="Basic" className="max-w-md gap-4 grid">
-        <FormField label="Brand colour" help={`Value: ${colour ?? "none"}`}>
-          <ColorPicker value={colour} onValueChange={setColour} />
-        </FormField>
+        <ColorPicker
+          label="Brand colour"
+          help={`Value: ${colour ?? "none"}`}
+          value={colour}
+          onValueChange={setColour}
+        />
         <div
           className="h-12 rounded-lg border border-border"
           style={{ backgroundColor: colour ?? undefined }}
@@ -25,20 +28,16 @@ export default function ColorPickerDemo() {
         />
       </DemoSection>
       <DemoSection title="Options" className="max-w-md gap-4 grid">
-        <FormField label="Category colour" help="Custom presets">
-          <ColorPicker presets={["#0f766e", "#0369a1", "#7c3aed", "#be123c", "#ca8a04", "#4d7c0f"]} />
-        </FormField>
-        <FormField label="ކުލަ">
-          <ColorPicker defaultValue="#dc2626" presets={[]} />
-        </FormField>
+        <ColorPicker
+          label="Category colour"
+          help="Custom presets"
+          presets={["#0f766e", "#0369a1", "#7c3aed", "#be123c", "#ca8a04", "#4d7c0f"]}
+        />
+        <ColorPicker label="ކުލަ" defaultValue="#dc2626" presets={[]} />
       </DemoSection>
       <DemoSection title="States" className="max-w-md gap-4 grid">
-        <FormField label="Disabled">
-          <ColorPicker defaultValue="#2563eb" disabled />
-        </FormField>
-        <FormField label="With error" error="Choose a colour with more contrast">
-          <ColorPicker defaultValue="#fef9c3" />
-        </FormField>
+        <ColorPicker label="Disabled" defaultValue="#2563eb" disabled />
+        <ColorPicker label="With error" error="Choose a colour with more contrast" defaultValue="#fef9c3" />
       </DemoSection>
     </DemoPage>
   )

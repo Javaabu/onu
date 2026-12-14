@@ -10,6 +10,7 @@ import { cn } from "../../lib/utils"
 import { Button } from "../../ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger } from "../../ui/drawer"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
+import type { InputFieldProps } from "../form/with-form-field"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
@@ -48,7 +49,7 @@ export const pickerTriggerVariants = cva(
 )
 
 /** Props shared by every picker field (date, time, month, week, …). */
-export interface PickerFieldProps extends VariantProps<typeof pickerTriggerVariants> {
+export interface PickerFieldProps extends InputFieldProps, VariantProps<typeof pickerTriggerVariants> {
   id?: string
   /** Renders hidden input(s) with ISO values for plain HTML / Laravel forms. */
   name?: string
@@ -152,7 +153,7 @@ export function PickerShell(props: PickerShellProps) {
   const panelId = `${uid}-panel`
   let labelledBy = control["aria-labelledby"]
   if (!labelledBy && control["aria-label"]) labelledBy = `${ownLabelId} ${valueId}`
-  else if (!labelledBy && field) labelledBy = `${field.labelId} ${valueId}`
+  else if (!labelledBy && field?.labelId) labelledBy = `${field.labelId} ${valueId}`
 
   const close = () => setOpen(false)
   const content = typeof children === "function" ? children({ close, sheet: useSheet }) : children

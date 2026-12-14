@@ -19,7 +19,7 @@ import { SkeletonCard, SkeletonField, SkeletonTable, SkeletonText } from "@javaa
 `SkeletonField` is shaped like a form field (label, control and optional help text), for forms whose values are still loading. It follows the same stacked/inline [label layout](../form-scaffolding/form-field) as `FormField`, so the page doesn't jump when the real fields arrive.
 
 ```tsx
-import { FormField, SkeletonField, TextInput } from "@javaabu/onu"
+import { SkeletonField, TextInput } from "@javaabu/onu"
 
 function ProfileForm({ user, loading }: Props) {
   if (loading) {
@@ -32,9 +32,7 @@ function ProfileForm({ user, loading }: Props) {
     )
   }
   return (
-    <FormField label="Full name">
-      <TextInput defaultValue={user.name} />
-    </FormField>
+    <TextInput label="Full name" defaultValue={user.name} />
   )
 }
 ```

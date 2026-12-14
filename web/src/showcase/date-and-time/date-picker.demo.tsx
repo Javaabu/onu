@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Button, DatePicker, FormField } from "@javaabu/onu"
+import { Button, DatePicker } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { Dhivehi } from "./_dhivehi"
@@ -18,38 +18,36 @@ export default function DatePickerDemo() {
   return (
     <DemoPage>
       <DemoSection title="Basic" className="max-w-md gap-4 grid">
-        <FormField label="Date of birth" help="Click the month and year to jump through months and years.">
-          <DatePicker />
-        </FormField>
-        <FormField label="Joined on" help={`Value: ${value ? value.toDateString() : "empty"}`}>
-          <DatePicker value={value} onValueChange={setValue} />
-        </FormField>
+        <DatePicker label="Date of birth" help="Click the month and year to jump through months and years." />
+        <DatePicker
+          label="Joined on"
+          help={`Value: ${value ? value.toDateString() : "empty"}`}
+          value={value}
+          onValueChange={setValue}
+        />
       </DemoSection>
 
       <DemoSection title="Formats and limits" className="max-w-md gap-4 grid">
-        <FormField label="Appointment" help="Only the next 30 days; Fridays are closed.">
-          <DatePicker
-            min={today}
-            max={new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30)}
-            disabledDates={{ dayOfWeek: [5] }}
-            format="EEEE, d MMMM yyyy"
-          />
-        </FormField>
-        <FormField label="Week starts on Monday, with week numbers">
-          <DatePicker weekStartsOn={1} showWeekNumber />
-        </FormField>
+        <DatePicker
+          label="Appointment"
+          help="Only the next 30 days; Fridays are closed."
+          min={today}
+          max={new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30)}
+          disabledDates={{ dayOfWeek: [5] }}
+          format="EEEE, d MMMM yyyy"
+        />
+        <DatePicker label="Week starts on Monday, with week numbers" weekStartsOn={1} showWeekNumber />
       </DemoSection>
 
       <DemoSection title="States" className="max-w-md gap-4 grid">
-        <FormField label="Required (no Clear button)" required>
-          <DatePicker defaultValue={new Date(2026, 0, 15)} />
-        </FormField>
-        <FormField label="With an error" error="The issue date must be before the expiry date." name="issued_on">
-          <DatePicker defaultValue={new Date(2027, 5, 1)} />
-        </FormField>
-        <FormField label="Disabled" disabled>
-          <DatePicker defaultValue={new Date(2026, 2, 12)} />
-        </FormField>
+        <DatePicker label="Required (no Clear button)" required defaultValue={new Date(2026, 0, 15)} />
+        <DatePicker
+          label="With an error"
+          error="The issue date must be before the expiry date."
+          name="issued_on"
+          defaultValue={new Date(2027, 5, 1)}
+        />
+        <DatePicker label="Disabled" disabled defaultValue={new Date(2026, 2, 12)} />
         <div className="gap-2 flex flex-wrap">
           <DatePicker aria-label="Small" size="sm" className="w-40" />
           <DatePicker aria-label="Large" size="lg" className="w-48" />
@@ -69,9 +67,7 @@ export default function DatePickerDemo() {
             setPosted(new URLSearchParams(data as unknown as Record<string, string>).toString())
           }}
         >
-          <FormField label="Licence expiry" name="licence_expires_on">
-            <DatePicker defaultValue={new Date(2028, 6, 31)} />
-          </FormField>
+          <DatePicker label="Licence expiry" name="licence_expires_on" defaultValue={new Date(2028, 6, 31)} />
           <Button type="submit" variant="outline" className="justify-self-start">
             Show posted value
           </Button>
@@ -84,15 +80,20 @@ export default function DatePickerDemo() {
         description={'mode="multiple": click days to toggle them; the panel stays open until Done.'}
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Training days" name="training_days" help="Posts training_days[]">
-          <DatePicker mode="multiple" defaultValue={[new Date(2026, 2, 3), new Date(2026, 2, 10)]} />
-        </FormField>
-        <FormField label="Up to three interview slots">
-          <DatePicker mode="multiple" maxSelected={3} disabledDates={{ dayOfWeek: [5, 6] }} />
-        </FormField>
-        <FormField label="Required" required error="Pick at least one day.">
-          <DatePicker mode="multiple" />
-        </FormField>
+        <DatePicker
+          label="Training days"
+          name="training_days"
+          help="Posts training_days[]"
+          mode="multiple"
+          defaultValue={[new Date(2026, 2, 3), new Date(2026, 2, 10)]}
+        />
+        <DatePicker
+          label="Up to three interview slots"
+          mode="multiple"
+          maxSelected={3}
+          disabledDates={{ dayOfWeek: [5, 6] }}
+        />
+        <DatePicker label="Required" required error="Pick at least one day." mode="multiple" />
       </DemoSection>
 
       <DemoSection
@@ -100,12 +101,14 @@ export default function DatePickerDemo() {
         description={'mode="week": click any day to pick its whole week; hovering previews the week.'}
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Roster week" name="roster_week" help="Posts the first day of the week">
-          <DatePicker mode="week" defaultValue={new Date(2026, 2, 8)} />
-        </FormField>
-        <FormField label="Week starting Monday">
-          <DatePicker mode="week" weekStartsOn={1} />
-        </FormField>
+        <DatePicker
+          label="Roster week"
+          name="roster_week"
+          help="Posts the first day of the week"
+          mode="week"
+          defaultValue={new Date(2026, 2, 8)}
+        />
+        <DatePicker label="Week starting Monday" mode="week" weekStartsOn={1} />
       </DemoSection>
 
       <DemoSection
@@ -113,15 +116,22 @@ export default function DatePickerDemo() {
         description={'mode="month" and mode="year": a grid of 12 that zooms out to years.'}
         className="max-w-md gap-4 grid"
       >
-        <FormField label="Payroll month" name="payroll_month" help="Posts yyyy-MM">
-          <DatePicker mode="month" defaultValue={new Date(2026, 2, 1)} />
-        </FormField>
-        <FormField label="Card expiry" help="Limited to the next five years">
-          <DatePicker mode="month" format="MM/yy" min={today} max={new Date(today.getFullYear() + 5, 11, 31)} />
-        </FormField>
-        <FormField label="Year of graduation">
-          <DatePicker mode="year" />
-        </FormField>
+        <DatePicker
+          label="Payroll month"
+          name="payroll_month"
+          help="Posts yyyy-MM"
+          mode="month"
+          defaultValue={new Date(2026, 2, 1)}
+        />
+        <DatePicker
+          label="Card expiry"
+          help="Limited to the next five years"
+          mode="month"
+          format="MM/yy"
+          min={today}
+          max={new Date(today.getFullYear() + 5, 11, 31)}
+        />
+        <DatePicker label="Year of graduation" mode="year" />
       </DemoSection>
 
       <DemoSection
@@ -131,21 +141,14 @@ export default function DatePickerDemo() {
       >
         <Dhivehi>
           <div dir="rtl" lang="dv" className="gap-4 grid">
-            <FormField label="އުފަން ތާރީޚު">
-              <DatePicker />
-            </FormField>
-            <FormField label="ތަމްރީނު ދުވަސްތައް">
-              <DatePicker
-                mode="multiple"
-                defaultValue={[new Date(2026, 2, 3), new Date(2026, 2, 10), new Date(2026, 2, 17)]}
-              />
-            </FormField>
-            <FormField label="ހަފްތާ">
-              <DatePicker mode="week" defaultValue={new Date(2026, 2, 8)} />
-            </FormField>
-            <FormField label="މަސް">
-              <DatePicker mode="month" defaultValue={new Date(2026, 6, 1)} />
-            </FormField>
+            <DatePicker label="އުފަން ތާރީޚު" />
+            <DatePicker
+              label="ތަމްރީނު ދުވަސްތައް"
+              mode="multiple"
+              defaultValue={[new Date(2026, 2, 3), new Date(2026, 2, 10), new Date(2026, 2, 17)]}
+            />
+            <DatePicker label="ހަފްތާ" mode="week" defaultValue={new Date(2026, 2, 8)} />
+            <DatePicker label="މަސް" mode="month" defaultValue={new Date(2026, 6, 1)} />
           </div>
         </Dhivehi>
       </DemoSection>

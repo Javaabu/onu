@@ -1,13 +1,4 @@
-import {
-  FieldErrors,
-  FormField,
-  FormLayoutProvider,
-  HelpText,
-  Label,
-  RequiredMarker,
-  TextInput,
-  Textarea,
-} from "@javaabu/onu"
+import { FieldErrors, FormLayoutProvider, HelpText, Label, RequiredMarker, TextInput, Textarea } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -21,19 +12,17 @@ export default function FormFieldDemo() {
   return (
     <DemoPage>
       <DemoSection title="Stacked (default)" className="max-w-md gap-4 grid">
-        <FormField label="Full name" help="As shown on your ID card." required>
-          <TextInput placeholder="Ahmed Ali" />
-        </FormField>
-        <FormField
+        <TextInput label="Full name" help="As shown on your ID card." required placeholder="Ahmed Ali" />
+        <TextInput
           label="Email"
           labelAside={
             <a className="text-primary underline-offset-4 hover:underline" href="#why">
               Why?
             </a>
           }
-        >
-          <TextInput type="email" placeholder="you@example.com" />
-        </FormField>
+          type="email"
+          placeholder="you@example.com"
+        />
       </DemoSection>
 
       <DemoSection
@@ -42,35 +31,28 @@ export default function FormFieldDemo() {
         className="gap-4 grid"
       >
         <FormLayoutProvider labelLayout="inline">
-          <FormField label="Full name" required>
-            <TextInput />
-          </FormField>
-          <FormField label="Bio" help="A few words about you.">
-            <Textarea />
-          </FormField>
+          <TextInput label="Full name" required />
+          <Textarea label="Bio" help="A few words about you." />
         </FormLayoutProvider>
       </DemoSection>
 
       <DemoSection title="Explicit field errors" className="max-w-md gap-4 grid">
-        <FormField label="Email" name="email" error="The email has already been taken.">
-          <TextInput defaultValue="ali@example.com" />
-        </FormField>
-        <FormField label="Item name" name="items[0][name]" error="The name field is required.">
-          <TextInput />
-        </FormField>
+        <TextInput
+          label="Email"
+          name="email"
+          error="The email has already been taken."
+          defaultValue="ali@example.com"
+        />
+        <TextInput label="Item name" name="items[0][name]" error="The name field is required." />
       </DemoSection>
 
       <DemoSection title="Disabled" className="max-w-md gap-4 grid">
-        <FormField label="Reference" disabled>
-          <TextInput defaultValue="APP-2026-0042" />
-        </FormField>
+        <TextInput label="Reference" disabled defaultValue="APP-2026-0042" />
       </DemoSection>
 
       <DemoSection title="Dhivehi" className="max-w-md gap-4 grid">
         <div dir="rtl" lang="dv" className="gap-4 grid">
-          <FormField label="ނަން" help="ކާޑުގައި ލިޔެވިފައިވާ ގޮތަށް" required>
-            <TextInput thaana thaanaToggle />
-          </FormField>
+          <TextInput label="ނަން" help="ކާޑުގައި ލިޔެވިފައިވާ ގޮތަށް" required thaana thaanaToggle />
         </div>
       </DemoSection>
 

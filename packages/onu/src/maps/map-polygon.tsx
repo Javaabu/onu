@@ -1,8 +1,9 @@
 "use client"
 
+import { withFormField, type InputFieldProps } from "../components/form/with-form-field"
 import type * as React from "react"
 
-import { useFormField, useFormFieldControl } from "../components/form/form-field"
+import { useFormFieldControl } from "../components/form/form-field"
 import { ShapeEditor, useShapesValue, type ShapeEditorClassNames } from "./_shape-editor"
 import { formatArea, polygonArea, polygonsToShapes, shapesToPolygons, type PolygonCollection } from "./geo"
 import { EnsureMapProvider } from "./map-provider"
@@ -14,7 +15,7 @@ import { useI18n } from "../i18n/use-i18n"
 
 registerEnglish({ map: en_map })
 
-export interface MapPolygonProps {
+export interface MapPolygonProps extends InputFieldProps {
   /** GeoJSON FeatureCollection of Polygons. `null` when empty. */
   value?: PolygonCollection | null
   defaultValue?: PolygonCollection | null
@@ -56,7 +57,6 @@ function MapPolygonInner(props: MapPolygonProps) {
     ref,
   } = props
   const { t, locale } = useI18n()
-  const field = useFormField()
   const control = useFormFieldControl({ name: props.name, disabled: props.disabled, required: props.required })
   const [value, setValue] = useControllableState<PolygonCollection | null>(valueProp, defaultValue, onValueChange)
   const [shapes, setShapes] = useShapesValue(value, setValue, polygonsToShapes, toPolygons)
@@ -73,7 +73,6 @@ function MapPolygonInner(props: MapPolygonProps) {
         disabled={!!control.disabled}
         tone={tone}
         label={label ?? t("map.polygonLabel")}
-        groupLabelledBy={field?.labelId}
         center={center}
         zoom={zoom}
         minPoints={3}
@@ -95,7 +94,9 @@ function MapPolygonInner(props: MapPolygonProps) {
  * FeatureCollection; areas are measured with turf. Every point can also be
  * added, removed and reviewed with the keyboard.
  */
-export function MapPolygon(props: MapPolygonProps) {
+export const MapPolygon = /* @__PURE__ */ withFormField(MapPolygonControl, { preserveLabel: true })
+
+function MapPolygonControl(props: MapPolygonProps) {
   return (
     <EnsureMapProvider>
       <MapPolygonInner {...props} />

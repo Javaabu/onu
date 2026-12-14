@@ -4,7 +4,6 @@ import {
   Card,
   DynamicIcon,
   EmptyState,
-  FormField,
   Icon,
   IconPicker,
   PageTitle,
@@ -343,21 +342,19 @@ export default function MenuBuilderPage() {
             <Card ref={editorRef} title={tr("Edit item", "ބައި އެޑިޓްކުރުން")} headingLevel={2} size="sm">
               {active ? (
                 <div className="gap-4 grid">
-                  <FormField label={tr("Label (English)", "ލޭބަލް (އިނގިރޭސި)")}>
-                    <TextInput
-                      dir="auto"
-                      value={active.label.en}
-                      onChange={(e) => edit({ label: { ...active.label, en: e.target.value } })}
-                    />
-                  </FormField>
-                  <FormField label={tr("Label (Dhivehi)", "ލޭބަލް (ދިވެހި)")}>
-                    <TextInput
-                      thaana
-                      thaanaToggle
-                      value={active.label.dv}
-                      onChange={(e) => edit({ label: { ...active.label, dv: e.target.value } })}
-                    />
-                  </FormField>
+                  <TextInput
+                    label={tr("Label (English)", "ލޭބަލް (އިނގިރޭސި)")}
+                    dir="auto"
+                    value={active.label.en}
+                    onChange={(e) => edit({ label: { ...active.label, en: e.target.value } })}
+                  />
+                  <TextInput
+                    label={tr("Label (Dhivehi)", "ލޭބަލް (ދިވެހި)")}
+                    thaana
+                    thaanaToggle
+                    value={active.label.dv}
+                    onChange={(e) => edit({ label: { ...active.label, dv: e.target.value } })}
+                  />
                   <div className="gap-2 grid">
                     <SegmentedControl
                       aria-label={tr("Link type", "ލިންކްގެ ބާވަތް")}
@@ -371,27 +368,28 @@ export default function MenuBuilderPage() {
                       ]}
                     />
                     {isCustom ? (
-                      <FormField label={tr("URL", "ލިންކް")}>
-                        <TextInput
-                          type="url"
-                          value={active.href}
-                          onChange={(e) => edit({ href: e.target.value })}
-                          startAddon={<Icon name="link" />}
-                        />
-                      </FormField>
+                      <TextInput
+                        label={tr("URL", "ލިންކް")}
+                        type="url"
+                        value={active.href}
+                        onChange={(e) => edit({ href: e.target.value })}
+                        startAddon={<Icon name="link" />}
+                      />
                     ) : (
-                      <FormField label={tr("Page", "ސަފްހާ")}>
-                        <SearchableSelect
-                          options={pageLinks.map((p) => ({ value: p.value, label: dv ? p.label.dv : p.label.en }))}
-                          value={active.href}
-                          onValueChange={(v) => edit({ href: (v as string) || "/" })}
-                        />
-                      </FormField>
+                      <SearchableSelect
+                        label={tr("Page", "ސަފްހާ")}
+                        options={pageLinks.map((p) => ({ value: p.value, label: dv ? p.label.dv : p.label.en }))}
+                        value={active.href}
+                        onValueChange={(v) => edit({ href: (v as string) || "/" })}
+                      />
                     )}
                   </div>
-                  <FormField label={tr("Icon", "އައިކަން")}>
-                    <IconPicker value={active.icon} onValueChange={(icon) => edit({ icon })} sets={["lucide"]} />
-                  </FormField>
+                  <IconPicker
+                    label={tr("Icon", "އައިކަން")}
+                    value={active.icon}
+                    onValueChange={(icon) => edit({ icon })}
+                    sets={["lucide"]}
+                  />
                   <Switch
                     label={tr("Open in a new tab", "އައު ޓެބެއްގައި ހުޅުވާ")}
                     checked={active.newTab}

@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
+import { TextInput } from "../inputs/text-input"
 import { FormField } from "../form/form-field"
 import { SearchableSelect } from "./searchable-select"
 import type { ChoiceOption } from "./options"
@@ -322,12 +323,15 @@ describe("onCreate / renderCreateDialog", () => {
     const onValueChange = vi.fn()
     renderWithOnu(
       <SearchableSelect
-        aria-label="Island"
+        label="Island"
+        id="island"
+        error="Pick one."
         options={islands}
         multiple
         onValueChange={onValueChange}
         renderCreateDialog={({ query, onCreated, onOpenChange }) => (
           <div role="dialog" aria-label="New island">
+            <TextInput label="Name" defaultValue={query} />
             <button type="button" onClick={() => onCreated({ value: "x", label: query })}>
               Save {query}
             </button>
@@ -341,6 +345,9 @@ describe("onCreate / renderCreateDialog", () => {
     await userEvent.click(screen.getByRole("combobox"))
     await userEvent.type(screen.getByRole("combobox", { name: "Search…" }), "Kudahuvadhoo")
     await userEvent.click(screen.getByRole("option", { name: /Create/ }))
+    const name = await screen.findByRole("textbox", { name: "Name" })
+    expect(name.id).not.toBe("island")
+    expect(name).not.toHaveAttribute("aria-invalid")
     await userEvent.click(await screen.findByRole("button", { name: "Save Kudahuvadhoo" }))
     expect(onValueChange).toHaveBeenLastCalledWith(["x"], [{ value: "x", label: "Kudahuvadhoo" }])
     expect(screen.queryByRole("dialog", { name: "New island" })).not.toBeInTheDocument()

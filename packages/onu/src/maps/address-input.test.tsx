@@ -25,6 +25,12 @@ describe("Maldives data", () => {
 })
 
 describe("AddressInput", () => {
+  it("keeps group errors separate from individual address fields", () => {
+    renderWithOnu(<AddressInput label="Home" name="home" error="Check address." errors={{ road: "Check road." }} />)
+    expect(screen.getByRole("group", { name: "Home" })).toHaveAccessibleDescription("Check address.")
+    expect(document.querySelector('[name="home[road]"]')).toHaveAccessibleDescription("Check road.")
+  })
+
   it("renders labelled fields with names for form submission", async () => {
     const { container } = renderWithOnu(<AddressInput name="address" required />)
     expect(screen.getByRole("group", { name: "Address" })).toBeInTheDocument()

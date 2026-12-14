@@ -14,8 +14,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../ui/select"
-import { useFormFieldControl } from "../form/form-field"
+import { useFormField, useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { useMergedRef } from "../../hooks/use-merged-ref"
+import { joinIds } from "./_choice-label"
 import { groupOptions, normalizeOptions, type ChoiceOptionInput } from "./options"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
@@ -27,7 +29,7 @@ registerEnglish({ choice: en_choice })
 type RootProps = React.ComponentProps<typeof SelectPrimitive.Root>
 type TriggerProps = Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "dir" | "children" | "ref">
 
-export interface SelectProps extends Omit<RootProps, "children">, Omit<TriggerProps, keyof RootProps> {
+export interface SelectProps extends InputFieldProps, Omit<RootProps, "children">, Omit<TriggerProps, keyof RootProps> {
   /** Options as an array. Alternatively pass `SelectItem` / `SelectGroup` children. */
   options?: ReadonlyArray<ChoiceOptionInput>
   /** Text shown when nothing is selected. */
@@ -63,12 +65,29 @@ function isComposed(children: React.ReactNode): boolean {
   return found
 }
 
+/** Composed selects supply their own trigger. Keep its props and connect it to the same field. */
+function wireTrigger(children: React.ReactNode, props: TriggerProps): React.ReactNode {
+  return React.Children.map(children, (child) => {
+    if (!React.isValidElement<TriggerProps & { children?: React.ReactNode }>(child)) return child
+    if (child.type === React.Fragment) return React.cloneElement(child, {}, wireTrigger(child.props.children, props))
+    if (child.type !== SelectTrigger && child.type !== SelectPrimitive.Trigger) return child
+    return React.cloneElement(child, {
+      id: child.props.id ?? props.id,
+      "aria-describedby": joinIds(child.props["aria-describedby"], props["aria-describedby"]),
+      "aria-invalid": child.props["aria-invalid"] ?? props["aria-invalid"],
+      "aria-required": child.props["aria-required"] ?? props["aria-required"],
+    })
+  })
+}
+
 /**
  * A select for short lists (shadcn/Radix select). Pass `options`, or
  * `SelectItem` children; it also accepts the full shadcn composition
  * (`SelectTrigger` + `SelectContent`) unchanged. Optional fields can be cleared.
  */
-export function Select({
+export const Select = /* @__PURE__ */ withFormField(SelectControl)
+
+function SelectControl({
   options,
   placeholder,
   clearable = false,
@@ -96,6 +115,7 @@ export function Select({
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const mergedRef = useMergedRef(triggerRef, ref)
   const [value, setValue] = useControllableState<string>(valueProp, defaultValue ?? "", onValueChange)
+  const field = useFormField()
   const control = useFormFieldControl({
     ...triggerRest,
     name,
@@ -119,7 +139,7 @@ export function Select({
   }
 
   if (isComposed(children)) {
-    return <SelectRoot {...rootProps}>{children}</SelectRoot>
+    return <SelectRoot {...rootProps}>{field ? wireTrigger(children, triggerProps) : children}</SelectRoot>
   }
 
   const items = normalizeOptions(options)

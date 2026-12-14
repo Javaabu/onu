@@ -5,9 +5,10 @@ import * as React from "react"
 import { cn } from "../../lib/utils"
 import { Switch as SwitchPrimitive } from "../../ui/switch"
 import { useFormFieldControl } from "../form/form-field"
+import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { ChoiceLabelLayout, joinIds, type ChoiceLabelClassNames } from "./_choice-label"
 
-export interface SwitchProps extends React.ComponentProps<typeof SwitchPrimitive> {
+export interface SwitchProps extends InputFieldProps, React.ComponentProps<typeof SwitchPrimitive> {
   /** Visible label beside the switch. */
   label?: React.ReactNode
   /** Secondary text under the label. */
@@ -22,7 +23,9 @@ export interface SwitchProps extends React.ComponentProps<typeof SwitchPrimitive
  * shadcn's switch plus a label and description. Use it for settings that
  * apply immediately. Without `label` it renders just the switch.
  */
-export function Switch({ label, description, labelPosition = "end", className, classNames, ...props }: SwitchProps) {
+export const Switch = /* @__PURE__ */ withFormField(SwitchControl, { preserveLabel: true })
+
+function SwitchControl({ label, description, labelPosition = "end", className, classNames, ...props }: SwitchProps) {
   const generated = React.useId()
   const control = useFormFieldControl(props as Record<string, unknown>) as React.ComponentProps<typeof SwitchPrimitive>
   const id = control.id ?? (label ? `switch-${generated}` : undefined)
@@ -48,6 +51,7 @@ export function Switch({ label, description, labelPosition = "end", className, c
       description={description}
       descriptionId={descriptionId}
       disabled={control.disabled}
+      required={control.required}
       position={labelPosition}
       classNames={classNames}
     />

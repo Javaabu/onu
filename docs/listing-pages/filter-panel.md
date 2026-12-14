@@ -59,9 +59,7 @@ For a classic filter bar that you render yourself (a `GET` form above a server-r
 
 ```tsx
 <form method="get" action="/users" className="gap-3 flex flex-wrap items-end">
-  <FormField label="Name">
-    <TextInput name="search" />
-  </FormField>
+  <TextInput label="Name" name="search" />
   <div className="gap-2 flex flex-wrap items-center">
     <SubmitButton processing={processing} startIcon="filter">
       {__("onu::listing.filterSubmit")}

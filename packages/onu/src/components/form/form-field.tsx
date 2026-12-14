@@ -13,7 +13,7 @@ import { RequiredMarker } from "./required-marker"
 interface FormFieldContextValue {
   id: string
   name?: string
-  labelId: string
+  labelId?: string
   helpId?: string
   errorId?: string
   invalid: boolean
@@ -22,6 +22,11 @@ interface FormFieldContextValue {
 }
 
 const FormFieldContext = React.createContext<FormFieldContextValue | null>(null)
+
+/** Prevent nested controls (such as a dialog inside a picker) from inheriting the outer input's id and name. */
+export function FormFieldBoundary({ children }: { children: React.ReactNode }) {
+  return <FormFieldContext.Provider value={null}>{children}</FormFieldContext.Provider>
+}
 
 /** The current FormField, or `null` outside one. */
 export function useFormField() {
@@ -99,12 +104,13 @@ export function FormField({
   const disabled = disabledProp ?? formDisabled
   const errors = toArray(error).filter(Boolean)
   const invalid = errors.length > 0
+  const labelId = label ? `${id}-label` : undefined
   const helpId = help ? `${id}-help` : undefined
   const errorId = invalid ? `${id}-error` : undefined
 
   const ctx = React.useMemo<FormFieldContextValue>(
-    () => ({ id, name, labelId: `${id}-label`, helpId, errorId, invalid, required, disabled }),
-    [id, name, helpId, errorId, invalid, required, disabled],
+    () => ({ id, name, labelId, helpId, errorId, invalid, required, disabled }),
+    [id, name, labelId, helpId, errorId, invalid, required, disabled],
   )
 
   const inline = layout === "inline"
@@ -119,7 +125,7 @@ export function FormField({
         className={cn("min-w-0 @container/form-field w-full", className)}
         {...props}
       >
-        <div className={cn("gap-2 grid", inline && INLINE_FIELD_GRID)}>
+        <div className={cn("gap-2 grid", inline && label && INLINE_FIELD_GRID)}>
           {label ? (
             <div
               className={cn(
@@ -155,4 +161,14 @@ export function FormField({
       </div>
     </FormFieldContext.Provider>
   )
+}
+
+/** Group controls have their own labelled inputs, but share one description and error state. */
+export function useFormFieldGroup() {
+  const field = useFormField()
+  return {
+    "aria-labelledby": field?.labelId,
+    "aria-describedby": [field?.helpId, field?.errorId].filter(Boolean).join(" ") || undefined,
+    "aria-invalid": field?.invalid || undefined,
+  }
 }

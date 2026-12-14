@@ -1,4 +1,4 @@
-import { FormField, HijriCalendar, HijriDate, HijriDatePicker } from "@javaabu/onu"
+import { HijriCalendar, HijriDate, HijriDatePicker } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 import { Dhivehi } from "./_dhivehi"
@@ -26,14 +26,10 @@ export default function HijriDateDemo() {
         </Dhivehi>
       </DemoSection>
       <DemoSection title="Picker" className="max-w-md gap-4 grid">
-        <FormField label="Date of the event" name="event_date" help="The value stays Gregorian (yyyy-MM-dd).">
-          <HijriDatePicker />
-        </FormField>
+        <HijriDatePicker label="Date of the event" name="event_date" help="The value stays Gregorian (yyyy-MM-dd)." />
         <Dhivehi>
           <div dir="rtl" lang="dv">
-            <FormField label="ހިޖްރީ ތާރީޚު">
-              <HijriDatePicker defaultValue={today} />
-            </FormField>
+            <HijriDatePicker label="ހިޖްރީ ތާރީޚު" defaultValue={today} />
           </div>
         </Dhivehi>
       </DemoSection>
