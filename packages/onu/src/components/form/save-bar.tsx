@@ -187,7 +187,7 @@ function useOutOfView(
 }
 
 /**
- * The edit-page save bar (§25.9): lists each change in plain words, keeps Save
+ * The edit-page save bar: lists each change in plain words, keeps Save
  * disabled until something changed, Discard restores, a sticky side panel on
  * desktop and a fixed bottom bar on phones, and warns before leaving with
  * unsaved changes. `layout="floating"` is just a Save button that floats

@@ -92,7 +92,7 @@ Counts are formatted with the active locale ("Activity (12)"). Other Radix `Tabs
 | <kbd>Home</kbd> / <kbd>End</kbd> | First / last tab                      |
 | <kbd>Tab</kbd>                   | Into the panel                        |
 
-Screen readers announce the selected tab (§25.10). Counts are part of each tab's name ("Active (280)"), pills included.
+Screen readers announce the selected tab. Counts are part of each tab's name ("Active (280)"), pills included.
 
 Filter tabs (items without `content`) render no `tabpanel`, so no tab points at a panel that does not exist: with `controls`, `aria-controls` names the listing they filter, and without it the attribute is left out. Give filter tabs a `label` such as "Filter by status".
 

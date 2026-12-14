@@ -3,7 +3,7 @@ title: NavTabs
 sidebar_position: 15
 ---
 
-Link-based tabs for record pages ([§25.8](../requirements)): "Profile", "Edit", "Activity (12)". Each tab opens its own page, the current one is highlighted, and the row scrolls sideways on phones (the current tab is scrolled into view). Links render through `OnuProvider linkComponent` (R16.2).
+Link-based tabs for record pages: "Profile", "Edit", "Activity (12)". Each tab opens its own page, the current one is highlighted, and the row scrolls sideways on phones (the current tab is scrolled into view). Links render through `OnuProvider linkComponent` (R16.2).
 
 ```tsx
 import { NavTabs } from "@javaabu/onu"
@@ -18,7 +18,7 @@ import { NavTabs } from "@javaabu/onu"
 />
 ```
 
-On a **create** page ([§25.9](../requirements)) mark the tabs that need a saved record as `disabled`: they are greyed out and not links.
+On a **create** page mark the tabs that need a saved record as `disabled`: they are greyed out and not links.
 
 ## Props
 
@@ -33,7 +33,7 @@ On a **create** page ([§25.9](../requirements)) mark the tabs that need a saved
 
 `navTabsVariants` is exported.
 
-## Behaviour (§25.8)
+## Behaviour
 
 - Each tab is a link to its own page.
 - The tab matching `currentHref` is highlighted and has `aria-current="page"`.

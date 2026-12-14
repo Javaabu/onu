@@ -39,7 +39,7 @@ const EMPTY: TimeValue = { hours: 0, minutes: 0 }
 
 /**
  * Time steppers with ▲/▼, an AM/PM switch, a clock-face hour grid and a minute
- * grid (§25.2). Used by `TimePicker` and `DateTimePicker`, or on its own.
+ * grid. Used by `TimePicker` and `DateTimePicker`, or on its own.
  */
 export function TimePanel({
   value,

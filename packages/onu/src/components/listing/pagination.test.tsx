@@ -13,7 +13,7 @@ vi.setConfig({ testTimeout: 30_000 })
 const noun = { one: "user", other: "users" }
 
 describe("Pagination", () => {
-  it("shows 'Showing 26–50 of 312 users', rows per page and Previous / Next (§25.6)", async () => {
+  it("shows 'Showing 26–50 of 312 users', rows per page and Previous / Next", async () => {
     const onPageChange = vi.fn()
     const onPerPageChange = vi.fn()
     renderWithOnu(
@@ -39,7 +39,7 @@ describe("Pagination", () => {
     await expectNoA11yViolations()
   })
 
-  it("disables Previous on the first page and Next on the last (§25.6)", () => {
+  it("disables Previous on the first page and Next on the last", () => {
     const { rerender } = renderWithOnu(<Pagination page={1} perPage={25} total={60} />)
     expect(screen.getByRole("button", { name: "Go to previous page" })).toBeDisabled()
     rerender(<Pagination page={3} perPage={25} total={60} />)

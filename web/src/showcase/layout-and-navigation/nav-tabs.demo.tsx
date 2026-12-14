@@ -8,7 +8,7 @@ export const meta = {
   group: "Layout and navigation",
   order: 15,
   description:
-    'Link-based tabs for record pages (§25.8): each tab is its own page, counts like "Activity (12)", the current page highlighted, scrollable on phones.',
+    'Link-based tabs for record pages: each tab is its own page, counts like "Activity (12)", the current page highlighted, scrollable on phones.',
 }
 
 export default function NavTabsDemo() {
@@ -38,7 +38,7 @@ export default function NavTabsDemo() {
           {(current) => <NavTabs variant="pill" items={items.slice(0, 4)} currentHref={current} />}
         </DemoNav>
       </DemoSection>
-      <DemoSection title="Create page (§25.9): tabs greyed out until saved" className="block">
+      <DemoSection title="Create page: tabs greyed out until saved" className="block">
         <NavTabs
           items={items.slice(0, 4).map((item, i) => ({ ...item, disabled: i > 1 }))}
           currentHref="/users/12/edit"

@@ -63,7 +63,7 @@ export function fiscalYear(startMonth: number) {
 
 /**
  * Picks a monthly, quarterly, yearly or custom reporting period, with a
- * configurable financial-year start (§22). With `name`, posts `name[type]`,
+ * configurable financial-year start. With `name`, posts `name[type]`,
  * `name[from]` and `name[to]` (`yyyy-MM-dd`).
  */
 export const ReportingPeriodPicker = /* @__PURE__ */ withFormField(ReportingPeriodPickerControl)

@@ -3,7 +3,7 @@ title: SearchBox
 sidebar_position: 6
 ---
 
-The search box of an index page. Typing does nothing until the user presses <kbd>Enter</kbd> or leaves the box after changing the text (REQUIREMENTS §25.6), so a request isn't sent for every keystroke. Clearing the box and pressing Enter shows everything again.
+The search box of an index page. Typing does nothing until the user presses <kbd>Enter</kbd> or leaves the box after changing the text, so a request isn't sent for every keystroke. Clearing the box and pressing Enter shows everything again.
 
 ```tsx
 import { SearchBox } from "@javaabu/onu"

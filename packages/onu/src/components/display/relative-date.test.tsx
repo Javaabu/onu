@@ -26,7 +26,7 @@ function mockNoHover(noHover: boolean) {
   }
 }
 
-describe("RelativeDate (§25.5)", () => {
+describe("RelativeDate", () => {
   let restore: (() => void) | undefined
   afterEach(() => {
     restore?.()

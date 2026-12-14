@@ -19,7 +19,7 @@ type IconName = SemanticIconName | (string & {})
 interface BaseItem {
   /** Stable key. Defaults to the index. */
   id?: string
-  /** Leave the item out, e.g. when the user lacks permission (§25.6: only actions the user can do are listed). */
+  /** Leave the item out, e.g. when the user lacks permission. */
   hidden?: boolean
   disabled?: boolean
 }
@@ -42,7 +42,7 @@ export interface MenuActionItem extends BaseItem {
   /** Renders a link (through the `OnuProvider` link component, R16.2). */
   href?: string
   /**
-   * Ask for confirmation before running `onSelect` (§25.6 "Delete Jane Doe?").
+   * Ask for confirmation before running `onSelect` (e.g. "Delete Jane Doe?").
    * A title or options; `true` asks the default question, which names the
    * menu's `name` ("Delete Jane Doe?").
    */

@@ -3,7 +3,7 @@ title: DateRangePicker
 sidebar_position: 4
 ---
 
-Two fields side by side, **From** and **To**, each opening a [DatePicker](./date-picker) (or a [DateTimePicker](./date-time-picker) with `withTime`). REQUIREMENTS §25.4.
+Two fields side by side, **From** and **To**, each opening a [DatePicker](./date-picker) (or a [DateTimePicker](./date-time-picker) with `withTime`).
 
 ```tsx
 import { DateRangePicker, type DateRangeValue } from "@javaabu/onu"

@@ -8,7 +8,7 @@ export const meta = {
   title: "Time picker",
   group: "Date and time",
   order: 2,
-  description: "Steppers with ▲/▼, AM/PM, a clock-face hour grid and a minute grid (§25.2).",
+  description: "Steppers with ▲/▼, AM/PM, a clock-face hour grid and a minute grid.",
 }
 
 export default function TimePickerDemo() {

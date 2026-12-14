@@ -91,7 +91,7 @@ describe("FilterPanel", () => {
     expect(screen.getByRole("button", { name: /Filters/, hidden: true })).toHaveAttribute("aria-expanded", "true")
   })
 
-  it("opens a dropdown listing every filter with its control and footer buttons (§25.7)", async () => {
+  it("opens a dropdown listing every filter with its control and footer buttons", async () => {
     renderWithOnu(<Harness />)
     const panel = await openPanel()
     expect(panel).toHaveAttribute("data-slot", "filter-panel")
@@ -112,7 +112,7 @@ describe("FilterPanel", () => {
     await expectNoA11yViolations()
   })
 
-  it("does not change the list until Apply (§25.7)", async () => {
+  it("does not change the list until Apply", async () => {
     const onApply = vi.fn()
     renderWithOnu(<Harness onApply={onApply} />)
     const panel = await openPanel()
@@ -129,7 +129,7 @@ describe("FilterPanel", () => {
     ["Cancel", async (panel: HTMLElement) => userEvent.click(within(panel).getByRole("button", { name: "Cancel" }))],
     ["Escape", async () => userEvent.keyboard("{Escape}")],
     ["clicking outside", async () => userEvent.click(document.body)],
-  ])("%s closes the panel and throws away the changes (§25.7)", async (_, close) => {
+  ])("%s closes the panel and throws away the changes", async (_, close) => {
     renderWithOnu(<Harness initial={{ status: ["banned"] }} />)
     const panel = await openPanel()
     await userEvent.click(within(panel).getByRole("checkbox", { name: "Active" }))
@@ -138,7 +138,7 @@ describe("FilterPanel", () => {
     expect(applied()).toEqual({ status: ["banned"] })
   })
 
-  it("reopening shows the filters currently applied (§25.7)", async () => {
+  it("reopening shows the filters currently applied", async () => {
     renderWithOnu(<Harness initial={{ status: ["banned"] }} />)
     let panel = await openPanel()
     await userEvent.click(within(panel).getByRole("checkbox", { name: "Active" }))
@@ -149,7 +149,7 @@ describe("FilterPanel", () => {
     expect(within(panel).getByRole("checkbox", { name: "Banned" })).toBeChecked()
   })
 
-  it("Clear all removes every filter straight away and closes the panel (§25.7)", async () => {
+  it("Clear all removes every filter straight away and closes the panel", async () => {
     renderWithOnu(<Harness initial={{ status: ["banned"], email: "x" }} />)
     const panel = await openPanel()
     await userEvent.click(within(panel).getByRole("button", { name: "Clear all" }))
@@ -157,7 +157,7 @@ describe("FilterPanel", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
   })
 
-  it("each filter has its own Clear link (§25.7)", async () => {
+  it("each filter has its own Clear link", async () => {
     renderWithOnu(<Harness initial={{ status: ["banned"], email: "x" }} />)
     const panel = await openPanel()
     expect(within(panel).queryByRole("button", { name: "Clear Verified" })).not.toBeInTheDocument()
@@ -167,13 +167,13 @@ describe("FilterPanel", () => {
     expect(applied()).toEqual({ email: "x" })
   })
 
-  it("shows the count of active filters on the button (§25.7)", () => {
+  it("shows the count of active filters on the button", () => {
     renderWithOnu(<Harness initial={{ status: ["banned"], email: "x" }} />)
     const button = screen.getByRole("button", { name: "Filters, 2 applied" })
     expect(within(button).getByText("2")).toBeInTheDocument()
   })
 
-  it("opens a bottom sheet on phones (§25.7)", async () => {
+  it("opens a bottom sheet on phones", async () => {
     setMobile(true)
     renderWithOnu(<Harness />)
     await userEvent.click(screen.getByRole("button", { name: /Filters/ }))
@@ -253,7 +253,7 @@ describe("FilterPanel", () => {
     expect(screen.getByRole("button", { name: "Remove filter Deleted records: Only" })).toBeInTheDocument()
   })
 
-  it("picks a date range with a Date field chooser and From/To pickers (§25.7)", async () => {
+  it("picks a date range with a Date field chooser and From/To pickers", async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 2, 15) })
     renderWithOnu(<Harness />)
     const panel = await openPanel()
@@ -324,7 +324,7 @@ describe("FilterPanel", () => {
 })
 
 describe("ActiveFilterChips", () => {
-  it("shows a pill per filter; ✕ removes it; Clear all appears with two or more (§25.7)", async () => {
+  it("shows a pill per filter; ✕ removes it; Clear all appears with two or more", async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 5, 1) })
     renderWithOnu(
       <Harness

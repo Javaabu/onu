@@ -20,7 +20,7 @@ describe("DescriptionList", () => {
     expect(screen.getByText("Aishath Shiuna").closest("dd")).toBeInTheDocument()
   })
 
-  it("shows “—” for missing values (§25.8)", () => {
+  it("shows “—” for missing values", () => {
     const { container } = renderWithOnu(
       <DescriptionList
         items={[

@@ -18,7 +18,7 @@ export interface PageTitleLink {
   href: string
   /** Semantic icon name or node. */
   icon?: string | React.ReactNode
-  /** Small dot, e.g. Trash isn't empty (§25.6). Announced as "(not empty)". */
+  /** Small dot, e.g. Trash isn't empty. Announced as "(not empty)". */
   dot?: boolean
   /** Count after the label. */
   count?: number
@@ -42,7 +42,7 @@ export interface PageTitleProps extends Omit<React.ComponentProps<"header">, "ti
   tags?: React.ReactNode
   /** Main action, e.g. `<Button>New user</Button>`. Sits at the inline end. */
   action?: React.ReactNode
-  /** More actions before the main one (e.g. Logs, Delete on a record page, §25.8). */
+  /** More actions before the main one (e.g. Logs, Delete on a record page). */
   actions?: React.ReactNode
   /** Secondary links under the title (e.g. All users, Trash). */
   links?: PageTitleLink[]
@@ -97,7 +97,7 @@ const BAND_TABS = [
 ].join(" ")
 
 /**
- * The page header of index, view and edit pages (§25.6, §25.8): title, a main
+ * The page header of index, view and edit pages: title, a main
  * action button and secondary links where a small dot marks e.g. a non-empty
  * Trash. Actions move under the title in narrow containers.
  *

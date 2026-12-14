@@ -54,8 +54,8 @@ export interface RelativeDateProps extends Omit<React.ComponentProps<"time">, "c
 }
 
 /**
- * A date shown relative to now, such as "5 minutes ago" or "in 2 hours"
- * (REQUIREMENTS §25.5). Hovering or focusing it shows the exact date and time;
+ * A date shown relative to now, such as "5 minutes ago" or "in 2 hours".
+ * Hovering or focusing it shows the exact date and time;
  * on touch screens the exact date is shown underneath instead. It keeps itself
  * up to date and renders a semantic `<time dateTime>`.
  */
@@ -129,7 +129,7 @@ export function RelativeDate({
           <time
             data-slot="relative-date"
             dateTime={date.toISOString()}
-            // Focusable so keyboard users can reveal the exact date (WCAG 1.4.13, §25.5).
+            // Focusable so keyboard users can reveal the exact date (WCAG 1.4.13).
             // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
             tabIndex={0}
             className={cn(

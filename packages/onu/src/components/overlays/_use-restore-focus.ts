@@ -8,7 +8,7 @@ import { useMergedRef } from "../../hooks/use-merged-ref"
  * Radix dialogs return focus to their own Trigger on close. Dialogs opened
  * another way (a controlled `open`, `useConfirm()`, ⌘K) would drop focus on
  * `<body>`. This remembers whatever had focus when the content mounted and
- * returns focus there on close (R14.4, §25.10).
+ * returns focus there on close.
  *
  * Spread `ref` and `onCloseAutoFocus` onto the Radix `Content`.
  */

@@ -41,7 +41,7 @@ export function RecordTitle({ record }: { record: Application }) {
   )
 }
 
-/** Approve / Suspend / Delete (§25.8). Risky actions confirm first. */
+/** Approve / Suspend / Delete. Risky actions confirm first. */
 export function RecordActions({ record }: { record: Application }) {
   const tr = useTr()
   const labels = useLabels()
@@ -162,7 +162,7 @@ export function TrashedNotice({ record }: { record: Application }) {
   )
 }
 
-/** Key facts under the header (§25.8). */
+/** Key facts under the header. */
 export function SummaryStrip({ record }: { record: Application }) {
   const tr = useTr()
   const labels = useLabels()
@@ -187,7 +187,7 @@ export function SummaryStrip({ record }: { record: Application }) {
   )
 }
 
-/** Detail cards: applicant and application (§25.8). Missing values show "—". */
+/** Detail cards: applicant and application. Missing values show "—". */
 export function DetailCards({ record }: { record: Application }) {
   const tr = useTr()
   const labels = useLabels()
@@ -226,7 +226,7 @@ export function DetailCards({ record }: { record: Application }) {
   )
 }
 
-/** The last few changes with a "View all" link (§25.8). */
+/** The last few changes with a "View all" link. */
 export function ActivityCard({ record, limit = 4 }: { record: Application; limit?: number }) {
   const tr = useTr()
   const labels = useLabels()

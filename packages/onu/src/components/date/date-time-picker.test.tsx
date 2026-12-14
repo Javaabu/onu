@@ -19,7 +19,7 @@ function setup(ui: React.ReactElement, options?: Parameters<typeof renderWithOnu
 const dialog = () => screen.getByRole("dialog")
 const button = (name: string | RegExp) => within(dialog()).getByRole("button", { name })
 
-describe("DateTimePicker (§25.3)", () => {
+describe("DateTimePicker", () => {
   it("opens on the calendar", async () => {
     const { user } = setup(<DateTimePicker aria-label="Starts" today={TODAY} />)
     await user.click(screen.getByRole("combobox"))

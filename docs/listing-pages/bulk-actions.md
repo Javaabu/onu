@@ -3,7 +3,7 @@ title: BulkActionBar
 sidebar_position: 9
 ---
 
-The bulk action bar (REQUIREMENTS §25.6). It appears as soon as one row is selected and shows "3 selected", the actions and **Clear selection**. [`DataTable`](data-table) renders it for you from `bulkActions`.
+The bulk action bar. It appears as soon as one row is selected and shows "3 selected", the actions and **Clear selection**. [`DataTable`](data-table) renders it for you from `bulkActions`.
 
 ```tsx
 import { BulkActionBar, type BulkAction } from "@javaabu/onu"

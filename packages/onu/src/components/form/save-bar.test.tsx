@@ -14,7 +14,7 @@ import { useUnsavedChangesGuard } from "./unsaved-changes-guard"
 const saved = { email: "jane@example.mv", role: "Viewer" }
 const labels = { email: "Email", role: "Role" }
 
-/** A tiny edit page: two fields, a form and a save bar (§25.9). */
+/** A tiny edit page: two fields, a form and a save bar. */
 function EditPage({
   onSubmit = () => {},
   bar,
@@ -62,7 +62,7 @@ function EditPage({
   )
 }
 
-describe("SaveBar (§25.9)", () => {
+describe("SaveBar", () => {
   it("Save is disabled until something changes", async () => {
     renderWithOnu(<EditPage />)
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled()

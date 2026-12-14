@@ -3,7 +3,7 @@ title: Breadcrumbs
 sidebar_position: 11
 ---
 
-A breadcrumb trail built on shadcn's `breadcrumb` ([§25.8](../requirements)): every part is a link except the last, which is the current page. On phones the middle parts collapse into a "…" menu, keeping the first and last; `maxItems` collapses on wider screens too. The chevron separators mirror in RTL.
+A breadcrumb trail built on shadcn's `breadcrumb`: every part is a link except the last, which is the current page. On phones the middle parts collapse into a "…" menu, keeping the first and last; `maxItems` collapses on wider screens too. The chevron separators mirror in RTL.
 
 ```tsx
 import { Breadcrumbs } from "@javaabu/onu"
@@ -27,7 +27,7 @@ Links render through `OnuProvider linkComponent` (R16.2).
 
 Other `<nav>` props are passed through.
 
-## Behaviour (§25.8)
+## Behaviour
 
 - Every part is a link except the last, which has `aria-current="page"`.
 - Hidden parts are links in the "…" menu.

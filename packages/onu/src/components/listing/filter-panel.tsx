@@ -65,7 +65,7 @@ export interface FilterPanelProps {
 }
 
 /**
- * The Filters button and panel (§25.7): a dropdown on desktop and a bottom sheet
+ * The Filters button and panel: a dropdown on desktop and a bottom sheet
  * on phones. Changes are a draft until Apply; Cancel, Escape or clicking outside
  * throw them away, and reopening shows the applied filters. Clear all removes
  * every filter at once. The button shows how many filters are applied.
@@ -230,7 +230,7 @@ function FilterPopoverPanel({
   const [draft, setDraft] = React.useState<FilterValues>(value)
 
   const setOpen = (next: boolean) => {
-    // Reopening always starts from the applied filters (§25.7).
+    // Reopening always starts from the applied filters.
     if (next) setDraft(value)
     setOpenState(next)
   }

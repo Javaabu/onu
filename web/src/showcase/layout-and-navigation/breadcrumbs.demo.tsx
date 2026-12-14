@@ -8,7 +8,7 @@ export const meta = {
   group: "Layout and navigation",
   order: 11,
   description:
-    "Every part is a link except the last (§25.8). Middle parts collapse into a menu on phones; separators mirror in RTL.",
+    "Every part is a link except the last. Middle parts collapse into a menu on phones; separators mirror in RTL.",
 }
 
 export default function BreadcrumbsDemo() {
@@ -24,7 +24,7 @@ export default function BreadcrumbsDemo() {
     <DemoNav>
       {(current) => (
         <DemoPage>
-          <DemoSection title="Record (§25.8)">
+          <DemoSection title="Record">
             <Breadcrumbs
               items={[
                 { label: dv ? "މެމްބަރުން" : "Users", href: "/users" },

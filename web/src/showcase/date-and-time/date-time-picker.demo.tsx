@@ -7,7 +7,7 @@ export const meta = {
   title: "Date-time picker",
   group: "Date and time",
   order: 3,
-  description: "Calendar plus a time chip that swaps in the time steppers (§25.3).",
+  description: "Calendar plus a time chip that swaps in the time steppers.",
 }
 
 export default function DateTimePickerDemo() {

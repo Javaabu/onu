@@ -92,7 +92,7 @@ export interface CustomFilterDefinition extends FilterBase {
   render: (props: FilterRenderProps) => React.ReactNode
 }
 
-/** One filter in the filters panel (§25.7). */
+/** One filter in the filters panel. */
 export type FilterDefinition =
   | SelectFilterDefinition
   | DateRangeFilterDefinition

@@ -53,7 +53,7 @@ function Users({ all = ALL, ...props }: Partial<DataTableProps<User>> & { all?: 
 const deleteAction = (run = vi.fn()): BulkAction<unknown> => ({ id: "delete", label: "Delete", destructive: true, run })
 
 describe("DataTable", () => {
-  it("renders the checkbox column, data columns, row ⋯ menus and pagination (§25.6)", async () => {
+  it("renders the checkbox column, data columns, row ⋯ menus and pagination", async () => {
     renderWithOnu(
       <Users bulkActions={[deleteAction()]} rowActions={() => [{ id: "view", label: "View", href: "#" }]} />,
     )
@@ -85,7 +85,7 @@ describe("DataTable", () => {
     await expectNoA11yViolations()
   })
 
-  it("sorts by a header: arrow + aria-sort, reverses on the second click, new column starts ascending (§25.6)", async () => {
+  it("sorts by a header: arrow + aria-sort, reverses on the second click, new column starts ascending", async () => {
     renderWithOnu(<Users />)
     const nameHeader = screen.getByRole("columnheader", { name: /Name/ })
     const emailHeader = screen.getByRole("columnheader", { name: /Email/ })
@@ -107,7 +107,7 @@ describe("DataTable", () => {
     expect(nameHeader).toHaveAttribute("aria-sort", "none")
   })
 
-  it("disables Previous on the first page and Next on the last (§25.6)", async () => {
+  it("disables Previous on the first page and Next on the last", async () => {
     renderWithOnu(<Users />)
     await userEvent.click(screen.getByRole("button", { name: "Go to next page" }))
     expect(screen.getByText("Showing 26–50 of 312 users")).toBeInTheDocument()
@@ -117,7 +117,7 @@ describe("DataTable", () => {
     expect(screen.getByRole("button", { name: "Go to next page" })).toBeDisabled()
   })
 
-  it("goes back to page 1 when rows-per-page changes (§25.6)", async () => {
+  it("goes back to page 1 when rows-per-page changes", async () => {
     renderWithOnu(<Users />)
     act(() => controller.setPage(3))
     await userEvent.click(screen.getByRole("combobox", { name: "Rows per page" }))
@@ -125,7 +125,7 @@ describe("DataTable", () => {
     expect(screen.getByText("Showing 1–50 of 312 users")).toBeInTheDocument()
   })
 
-  it("goes back to page 1 when sorting, searching or filtering (§25.6)", async () => {
+  it("goes back to page 1 when sorting, searching or filtering", async () => {
     renderWithOnu(<Users />)
     act(() => controller.setPage(3))
     await userEvent.click(screen.getByRole("button", { name: /Email/ }))
@@ -139,7 +139,7 @@ describe("DataTable", () => {
     expect(screen.getByText("Showing 1–25 of 63 users")).toBeInTheDocument()
   })
 
-  it("selects rows, and the header box selects this page with a dash for some (§25.6)", async () => {
+  it("selects rows, and the header box selects this page with a dash for some", async () => {
     renderWithOnu(<Users bulkActions={[deleteAction()]} />)
     const all = screen.getByRole("checkbox", { name: "Select all rows on this page" })
     await userEvent.click(screen.getByRole("checkbox", { name: "Select Jane Doe" }))
@@ -158,7 +158,7 @@ describe("DataTable", () => {
     expect(screen.queryByRole("region", { name: "Bulk actions" })).not.toBeInTheDocument()
   })
 
-  it("shows the bulk bar with the count, actions and Clear selection as soon as one row is selected (§25.6)", async () => {
+  it("shows the bulk bar with the count, actions and Clear selection as soon as one row is selected", async () => {
     renderWithOnu(<Users bulkActions={[deleteAction(), { id: "export", label: "Export", run: vi.fn() }]} />)
     expect(screen.queryByRole("region", { name: "Bulk actions" })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole("checkbox", { name: "Select Jane Doe" }))
@@ -180,7 +180,7 @@ describe("DataTable", () => {
     await waitFor(() => expect(screen.getByText("Selection cleared")).toBeInTheDocument())
   })
 
-  it("asks to confirm a destructive bulk action, runs it with a spinner, then shows success and clears (§25.6)", async () => {
+  it("asks to confirm a destructive bulk action, runs it with a spinner, then shows success and clears", async () => {
     const deferred = Deferred()
     const run = vi.fn(() => deferred.promise.then(() => undefined))
     renderWithOnu(<Users bulkActions={[deleteAction(run), { id: "export", label: "Export", run: vi.fn() }]} />)
@@ -209,7 +209,7 @@ describe("DataTable", () => {
     expect(screen.queryByRole("region", { name: "Bulk actions" })).not.toBeInTheDocument()
   })
 
-  it("shows a small form in the bar for actions that need input (§25.6)", async () => {
+  it("shows a small form in the bar for actions that need input", async () => {
     const run = vi.fn()
     const changeStatus: BulkAction<string> = {
       id: "status",
@@ -234,7 +234,7 @@ describe("DataTable", () => {
     expect(await screen.findByText("1 users updated")).toBeInTheDocument()
   })
 
-  it("clears the selection when moving to another page, searching, filtering or sorting (§25.6)", async () => {
+  it("clears the selection when moving to another page, searching, filtering or sorting", async () => {
     renderWithOnu(<Users bulkActions={[deleteAction()]} />)
     await userEvent.click(screen.getByRole("checkbox", { name: "Select Jane Doe" }))
     await userEvent.click(screen.getByRole("button", { name: "Go to next page" }))
@@ -244,7 +244,7 @@ describe("DataTable", () => {
     expect(controller.selection).toEqual([])
   })
 
-  it("row ⋯ menu lists only permitted actions, confirms Delete with the name, and Escape closes it (§25.6)", async () => {
+  it("row ⋯ menu lists only permitted actions, confirms Delete with the name, and Escape closes it", async () => {
     const onDelete = vi.fn()
     renderWithOnu(
       <Users
@@ -276,7 +276,7 @@ describe("DataTable", () => {
     expect(onDelete).toHaveBeenCalledWith("1")
   })
 
-  it("opens the record when the row or its name is clicked (§25.6)", async () => {
+  it("opens the record when the row or its name is clicked", async () => {
     const onRowClick = vi.fn()
     const { unmount } = renderWithOnu(
       <Users all={ALL.slice(0, 2)} onRowClick={onRowClick} bulkActions={[deleteAction()]} />,
@@ -296,7 +296,7 @@ describe("DataTable", () => {
     expect(clicked).toHaveBeenCalled()
   })
 
-  it("shows 'No users yet' with the main action when there are no records (§25.6)", async () => {
+  it("shows 'No users yet' with the main action when there are no records", async () => {
     renderWithOnu(<Users all={[]} emptyAction={<button type="button">New user</button>} />)
     expect(screen.getByText("No users yet")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "New user" })).toBeInTheDocument()
@@ -304,7 +304,7 @@ describe("DataTable", () => {
     await expectNoA11yViolations()
   })
 
-  it("names the search and filters when nothing matches, with Clear search and Clear filters (§25.6)", async () => {
+  it("names the search and filters when nothing matches, with Clear search and Clear filters", async () => {
     renderWithOnu(<Users />)
     act(() => controller.setSearch("zzz"))
     act(() => controller.setFilters({ status: ["banned"] }))
@@ -318,7 +318,7 @@ describe("DataTable", () => {
     expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument()
   })
 
-  it("trash view: no bulk bar, Restore and Delete permanently with confirmation (§25.6)", async () => {
+  it("trash view: no bulk bar, Restore and Delete permanently with confirmation", async () => {
     const onRestore = vi.fn()
     const onForceDelete = vi.fn()
     renderWithOnu(
@@ -352,7 +352,7 @@ describe("DataTable", () => {
     expect(screen.getByText("Trash is empty")).toBeInTheDocument()
   })
 
-  it("on phones shows labelled cards, a Sort by dropdown and Select all above the cards (§25.6)", async () => {
+  it("on phones shows labelled cards, a Sort by dropdown and Select all above the cards", async () => {
     setMobile(true)
     renderWithOnu(
       <Users all={ALL.slice(0, 3)} bulkActions={[deleteAction()]} rowActions={() => [{ id: "v", label: "View" }]} />,

@@ -8,7 +8,7 @@ export const meta = {
   title: "Date picker",
   group: "Date and time",
   order: 1,
-  description: "A date field that opens a calendar (§25.1), or picks several dates, a week, a month or a year.",
+  description: "A date field that opens a calendar, or picks several dates, a week, a month or a year.",
 }
 
 export default function DatePickerDemo() {

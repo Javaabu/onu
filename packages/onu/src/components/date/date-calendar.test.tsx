@@ -170,7 +170,7 @@ describe("DateCalendar — days view", () => {
   })
 })
 
-describe("DateCalendar — zooming out (§25.1)", () => {
+describe("DateCalendar — zooming out", () => {
   it("goes from days to months, years and ranges of years, and back in", async () => {
     const user = userEvent.setup()
     const onViewChange = vi.fn()

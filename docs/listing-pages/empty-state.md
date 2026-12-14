@@ -3,7 +3,7 @@ title: EmptyState
 sidebar_position: 12
 ---
 
-Empty states for listings (REQUIREMENTS §25.6), on shadcn's `Empty`:
+Empty states for listings, on shadcn's `Empty`:
 
 - `no-records`: "No users yet", a short explanation and the main action;
 - `no-results`: "No users match your search", naming the search and filters, with **Clear search** and/or **Clear filters**;

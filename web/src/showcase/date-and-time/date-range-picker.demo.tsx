@@ -8,7 +8,7 @@ export const meta = {
   title: "Date range",
   group: "Date and time",
   order: 4,
-  description: "From and To fields; either may be empty; To is the end of its day (§25.4).",
+  description: "From and To fields; either may be empty; To is the end of its day.",
 }
 
 export default function DateRangePickerDemo() {

@@ -15,7 +15,7 @@ const items: NavTabItem[] = [
 ]
 
 describe("NavTabs", () => {
-  it("§25.8: each tab is a link and the current one is highlighted", async () => {
+  it("each tab is a link and the current one is highlighted", async () => {
     renderWithOnu(<NavTabs items={items} currentHref="/users/1/edit" className="extra" classNames={{ item: "itm" }} />)
     const nav = screen.getByRole("navigation", { name: "Sections" })
     expect(nav).toHaveClass("extra", "border-b")
@@ -40,13 +40,13 @@ describe("NavTabs", () => {
     expect(screen.getByRole("link", { name: "Notes" })).not.toHaveAttribute("aria-current")
   })
 
-  it('§25.8: shows counts like "Activity (12)"', () => {
+  it('shows counts like "Activity (12)"', () => {
     renderWithOnu(<NavTabs items={items} classNames={{ count: "cnt" }} />)
     expect(screen.getByRole("link", { name: "Activity (12)" })).toBeInTheDocument()
     expect(screen.getByText("(12)")).toHaveClass("cnt")
   })
 
-  it("§25.9: disabled tabs are greyed out and not links (create page)", () => {
+  it("disabled tabs are greyed out and not links (create page)", () => {
     renderWithOnu(<NavTabs items={[items[0]!, { ...items[1]!, disabled: true }]} />)
     expect(screen.queryByRole("link", { name: "Edit" })).toBeNull()
     const edit = screen.getByText("Edit").closest("[data-slot=nav-tabs-item]")

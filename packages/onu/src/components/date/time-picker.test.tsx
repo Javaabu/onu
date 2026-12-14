@@ -41,7 +41,7 @@ function Controlled(props: Partial<React.ComponentProps<typeof TimePicker>> & { 
   )
 }
 
-describe("TimePicker — field (§25.2)", () => {
+describe("TimePicker — field", () => {
   it("shows a 12-hour time, a 24-hour time, or a placeholder", () => {
     const { rerender } = renderWithOnu(<TimePicker aria-label="Time" value={at(14, 30)} />)
     expect(trigger()).toHaveTextContent("2:30 PM")
@@ -59,7 +59,7 @@ describe("TimePicker — field (§25.2)", () => {
   })
 })
 
-describe("TimePicker — steppers (§25.2)", () => {
+describe("TimePicker — steppers", () => {
   it("shows hour and minute as large numbers with an AM/PM switch, the current one highlighted", async () => {
     const { user } = setup(<Controlled />)
     await user.click(trigger())
@@ -149,7 +149,7 @@ describe("TimePicker — steppers (§25.2)", () => {
   })
 })
 
-describe("TimePicker — hour grid (§25.2)", () => {
+describe("TimePicker — hour grid", () => {
   it("clicking the hour opens 12 cells laid out like a clock, the current hour highlighted", async () => {
     const { user } = setup(<Controlled />)
     await user.click(trigger())
@@ -203,7 +203,7 @@ describe("TimePicker — hour grid (§25.2)", () => {
   })
 })
 
-describe("TimePicker — minute grid (§25.2)", () => {
+describe("TimePicker — minute grid", () => {
   it("clicking the minute opens one cell per step with the current minute highlighted", async () => {
     const { user } = setup(<Controlled />)
     await user.click(trigger())
@@ -250,7 +250,7 @@ describe("TimePicker — minute grid (§25.2)", () => {
   })
 })
 
-describe("TimePicker — footer, 24-hour mode and keyboard (§25.2)", () => {
+describe("TimePicker — footer, 24-hour mode and keyboard", () => {
   it("Clear empties the field and closes; it is not offered on required fields", async () => {
     const onChange = vi.fn()
     const { user, unmount } = setup(<TimePicker aria-label="Time" defaultValue={at(9, 0)} onValueChange={onChange} />)

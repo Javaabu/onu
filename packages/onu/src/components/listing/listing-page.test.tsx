@@ -48,7 +48,7 @@ function UsersPage(props: Partial<ListingPageProps<User>>) {
 }
 
 describe("ListingPage", () => {
-  it("shows the header, toolbar, table and pagination, top to bottom (§25.6)", async () => {
+  it("shows the header, toolbar, table and pagination, top to bottom", async () => {
     renderWithOnu(<UsersPage />)
     const page = screen.getByRole("region", { name: "Users" })
     expect(within(page).getByRole("heading", { level: 1, name: "Users" })).toBeInTheDocument()
@@ -68,7 +68,7 @@ describe("ListingPage", () => {
     await expectNoA11yViolations()
   })
 
-  it("searches on Enter, filters with pills and a count badge, and leaves the URL unchanged (§25.6, §25.7)", async () => {
+  it("searches on Enter, filters with pills and a count badge, and leaves the URL unchanged", async () => {
     renderWithOnu(<UsersPage />)
     await userEvent.type(screen.getByRole("searchbox"), "user1{Enter}")
     expect(window.location.search).toBe("")

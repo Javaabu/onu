@@ -14,7 +14,7 @@ export interface SubmitButtonProps extends Omit<ButtonProps, "type" | "loading">
 
 /**
  * A submit button that shows a spinner and `aria-busy` while the form is
- * processing, and ignores clicks until it is done (no double submits, §25.9).
+ * processing, and ignores clicks until it is done (no double submits).
  */
 export function SubmitButton({ processing = false, children, startIcon, ...props }: SubmitButtonProps) {
   const { t } = useI18n()

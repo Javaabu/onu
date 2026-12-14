@@ -82,7 +82,7 @@ function collect(
 export const demos = collect(demoMeta, demoModules, demoSources, /\.demo\.tsx$/)
 export const pages = collect(pageMeta, pageModules, pageSources, /\.page\.tsx$/)
 
-/** Navigation order: foundations, then REQUIREMENTS §22 and §23 order. Unknown groups go last. */
+/** Navigation order: foundations, then components and sample pages in specification order. Unknown groups go last. */
 const GROUP_ORDER = [
   "Foundations",
   "Form scaffolding",

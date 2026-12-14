@@ -4,7 +4,7 @@ import * as React from "react"
 
 import type { FilterValue, FilterValues, ListingSort } from "./listing-types"
 
-/** Everything that decides which rows an index page shows (§25.6). */
+/** Everything that decides which rows an index page shows. */
 export interface ListingState {
   search: string
   sort: ListingSort | null
@@ -29,7 +29,7 @@ export interface UseListingStateOptions {
   defaultColumnVisibility?: Record<string, boolean>
 }
 
-/** State plus the actions that keep §25.6's rules (reset page, clear selection, …). */
+/** Listing state and actions that reset pagination and clear selection. */
 export interface ListingController extends ListingState {
   selection: string[]
   columnVisibility: Record<string, boolean>
@@ -83,8 +83,7 @@ function sameFilters(a: FilterValues, b: FilterValues) {
 
 /**
  * Search, sort, page, rows-per-page, filters, view and selection for an index
- * page, with the rules from REQUIREMENTS §25.6 built in:
- * searching, filtering, sorting and changing rows-per-page go back to page 1;
+ * page. Searching, filtering, sorting and changing rows-per-page go back to page 1;
  * paging, searching, filtering and sorting clear the selection;
  * state can be controlled by the caller.
  */

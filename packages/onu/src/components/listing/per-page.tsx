@@ -13,7 +13,7 @@ registerEnglish({ listing: en_listing })
 
 export interface PerPageProps extends Omit<React.ComponentProps<"div">, "onChange"> {
   value: number
-  /** Called with the new page size. Listings go back to page 1 (§25.6). */
+  /** Called with the new page size. Listings go back to page 1. */
   onValueChange: (perPage: number) => void
   /** Default `[10, 25, 50, 100]`. */
   options?: number[]

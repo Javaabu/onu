@@ -16,7 +16,7 @@ describe("SearchBox", () => {
     expect(screen.getByRole("searchbox", { name: "Find records" })).toHaveAccessibleDescription("Search by title.")
   })
 
-  it("does nothing while typing and submits on Enter (§25.6)", async () => {
+  it("does nothing while typing and submits on Enter", async () => {
     const onSearch = vi.fn()
     const onValueChange = vi.fn()
     renderWithOnu(<SearchBox onSearch={onSearch} onValueChange={onValueChange} />)
@@ -30,7 +30,7 @@ describe("SearchBox", () => {
     await expectNoA11yViolations()
   })
 
-  it("submits when leaving the box after changing the text, but not without a change (§25.6)", async () => {
+  it("submits when leaving the box after changing the text, but not without a change", async () => {
     const onSearch = vi.fn()
     renderWithOnu(
       <>
@@ -47,7 +47,7 @@ describe("SearchBox", () => {
     expect(onSearch).toHaveBeenCalledWith("alix")
   })
 
-  it("shows everything again after clearing the box and pressing Enter (§25.6)", async () => {
+  it("shows everything again after clearing the box and pressing Enter", async () => {
     const onSearch = vi.fn()
     renderWithOnu(<SearchBox value="jane" onSearch={onSearch} />)
     const box = screen.getByRole("searchbox")

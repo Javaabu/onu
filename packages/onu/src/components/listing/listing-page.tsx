@@ -103,7 +103,7 @@ export interface ListingPageProps<T extends RowData> extends Omit<DataTableProps
 }
 
 /**
- * A complete index page (§25.6): header with the title, main action and
+ * A complete index page: header with the title, main action and
  * secondary links (Trash with a dot), a toolbar with search, Filters and
  * Export, filter pills, the table with bulk actions and row menus, and
  * pagination.

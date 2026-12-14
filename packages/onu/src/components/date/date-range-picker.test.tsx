@@ -20,7 +20,7 @@ function setup(ui: React.ReactElement, options?: Parameters<typeof renderWithOnu
 const dialog = () => screen.getByRole("dialog")
 const button = (name: string | RegExp) => within(dialog()).getByRole("button", { name })
 
-describe("DateRangePicker (§25.4)", () => {
+describe("DateRangePicker", () => {
   it("labels both triggers and shares validation without nesting fields", () => {
     const { container } = setup(
       <DateRangePicker label="Leave" name="leave" help="Choose dates." error="Unavailable." />,

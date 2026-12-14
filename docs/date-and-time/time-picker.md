@@ -4,7 +4,7 @@ sidebar_position: 2
 covers: time-panel
 ---
 
-A time field that opens large hour and minute steppers with ▲/▼, an AM/PM switch, a clock-face hour grid and a minute grid (REQUIREMENTS §25.2). Popover on desktop, bottom sheet on phones.
+A time field that opens large hour and minute steppers with ▲/▼, an AM/PM switch, a clock-face hour grid and a minute grid. Popover on desktop, bottom sheet on phones.
 
 ```tsx
 import { TimePicker } from "@javaabu/onu"

@@ -53,7 +53,7 @@ export interface DescriptionListProps extends React.ComponentProps<"dl"> {
 
 /**
  * Label–value pairs for record views ("Email: jane@example.com"). Missing
- * values show "—" (§25.8). Stacks on narrow containers and goes side by side
+ * values show "—". Stacks on narrow containers and goes side by side
  * on wider ones; values can be copyable.
  */
 export function DescriptionList({

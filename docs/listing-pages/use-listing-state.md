@@ -4,7 +4,7 @@ sidebar_position: 2
 reference: hook
 ---
 
-State for an index page — search, sort, page, rows per page, filters, view, selection and column visibility — with the rules from REQUIREMENTS §25.6 built in:
+State for an index page — search, sort, page, rows per page, filters, view, selection and column visibility. The hook handles these updates automatically.
 
 - searching, filtering, sorting and changing rows-per-page go back to page 1;
 - paging, searching, filtering and sorting clear the selection;

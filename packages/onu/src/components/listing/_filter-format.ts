@@ -30,7 +30,7 @@ export interface FormattedFilter {
 }
 
 /**
- * Pill text for an applied filter (§25.7): "Status: Active",
+ * Pill text for an applied filter: "Status: Active",
  * "Created: 1 Mar → 31 Mar", "Created: from 1 Mar". `null` when empty.
  */
 export function formatFilter(

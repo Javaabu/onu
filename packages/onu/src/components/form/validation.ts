@@ -66,7 +66,7 @@ export function focusField(el: HTMLElement | null | undefined): boolean {
   return true
 }
 
-/** Focuses the first invalid control in `root`, in document order (§25.9 "On error"). */
+/** Focuses the first invalid control in `root`, in document order. */
 export function focusFirstInvalid(root: HTMLElement | null, errors?: FormErrors | null): boolean {
   if (!root) return false
   const keys = new Set(errorEntries(errors).map(([name]) => toDotNotation(name)))

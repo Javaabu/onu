@@ -24,7 +24,7 @@ export interface SearchBoxProps
   defaultValue?: string
   /**
    * Called when the user submits: Enter, or leaving the box after changing the
-   * text (§25.6). Typing alone does nothing. An empty string means "show everything".
+   * text. Typing alone does nothing. An empty string means "show everything".
    */
   onSearch?: (value: string) => void
   /** Called on every keystroke with the draft text. */
@@ -43,7 +43,7 @@ export interface SearchBoxProps
 /**
  * The search box of an index page. The list only updates when the user presses
  * Enter or leaves the box after changing the text, so every keystroke does not
- * trigger a request (§25.6).
+ * trigger a request.
  */
 export const SearchBox = /* @__PURE__ */ withFormField(SearchBoxControl)
 

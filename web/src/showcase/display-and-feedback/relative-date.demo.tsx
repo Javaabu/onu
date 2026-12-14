@@ -8,7 +8,7 @@ export const meta = {
   group: "Display and feedback",
   order: 16,
   description:
-    "“5 minutes ago”, “in 2 hours”. Hover or focus for the exact date; on touch screens it shows underneath (§25.5).",
+    "“5 minutes ago”, “in 2 hours”. Hover or focus for the exact date; on touch screens it shows underneath.",
 }
 
 const samples = [

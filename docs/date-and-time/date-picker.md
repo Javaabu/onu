@@ -3,7 +3,7 @@ title: DatePicker
 sidebar_position: 1
 ---
 
-A date field that opens a calendar. Built on shadcn's `Calendar` (react-day-picker) inside a `Popover`, or a bottom-sheet `Drawer` on phones (R3.28). The header zooms out from days to months, years and ranges of years (REQUIREMENTS §25.1).
+A date field that opens a calendar. Built on shadcn's `Calendar` (react-day-picker) inside a `Popover`, or a bottom-sheet `Drawer` on phones (R3.28). The header zooms out from days to months, years and ranges of years.
 
 ```tsx
 import { DatePicker } from "@javaabu/onu"

@@ -37,7 +37,7 @@ export interface BreadcrumbsProps extends Omit<React.ComponentProps<"nav">, "chi
    * Phones always collapse to first › … › last (see `collapseOnMobile`).
    */
   maxItems?: number
-  /** On phones, keep only the first and last items and put the rest in a menu (§25.8). */
+  /** On phones, keep only the first and last items and put the rest in a menu. */
   collapseOnMobile?: boolean
   /** Custom separator. The default chevron mirrors in RTL. */
   separator?: React.ReactNode
@@ -45,7 +45,7 @@ export interface BreadcrumbsProps extends Omit<React.ComponentProps<"nav">, "chi
 }
 
 /**
- * Breadcrumb trail (§25.8): every part is a link except the last, which is the
+ * Breadcrumb trail: every part is a link except the last, which is the
  * current page. Middle parts collapse into a menu on phones or past `maxItems`.
  * Links go through the configured link component (R16.2).
  */

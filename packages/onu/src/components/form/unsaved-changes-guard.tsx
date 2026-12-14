@@ -93,7 +93,7 @@ function isGuardedLink(event: MouseEvent): HTMLAnchorElement | null {
 }
 
 /**
- * Warns before leaving a page with unsaved changes (§25.9): the browser's own
+ * Warns before leaving a page with unsaved changes: the browser's own
  * prompt on close/reload, and "You have unsaved changes. Leave anyway?" for
  * in-app navigation (link clicks, including hash-router links such as
  * `#/users`, Back/Forward, or your router via `confirmLeave`).
@@ -203,7 +203,7 @@ export function useUnsavedChangesGuard(
       <AlertDialogContent
         data-slot="unsaved-changes-dialog"
         onCloseAutoFocus={(event) => {
-          // Opened without a trigger, so return focus to whatever had it (§25.10).
+          // Opened without a trigger, so return focus to whatever had it.
           event.preventDefault()
           returnFocus.current?.focus()
         }}

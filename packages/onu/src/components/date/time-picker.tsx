@@ -29,7 +29,7 @@ export interface TimePickerProps extends PickerFieldProps {
 }
 
 /**
- * A time field that opens steppers, an hour clock and a minute grid (§25.2).
+ * A time field that opens steppers, an hour clock and a minute grid.
  * The hidden input (with `name`) holds `HH:mm`.
  */
 export const TimePicker = /* @__PURE__ */ withFormField(TimePickerControl)

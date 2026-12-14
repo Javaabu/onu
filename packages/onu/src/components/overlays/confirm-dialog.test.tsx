@@ -32,7 +32,7 @@ describe("ConfirmDialog", () => {
     await expectNoA11yViolations()
   })
 
-  it("§25.6: a destructive bulk action shows 'Delete 3 selected users?' with Cancel and Delete", async () => {
+  it("a destructive bulk action shows 'Delete 3 selected users?' with Cancel and Delete", async () => {
     const onConfirm = vi.fn()
     renderWithOnu(
       <ConfirmDialog
@@ -54,7 +54,7 @@ describe("ConfirmDialog", () => {
     await waitFor(() => expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument())
   })
 
-  it("§25.6: while the action runs it shows a spinner and the buttons can't be clicked again", async () => {
+  it("while the action runs it shows a spinner and the buttons can't be clicked again", async () => {
     const job = deferred()
     const onConfirm = vi.fn(() => job.promise)
     renderWithOnu(<ConfirmDialog defaultOpen title="Delete Jane Doe?" variant="destructive" onConfirm={onConfirm} />)

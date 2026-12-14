@@ -3,7 +3,7 @@ title: ActiveFilterChips
 sidebar_position: 5
 ---
 
-One pill per applied filter under the toolbar (REQUIREMENTS §25.7): "Status: Active", "Created: 1 Mar → 31 Mar", "Created: from 1 Mar". ✕ removes that filter; **Clear all** appears with two or more pills. Nothing renders when no filters are applied.
+One pill per applied filter under the toolbar: "Status: Active", "Created: 1 Mar → 31 Mar", "Created: from 1 Mar". ✕ removes that filter; **Clear all** appears with two or more pills. Nothing renders when no filters are applied.
 
 ```tsx
 import { ActiveFilterChips } from "@javaabu/onu"

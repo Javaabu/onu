@@ -3,7 +3,7 @@ title: DescriptionList
 sidebar_position: 1
 ---
 
-Label–value pairs for record views ("Email: jane@example.com"). Missing values show "—" (REQUIREMENTS §25.8). Built in-house on a semantic `<dl>`: shadcn has no description list.
+Label–value pairs for record views ("Email: jane@example.com"). Missing values show "—". Built in-house on a semantic `<dl>`: shadcn has no description list.
 
 ```tsx
 import { DescriptionList, DescriptionListItem } from "@javaabu/onu"

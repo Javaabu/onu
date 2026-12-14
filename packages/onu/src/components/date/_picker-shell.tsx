@@ -55,7 +55,7 @@ export interface PickerFieldProps extends InputFieldProps, VariantProps<typeof p
   name?: string
   placeholder?: string
   disabled?: boolean
-  /** Required fields hide the Clear button (§25.1). */
+  /** Required fields hide the Clear button. */
   required?: boolean
   /** Show Clear. Defaults to `!required`. */
   clearable?: boolean

@@ -8,7 +8,7 @@ export const meta = {
   group: "Layout and navigation",
   order: 10,
   description:
-    "The page header of index, view and edit pages (§25.6, §25.8): title, main action, and secondary links where a dot marks a non-empty Trash.",
+    "The page header of index, view and edit pages: title, main action, and secondary links where a dot marks a non-empty Trash.",
 }
 
 export default function PageTitleDemo() {
@@ -17,7 +17,7 @@ export default function PageTitleDemo() {
     <DemoNav>
       {() => (
         <DemoPage>
-          <DemoSection title="Index page (§25.6)" className="block">
+          <DemoSection title="Index page" className="block">
             <PageTitle
               title={dv ? "މެމްބަރުން" : "Users"}
               action={
@@ -29,7 +29,7 @@ export default function PageTitleDemo() {
               links={[{ label: dv ? "ކުނިފޮށި" : "Trash", href: "/users/trash", icon: "trash", dot: true }]}
             />
           </DemoSection>
-          <DemoSection title="Record page (§25.8)" className="block">
+          <DemoSection title="Record page" className="block">
             <PageTitle
               breadcrumbs={
                 <Breadcrumbs

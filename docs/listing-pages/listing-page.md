@@ -3,7 +3,7 @@ title: ListingPage
 sidebar_position: 1
 ---
 
-A complete index page, laid out as REQUIREMENTS §25.6 describes: a header with the title, the main action and secondary links (Trash, with a dot when it isn't empty), [status tabs](../layout-and-navigation/tabs#filter-tabs-above-a-listing), a toolbar with the [search box](search-box), [Filters](filter-panel), [Columns](column-visibility) and [Export](export-menu), the [filter pills](active-filter-chips), the [table](data-table) with bulk actions and row menus, and [pagination](pagination).
+A complete index page: a header with the title, the main action and secondary links (Trash, with a dot when it isn't empty), [status tabs](../layout-and-navigation/tabs#filter-tabs-above-a-listing), a toolbar with the [search box](search-box), [Filters](filter-panel), [Columns](column-visibility) and [Export](export-menu), the [filter pills](active-filter-chips), the [table](data-table) with bulk actions and row menus, and [pagination](pagination).
 
 ```tsx
 import { applyListingState, Button, ListingPage, useListingState } from "@javaabu/onu"

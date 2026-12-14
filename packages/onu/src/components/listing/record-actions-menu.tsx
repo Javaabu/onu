@@ -31,7 +31,7 @@ export interface RecordActionsMenuProps extends Omit<React.ComponentProps<"div">
 /**
  * Actions in a record page header (e.g. Logs, Approve, Delete). The first few
  * are buttons; the rest, and all of them on phones, are in a menu.
- * Only permitted actions are shown, and risky ones ask first (§25.8).
+ * Only permitted actions are shown, and risky ones ask first.
  */
 export function RecordActionsMenu({
   name,

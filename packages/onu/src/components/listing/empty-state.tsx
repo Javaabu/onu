@@ -58,7 +58,7 @@ export interface EmptyStateProps
 }
 
 /**
- * Empty state for listings (§25.6): "No users yet" with the main action, or
+ * Empty state for listings: "No users yet" with the main action, or
  * "No users match your search" naming the search and filters, with Clear search
  * and Clear filters buttons. Built on shadcn's `Empty`.
  */

@@ -34,7 +34,7 @@ export interface NavTabItem {
   icon?: string | React.ReactNode
   /** Badge at the end (number or node). */
   badge?: React.ReactNode
-  /** Greyed out and not a link, e.g. tabs of a record that isn't saved yet (§25.9). */
+  /** Greyed out and not a link, e.g. tabs of a record that isn't saved yet. */
   disabled?: boolean
   /** Force the current state. */
   isActive?: boolean
@@ -51,7 +51,7 @@ export interface NavTabsProps
 }
 
 /**
- * Link-based tabs for record pages (§25.8): each tab is its own page, the current
+ * Link-based tabs for record pages: each tab is its own page, the current
  * one is highlighted, and the row scrolls sideways on phones. Uses the configured
  * link component (R16.2). Rendered as a `nav` with `aria-current`, not an ARIA
  * tablist, because each tab navigates.

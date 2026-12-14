@@ -75,8 +75,8 @@ export interface ActiveFilterChipsProps extends Omit<React.ComponentProps<"div">
 }
 
 /**
- * One pill per applied filter, e.g. "Status: Active ✕", "Created: 1 Mar → 31 Mar"
- * (§25.7). ✕ removes that filter; "Clear all" appears with two or more pills.
+ * One pill per applied filter, e.g. "Status: Active ✕", "Created: 1 Mar → 31 Mar".
+ * ✕ removes that filter; "Clear all" appears with two or more pills.
  * Renders nothing when no filters are applied.
  */
 export function ActiveFilterChips({

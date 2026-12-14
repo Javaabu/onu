@@ -146,7 +146,7 @@ export function useOthers(id?: string) {
   return React.useMemo(() => all.filter((a) => a.id !== id), [all, id])
 }
 
-/** The application fields, grouped into cards (§25.9). Controlled by `values`. */
+/** The application fields, grouped into cards. Controlled by `values`. */
 export function ApplicationFields({
   values,
   onChange,

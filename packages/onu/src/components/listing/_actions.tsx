@@ -24,7 +24,7 @@ export interface RecordAction {
   confirm?: boolean | ConfirmOptions
   /**
    * Whether the current user may do this. `false` leaves it out of the menu
-   * entirely: only actions the user can actually do are listed (§25.6).
+   * entirely: only actions the user can actually do are listed.
    */
   permitted?: boolean
   disabled?: boolean

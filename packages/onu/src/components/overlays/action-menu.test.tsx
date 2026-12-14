@@ -68,7 +68,7 @@ describe("ActionMenu", () => {
     expect(document.querySelector("[data-slot=action-menu-content]")).toHaveAttribute("data-side", "right")
   })
 
-  it("§25.6: clicking ⋯ opens the row's actions; only allowed actions are listed", async () => {
+  it("clicking ⋯ opens the row's actions; only allowed actions are listed", async () => {
     const view = vi.fn()
     renderWithOnu(<ActionMenu items={rowActions({ view })} />)
     const trigger = screen.getByRole("button", { name: "More actions" })
@@ -86,7 +86,7 @@ describe("ActionMenu", () => {
     await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument())
   })
 
-  it("§25.6: Escape closes the menu and focus returns to ⋯ (§25.10)", async () => {
+  it("Escape closes the menu and focus returns to ⋯", async () => {
     renderWithOnu(<ActionMenu items={rowActions({})} />)
     const trigger = screen.getByRole("button", { name: "More actions" })
     await userEvent.click(trigger)
@@ -95,7 +95,7 @@ describe("ActionMenu", () => {
     expect(trigger).toHaveFocus()
   })
 
-  it("§25.6: choosing Delete closes the menu, then asks 'Delete Jane Doe?' before deleting", async () => {
+  it("choosing Delete closes the menu, then asks 'Delete Jane Doe?' before deleting", async () => {
     const remove = vi.fn()
     renderWithOnu(
       <ConfirmProvider>
@@ -329,7 +329,7 @@ describe("ActionMenu with a record name", () => {
     await expectNoA11yViolations()
   })
 
-  it("opens a menu of the row's permitted actions from a ⋯ button sized for a row (§25.6)", async () => {
+  it("opens a menu of the row's permitted actions from a ⋯ button sized for a row", async () => {
     const onEdit = vi.fn()
     renderWithOnu(
       <ActionMenu
@@ -359,7 +359,7 @@ describe("ActionMenu with a record name", () => {
     await expectNoA11yViolations()
   })
 
-  it("closes the menu and then asks 'Delete Jane Doe?' (§25.6)", async () => {
+  it("closes the menu and then asks 'Delete Jane Doe?'", async () => {
     const deferred = Deferred()
     const onDelete = vi.fn(() => deferred.promise)
     renderWithOnu(
@@ -381,7 +381,7 @@ describe("ActionMenu with a record name", () => {
     await waitFor(() => expect(trigger).toHaveFocus())
   })
 
-  it("Escape closes the menu and returns focus (§25.6)", async () => {
+  it("Escape closes the menu and returns focus", async () => {
     renderWithOnu(<ActionMenu name="Jane" items={[{ id: "v", label: "View" }]} />)
     const trigger = screen.getByRole("button", { name: "Actions for Jane" })
     await userEvent.click(trigger)

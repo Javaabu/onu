@@ -51,7 +51,7 @@ const EMPTY: DateRangeValue = { from: null, to: null }
 
 /**
  * Two side-by-side fields, From and To, each opening a date (or date-time)
- * picker (§25.4). Either end may be empty; an end before the start shows
+ * picker. Either end may be empty; an end before the start shows
  * "End date is before start date".
  */
 export const DateRangePicker = /* @__PURE__ */ withFormField(DateRangePickerControl)

@@ -98,7 +98,7 @@ function EditForm({ record }: { record: Application }) {
   )
 }
 
-/** An independent section with its own Save button, outside the main save bar (§25.9). */
+/** An independent section with its own Save button, outside the main save bar. */
 function PortalPasswordCard({ record }: { record: Application }) {
   const tr = useTr()
   const labels = useLabels()

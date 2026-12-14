@@ -112,7 +112,7 @@ export interface DataTableProps<T extends RowData>
   getRowHref?: (row: T) => string | undefined
   onRowClick?: (row: T) => void
   loading?: boolean
-  /** Trash view: no checkboxes and no bulk bar (§25.6). */
+  /** Trash view: no checkboxes and no bulk bar. */
   trash?: boolean
   /** The main action for the "no records" empty state (e.g. a "New user" button). */
   emptyAction?: React.ReactNode
@@ -120,7 +120,7 @@ export interface DataTableProps<T extends RowData>
   empty?: React.ReactNode
   /** Filter definitions, to name the active filters in the "no results" state. */
   filters?: FilterDefinition[]
-  /** `auto` shows labelled cards below 768px (§25.6). */
+  /** `auto` shows labelled cards below 768px. */
   layout?: "auto" | "table" | "cards"
   /** Accessible name of the table. */
   caption?: string
@@ -156,7 +156,7 @@ function display(value: unknown): React.ReactNode {
 const defaultGetRowId = (row: unknown) => String((row as { id?: unknown }).id)
 
 /**
- * The listing table (§25.6), on TanStack Table v9 and shadcn's `Table`:
+ * The listing table, on TanStack Table v9 and shadcn's `Table`:
  * sortable headers with `aria-sort`, row checkboxes with a select-all-on-this-page
  * box, a bulk action bar, ⋯ row menus, empty states, the trash view, labelled
  * cards with a Sort by menu on phones, and the pagination footer. Pair it with
@@ -258,7 +258,7 @@ export function DataTable<T extends RowData>({
     .filter((c): c is DataTableColumn<T> => !!c)
   const rows = table.getRowModel().rows
 
-  // Announce sort changes (§25.10).
+  // Announce sort changes.
   const sortKey = state.sort ? `${state.sort.id}:${state.sort.desc}` : ""
   const lastSort = React.useRef(sortKey)
   React.useEffect(() => {

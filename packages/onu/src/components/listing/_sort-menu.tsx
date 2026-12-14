@@ -19,7 +19,7 @@ export interface SortMenuProps {
 
 /**
  * The "Sort by" menu shown where there are no sortable column headers: on
- * phone cards and above list or grid views (§25.6).
+ * phone cards and above list or grid views.
  */
 export function SortMenu({ columns, sort, onSortChange, className }: SortMenuProps) {
   const { t } = useI18n()

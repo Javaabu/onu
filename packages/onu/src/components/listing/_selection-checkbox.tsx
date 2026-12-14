@@ -16,7 +16,7 @@ export interface SelectionCheckboxProps extends Omit<
 
 /**
  * Row / select-all checkbox. Same look as shadcn's `Checkbox`, plus a dash for
- * the "some rows selected" state (§25.6), which the vendored primitive draws as a tick.
+ * the "some rows selected" state, which the vendored primitive draws as a tick.
  *
  * The button itself is 24×24 (WCAG 2.5.8 target size, which a pseudo-element
  * hit area does not satisfy) with the 16px box drawn inside, so it stays clear

@@ -27,7 +27,7 @@ const dialog = () => screen.getByRole("dialog")
 const day = (name: RegExp | string) => within(dialog()).getByRole("button", { name })
 const focusedDay = () => document.activeElement as HTMLElement
 
-describe("DatePicker — field (§25.1)", () => {
+describe("DatePicker — field", () => {
   it.each([
     ["DatePicker", DatePicker],
     ["DateTimePicker", DateTimePicker],
@@ -100,7 +100,7 @@ describe("DatePicker — field (§25.1)", () => {
   })
 })
 
-describe("DatePicker — days view (§25.1)", () => {
+describe("DatePicker — days view", () => {
   it("shows one month as a grid with weekday names across the top", async () => {
     const { user } = setup(<DatePicker aria-label="Date" today={TODAY} />)
     await user.click(trigger())
@@ -208,7 +208,7 @@ describe("DatePicker — days view (§25.1)", () => {
   })
 })
 
-describe("DatePicker — zooming out (§25.1)", () => {
+describe("DatePicker — zooming out", () => {
   it("shows the month and year in the header", async () => {
     const { user } = setup(<DatePicker aria-label="Date" today={TODAY} />)
     await user.click(trigger())
@@ -281,7 +281,7 @@ describe("DatePicker — zooming out (§25.1)", () => {
   })
 })
 
-describe("DatePicker — footer (§25.1)", () => {
+describe("DatePicker — footer", () => {
   it("Clear empties the field and closes the picker", async () => {
     const onChange = vi.fn()
     const { user } = setup(<DatePicker aria-label="Date" defaultValue={TODAY} onValueChange={onChange} />)
@@ -306,7 +306,7 @@ describe("DatePicker — footer (§25.1)", () => {
   })
 })
 
-describe("DatePicker — keyboard (§25.1)", () => {
+describe("DatePicker — keyboard", () => {
   it("focuses the selected (or today's) day when it opens", async () => {
     const { user } = setup(<DatePicker aria-label="Date" defaultValue={new Date(2026, 2, 20)} today={TODAY} />)
     await user.click(trigger())

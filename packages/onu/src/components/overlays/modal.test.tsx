@@ -57,7 +57,7 @@ describe("Modal", () => {
     await expectNoA11yViolations()
   })
 
-  it("traps focus and returns it to the trigger on Escape (§25.10)", async () => {
+  it("traps focus and returns it to the trigger on Escape", async () => {
     renderWithOnu(<Basic />)
     const trigger = screen.getByRole("button", { name: "Edit staff member" })
     await userEvent.click(trigger)

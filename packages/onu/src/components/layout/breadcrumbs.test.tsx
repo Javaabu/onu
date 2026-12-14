@@ -30,7 +30,7 @@ describe("Breadcrumbs", () => {
     window.matchMedia = original
   })
 
-  it("§25.8: every part is a link except the last", async () => {
+  it("every part is a link except the last", async () => {
     renderWithOnu(<Breadcrumbs items={[{ label: "Users", href: "/users" }, { label: "Jane Doe" }]} className="extra" />)
     const nav = screen.getByRole("navigation", { name: "Breadcrumb" })
     expect(nav).toHaveClass("extra")
@@ -41,7 +41,7 @@ describe("Breadcrumbs", () => {
     await expectNoA11yViolations()
   })
 
-  it("§25.8: separators are directional icons that mirror in RTL", () => {
+  it("separators are directional icons that mirror in RTL", () => {
     const { container } = renderWithOnu(<Breadcrumbs items={items} />, { dir: "rtl" })
     const icons = container.querySelectorAll("[data-slot=breadcrumb-separator] svg")
     expect(icons).toHaveLength(3)
@@ -52,7 +52,7 @@ describe("Breadcrumbs", () => {
     })
   })
 
-  it("§25.8: collapses middle items into a menu on phones", async () => {
+  it("collapses middle items into a menu on phones", async () => {
     mockMobile()
     renderWithOnu(<Breadcrumbs items={items} />)
     const nav = screen.getByRole("navigation")

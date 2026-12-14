@@ -3,7 +3,7 @@ title: RelativeDate
 sidebar_position: 16
 ---
 
-A date shown relative to now ("just now", "5 minutes ago", "3 days ago", "in 2 hours"), as specified in REQUIREMENTS §25.5. Uses the active locale's date-fns `formatDistance`, so Dhivehi reads "5 މިނެޓު ކުރިން".
+A date shown relative to now ("just now", "5 minutes ago", "3 days ago", "in 2 hours"). Uses the active locale's date-fns `formatDistance`, so Dhivehi reads "5 މިނެޓު ކުރިން".
 
 ```tsx
 import { RelativeDate } from "@javaabu/onu"
@@ -12,7 +12,7 @@ import { RelativeDate } from "@javaabu/onu"
 <RelativeDate value={null} /> // —
 ```
 
-## Behaviour (§25.5)
+## Behaviour
 
 - Shows "just now" (under 45 seconds either way), "5 minutes ago", "3 days ago" or "in 2 hours".
 - **Hovering or focusing** it shows the exact date and time in a tooltip.

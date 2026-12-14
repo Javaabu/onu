@@ -27,7 +27,7 @@ describe("useListingState", () => {
     expect(result.current.activeFilterCount).toBe(0)
   })
 
-  it("sorts ascending first, flips on the same column, and starts ascending on another column (§25.6)", () => {
+  it("sorts ascending first, flips on the same column, and starts ascending on another column", () => {
     const { result } = renderHook(() => useListingState())
     act(() => result.current.toggleSort("name"))
     expect(result.current.sort).toEqual({ id: "name", desc: false })
@@ -42,7 +42,7 @@ describe("useListingState", () => {
     expect(result.current.sort).toBeNull()
   })
 
-  it("goes back to page 1 when rows-per-page, search, filters or sort change (§25.6)", () => {
+  it("goes back to page 1 when rows-per-page, search, filters or sort change", () => {
     const { result } = renderHook(() => useListingState())
     const toPage3 = () => act(() => result.current.setPage(3))
 
@@ -64,7 +64,7 @@ describe("useListingState", () => {
     expect(result.current.page).toBe(1)
   })
 
-  it("clears the selection when paging, searching, filtering or sorting (§25.6)", () => {
+  it("clears the selection when paging, searching, filtering or sorting", () => {
     const { result } = renderHook(() => useListingState())
     const select = () => act(() => result.current.setSelection(["1", "2"]))
 

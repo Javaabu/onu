@@ -46,7 +46,7 @@ export interface DateTimePickerProps extends PickerFieldProps {
 const MIDNIGHT: TimeValue = { hours: 0, minutes: 0 }
 
 /**
- * Calendar plus a time chip that swaps in the time steppers (§25.3). The hidden
+ * Calendar plus a time chip that swaps in the time steppers. The hidden
  * input (with `name`) holds a local ISO date-time (`yyyy-MM-ddTHH:mm:ss`).
  */
 export const DateTimePicker = /* @__PURE__ */ withFormField(DateTimePickerControl)

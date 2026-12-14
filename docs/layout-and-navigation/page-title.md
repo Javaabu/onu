@@ -3,7 +3,7 @@ title: PageTitle
 sidebar_position: 10
 ---
 
-The page header of index, view and edit pages ([§25.6](../requirements), [§25.8](../requirements)): the title, the main action button, and secondary links where a small dot marks e.g. a non-empty **Trash**. Record pages add breadcrumbs, back links and record actions. Actions move under the title when the header is narrow.
+The page header of index, view and edit pages: the title, the main action button, and secondary links where a small dot marks e.g. a non-empty **Trash**. Record pages add breadcrumbs, back links and record actions. Actions move under the title when the header is narrow.
 
 ```tsx
 import { Breadcrumbs, Button, PageTitle } from "@javaabu/onu"
@@ -77,7 +77,7 @@ Sub-headings (`headingLevel` 2 or 3) and headers outside a panel layout stay `pl
 
 Other `<header>` props (including `ref`) go to the root.
 
-## Behaviour (§25.6)
+## Behaviour
 
 - The title is the page's `h1`.
 - The main action button sits at the end of the header.

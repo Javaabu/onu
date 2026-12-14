@@ -27,7 +27,7 @@ import { useDateI18n } from "../../i18n/use-date-i18n"
 
 registerEnglish({ date: en_date })
 
-/** Zoom levels of the calendar (§25.1 "Zooming out"). */
+/** Zoom levels of the calendar. */
 export type CalendarView = "day" | "month" | "year" | "decade"
 
 const ZOOM_ORDER: CalendarView[] = ["day", "month", "year", "decade"]
@@ -147,8 +147,8 @@ export type DateCalendarProps = SelectionProps & {
 }
 
 /**
- * Month calendar with zoom levels: days → months → years → ranges of years
- * (§25.1). The days view is shadcn's `Calendar` (react-day-picker); the other
+ * Month calendar with zoom levels: days → months → years → ranges of years.
+ * The days view is shadcn's `Calendar` (react-day-picker); the other
  * views are accessible grids with the same keyboard model. With `events` it
  * shows event dots, and with `readOnly` it is a month view that lists the
  * clicked day's events instead of picking a date.

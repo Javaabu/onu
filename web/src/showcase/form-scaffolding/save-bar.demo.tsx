@@ -15,7 +15,7 @@ export const meta = {
   group: "Form scaffolding",
   order: 13,
   description:
-    "The edit-page save bar (§25.9): plain-words change list, Save/Discard, sticky side panel on desktop, fixed bar on phones, unsaved-changes guard.",
+    "The edit-page save bar: plain-words change list, Save/Discard, sticky side panel on desktop, fixed bar on phones, unsaved-changes guard.",
 }
 
 const initial = {

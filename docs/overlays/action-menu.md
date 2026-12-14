@@ -46,7 +46,7 @@ Without a `trigger`, a ⋯ icon button labelled "More actions" opens the menu (4
 | `label`          | `label`                                                                                     |
 | `separator`      |                                                                                             |
 
-`hidden` items are left out (list only what the user can do, §25.6), and separators left dangling are dropped. `href` items render through the `OnuProvider` link component (Inertia, Next). `confirm` (options, a title string, or `true` for the default question) closes the menu, then asks in a [`ConfirmDialog`](./confirm-dialog), and runs `onSelect` only when confirmed. If `onSelect` returns a promise, the dialog shows a spinner until it settles. The mounted `ConfirmProvider` asks (with its `defaults`); without one, the menu shows its own dialog.
+`hidden` items are left out (list only what the user can do), and separators left dangling are dropped. `href` items render through the `OnuProvider` link component (Inertia, Next). `confirm` (options, a title string, or `true` for the default question) closes the menu, then asks in a [`ConfirmDialog`](./confirm-dialog), and runs `onSelect` only when confirmed. If `onSelect` returns a promise, the dialog shows a spinner until it settles. The mounted `ConfirmProvider` asks (with its `defaults`); without one, the menu shows its own dialog.
 
 ## Props
 
@@ -70,7 +70,7 @@ Other props go to Radix `DropdownMenu.Content` (`sideOffset`, …), or `ContextM
 
 ## Row actions
 
-The ⋯ menu at the end of a table row or list item (REQUIREMENTS §25.6). Give the menu the record's `name` and listing-style [`RecordAction`](#recordaction) items: only permitted actions are listed (with none, there is no ⋯ button), and destructive ones close the menu and then ask "Delete Jane Doe?". `DataTable` and `ListView` render one per row.
+The ⋯ menu at the end of a table row or list item. Give the menu the record's `name` and listing-style [`RecordAction`](#recordaction) items: only permitted actions are listed (with none, there is no ⋯ button), and destructive ones close the menu and then ask "Delete Jane Doe?". `DataTable` and `ListView` render one per row.
 
 ```tsx
 import { useTranslation } from "@javaabu/i18n/react"

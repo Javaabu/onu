@@ -3,7 +3,7 @@ title: DateCalendar
 sidebar_position: 11
 ---
 
-The calendar inside every Onu date picker, for use inline. The days view is shadcn's `Calendar` (react-day-picker); clicking the header zooms out to **months**, **years** (12) and **ranges of years** (12 blocks of 12), which are accessible grids with the same keyboard model (REQUIREMENTS §25.1).
+The calendar inside every Onu date picker, for use inline. The days view is shadcn's `Calendar` (react-day-picker); clicking the header zooms out to **months**, **years** (12) and **ranges of years** (12 blocks of 12), which are accessible grids with the same keyboard model.
 
 ```tsx
 import { DateCalendar } from "@javaabu/onu"

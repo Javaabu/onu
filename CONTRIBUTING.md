@@ -16,7 +16,7 @@ Maps in the web app use Google Maps when `VITE_GOOGLE_MAPS_API_KEY` (and optiona
 
 ## Definition of done
 
-A component is done only when it meets REQUIREMENTS §21: light/dark, LTR/RTL, `dv` locale, `thaana` prop for free text, tokens-only colours, responsive and touch-friendly, `className`/`classNames` overrides, `asChild` where the component renders one element an app may need to replace (links, buttons, triggers), WCAG 2.2 AA with axe tests, unit tests, a showcase demo in `web/src/showcase`, a docs page in `docs/`, and a changeset.
+A component is done only when it meets the [component checklist](REQUIREMENTS.md#21-component-definition-of-done): light/dark, LTR/RTL, `dv` locale, `thaana` prop for free text, tokens-only colours, responsive and touch-friendly, `className`/`classNames` overrides, `asChild` where the component renders one element an app may need to replace (links, buttons, triggers), WCAG 2.2 AA with axe tests, unit tests, a showcase demo in `web/src/showcase`, a docs page in `docs/`, and a changeset.
 
 ## Where things go
 
@@ -42,7 +42,7 @@ A component is done only when it meets REQUIREMENTS §21: light/dark, LTR/RTL, `
 - Built-in strings: lines use Laravel syntax (`:param`, `one|other`, `{0} …|[1,*] …`; Dhivehi plurals say which counts each form is for, since Laravel has no Dhivehi plural rule) and reach apps as `onu::<namespace>` lines of `@javaabu/i18n`. Components get `t` from `useI18n()` (`src/i18n/use-i18n.ts`, or `useDateI18n()` when they format dates): `t("form.required")` reads `onu::form.required`, and a numeric `count` picks the plural. A module that uses `t("form.…")` registers the English namespaces it uses at the top level, e.g. `registerEnglish({ form: en_form })` with `import { form as en_form } from "../../locales/en/form"`. Never import the whole locale (`src/locales`, `locales/en/messages`) in a component, so a bundle carries only the English text of the components it uses. `src/i18n/english-registry.test.ts` checks this.
 - Portalled content (dialogs, popovers, menus, selects, tooltips, sheets, drawers) renders outside its `<Locale>`, so spread `usePortalLocale()` (`src/i18n/locale-scope.ts`) onto the content element; it gives `lang` and `dir` inside a `<Locale>` and nothing elsewhere. Read the locale code with `useI18n().localeCode`, never `translator.getLocale()`, so a `<Locale>` is respected.
 - Every `package.json` export has a `size-limit` budget (`pnpm --filter @javaabu/onu size`, run in CI). When a change grows an entry on purpose, raise its budget in the same PR and say why; keep budgets a little above the measured size.
-- Prefer shadcn/ui or an approved library (REQUIREMENTS §4) before building from scratch. Record new dependencies in `DEPENDENCIES.md`.
+- Prefer shadcn/ui or an approved library from the [dependency policy](REQUIREMENTS.md#4-dependency-policy) before building from scratch. Record new dependencies in `DEPENDENCIES.md`.
 - Add a changeset: `pnpm changeset`.
 
 ## shadcn/ui primitives

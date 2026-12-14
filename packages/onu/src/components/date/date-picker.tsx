@@ -95,7 +95,7 @@ export type DatePickerProps =
   DatePickerSingleProps | DatePickerMultipleProps | DatePickerWeekProps | DatePickerPeriodProps
 
 /**
- * A date field that opens a calendar (§25.1, §22). Popover on desktop, bottom
+ * A date field that opens a calendar. Popover on desktop, bottom
  * sheet on phones. Works controlled, uncontrolled, inside a `FormField`, and in
  * plain HTML forms via `name` (hidden inputs).
  *

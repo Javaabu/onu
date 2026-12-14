@@ -1,6 +1,6 @@
 # Dependencies
 
-Every runtime and peer dependency of `@javaabu/onu`, why it was chosen, and its licence (REQUIREMENTS §4, R4.1). Heavy or licensed libraries are **optional peers**: install them only when you import the matching entry point.
+Every runtime and peer dependency of `@javaabu/onu`, why it was chosen, and its licence. Heavy or licensed libraries are **optional peers**: install them only when you import the matching entry point.
 
 Selection order: shadcn/ui component → reputable library (shadcn ecosystem first) → React Aria for missing accessible patterns → build in-house.
 
@@ -19,7 +19,7 @@ Selection order: shadcn/ui component → reputable library (shadcn ecosystem fir
 | `input-otp`                                        | OTP input                                                                  | MIT        | shadcn `input-otp`                                                                               |
 | `react-day-picker`, `date-fns`                     | Calendar and date maths                                                    | MIT        | shadcn `calendar`; Dhivehi locale maintained in Onu                                              |
 | `@internationalized/date`                          | Hijri (Umm al-Qura) calendar maths, date/time segment fields               | Apache-2.0 | Adobe                                                                                            |
-| `react-aria-components`                            | Tree, colour picker                                                        | Apache-2.0 | Adobe; fills Radix gaps (§4 step 3)                                                              |
+| `react-aria-components`                            | Tree, colour picker                                                        | Apache-2.0 | Adobe; fills Radix gaps                                                                          |
 | `embla-carousel-react`                             | Carousel                                                                   | MIT        | shadcn `carousel`                                                                                |
 | `@tanstack/react-table`, `@tanstack/react-virtual` | Tables, data grid, virtualised lists                                       | MIT        |                                                                                                  |
 | `@dnd-kit/react`, `@dnd-kit/helpers`               | Drag and drop (kanban, sortable lists, row reordering) with touch sensors  | MIT        | The maintained successor of `@dnd-kit/core`                                                      |
@@ -59,4 +59,4 @@ Vite, Vitest, Testing Library, jsdom, axe-core, Playwright, TypeScript, ESLint, 
 
 - Renovate keeps dependencies current (`renovate.json`).
 - CI fails on disallowed licences (`scripts/check-licenses.mjs`) and high-severity advisories (`pnpm audit`).
-- Review this list quarterly against REQUIREMENTS §4.
+- Review this list quarterly against the [dependency policy](REQUIREMENTS.md#4-dependency-policy).

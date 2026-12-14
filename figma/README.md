@@ -1,6 +1,6 @@
 # Figma kit
 
-The Onu Figma library mirrors the React components one-to-one (REQUIREMENTS §3, R3.11–R3.17). It lives in the Onu
+The Onu Figma library mirrors the React components one-to-one. It lives in the Onu
 Figma file, [Onu_Claude](https://www.figma.com/design/koHmHh7QJWX8BPN6KusMg9/Onu_Claude).
 
 | Piece        | How                                                                                                                                                                                                                                                     |

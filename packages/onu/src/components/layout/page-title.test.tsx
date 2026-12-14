@@ -10,7 +10,7 @@ import { PageTitle } from "./page-title"
 vi.setConfig({ testTimeout: 30_000 })
 
 describe("PageTitle", () => {
-  it("§25.6: shows the title, the main action and secondary links", async () => {
+  it("shows the title, the main action and secondary links", async () => {
     renderWithOnu(
       <PageTitle
         title="Users"
@@ -31,7 +31,7 @@ describe("PageTitle", () => {
     await expectNoA11yViolations()
   })
 
-  it("§25.6: a small dot on Trash means it isn't empty (and is announced)", () => {
+  it("a small dot on Trash means it isn't empty (and is announced)", () => {
     renderWithOnu(
       <PageTitle
         title="Users"
@@ -47,7 +47,7 @@ describe("PageTitle", () => {
     expect(archive.querySelector("[data-slot=page-title-dot]")).toBeNull()
   })
 
-  it("§25.8: record header with back links, actions, breadcrumbs, counts and media", () => {
+  it("record header with back links, actions, breadcrumbs, counts and media", () => {
     renderWithOnu(
       <PageTitle
         title="Jane Doe"

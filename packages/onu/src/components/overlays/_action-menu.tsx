@@ -115,9 +115,9 @@ export function useActionMenuItems({
   const [asking, setAsking] = React.useState<{ options: ConfirmOptions; key: number } | null>(null)
   const [dialogOpen, setDialogOpen] = React.useState(false)
 
-  // Confirmations wait for the menu to close (§25.6). This runs in the menu's
+  // Confirmations wait for the menu to close. This runs in the menu's
   // `onCloseAutoFocus`, just before Radix moves focus back to the trigger; the
-  // dialog renders after that, so it returns focus there too (§25.10).
+  // dialog renders after that, so it returns focus there too.
   const ask = () => {
     const item = queued.current
     if (!item) return

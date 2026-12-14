@@ -3,7 +3,7 @@ title: SaveBar
 sidebar_position: 13
 ---
 
-The save bar for edit pages (REQUIREMENTS §25.9), and a floating Save button for long forms. It lists each change in plain words, keeps **Save** disabled until something changed, has a **Discard** button, is a sticky side panel on desktop and a bar fixed to the bottom on phones, and warns before leaving with unsaved changes.
+The save bar for edit pages, and a floating Save button for long forms. It lists each change in plain words, keeps **Save** disabled until something changed, has a **Discard** button, is a sticky side panel on desktop and a bar fixed to the bottom on phones, and warns before leaving with unsaved changes.
 
 ```tsx
 import { Form, SaveBar, describeChanges } from "@javaabu/onu"

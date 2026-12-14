@@ -63,7 +63,7 @@ type Phase =
   | { kind: "running"; action: BulkAction<unknown> }
 
 /**
- * Bulk action bar (§25.6): "3 selected", the actions and Clear selection.
+ * Bulk action bar: "3 selected", the actions and Clear selection.
  * Actions that need input show a small form in the bar; destructive ones
  * confirm first; while running the bar shows a spinner and its buttons are
  * disabled; afterwards a success message appears and the selection clears.

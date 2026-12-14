@@ -91,7 +91,7 @@ export function sortValue(labels: Labels) {
   }
 }
 
-/** Filters for the Filters panel (§25.7). */
+/** Filters for the Filters panel. */
 export function applicationFilters(labels: Labels, tr: Tr, { trashed = true } = {}): FilterDefinition[] {
   const list: FilterDefinition[] = [
     { type: "select", key: "status", label: tr("Status", "ސްޓޭޓަސް"), options: labels.options.statuses },
@@ -140,7 +140,7 @@ export function useCurrentHref() {
   return `${pathname}${search}`
 }
 
-/** Tabs shared by the show and edit pages (§25.8, §25.9). */
+/** Tabs shared by the show and edit pages. */
 export function recordTabs(record: Application | null, tr: Tr, { disabled = false } = {}): NavTabItem[] {
   const id = record?.id ?? "new"
   return [
