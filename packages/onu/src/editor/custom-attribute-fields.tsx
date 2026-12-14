@@ -2,7 +2,8 @@
 
 import * as React from "react"
 
-import { FormErrorsProvider, type FormErrors } from "../components/form/form-context"
+import { toDotNotation } from "../components/form/validation"
+import type { FormErrors } from "../components/form/form-context"
 import { FormField, useFormField, useFormFieldControl } from "../components/form/form-field"
 import { TextInput } from "../components/inputs/text-input"
 import { Textarea } from "../components/inputs/textarea"
@@ -79,7 +80,7 @@ export interface CustomAttributeFieldsProps extends Omit<React.ComponentProps<"d
    * and `attributes[sizes][]`. Server errors are looked up as `attributes.colour`.
    */
   name?: string
-  /** Server-side errors keyed by field name (dot notation). Merged with any `FormErrorsProvider`. */
+  /** Server-side errors keyed by field name (dot notation). */
   errors?: FormErrors
   /** One or two columns (two from medium container widths). Default `1`. */
   columns?: 1 | 2
@@ -141,7 +142,7 @@ export function CustomAttributeFields({
     onValueChange?.(updated)
   }
 
-  const fields = (
+  return (
     <div
       data-slot="custom-attribute-fields"
       className={cn("min-w-0 @container/attributes w-full", className)}
@@ -151,12 +152,14 @@ export function CustomAttributeFields({
       <div className={cn("gap-4 grid", columns === 2 && "@xl/attributes:grid-cols-2")}>
         {schema.map((field) => {
           const inputName = name ? `${name}[${field.name}]` : field.name
+          const errorKey = toDotNotation(inputName)
           const current = values[field.name] ?? field.defaultValue ?? emptyValue(field.type)
           const wide = field.fullWidth || field.type === "textarea" || field.type === "multiselect"
           return (
             <FormField
               key={field.name}
               name={inputName}
+              error={errors && Object.hasOwn(errors, errorKey) ? errors[errorKey] : undefined}
               label={field.label}
               help={field.help}
               required={field.required}
@@ -178,8 +181,6 @@ export function CustomAttributeFields({
       </div>
     </div>
   )
-
-  return errors ? <FormErrorsProvider errors={errors}>{fields}</FormErrorsProvider> : fields
 }
 
 function AttributeControl({

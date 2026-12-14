@@ -1,4 +1,8 @@
-import { SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import {
   AccountSwitcher,
@@ -6,15 +10,12 @@ import {
   Callout,
   Card,
   Checkbox,
-  FormErrorsProvider,
-  FormField,
   FormGroup,
   ListView,
   Modal,
   PageTitle,
   PhoneInput,
   Select,
-  SubmitButton,
   Tag,
   TextInput,
   toast,
@@ -319,50 +320,54 @@ export default function ProfilePage() {
         }
       >
         <form id="add-delegate" noValidate onSubmit={addDelegate} className="gap-4 grid">
-          <FormErrorsProvider errors={draftErrors}>
-            <FormField label={tr("Full name", "ފުރިހަމަ ނަން")} name="name" required>
-              <TextInput value={draft.name} onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))} />
-            </FormField>
-            <FormField label={tr("ID card number", "އައިޑީ ކާޑު ނަންބަރު")} name="id_card" required>
-              <TextInput
-                value={draft.idCard}
-                onChange={(e) => setDraft((d) => ({ ...d, idCard: e.target.value.toUpperCase() }))}
-                dir="ltr"
-                maxLength={7}
-                placeholder="A123456"
-              />
-            </FormField>
-            <FormField label={tr("Relationship", "ގުޅުން")} name="relationship" required>
-              <Select
-                options={relationships}
-                value={draft.relationship}
-                onValueChange={(v) => setDraft((d) => ({ ...d, relationship: v }))}
-                placeholder={tr("Choose…", "ހޮވާ…")}
-              />
-            </FormField>
-            <FormField
-              label={tr("They can", "ކުރެވޭނެ ކަންތައް")}
-              name="permissions"
-              id="delegate-permissions"
-              required
-            >
-              <div className="gap-2 grid" role="group" aria-labelledby="delegate-permissions-label">
-                {Object.entries(permissionLabels).map(([key, label]) => (
-                  <Checkbox
-                    key={key}
-                    label={label}
-                    checked={draft.permissions.includes(key)}
-                    onCheckedChange={(c) =>
-                      setDraft((d) => ({
-                        ...d,
-                        permissions: c === true ? [...d.permissions, key] : d.permissions.filter((p) => p !== key),
-                      }))
-                    }
-                  />
-                ))}
-              </div>
-            </FormField>
-          </FormErrorsProvider>
+          <FormField label={tr("Full name", "ފުރިހަމަ ނަން")} name="name" error={draftErrors.name} required>
+            <TextInput value={draft.name} onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))} />
+          </FormField>
+          <FormField
+            label={tr("ID card number", "އައިޑީ ކާޑު ނަންބަރު")}
+            name="id_card"
+            error={draftErrors.id_card}
+            required
+          >
+            <TextInput
+              value={draft.idCard}
+              onChange={(e) => setDraft((d) => ({ ...d, idCard: e.target.value.toUpperCase() }))}
+              dir="ltr"
+              maxLength={7}
+              placeholder="A123456"
+            />
+          </FormField>
+          <FormField label={tr("Relationship", "ގުޅުން")} name="relationship" error={draftErrors.relationship} required>
+            <Select
+              options={relationships}
+              value={draft.relationship}
+              onValueChange={(v) => setDraft((d) => ({ ...d, relationship: v }))}
+              placeholder={tr("Choose…", "ހޮވާ…")}
+            />
+          </FormField>
+          <FormField
+            label={tr("They can", "ކުރެވޭނެ ކަންތައް")}
+            name="permissions"
+            error={draftErrors.permissions}
+            id="delegate-permissions"
+            required
+          >
+            <div className="gap-2 grid" role="group" aria-labelledby="delegate-permissions-label">
+              {Object.entries(permissionLabels).map(([key, label]) => (
+                <Checkbox
+                  key={key}
+                  label={label}
+                  checked={draft.permissions.includes(key)}
+                  onCheckedChange={(c) =>
+                    setDraft((d) => ({
+                      ...d,
+                      permissions: c === true ? [...d.permissions, key] : d.permissions.filter((p) => p !== key),
+                    }))
+                  }
+                />
+              ))}
+            </div>
+          </FormField>
         </form>
       </Modal>
     </CitizenShell>

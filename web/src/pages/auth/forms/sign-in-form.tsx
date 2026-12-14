@@ -1,6 +1,7 @@
 "use client"
+import { SampleFormField as FormField } from "../../../components/sample-form"
 
-import { cn, PasswordInput, TextInput, Divider, FormField } from "@javaabu/onu"
+import { cn, PasswordInput, TextInput, Divider } from "@javaabu/onu"
 
 import * as React from "react"
 

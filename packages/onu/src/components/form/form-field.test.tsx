@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest"
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
 import { TextInput } from "../inputs/text-input"
 import { FieldErrors } from "./field-errors"
-import { FormErrorsProvider, FormLayoutProvider, toDotNotation, useFieldErrors } from "./form-context"
+import { FormLayoutProvider } from "./form-context"
 import { FormField, useFormFieldControl } from "./form-field"
 
 describe("FormField", () => {
@@ -34,22 +34,6 @@ describe("FormField", () => {
     expect(input).toHaveAccessibleDescription("Full name Name is required. Too short.")
     expect(screen.getByText("Name is required.")).toBeInTheDocument()
     await expectNoA11yViolations()
-  })
-
-  it("reads field errors by name, including array fields", () => {
-    renderWithOnu(
-      <FormErrorsProvider errors={{ email: ["The email has already been taken."], "items.0.name": "Required" }}>
-        <FormField label="Email" name="email">
-          <TextInput />
-        </FormField>
-        <FormField label="Item" name="items[0][name]">
-          <TextInput />
-        </FormField>
-      </FormErrorsProvider>,
-    )
-    expect(screen.getByText("The email has already been taken.")).toBeInTheDocument()
-    expect(screen.getByText("Required")).toBeInTheDocument()
-    expect(screen.getByLabelText("Email")).toHaveAttribute("name", "email")
   })
 
   it("supports stacked and inline label layouts from props, forms and the provider", () => {
@@ -152,27 +136,6 @@ describe("FormField", () => {
 })
 
 describe("form helpers", () => {
-  it("converts bracket names to dot notation", () => {
-    expect(toDotNotation("items[0][name]")).toBe("items.0.name")
-    expect(toDotNotation("tags[]")).toBe("tags")
-    expect(toDotNotation("email")).toBe("email")
-  })
-
-  it("returns no errors without a provider or name", () => {
-    function Probe({ name }: { name?: string }) {
-      return <span>{useFieldErrors(name).length}</span>
-    }
-    renderWithOnu(
-      <>
-        <Probe name="a" />
-        <FormErrorsProvider errors={{ a: "x" }}>
-          <Probe />
-        </FormErrorsProvider>
-      </>,
-    )
-    expect(screen.getAllByText("0")).toHaveLength(2)
-  })
-
   it("FieldErrors can show only the first message", () => {
     renderWithOnu(<FieldErrors errors={["one", "two"]} firstOnly />)
     expect(screen.getByText("one")).toBeInTheDocument()

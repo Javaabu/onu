@@ -1,4 +1,9 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
@@ -8,14 +13,12 @@ import {
   DescriptionList,
   FileInput,
   Fieldset,
-  FormField,
   FormGroup,
   Icon,
   PhoneInput,
   Select,
   SensitiveInput,
   ShareButtons,
-  SubmitButton,
   Tag,
   TextInput,
   Textarea,

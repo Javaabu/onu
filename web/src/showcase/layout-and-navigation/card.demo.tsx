@@ -1,4 +1,8 @@
-import { SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import {
   Badge,
   Button,
@@ -11,11 +15,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  FormField,
   FormGroup,
   Icon,
   LinkButton,
-  SubmitButton,
   TextInput,
   Textarea,
 } from "@javaabu/onu"

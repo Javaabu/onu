@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../test/utils"
-import { FormErrorsProvider, FormLayoutProvider } from "../components/form/form-context"
+import { FormLayoutProvider } from "../components/form/form-context"
 import { AddressInput, type AddressIsland, type MaldivesAddress } from "./address-input"
 import { atollLabel, findAtoll, MALDIVES_ATOLLS } from "./maldives"
 
@@ -102,13 +102,11 @@ describe("AddressInput", () => {
     expect(container.querySelector("input[name='a[location][lat]']")).toHaveValue("3.94")
   })
 
-  it("shows errors from props and Laravel", () => {
+  it("shows explicit errors per address part", () => {
     renderWithOnu(
-      <FormErrorsProvider errors={{ "home.atoll": ["Select the atoll."] }}>
-        <FormLayoutProvider disabled>
-          <AddressInput name="home" errors={{ house: "Required" }} legend={null} />
-        </FormLayoutProvider>
-      </FormErrorsProvider>,
+      <FormLayoutProvider disabled>
+        <AddressInput name="home" errors={{ atoll: "Select the atoll.", house: "Required" }} legend={null} />
+      </FormLayoutProvider>,
     )
     expect(screen.getByText("Select the atoll.")).toBeInTheDocument()
     expect(screen.getByText("Required")).toBeInTheDocument()

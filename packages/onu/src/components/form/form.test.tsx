@@ -4,9 +4,9 @@ import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
 import { TextInput } from "../inputs/text-input"
-import { FieldErrors } from "./field-errors"
+import { ValidationSummary } from "./validation-summary"
 import { Fieldset } from "./fieldset"
-import { Form, FormScope } from "./form"
+import { Form } from "./form"
 import { FormField } from "./form-field"
 import { SubmitButton } from "./submit-button"
 
@@ -25,53 +25,16 @@ function Fields() {
 }
 
 describe("Form", () => {
-  it("accepts controlled errors and processing (Inertia) and focuses on new errors", async () => {
-    const { rerender } = renderWithOnu(
-      <form>
-        <FormScope processing>
-          <Fields />
-        </FormScope>
-      </form>,
-    )
-    expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute("aria-busy", "true")
-    expect(document.querySelectorAll("form")).toHaveLength(1)
-    expect(screen.getByLabelText("Name")).toBeDisabled()
-    expect(document.querySelector("[data-slot=form-scope]")).toHaveAttribute("aria-busy", "true")
-    rerender(
-      <form>
-        <FormScope errors={{ email: "Taken" }}>
-          <Fields />
-        </FormScope>
-      </form>,
-    )
-    await waitFor(() => expect(screen.getByLabelText("Email")).toHaveFocus())
-  })
-
-  it("matches dot and bracket paths for fields and standalone messages", () => {
-    renderWithOnu(
-      <form>
-        <FormScope errors={{ "items[0][name]": "Required" }}>
-          <FormField name="items.0.name" label="Item">
-            <TextInput />
-          </FormField>
-          <FieldErrors name="items.0.name" />
-        </FormScope>
-      </form>,
-    )
-    expect(screen.getByLabelText("Item")).toHaveAccessibleDescription("Required")
-    expect(screen.getByRole("alert")).toHaveTextContent("Required")
-    expect(screen.getAllByText("Required")).toHaveLength(3)
-  })
   it("passes the submit event to the application", () => {
     const submit = vi.fn((event: React.FormEvent<HTMLFormElement>) => event.preventDefault())
     renderWithOnu(<Form aria-label="Profile" onSubmit={submit} />)
     expect(fireEvent.submit(screen.getByRole("form"))).toBe(false)
     expect(submit).toHaveBeenCalledOnce()
   })
-  it("submits natively without onSubmit and can hide the summary", () => {
+  it("submits natively without onSubmit", () => {
     const native = vi.fn((e: Event) => e.preventDefault())
     renderWithOnu(
-      <Form summary={false} errors={{ name: "Bad" }} focusOnError={false} labelLayout="inline">
+      <Form labelLayout="inline">
         <Fields />
       </Form>,
     )
@@ -86,7 +49,8 @@ describe("Form", () => {
 
   it("opens a collapsed fieldset to focus an invalid field inside", async () => {
     renderWithOnu(
-      <Form errors={{ phone: "Required" }}>
+      <Form>
+        <ValidationSummary errors={{ phone: "Required" }} />
         <Fieldset legend="Contact" collapsible defaultOpen={false}>
           <FormField label="Phone" name="phone">
             <TextInput />
@@ -94,6 +58,7 @@ describe("Form", () => {
         </Fieldset>
       </Form>,
     )
+    fireEvent.click(screen.getByRole("link", { name: "Required" }))
     await waitFor(() => expect(screen.getByLabelText("Phone")).toHaveFocus())
     expect(screen.getByRole("button", { name: "Contact" })).toHaveAttribute("aria-expanded", "true")
   })
@@ -113,7 +78,8 @@ describe("Form", () => {
 
   it.each(directions)("renders the summary in Dhivehi (%s)", async (dir) => {
     renderWithOnu(
-      <Form errors={{ name: ["ނަން ލިޔުއްވާ", "ދިގުކުރައްވާ"] }} focusOnError={false}>
+      <Form>
+        <ValidationSummary errors={{ name: ["ނަން ލިޔުއްވާ", "ދިގުކުރައްވާ"] }} />
         <Fields />
       </Form>,
       { locale: "dv", dir },

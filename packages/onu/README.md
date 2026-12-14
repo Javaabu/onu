@@ -69,6 +69,6 @@ Point your AI coding assistant at `llms.txt`, or use the MCP server [`@javaabu/o
 
 MIT © Javaabu Pvt. Ltd.
 
-Pass a field-error map to `Form errors` or `ValidationSummary errors`. Use `@javaabu/forms` for Laravel request handling.
+Pass messages to `FormField error` and busy state to `SubmitButton processing`. The Onu adapter in `@javaabu/forms` does this wiring automatically.
 
 Use `AsyncSelect`, controlled listing state and `AuthShell` for display. Laravel option loaders, listing URL parameters and authentication forms belong to `@javaabu/forms`.

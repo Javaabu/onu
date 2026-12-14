@@ -29,7 +29,6 @@ function EditPage({
   const changes = describeChanges(initial, values, labels)
   return (
     <Form
-      processing={processing}
       onSubmit={async (event) => {
         event.preventDefault()
         setProcessing(true)
@@ -52,6 +51,7 @@ function EditPage({
       </FormField>
       <a href="/users">All users</a>
       <SaveBar
+        saving={processing}
         status={status}
         changes={changes}
         onDiscard={() => setValues(initial)}
@@ -540,8 +540,8 @@ describe('SaveBar layout="floating"', () => {
 
   it("shows the processing state of the form and can be forced visible", () => {
     renderWithOnu(
-      <Form processing>
-        <SaveBar layout="floating" forceVisible saveLabel="Submit" className="r" classNames={{ save: "b" }} />
+      <Form>
+        <SaveBar saving layout="floating" forceVisible saveLabel="Submit" className="r" classNames={{ save: "b" }} />
       </Form>,
     )
     const button = screen.getByRole("button", { name: "Submit" })

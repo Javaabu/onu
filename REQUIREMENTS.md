@@ -1162,7 +1162,7 @@ How each component should look and act from the user's point of view: what appea
   - the page stays on Edit.
 - **On error:**
   - each problem shows in red under its field (e.g. "Email is already taken");
-  - the cursor jumps to the first field with an error;
+  - the application manages focus after submission;
   - a short message says the save didn't go through.
 
 #### Separate sections

@@ -1,5 +1,9 @@
 import { toArray } from "../../lib/utils"
-import { toDotNotation, type FormErrors } from "./form-context"
+import type { FormErrors } from "./form-context"
+
+export function toDotNotation(name: string): string {
+  return name.replace(/\[(\w*)\]/g, ".$1").replace(/\.$/, "")
+}
 
 /** Flattens errors to `[name, messages]` pairs, dropping empty entries. */
 export function errorEntries(errors: FormErrors | null | undefined): [string, string[]][] {

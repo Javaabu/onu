@@ -1,4 +1,9 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import { useConventions, useTranslation } from "@javaabu/i18n/react"
 import {
@@ -6,14 +11,12 @@ import {
   Button,
   Card,
   EmptyState,
-  FormField,
   Icon,
   PageTitle,
   SearchBox,
   Select,
   SlideOver,
   StatusBadge,
-  SubmitButton,
   TextInput,
   cn,
   confirm,

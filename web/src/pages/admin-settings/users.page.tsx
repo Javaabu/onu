@@ -1,8 +1,12 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
-  FormField,
   Icon,
   ListingPage,
   Modal,
@@ -10,7 +14,6 @@ import {
   RelativeDate,
   Select,
   StatusBadge,
-  SubmitButton,
   TextInput,
   UserAvatar,
   applyListingState,

@@ -1,4 +1,9 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
@@ -9,7 +14,6 @@ import {
   DataTable,
   DescriptionList,
   FieldErrors,
-  FormField,
   Icon,
   Modal,
   ModalClose,
@@ -18,7 +22,6 @@ import {
   Select,
   SensitiveInput,
   StatusBadge,
-  SubmitButton,
   Switch,
   Tabs,
   Tag,

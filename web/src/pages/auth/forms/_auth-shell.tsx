@@ -1,4 +1,10 @@
 "use client"
+import {
+  SampleSubmitButton as SubmitButton,
+  useSampleErrors,
+  SampleForm as Form,
+  type SampleValues as FormValues,
+} from "../../../components/sample-form"
 
 import {
   Icon,
@@ -8,14 +14,11 @@ import {
   AuthShell as AuthCard,
   type CardProps,
   FieldErrors,
-  useFieldErrors,
   useFormDisabled,
   type FormErrors,
   Label,
-  SubmitButton,
 } from "@javaabu/onu"
 
-import { SampleForm as Form, type SampleValues as FormValues } from "../../../components/sample-form"
 import * as React from "react"
 
 /**
@@ -102,7 +105,7 @@ export function CheckboxRow({
   aside?: React.ReactNode
 }) {
   const id = React.useId()
-  const errors = useFieldErrors(name)
+  const errors = useSampleErrors()[name] ?? []
   const disabled = useFormDisabled()
   const errorId = errors.length ? `${id}-error` : undefined
   return (

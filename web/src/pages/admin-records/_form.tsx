@@ -1,8 +1,7 @@
-import { SampleFieldError } from "../../components/sample-form"
+import { SampleFormField as FormField, SampleFieldError } from "../../components/sample-form"
 import * as React from "react"
 import {
   Fieldset,
-  FormField,
   FormGroup,
   NumberInput,
   PhoneInput,

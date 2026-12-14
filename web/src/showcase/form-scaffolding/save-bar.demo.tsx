@@ -1,15 +1,12 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
-import * as React from "react"
 import {
-  Fieldset,
-  FormField,
-  FormGroup,
-  SaveBar,
-  SubmitButton,
-  TextInput,
-  Textarea,
-  describeChanges,
-} from "@javaabu/onu"
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleSaveBar as SaveBar,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
+import * as React from "react"
+import { Fieldset, FormGroup, TextInput, Textarea, describeChanges } from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 

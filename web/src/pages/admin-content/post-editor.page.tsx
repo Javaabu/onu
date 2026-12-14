@@ -1,10 +1,14 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSaveBar as SaveBar,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
   Card,
   DateTimePicker,
-  FormField,
   FormGroup,
   Icon,
   ImageInput,
@@ -12,7 +16,6 @@ import {
   ModalClose,
   PageTitle,
   PublishBox,
-  SaveBar,
   SlugInput,
   TagsInput,
   Textarea,

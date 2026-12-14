@@ -4,7 +4,6 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../test/utils"
-import { FormErrorsProvider } from "../components/form/form-context"
 import { CustomAttributeFields, type AttributeField, type AttributeValues } from "./custom-attribute-fields"
 
 vi.setConfig({ testTimeout: 30_000 })
@@ -117,7 +116,7 @@ describe("CustomAttributeFields", () => {
     expect(document.querySelector<HTMLInputElement>("input[name=furnished]")).toHaveValue("1")
   })
 
-  it("maps Laravel errors to fields, from a prop or a provider", () => {
+  it("displays explicit messages on the matching attributes", () => {
     const { unmount } = renderWithOnu(
       <CustomAttributeFields
         schema={schema.slice(0, 1)}
@@ -129,9 +128,11 @@ describe("CustomAttributeFields", () => {
     expect(screen.getByText("The title field is required.")).toBeInTheDocument()
     unmount()
     renderWithOnu(
-      <FormErrorsProvider errors={{ "attributes.atoll": "Pick an atoll" }}>
-        <CustomAttributeFields schema={schema.filter((f) => f.type === "select")} name="attributes" />
-      </FormErrorsProvider>,
+      <CustomAttributeFields
+        errors={{ "attributes.atoll": "Pick an atoll" }}
+        schema={schema.filter((f) => f.type === "select")}
+        name="attributes"
+      />,
     )
     expect(screen.getByRole("combobox")).toHaveAttribute("aria-invalid", "true")
   })

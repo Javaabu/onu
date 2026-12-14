@@ -32,16 +32,12 @@ The inline label column is `--onu-label-width` wide (12rem by default). Below ab
 
 ## Errors
 
-Pass `error` directly, or provide server errors to every field by `name` with `FormErrorsProvider`. Use a map keyed by field name, including array fields:
+Pass each field its own message or array of messages.
 
 ```tsx
-<FormErrorsProvider errors={{ "items.0.name": "Enter an item name." }}>
-  <FormField label="Item" name="items[0][name]">
-    {" "}
-    {/* reads errors["items.0.name"] */}
-    <TextInput />
-  </FormField>
-</FormErrorsProvider>
+<FormField label="Item" name="items[0][name]" error={errors["items.0.name"]}>
+  <TextInput />
+</FormField>
 ```
 
 ## Props
@@ -49,10 +45,10 @@ Pass `error` directly, or provide server errors to every field by `name` with `F
 | Prop          | Type                              | Default              | Description                                              |
 | ------------- | --------------------------------- | -------------------- | -------------------------------------------------------- |
 | `label`       | `ReactNode`                       |                      | Visible label                                            |
-| `name`        | `string`                          |                      | Field name; wires `name` and server errors               |
+| `name`        | `string`                          |                      | Native control name               |
 | `id`          | `string`                          | generated            | Control id                                               |
 | `help`        | `ReactNode`                       |                      | Help text under the control                              |
-| `error`       | `string \| string[]`              |                      | Error message(s), merged with server errors              |
+| `error`       | `string \| string[]`              |                      | Error message(s) to display              |
 | `required`    | `boolean`                         | `false`              | Shows the required marker and sets `aria-required`       |
 | `disabled`    | `boolean`                         | from form            | Disables the control                                     |
 | `labelLayout` | `'stacked' \| 'inline'`           | from form / provider | Label layout                                             |
@@ -126,14 +122,13 @@ Error messages for one field, each with an error icon.
 
 ```tsx
 <FieldErrors errors={["The name field is required."]} />
-<FieldErrors name="name" firstOnly />
+<FieldErrors errors={errors.name} firstOnly />
 ```
 
 #### FieldErrors props
 
 | Prop        | Type                         | Default | Description                                     |
 | ----------- | ---------------------------- | ------- | ----------------------------------------------- |
-| `name` | `string` | | Read messages by field name from the nearest form scope. |
 | `errors`    | `string \| string[] \| null` |         | Messages to show; empty strings are skipped     |
 | `firstOnly` | `boolean`                    | `false` | Show only the first message                     |
 | `className` | `string`                     |         | Container classes (destructive text by default) |

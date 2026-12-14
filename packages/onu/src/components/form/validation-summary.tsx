@@ -21,7 +21,7 @@ export interface ValidationSummaryProps extends Omit<React.ComponentProps<"div">
   title?: React.ReactNode
   /** Where to look for the fields the links point at. Defaults to the closest `<form>`, then the document. */
   root?: React.RefObject<HTMLElement | null>
-  /** Move focus to the summary when it appears. Default `false` (`Form` focuses the first invalid field). */
+  /** Move focus to the summary when it appears. Default `false`. */
   focusOnShow?: boolean
   /** Field labels by name, shown before each message: `{ email: "Email" }`. */
   labels?: Record<string, React.ReactNode>

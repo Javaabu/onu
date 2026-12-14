@@ -402,7 +402,7 @@
     "figmaUrl": null
   },
   "form-scaffolding/form-context": {
-    "title": "Form layout & errors",
+    "title": "Form layout",
     "component": "FormLayoutProvider",
     "import": "@javaabu/onu",
     "figmaUrl": null

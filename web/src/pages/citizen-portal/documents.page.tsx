@@ -4,7 +4,6 @@ import {
   Button,
   EmptyState,
   FileInput,
-  FormErrorsProvider,
   FormField,
   LinkButton,
   Modal,
@@ -183,27 +182,25 @@ export default function MyDocumentsPage() {
         }
       >
         <form id="upload-document" noValidate onSubmit={upload} className="gap-4 grid">
-          <FormErrorsProvider errors={errors}>
-            <FormField label={tr("Document name", "ލިޔުމުގެ ނަން")} name="title" required>
-              <TextInput value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
-            </FormField>
-            <FormField label={tr("Category", "ބާވަތް")} name="category" required>
-              <Select
-                value={form.category}
-                onValueChange={(v) => setForm((f) => ({ ...f, category: v }))}
-                placeholder={tr("Choose…", "ހޮވާ…")}
-                options={CATEGORIES.map((c) => ({ value: c, label: categoryLabel[c] }))}
-              />
-            </FormField>
-            <FormField label={tr("File", "ފައިލް")} name="file" required>
-              <FileInput
-                accept=".pdf,image/*"
-                maxSize={5 * 1024 * 1024}
-                value={form.files}
-                onValueChange={(files) => setForm((f) => ({ ...f, files: files as File[] }))}
-              />
-            </FormField>
-          </FormErrorsProvider>
+          <FormField label={tr("Document name", "ލިޔުމުގެ ނަން")} name="title" error={errors.title} required>
+            <TextInput value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
+          </FormField>
+          <FormField label={tr("Category", "ބާވަތް")} name="category" error={errors.category} required>
+            <Select
+              value={form.category}
+              onValueChange={(v) => setForm((f) => ({ ...f, category: v }))}
+              placeholder={tr("Choose…", "ހޮވާ…")}
+              options={CATEGORIES.map((c) => ({ value: c, label: categoryLabel[c] }))}
+            />
+          </FormField>
+          <FormField label={tr("File", "ފައިލް")} name="file" error={errors.file} required>
+            <FileInput
+              accept=".pdf,image/*"
+              maxSize={5 * 1024 * 1024}
+              value={form.files}
+              onValueChange={(files) => setForm((f) => ({ ...f, files: files as File[] }))}
+            />
+          </FormField>
         </form>
       </Modal>
     </CitizenShell>

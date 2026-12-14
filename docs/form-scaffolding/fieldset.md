@@ -23,7 +23,7 @@ import { Fieldset, FormField, TextInput } from "@javaabu/onu"
 </Fieldset>
 ```
 
-The legend becomes a toggle button. A collapsed section stays in the DOM, so its fields are still submitted, and it opens itself when one of its fields needs focus: a native `invalid` event, a link in the [error summary](./validation-summary), or [`Form`](./form) focusing the first invalid field. Custom containers can do the same by listening for the `onu:reveal` event.
+The legend becomes a toggle button. A collapsed section stays in the DOM, so its fields are still submitted, and it opens itself when one of its fields needs focus: a native `invalid` event or a link in the [error summary](./validation-summary). Custom containers can do the same by listening for the `onu:reveal` event.
 
 ## Variants
 

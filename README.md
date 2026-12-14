@@ -97,6 +97,6 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 MIT. See [`LICENSE.md`](LICENSE.md).
 
-Pass a field-error map to `Form errors` or `ValidationSummary errors`. Use `@javaabu/forms` for Laravel request handling.
+Pass messages to `FormField error` and busy state to `SubmitButton processing`. The Onu adapter in `@javaabu/forms` does this wiring automatically.
 
 Use `AsyncSelect`, controlled listing state and `AuthShell` for display. Laravel option loaders, listing URL parameters and authentication forms belong to `@javaabu/forms`.

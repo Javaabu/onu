@@ -1,10 +1,14 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
   Card,
   ColorPicker,
-  FormField,
   FormGroup,
   ImageInput,
   NumberInput,
@@ -13,7 +17,6 @@ import {
   RadioGroup,
   SearchableSelect,
   Select,
-  SubmitButton,
   Switch,
   Tabs,
   TagsInput,

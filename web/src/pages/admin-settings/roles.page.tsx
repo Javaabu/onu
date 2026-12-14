@@ -1,4 +1,10 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleSaveBar as SaveBar,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import {
   Badge,
@@ -6,13 +12,10 @@ import {
   Callout,
   Card,
   Checkbox,
-  FormField,
   Icon,
   Modal,
   ModalClose,
   PageTitle,
-  SaveBar,
-  SubmitButton,
   TextInput,
   Textarea,
   cn,

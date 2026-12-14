@@ -1,6 +1,7 @@
 "use client"
+import { SampleFormField as FormField } from "../../../components/sample-form"
 
-import { PasswordInput, TextInput, FormField } from "@javaabu/onu"
+import { PasswordInput, TextInput } from "@javaabu/onu"
 
 import { AuthLink, AuthShell, CheckboxRow, str, type AuthFormProps } from "./_auth-shell"
 import { useAuthText } from "./text"

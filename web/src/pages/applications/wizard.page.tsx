@@ -1,4 +1,4 @@
-import { SampleFieldError } from "../../components/sample-form"
+import { SampleFormField as FormField, SampleFieldError } from "../../components/sample-form"
 import * as React from "react"
 import {
   AutosaveIndicator,
@@ -8,8 +8,6 @@ import {
   Checkbox,
   DescriptionList,
   FileInput,
-  FormErrorsProvider,
-  FormField,
   FormGroup,
   LinkButton,
   PageTitle,
@@ -179,15 +177,25 @@ export default function ApplicationWizardPage() {
       validate: () => validateStep("applicant"),
       content: (
         <FormGroup columns={2}>
-          <FormField label={tr("Full name (English)", "ފުރިހަމަ ނަން (އިނގިރޭސިން)")} name="name" required>
+          <FormField
+            label={tr("Full name (English)", "ފުރިހަމަ ނަން (އިނގިރޭސިން)")}
+            name="name"
+            error={errors.name}
+            required
+          >
             <TextInput value={values.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" />
           </FormField>
-          <FormField label={tr("Full name (Dhivehi)", "ފުރިހަމަ ނަން (ދިވެހިން)")} name="name_dv">
+          <FormField
+            label={tr("Full name (Dhivehi)", "ފުރިހަމަ ނަން (ދިވެހިން)")}
+            name="name_dv"
+            error={errors.name_dv}
+          >
             <TextInput thaana thaanaToggle value={values.name_dv} onChange={(e) => set("name_dv", e.target.value)} />
           </FormField>
           <FormField
             label={tr("ID card number", "އައިޑީ ކާޑު ނަންބަރު")}
             name="id_card"
+            error={errors.id_card}
             help={tr("As printed on your national ID card, e.g. A123456.", "ކާޑުގައިވާ ގޮތަށް، މިސާލަކަށް A123456")}
             required
           >
@@ -199,10 +207,16 @@ export default function ApplicationWizardPage() {
               autoComplete="off"
             />
           </FormField>
-          <FormField label={tr("Mobile number", "މޯބައިލް ނަންބަރު")} name="phone" required>
+          <FormField label={tr("Mobile number", "މޯބައިލް ނަންބަރު")} name="phone" error={errors.phone} required>
             <PhoneInput value={values.phone} onValueChange={(v) => set("phone", v)} />
           </FormField>
-          <FormField label={tr("Email", "އީމެއިލް")} name="email" required className="col-span-full">
+          <FormField
+            label={tr("Email", "އީމެއިލް")}
+            name="email"
+            error={errors.email}
+            required
+            className="col-span-full"
+          >
             <TextInput
               type="email"
               value={values.email}
@@ -211,10 +225,10 @@ export default function ApplicationWizardPage() {
               autoComplete="email"
             />
           </FormField>
-          <FormField label={tr("Atoll", "އަތޮޅު")} name="atoll" required>
+          <FormField label={tr("Atoll", "އަތޮޅު")} name="atoll" error={errors.atoll} required>
             <Select options={atollOptions} value={values.atoll} onValueChange={(v) => set("atoll", v)} />
           </FormField>
-          <FormField label={tr("Island", "ރަށް")} name="island" required>
+          <FormField label={tr("Island", "ރަށް")} name="island" error={errors.island} required>
             <SearchableSelect
               parentValue={values.atoll}
               parentLabel={tr("an atoll", "އަތޮޅެއް")}
@@ -223,7 +237,13 @@ export default function ApplicationWizardPage() {
               onValueChange={(v) => set("island", v)}
             />
           </FormField>
-          <FormField label={tr("House and street", "ގޭގެ ނަމާއި މަގު")} name="house" required className="col-span-full">
+          <FormField
+            label={tr("House and street", "ގޭގެ ނަމާއި މަގު")}
+            name="house"
+            error={errors.house}
+            required
+            className="col-span-full"
+          >
             <TextInput value={values.house} onChange={(e) => set("house", e.target.value)} />
           </FormField>
         </FormGroup>
@@ -236,7 +256,12 @@ export default function ApplicationWizardPage() {
       validate: () => validateStep("service"),
       content: (
         <div className="gap-6 grid">
-          <FormField label={tr("Application type", "އެޕްލިކޭޝަންގެ ބާވަތް")} name="licence_type" required>
+          <FormField
+            label={tr("Application type", "އެޕްލިކޭޝަންގެ ބާވަތް")}
+            name="licence_type"
+            error={errors.licence_type}
+            required
+          >
             <RadioGroup
               variant="card"
               orientation="horizontal"
@@ -260,12 +285,18 @@ export default function ApplicationWizardPage() {
             <FormField
               label={tr("Business name", "ވިޔަފާރީގެ ނަން")}
               name="business_name"
+              error={errors.business_name}
               help={tr("Type “taken” to see a server validation error.", "ސާވަރ އެރަރ ބެލުމަށް “taken” ލިޔުއްވާ.")}
               required
             >
               <TextInput value={values.business_name} onChange={(e) => set("business_name", e.target.value)} />
             </FormField>
-            <FormField label={tr("Business activity", "ވިޔަފާރީގެ ބާވަތް")} name="activity" required>
+            <FormField
+              label={tr("Business activity", "ވިޔަފާރީގެ ބާވަތް")}
+              name="activity"
+              error={errors.activity}
+              required
+            >
               <Select
                 options={activities}
                 value={values.activity}
@@ -273,7 +304,12 @@ export default function ApplicationWizardPage() {
                 placeholder={tr("Choose…", "ހޮވާ…")}
               />
             </FormField>
-            <FormField label={tr("Licence period", "ލައިސަންސްގެ މުއްދަތު")} name="duration" required>
+            <FormField
+              label={tr("Licence period", "ލައިސަންސްގެ މުއްދަތު")}
+              name="duration"
+              error={errors.duration}
+              required
+            >
               <Select
                 options={[
                   { value: "1", label: tr("1 year", "1 އަހަރު") },
@@ -313,6 +349,7 @@ export default function ApplicationWizardPage() {
           <FormField
             label={tr("Copy of ID card", "އައިޑީ ކާޑުގެ ކޮޕީ")}
             name="id_copy"
+            error={errors.id_copy}
             help={tr("Both sides. PDF or image, up to 2 MB.", "ދެފަރާތް. PDF ނުވަތަ ފޮޓޯ، 2MB އާ ހަމައަށް.")}
             required
           >
@@ -326,6 +363,7 @@ export default function ApplicationWizardPage() {
           <FormField
             label={tr("Passport photo", "ޕާސްޕޯޓް ފޮޓޯ")}
             name="photo"
+            error={errors.photo}
             help={tr("JPG or PNG, white background.", "JPG ނުވަތަ PNG، ހުދު ފަސްބިމާއެކު.")}
             required
           >
@@ -334,6 +372,7 @@ export default function ApplicationWizardPage() {
           <FormField
             label={tr("Lease agreement (optional)", "ކުލި އެއްބަސްވުން (ލާޒިމެއް ނޫން)")}
             name="lease"
+            error={errors.lease}
             help={tr("If the premises are rented.", "ތަން ކުއްޔަށް ހިފާފައިވާނަމަ.")}
           >
             <FileInput accept=".pdf" multiple value={values.lease} onValueChange={(f) => set("lease", f as File[])} />
@@ -397,7 +436,7 @@ export default function ApplicationWizardPage() {
               ]}
             />
           </Card>
-          <FormField name="declaration" label={tr("Declaration", "އިޤްރާރު")} hideLabel>
+          <FormField name="declaration" error={errors.declaration} label={tr("Declaration", "އިޤްރާރު")} hideLabel>
             <Checkbox
               checked={values.declaration}
               onCheckedChange={(c) => set("declaration", c === true)}
@@ -451,21 +490,19 @@ export default function ApplicationWizardPage() {
           />
         ) : (
           <Card>
-            <FormErrorsProvider errors={errors}>
-              <Wizard
-                steps={steps}
-                step={step}
-                onStepChange={setStep}
-                errorSteps={errorSteps}
-                onComplete={submit}
-                finishLabel={tr("Submit application", "އެޕްލިކޭޝަން ހުށަހަޅާ")}
-                footerExtra={
-                  <Button variant="ghost" onClick={saveDraft} loading={draft.status === "saving"} startIcon="save">
-                    {tr("Save draft", "ޑްރާފްޓް ސޭވްކުރޭ")}
-                  </Button>
-                }
-              />
-            </FormErrorsProvider>
+            <Wizard
+              steps={steps}
+              step={step}
+              onStepChange={setStep}
+              errorSteps={errorSteps}
+              onComplete={submit}
+              finishLabel={tr("Submit application", "އެޕްލިކޭޝަން ހުށަހަޅާ")}
+              footerExtra={
+                <Button variant="ghost" onClick={saveDraft} loading={draft.status === "saving"} startIcon="save">
+                  {tr("Save draft", "ޑްރާފްޓް ސޭވްކުރޭ")}
+                </Button>
+              }
+            />
           </Card>
         )}
       </div>

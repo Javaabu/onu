@@ -1,6 +1,12 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleSaveBar as SaveBar,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
-import { Card, describeChanges, FormField, PasswordInput, SaveBar, SubmitButton, toast } from "@javaabu/onu"
+import { Card, describeChanges, PasswordInput, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { AdminShell } from "../_shared/shells"

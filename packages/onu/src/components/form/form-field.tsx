@@ -6,7 +6,7 @@ import { cn, toArray } from "../../lib/utils"
 import type { LabelLayout } from "../../providers/onu-provider"
 import { Label } from "../../ui/label"
 import { FieldErrors } from "./field-errors"
-import { INLINE_FIELD_GRID, useFieldErrors, useFormDisabled, useLabelLayout } from "./form-context"
+import { INLINE_FIELD_GRID, useFormDisabled, useLabelLayout } from "./form-context"
 import { HelpText } from "./help-text"
 import { RequiredMarker } from "./required-marker"
 
@@ -52,13 +52,13 @@ export function useFormFieldControl<P extends Record<string, unknown>>(props: P 
 export interface FormFieldProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** Visible label. */
   label?: React.ReactNode
-  /** Field name: wires `name` and looks up server errors (R16.3). */
+  /** Native name for the control. */
   name?: string
   /** Control id. Generated when omitted. */
   id?: string
   /** Help text under the control. */
   help?: React.ReactNode
-  /** Error message(s). Merged with server errors for `name`. */
+  /** Error message(s). */
   error?: string | string[] | null
   required?: boolean
   disabled?: boolean
@@ -97,8 +97,7 @@ export function FormField({
   const layout = useLabelLayout(labelLayoutProp)
   const formDisabled = useFormDisabled()
   const disabled = disabledProp ?? formDisabled
-  const serverErrors = useFieldErrors(name)
-  const errors = [...toArray(error).filter(Boolean), ...serverErrors]
+  const errors = toArray(error).filter(Boolean)
   const invalid = errors.length > 0
   const helpId = help ? `${id}-help` : undefined
   const errorId = invalid ? `${id}-error` : undefined

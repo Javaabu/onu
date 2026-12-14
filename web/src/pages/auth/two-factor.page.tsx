@@ -1,18 +1,11 @@
-import { SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import { useNavigate } from "react-router"
-import {
-  Button,
-  Callout,
-  Card,
-  FormField,
-  Icon,
-  LinkButton,
-  OtpInput,
-  SubmitButton,
-  TextInput,
-  toast,
-} from "@javaabu/onu"
+import { Button, Callout, Card, Icon, LinkButton, OtpInput, TextInput, toast } from "@javaabu/onu"
 
 import { useTr } from "../_shared/i18n"
 import { routes } from "../_shared/routes"

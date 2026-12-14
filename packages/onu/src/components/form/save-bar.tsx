@@ -7,7 +7,6 @@ import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import type { ActiveDateLocale, Translate } from "../../i18n/types"
 import { Button } from "./button"
-import { useOnuForm } from "./form"
 import { useUnsavedChangesGuard } from "./unsaved-changes-guard"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
@@ -40,7 +39,7 @@ export interface SaveBarProps extends Omit<React.ComponentProps<"aside">, "title
   onSave?: () => unknown
   /** Puts every field back to its last saved value. */
   onDiscard?: () => void
-  /** Show the saving state (e.g. Inertia's `processing`). Defaults to the enclosing `Form`'s state. */
+  /** Show the saving state (e.g. Inertia's `processing`). */
   saving?: boolean
   /** Id of the `<form>` the Save button submits when the bar sits outside it. */
   form?: string
@@ -216,7 +215,6 @@ export function SaveBar({
   ...props
 }: SaveBarProps) {
   const { t, locale } = useDateI18n()
-  const formCtx = useOnuForm()
   const [ownSaving, setOwnSaving] = React.useState(false)
   const [ownStatus, setOwnStatus] = React.useState<"idle" | "success" | "error">("idle")
   const [expanded, setExpanded] = React.useState(false)
@@ -225,7 +223,7 @@ export function SaveBar({
   const anchorRef = React.useRef<HTMLSpanElement>(null)
   const changes = changesProp ?? []
   const dirty = dirtyProp ?? changes.length > 0
-  const saving = savingProp ?? (ownSaving || !!formCtx?.processing)
+  const saving = savingProp ?? ownSaving
   const status = statusProp ?? (onSave ? ownStatus : "idle")
   const { dialog } = useUnsavedChangesGuard(guard && dirty && !saving, { interceptLinks: guard, beforeUnload: guard })
 

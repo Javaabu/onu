@@ -1,6 +1,5 @@
 import {
   FieldErrors,
-  FormErrorsProvider,
   FormField,
   FormLayoutProvider,
   HelpText,
@@ -52,17 +51,13 @@ export default function FormFieldDemo() {
         </FormLayoutProvider>
       </DemoSection>
 
-      <DemoSection title="Errors by field name" className="max-w-md gap-4 grid">
-        <FormErrorsProvider
-          errors={{ email: ["The email has already been taken."], "items.0.name": "The name field is required." }}
-        >
-          <FormField label="Email" name="email">
-            <TextInput defaultValue="ali@example.com" />
-          </FormField>
-          <FormField label="Item name" name="items[0][name]">
-            <TextInput />
-          </FormField>
-        </FormErrorsProvider>
+      <DemoSection title="Explicit field errors" className="max-w-md gap-4 grid">
+        <FormField label="Email" name="email" error="The email has already been taken.">
+          <TextInput defaultValue="ali@example.com" />
+        </FormField>
+        <FormField label="Item name" name="items[0][name]" error="The name field is required.">
+          <TextInput />
+        </FormField>
       </DemoSection>
 
       <DemoSection title="Disabled" className="max-w-md gap-4 grid">

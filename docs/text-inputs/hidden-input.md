@@ -3,7 +3,7 @@ title: HiddenInput
 sidebar_position: 11
 ---
 
-A hidden form value. Inside a [`FormField`](../form-scaffolding/form-field) it takes the field's `id` and `name`, so server errors for that name show on the field like any other control.
+A hidden form value. Inside a [`FormField`](../form-scaffolding/form-field) it takes the field's `id` and `name`. Pass messages to the field with its `error` prop.
 
 ```tsx
 import { HiddenInput } from "@javaabu/onu"

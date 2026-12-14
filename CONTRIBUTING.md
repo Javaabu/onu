@@ -104,4 +104,4 @@ The **Release** workflow runs only for `v*` tags. It checks that the tagged comm
 
 Publishing needs an `NPM_TOKEN` repository secret: an npm granular access token with read and write access to the `@javaabu` scope and "bypass 2FA" allowed, from an account that can publish to `@javaabu`. Write tokens expire after about 90 days. Provenance is signed only once the repository is public. Set up npm trusted publishing for each package (its settings on npmjs.com, pointing at `release.yml`): without it, the OIDC exchange fails with only a warning and packages publish with the token and no attestation. The workflow's last step checks for attestations and fails if any are missing; by then the packages are already on npm, so a failure means fixing the setup for the next release, not republishing. Once trusted publishing works, remove the token and the workflow's "Check the npm token" step.
 
-Form components display application-owned errors and processing state. Use `FormScope` inside an existing form and forward native submit events from `Form`.
+Onu is display only. Components take errors, processing and values as props; wiring them to a form is `@javaabu/forms`' job.

@@ -10,10 +10,10 @@ import { Form, SaveBar, describeChanges } from "@javaabu/onu"
 
 const changes = describeChanges(saved, values, { email: "Email", role: "Role" })
 
-<Form onSubmit={save} processing={processing}>
+<Form onSubmit={save}>
   <div className="gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
     <div className="gap-6 grid">{/* field cards */}</div>
-    <SaveBar status={status} changes={changes} onDiscard={() => reset(saved)} successMessage="User saved" />
+    <SaveBar saving={processing} status={status} changes={changes} onDiscard={() => reset(saved)} successMessage="User saved" />
   </div>
 </Form>
 ```
@@ -22,9 +22,9 @@ const changes = describeChanges(saved, values, { email: "Email", role: "Role" })
 
 - **While editing**: each change is listed, e.g. "Email changes to jane@new.com", "Role changes to Editor", "Phone is cleared". Save is disabled until there is a change.
 - **Discard** calls `onDiscard`; put every field back to its saved value there.
-- **Saving**: inside a [`Form`](./form) the Save button submits it and shows the form's processing state (spinner, no double clicks). Outside a form, pass `form="form-id"`, or `onSave` to save yourself.
+- **Saving**: inside a [`Form`](./form) the Save button submits it and shows the state passed to `saving` (spinner, no double clicks). Outside a form, pass `form="form-id"`, or `onSave` to save yourself.
 - **On success**: the success message appears; the list empties once your saved values update.
-- **On error**: "Your changes were not saved. Please try again." The `Form` shows each error under its field and focuses the first one.
+- **On error**: "Your changes were not saved. Please try again." Pass each message to its field.
 - **Leaving**: while there are unsaved changes, closing or reloading the tab shows the browser's "Leave site?" prompt, and clicking an in-app link (including hash-router links such as `#/users`) or pressing the browser's Back button asks "You have unsaved changes. Leave anyway?". Nothing is asked once changes are saved or discarded. For programmatic visits, use [`useUnsavedChangesGuard`](./unsaved-changes-guard).
 
 ## Floating
@@ -39,7 +39,7 @@ On a long form without a change list (an application, a create page), `layout="f
 </Form>
 ```
 
-By default it watches the first other submit button in the same form (or in the form named by `form`). Pass `target` (a ref) to watch something else, such as a footer. It submits the form and shows its processing state like [`SubmitButton`](./submit-button), or calls `onSave`. Without `changes` or `dirty` it is always enabled and does not guard against leaving; with them, it is disabled until something changed and guards like the full bar. It uses `IntersectionObserver`; without it the button never appears (`forceVisible` shows it regardless).
+By default it watches the first other submit button in the same form (or in the form named by `form`). Pass `target` (a ref) to watch something else, such as a footer. It submits the form and shows the explicit `saving` state, or calls `onSave`. Without `changes` or `dirty` it is always enabled and does not guard against leaving; with them, it is disabled until something changed and guards like the full bar. It uses `IntersectionObserver`; without it the button never appears (`forceVisible` shows it regardless).
 
 It is full width above the bottom safe area on phones and a pill at the bottom inline end (bottom right in LTR, bottom left in RTL) from `sm`. `className` goes on its wrapper and `classNames.save` on the button. The change list, Discard and the success and error messages are not shown.
 
@@ -56,7 +56,7 @@ Compares the keys in `labels` (in that order) and returns `SaveBarChange[]`. The
 | `onDiscard`                  | `() => void`                                       |                                | Restore saved values                                                     |
 | `onSave`                     | `() => unknown`                                    |                                | Save yourself instead of submitting a form                               |
 | `form`                       | `string`                                           |                                | Id of the form to submit when outside it                                 |
-| `saving`                     | `boolean`                                          | from `Form`                    | Saving state                                                             |
+| `saving`                     | `boolean`                                          | from `onSave`                    | Saving state                                                             |
 | `status`                     | `'idle' \| 'success' \| 'error'`                   | from `onSave`         | Result of the last save                                                  |
 | `successMessage`             | `ReactNode`                                        | "Changes saved"                | e.g. "User saved"                                                        |
 | `errorMessage`               | `ReactNode`                                        | "Your changes were not saved…" |                                                                          |

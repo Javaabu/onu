@@ -110,4 +110,4 @@ export default async function RootLayout({ children }) {
 
 # Form errors
 
-Pass a field-error map to Onu to [display form errors](./forms-and-laravel). For Inertia request handling, see [`@javaabu/forms`](https://github.com/Javaabu/react-forms).
+Pass each field its message to [display form errors](./forms-and-laravel). For Inertia request handling, see [`@javaabu/forms`](https://github.com/Javaabu/react-forms).

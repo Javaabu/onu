@@ -397,10 +397,10 @@
       "limit": "17.5 kB"
     },
     {
-      "name": "core (Form + FormScope)",
+      "name": "core (Form)",
       "path": "dist/index.js",
-      "import": "{ Form, FormScope }",
-      "limit": "13 kB"
+      "import": "{ Form }",
+      "limit": "9 kB"
     },
     {
       "name": "core (Modal)",

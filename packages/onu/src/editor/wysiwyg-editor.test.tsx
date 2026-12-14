@@ -7,7 +7,6 @@ import { describe, expect, it, vi } from "vitest"
 import "../../test/prosemirror"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../test/utils"
-import { FormErrorsProvider } from "../components/form/form-context"
 import { FormField } from "../components/form/form-field"
 import { formatShortcut } from "./_toolbar"
 import { WysiwygEditor, type WysiwygEditorProps } from "./wysiwyg-editor"
@@ -421,11 +420,9 @@ describe("WysiwygEditor", () => {
 
   it("is wired to a FormField and server errors", async () => {
     renderWithOnu(
-      <FormErrorsProvider errors={{ "post.body": ["The body is required."] }}>
-        <FormField label="Body" name="post[body]" help="Markdown is not supported" required>
-          <WysiwygEditor />
-        </FormField>
-      </FormErrorsProvider>,
+      <FormField error="The body is required." label="Body" name="post[body]" help="Markdown is not supported" required>
+        <WysiwygEditor />
+      </FormField>,
     )
     const textbox = await screen.findByRole("textbox", { name: /Body/ })
     expect(textbox).toHaveAttribute("aria-invalid", "true")

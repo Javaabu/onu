@@ -1,7 +1,7 @@
 import * as React from "react"
 import {
   Form,
-  FormScope,
+  ValidationSummary,
   Fieldset,
   FormField,
   FormGroup,
@@ -17,7 +17,7 @@ export const meta = {
   title: "Form",
   group: "Form scaffolding",
   order: 1,
-  description: "Processing state, field errors under fields, an error summary and focus on the first invalid field.",
+  description: "Native submission with explicit field errors, processing and a validation summary.",
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -37,8 +37,7 @@ export default function FormDemo() {
         className="max-w-2xl grid"
       >
         <Form
-          errors={fields}
-          processing={saving}
+          disabled={saving}
           noValidate
           onSubmit={async (event) => {
             event.preventDefault()
@@ -58,11 +57,12 @@ export default function FormDemo() {
             setResult(`Saved ${values.name}`)
           }}
         >
+          <ValidationSummary errors={fields} />
           <FormGroup columns={2}>
-            <FormField label="Full name" name="name" required>
+            <FormField label="Full name" name="name" error={fields.name} required>
               <TextInput placeholder="Aishath Shifa" />
             </FormField>
-            <FormField label="Email" name="email" required>
+            <FormField label="Email" name="email" error={fields.email} required>
               <TextInput type="email" defaultValue="shifa@taken.mv" dir="ltr" />
             </FormField>
             <FormField label="ނަން (ދިވެހިން)" name="name_dv" className="col-span-full">
@@ -80,7 +80,9 @@ export default function FormDemo() {
             </FormGroup>
           </Fieldset>
           <div className="gap-3 flex flex-wrap items-center">
-            <SubmitButton startIcon="save">Save</SubmitButton>
+            <SubmitButton processing={saving} startIcon="save">
+              Save
+            </SubmitButton>
             {result ? (
               <span role="status" className="text-sm text-success">
                 {result}
@@ -95,7 +97,8 @@ export default function FormDemo() {
         description="errors and processing come from outside, e.g. Inertia's useForm."
         className="max-w-2xl grid"
       >
-        <form
+        <Form
+          labelLayout="inline"
           onSubmit={async (event) => {
             event.preventDefault()
             setProcessing(true)
@@ -104,23 +107,21 @@ export default function FormDemo() {
             setInertiaErrors({ amount: "The amount must be at least MVR 100." })
           }}
         >
-          <FormScope errors={inertiaErrors} processing={processing} labelLayout="inline">
-            <FormField label="Amount (MVR)" name="amount" help="Minimum MVR 100.">
-              <TextInput inputMode="decimal" defaultValue="50" dir="ltr" />
-            </FormField>
-            <FormField label="Remarks" name="remarks">
-              <Textarea placeholder="Optional" />
-            </FormField>
-            <div>
-              <SubmitButton>Pay</SubmitButton>
-            </div>
-          </FormScope>
-        </form>
+          <FormField label="Amount (MVR)" name="amount" error={inertiaErrors?.amount} help="Minimum MVR 100.">
+            <TextInput inputMode="decimal" defaultValue="50" dir="ltr" />
+          </FormField>
+          <FormField label="Remarks" name="remarks">
+            <Textarea placeholder="Optional" />
+          </FormField>
+          <div>
+            <SubmitButton processing={processing}>Pay</SubmitButton>
+          </div>
+        </Form>
       </DemoSection>
 
       <DemoSection title="Nested field errors" className="max-w-2xl grid">
-        <Form errors={{ "items.0.name": "The item name is required." }}>
-          <FormField label="First item" name="items[0][name]">
+        <Form>
+          <FormField error="The item name is required." label="First item" name="items[0][name]">
             <TextInput />
           </FormField>
           <div>

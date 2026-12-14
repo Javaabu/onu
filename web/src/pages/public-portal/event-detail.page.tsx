@@ -1,11 +1,15 @@
-import { SampleFieldError, SampleForm as Form } from "../../components/sample-form"
+import {
+  SampleFormField as FormField,
+  SampleSubmitButton as SubmitButton,
+  SampleFieldError,
+  SampleForm as Form,
+} from "../../components/sample-form"
 import * as React from "react"
 import {
   Button,
   Card,
   Countdown,
   DescriptionList,
-  FormField,
   FormGroup,
   Icon,
   Modal,
@@ -13,7 +17,6 @@ import {
   ProgressBar,
   ShareButtons,
   StatusBadge,
-  SubmitButton,
   Tag,
   TextInput,
   toast,

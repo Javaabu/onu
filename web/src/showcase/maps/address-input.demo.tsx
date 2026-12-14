@@ -1,5 +1,4 @@
 import * as React from "react"
-import { FormErrorsProvider } from "@javaabu/onu"
 import { AddressInput, type MaldivesAddress } from "@javaabu/onu/maps"
 
 import { DemoPage, DemoSection } from "../../components/demo"
@@ -42,12 +41,13 @@ export default function AddressInputDemo() {
       <DemoSection title="Free-text island, Thaana" className="grid">
         <AddressInput legend="ދާއިމީ އެޑްރެސް" thaana defaultValue={{ atoll: "S" }} />
       </DemoSection>
-      <DemoSection title="Laravel errors" description="Errors keyed by field name." className="grid">
-        <FormErrorsProvider
-          errors={{ "home.atoll": ["Select the atoll."], "home.house": ["The house name is required."] }}
-        >
-          <AddressInput name="home" islands={ISLANDS} required />
-        </FormErrorsProvider>
+      <DemoSection title="Address errors" description="Pass a message for each address part." className="grid">
+        <AddressInput
+          name="home"
+          islands={ISLANDS}
+          required
+          errors={{ atoll: "Select the atoll.", house: "The house name is required." }}
+        />
       </DemoSection>
       <DemoSection title="Disabled" className="grid">
         <AddressInput

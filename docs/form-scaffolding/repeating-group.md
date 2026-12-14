@@ -3,7 +3,7 @@ title: RepeatingGroup
 sidebar_position: 10
 ---
 
-A list of repeated rows of fields (line items, family members, contact numbers) with **Add**, **Remove** and **Move up / Move down**. It works with with a plain array in state, enforces `min` / `max`, and builds field names like `items[0][name]`.
+A list of repeated rows of fields (line items, family members, contact numbers) with **Add**, **Remove** and **Move up / Move down**. It works with a plain array in state, enforces `min` / `max`, and builds field names like `items[0][name]`.
 
 ## With a plain array
 
@@ -21,7 +21,7 @@ const [members, setMembers] = useState([{ name: "" }])
   max={5}
 >
   {({ item, index, name }) => (
-    <FormField label="Name" name={name("name")}>
+    <FormField label="Name" name={name("name")} error={errors[`members.${index}.name`]}>
       <TextInput
         value={item.name}
         onChange={(e) => setMembers((m) => m.map((x, i) => (i === index ? { ...x, name: e.target.value } : x)))}
