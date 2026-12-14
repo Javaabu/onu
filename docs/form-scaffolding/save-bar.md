@@ -10,10 +10,10 @@ import { Form, SaveBar, describeChanges } from "@javaabu/onu"
 
 const changes = describeChanges(saved, values, { email: "Email", role: "Role" })
 
-<Form onSubmit={save}>
+<Form onSubmit={save} processing={processing}>
   <div className="gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
     <div className="gap-6 grid">{/* field cards */}</div>
-    <SaveBar changes={changes} onDiscard={() => reset(saved)} successMessage="User saved" />
+    <SaveBar status={status} changes={changes} onDiscard={() => reset(saved)} successMessage="User saved" />
   </div>
 </Form>
 ```
@@ -57,7 +57,7 @@ Compares the keys in `labels` (in that order) and returns `SaveBarChange[]`. The
 | `onSave`                     | `() => unknown`                                    |                                | Save yourself instead of submitting a form                               |
 | `form`                       | `string`                                           |                                | Id of the form to submit when outside it                                 |
 | `saving`                     | `boolean`                                          | from `Form`                    | Saving state                                                             |
-| `status`                     | `'idle' \| 'success' \| 'error'`                   | from `Form` / `onSave`         | Result of the last save                                                  |
+| `status`                     | `'idle' \| 'success' \| 'error'`                   | from `onSave`         | Result of the last save                                                  |
 | `successMessage`             | `ReactNode`                                        | "Changes saved"                | e.g. "User saved"                                                        |
 | `errorMessage`               | `ReactNode`                                        | "Your changes were not saved…" |                                                                          |
 | `title`                      | `ReactNode`                                        | "Unsaved changes"              | Panel title while there are changes; it reads "No changes yet" otherwise |

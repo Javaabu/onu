@@ -30,8 +30,6 @@ Selection order: shadcn/ui component → reputable library (shadcn ecosystem fir
 
 ## Peers (core)
 
-`react-hook-form` (form state, MIT) is a required peer, alongside `react` and `react-dom`. Onu reads its React context, so the app and Onu must resolve the same copy.
-
 ## Optional peers (entry points)
 
 The packages each entry needs are listed once, under [Peer dependencies per entry](docs/installation-and-setup.md#peer-dependencies-per-entry). This table keeps their licences and the choices behind them.

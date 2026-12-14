@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { useWatch, type Control, type FieldPath, type FieldValues } from "react-hook-form"
 
 import { cn } from "../../lib/utils"
 
@@ -52,7 +51,7 @@ export function resolveConditional(action: ConditionalAction, matched: boolean) 
   }
 }
 
-interface BaseProps extends Omit<React.ComponentProps<"fieldset">, "disabled"> {
+interface BaseProps extends Omit<React.ComponentProps<"fieldset">, "disabled" | "name"> {
   /** Value to match against. Default: any non-empty value. */
   when?: ConditionalMatcher
   /** Inverts the match (`when` becomes "when not"). */
@@ -66,16 +65,11 @@ interface BaseProps extends Omit<React.ComponentProps<"fieldset">, "disabled"> {
   unmount?: boolean
 }
 
-export interface ConditionalDisplayProps<T extends FieldValues = FieldValues> extends BaseProps {
-  /** The value of the field this depends on (e.g. from `watch("type")` or state). */
+export interface ConditionalDisplayProps extends BaseProps {
   value?: unknown
-  /** react-hook-form `control`; with `name`, the value is watched for you. */
-  control?: Control<T>
-  /** Name of the react-hook-form field to watch (needs `control` or a `FormProvider`). */
-  name?: FieldPath<T>
 }
 
-function Display({
+export function ConditionalDisplay({
   value,
   when,
   not = false,
@@ -84,7 +78,7 @@ function Display({
   className,
   children,
   ...props
-}: BaseProps & { value: unknown }) {
+}: ConditionalDisplayProps) {
   const matched = matchesCondition(value, when) !== not
   const { visible, enabled } = resolveConditional(action, matched)
   if (!visible && unmount) return null
@@ -100,36 +94,4 @@ function Display({
       {children}
     </fieldset>
   )
-}
-
-function WatchedDisplay<T extends FieldValues>({
-  control,
-  name,
-  ...props
-}: BaseProps & { control?: Control<T>; name: FieldPath<T> }) {
-  const value = useWatch({ control, name })
-  return <Display value={value} {...props} />
-}
-
-/**
- * Shows/hides or enables/disables part of a form depending on another field's
- * value. React port of Javaabu's `conditionalDisplay` (js-utilities).
- *
- * ```tsx
- * <ConditionalDisplay control={control} name="type" when="company">
- *   <FormField label="Company name" name="company_name">…</FormField>
- * </ConditionalDisplay>
- * ```
- *
- * Hidden content is wrapped in a `disabled` fieldset, so its fields are not
- * submitted with a native form.
- */
-export function ConditionalDisplay<T extends FieldValues = FieldValues>({
-  value,
-  control,
-  name,
-  ...props
-}: ConditionalDisplayProps<T>) {
-  if (name !== undefined) return <WatchedDisplay control={control} name={name} {...props} />
-  return <Display value={value} {...props} />
 }

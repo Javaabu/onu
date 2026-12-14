@@ -44,7 +44,7 @@ export interface SaveBarProps extends Omit<React.ComponentProps<"aside">, "title
   saving?: boolean
   /** Id of the `<form>` the Save button submits when the bar sits outside it. */
   form?: string
-  /** Result of the last save. Defaults to the enclosing `Form`'s status or `onSave`'s outcome. */
+  /** Result of the last save. Defaults to `onSave`'s outcome. */
   status?: "idle" | "success" | "error"
   successMessage?: React.ReactNode
   errorMessage?: React.ReactNode
@@ -225,9 +225,8 @@ export function SaveBar({
   const anchorRef = React.useRef<HTMLSpanElement>(null)
   const changes = changesProp ?? []
   const dirty = dirtyProp ?? changes.length > 0
-  const saving = savingProp ?? (ownSaving || (!onSave && !!formCtx?.processing))
-  const formStatus = formCtx?.status === "success" ? "success" : formCtx?.status === "error" ? "error" : "idle"
-  const status = statusProp ?? (onSave ? ownStatus : formStatus)
+  const saving = savingProp ?? (ownSaving || !!formCtx?.processing)
+  const status = statusProp ?? (onSave ? ownStatus : "idle")
   const { dialog } = useUnsavedChangesGuard(guard && dirty && !saving, { interceptLinks: guard, beforeUnload: guard })
 
   async function save() {

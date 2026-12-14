@@ -9,13 +9,12 @@ Install Onu and its required peers, add its stylesheet to your CSS, and wrap you
 
 - [React](https://react.dev) 19 (`react` and `react-dom`).
 - [Tailwind CSS](https://tailwindcss.com) 4, with `@import "tailwindcss"` and `@import "@javaabu/onu/tailwind.css"` in your CSS (see [Styles](#styles)).
-- [React Hook Form](https://react-hook-form.com) 7. It is a required peer because the core entry imports it, and Onu shares its React context with your app.
 - [`@javaabu/i18n`](https://github.com/Javaabu/i18n), Javaabu's Laravel-compatible translator. Onu's built-in strings, the locale, the direction and date and number formatting come from it (see [Dhivehi](./guides/dhivehi)).
 
 ## Installation
 
 ```bash
-npm install @javaabu/onu @javaabu/i18n react-hook-form --save
+npm install @javaabu/onu @javaabu/i18n --save
 ```
 
 ## Peer dependencies per entry

@@ -8,7 +8,7 @@ A `type="submit"` [`Button`](./button) that shows a spinner while the form is pr
 ```tsx
 import { Form, SubmitButton } from "@javaabu/onu"
 
-<Form onSubmit={save}>
+<Form onSubmit={save} processing={processing}>
   …
   <SubmitButton>Save</SubmitButton>
 </Form>
@@ -17,7 +17,7 @@ import { Form, SubmitButton } from "@javaabu/onu"
 <SubmitButton processing={form.processing}>Save</SubmitButton>
 ```
 
-Inside a [`Form`](./form) it follows the form's processing state automatically. The default label is "Submit" (translated).
+Inside a [`Form` or `FormScope`](./form) it follows the form's processing state automatically. The default label is "Submit" (translated).
 
 ## Props
 

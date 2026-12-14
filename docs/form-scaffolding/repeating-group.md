@@ -3,7 +3,7 @@ title: RepeatingGroup
 sidebar_position: 10
 ---
 
-A list of repeated rows of fields (line items, family members, contact numbers) with **Add**, **Remove** and **Move up / Move down**. It works with react-hook-form's `useFieldArray` or with a plain array in state, enforces `min` / `max`, and builds field names like `items[0][name]`.
+A list of repeated rows of fields (line items, family members, contact numbers) with **Add**, **Remove** and **Move up / Move down**. It works with with a plain array in state, enforces `min` / `max`, and builds field names like `items[0][name]`.
 
 ## With a plain array
 
@@ -31,43 +31,19 @@ const [members, setMembers] = useState([{ name: "" }])
 </RepeatingGroup>
 ```
 
-## With react-hook-form
-
-```tsx
-const { fields, append, remove, move } = useFieldArray({ control: form.control, name: "items" })
-
-<RepeatingGroup
-  items={fields}
-  onAdd={() => append({ name: "", qty: 1 })}
-  onRemove={remove}
-  onMove={move}
-  name="items"
-  nameFormat="dot"
-  min={1}
->
-  {({ name }) => (
-    <FormField label="Item" name={name("name")}>
-      <TextInput {...form.register(name("name") as `items.${number}.name`)} />
-    </FormField>
-  )}
-</RepeatingGroup>
-```
-
-`name("qty")` gives `items[0][qty]` (`nameFormat="bracket"`) or `items.0.qty` (`"dot"`, react-hook-form). Server errors for `items.0.qty` reach the field either way.
-
 ## Props
 
 | Prop          | Type                                                      | Default        | Description                                |
 | ------------- | --------------------------------------------------------- | -------------- | ------------------------------------------ |
 | `children`    | `({ item, index, name, remove, canRemove }) => ReactNode` |                | Renders one row's fields                   |
-| `items`       | `T[]`                                                     |                | Rows from `useFieldArray` (`fields`)       |
+| `items`       | `T[]`                                                     |                | Externally managed rows       |
 | `value`       | `T[]`                                                     |                | Rows of a plain controlled array           |
 | `defaultValue` | `T[]` | | Initial rows of a plain uncontrolled array |
 | `onValueChange`    | `(value: T[]) => void`                                    |                | Plain array updates (add, remove, reorder) |
 | `createItem`  | `() => T`                                                 |                | New row for plain arrays                   |
-| `onAdd`       | `() => void`                                              |                | Add handler (react-hook-form `append`)     |
-| `onRemove`    | `(index) => void`                                         |                | Remove handler (react-hook-form `remove`)  |
-| `onMove`      | `(from, to) => void`                                      |                | Reorder handler (react-hook-form `move`)   |
+| `onAdd`       | `() => void`                                              |                | Add handler     |
+| `onRemove`    | `(index) => void`                                         |                | Remove handler  |
+| `onMove`      | `(from, to) => void`                                      |                | Reorder handler   |
 | `reorderable` | `boolean`                                                 | auto           | Show Move up / Move down                   |
 | `min` / `max` | `number`                                                  | `0` / `∞`      | Limits; Remove / Add disable at the limit  |
 | `name`        | `string`                                                  | `items`        | Base field name                            |

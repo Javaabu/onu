@@ -24,7 +24,7 @@ export interface RepeatingGroupProps<T> extends Omit<
   React.ComponentProps<"div">,
   "children" | "defaultValue" | "onChange"
 > {
-  /** The rows: `fields` from react-hook-form's `useFieldArray`, or a plain array. */
+  /** The rows: `fields` from a plain array. */
   items?: T[]
   /** Plain controlled array: the current rows (use with `onValueChange` and `createItem`). */
   value?: T[]
@@ -33,11 +33,11 @@ export interface RepeatingGroupProps<T> extends Omit<
   onValueChange?: (value: T[]) => void
   /** Creates a new row for plain arrays. */
   createItem?: () => T
-  /** Called by the Add button (react-hook-form: `() => append({...})`). */
+  /** Called by the Add button. */
   onAdd?: () => void
-  /** Called by a row's Remove button (react-hook-form: `remove`). */
+  /** Called by a row's Remove button. */
   onRemove?: (index: number) => void
-  /** Enables Move up / Move down (react-hook-form: `move`). Plain arrays reorder automatically. */
+  /** Enables Move up / Move down. Plain arrays reorder automatically. */
   onMove?: (from: number, to: number) => void
   /** Allow reordering. Default: on when `onMove` is set or a plain array is used. */
   reorderable?: boolean
@@ -46,7 +46,7 @@ export interface RepeatingGroupProps<T> extends Omit<
   /** Base field name, e.g. `items`. */
   name?: string
   nameFormat?: "bracket" | "dot"
-  /** Row key. Defaults to `item.id` (react-hook-form), else a stable generated key. */
+  /** Row key. Defaults to `item.id`, else a stable generated key. */
   getKey?: (item: T, index: number) => React.Key
   /** Renders the fields of one row. */
   children: (row: RepeatingGroupRow<T>) => React.ReactNode
@@ -88,7 +88,7 @@ type Focus = { index: number; target: "first" | "up" | "down" | "add" }
 
 /**
  * A list of repeated field rows (line items, contacts, …) with Add, Remove and
- * Move up/down. Works with react-hook-form's `useFieldArray` or a plain array,
+ * Move up/down. Works with a plain array,
  * enforces `min`/`max`, generates names like `items[0][name]`, moves focus
  * sensibly and announces each change.
  */

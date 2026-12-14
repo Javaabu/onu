@@ -16,7 +16,7 @@ export const meta = {
   group: "Display and feedback",
   order: 13,
   description:
-    "Show/hide or enable/disable fields from another field's value. Hidden fields are disabled, so they don't submit. With react-hook-form pass `control` and `name` instead of `value`.",
+    "Show/hide or enable/disable fields from another field's value. Hidden fields are disabled, so they don't submit.",
 }
 
 export default function ConditionalDisplayDemo() {

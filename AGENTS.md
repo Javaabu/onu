@@ -40,3 +40,5 @@ pnpm e2e:chromium                          # Playwright (a11y with axe, visual)
 - Every package export has a `size-limit` budget; raise it only on purpose and say why.
 - Docs pages need a `## Props` table and a `## Accessibility` section (or a front-matter opt-out with a reason). Adding or renaming a docs page changes `llms.txt`; nothing to regenerate by hand.
 - Don't reformat files you aren't changing. Generated files (`tokens.css`, `packages/*/docs`, `llms*.txt`) come from their scripts.
+
+Form components display application-owned errors and processing state. Use `FormScope` inside an existing form and forward native submit events from `Form`.

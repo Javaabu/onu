@@ -47,14 +47,20 @@ export function useFormDisabled() {
 
 /** Provides server-side errors to every field by name. */
 export function FormErrorsProvider({ errors, children }: { errors?: FormErrors | null; children?: React.ReactNode }) {
-  return <FormErrorsContext.Provider value={errors ?? null}>{children}</FormErrorsContext.Provider>
+  const normalized = React.useMemo(
+    () =>
+      errors ? Object.fromEntries(Object.entries(errors).map(([name, value]) => [toDotNotation(name), value])) : null,
+    [errors],
+  )
+  return <FormErrorsContext.Provider value={normalized}>{children}</FormErrorsContext.Provider>
 }
 
 /** Errors for one field name from the nearest FormErrorsProvider. */
 export function useFieldErrors(name?: string): string[] {
   const errors = React.useContext(FormErrorsContext)
   if (!name || !errors) return []
-  return toArray(errors[name] ?? errors[toDotNotation(name)]).filter(Boolean)
+  const key = toDotNotation(name)
+  return Object.hasOwn(errors, key) ? toArray(errors[key]).filter(Boolean) : []
 }
 
 /** `items[0][name]` → `items.0.name`, the dot notation used for field lookup. */

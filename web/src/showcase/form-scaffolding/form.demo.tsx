@@ -1,5 +1,15 @@
 import * as React from "react"
-import { Form, Fieldset, FormField, FormGroup, SubmitButton, TextInput, Textarea, type FormErrors } from "@javaabu/onu"
+import {
+  Form,
+  FormScope,
+  Fieldset,
+  FormField,
+  FormGroup,
+  SubmitButton,
+  TextInput,
+  Textarea,
+  type FormErrors,
+} from "@javaabu/onu"
 
 import { DemoPage, DemoSection } from "../../components/demo"
 
@@ -13,6 +23,7 @@ export const meta = {
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export default function FormDemo() {
+  const [saving, setSaving] = React.useState(false)
   const [fields, setFields] = React.useState<FormErrors>({})
   const [result, setResult] = React.useState<string | null>(null)
   const [inertiaErrors, setInertiaErrors] = React.useState<FormErrors | null>(null)
@@ -27,11 +38,16 @@ export default function FormDemo() {
       >
         <Form
           errors={fields}
+          processing={saving}
           noValidate
-          onSubmit={async (values) => {
+          onSubmit={async (event) => {
+            event.preventDefault()
+            const values = Object.fromEntries(new FormData(event.currentTarget))
+            setSaving(true)
             setFields({})
             setResult(null)
             await wait(1200)
+            setSaving(false)
             const email = String(values.email ?? "")
             if (email.endsWith("@taken.mv") || !values.name) {
               return setFields({
@@ -79,27 +95,27 @@ export default function FormDemo() {
         description="errors and processing come from outside, e.g. Inertia's useForm."
         className="max-w-2xl grid"
       >
-        <Form
-          errors={inertiaErrors}
-          processing={processing}
-          labelLayout="inline"
-          onSubmit={async () => {
+        <form
+          onSubmit={async (event) => {
+            event.preventDefault()
             setProcessing(true)
             await wait(900)
             setProcessing(false)
             setInertiaErrors({ amount: "The amount must be at least MVR 100." })
           }}
         >
-          <FormField label="Amount (MVR)" name="amount" help="Minimum MVR 100.">
-            <TextInput inputMode="decimal" defaultValue="50" dir="ltr" />
-          </FormField>
-          <FormField label="Remarks" name="remarks">
-            <Textarea placeholder="Optional" />
-          </FormField>
-          <div>
-            <SubmitButton>Pay</SubmitButton>
-          </div>
-        </Form>
+          <FormScope errors={inertiaErrors} processing={processing} labelLayout="inline">
+            <FormField label="Amount (MVR)" name="amount" help="Minimum MVR 100.">
+              <TextInput inputMode="decimal" defaultValue="50" dir="ltr" />
+            </FormField>
+            <FormField label="Remarks" name="remarks">
+              <Textarea placeholder="Optional" />
+            </FormField>
+            <div>
+              <SubmitButton>Pay</SubmitButton>
+            </div>
+          </FormScope>
+        </form>
       </DemoSection>
 
       <DemoSection title="Nested field errors" className="max-w-2xl grid">

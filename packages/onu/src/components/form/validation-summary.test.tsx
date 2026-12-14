@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest"
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
 import { TextInput } from "../inputs/text-input"
 import { FormField } from "./form-field"
-import { errorEntries, findField, flattenFieldErrors, focusField, focusFirstInvalid } from "./validation"
+import { errorEntries, findField, focusField, focusFirstInvalid } from "./validation"
 import { AjaxValidationErrors, ValidationSummary } from "./validation-summary"
 
 const errors = { email: ["The email has already been taken."], "items.0.name": ["The item name is required."] }
@@ -80,16 +80,7 @@ describe("ValidationSummary", () => {
 })
 
 describe("validation helpers", () => {
-  it("flattens react-hook-form errors and entries", () => {
-    expect(
-      flattenFieldErrors({
-        title: { message: "Required", ref: {} },
-        items: [{ name: { message: "Name required" } }],
-        tags: { types: { min: "Too few", max: 3 } },
-        root: { message: "" },
-      }),
-    ).toEqual({ title: ["Required"], "items.0.name": ["Name required"], tags: ["Too few"] })
-    expect(flattenFieldErrors(null)).toEqual({})
+  it("drops empty entries", () => {
     expect(errorEntries({ a: [], b: "x", c: undefined })).toEqual([["b", ["x"]]])
     expect(errorEntries(null)).toEqual([])
   })

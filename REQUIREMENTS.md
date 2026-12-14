@@ -207,7 +207,7 @@ Governance:
 | Icons | Lucide (default), Iconify (wide set), FontAwesome Free/Pro adapter (see §6) |
 | Fonts | Inter and JetBrains Mono via Fontsource; Faruma and MV Faseyha for Thaana (see §7) |
 | Build | Vite library mode (or `tsup`) emitting ESM + `.d.ts` |
-| Forms | `react-hook-form` (components also work uncontrolled or plain controlled) |
+| Forms | Application-owned submission |
 | Validation | Schema-agnostic; `zod` used in examples |
 | Dates | `date-fns` + `react-day-picker`; `@internationalized/date` for Hijri and date/time fields |
 | Unit tests | Vitest + React Testing Library + `user-event` + jsdom |
@@ -221,7 +221,7 @@ What each build-list group is based on. "In-house" means composed from shadcn pr
 
 | Group | shadcn base | Libraries | In-house |
 |---|---|---|---|
-| Form scaffolding | `form`, `field`, `label`, `button`, `button-group`, `input-group`, `card`, `separator` | `react-hook-form` (`useFieldArray` for repeating groups) | Required marker, AJAX errors, autosave indicator, save bar, floating submit |
+| Form scaffolding | `form`, `field`, `label`, `button`, `button-group`, `input-group`, `card`, `separator` | Controlled display props | Required marker, AJAX errors, autosave indicator, save bar, floating submit |
 | Text inputs | `input`, `textarea`, `input-group`, `input-otp`, `popover`, `command` | `react-phone-number-input`, `signature_pad`, `barcode-detector` (zxing-wasm polyfill for the native API), `@sindresorhus/slugify`, React Aria `ColorArea`/`ColorSlider`/`ColorField` (colour picker), TanStack Virtual (icon picker grid) | Thaana engine, copy input, sensitive input, tags input (on `command` + `badge`) |
 | Date and time | `calendar`, `popover`, date-picker pattern | `react-day-picker`, `date-fns`, React Aria `DateField`/`TimeField` + `@internationalized/date` (Hijri), FullCalendar (standard plugins) | Week picker, reporting-period picker |
 | Choice inputs | `select`, `combobox`, `command`, `checkbox`, `radio-group`, `switch`, `toggle-group`, `slider` | `cmdk` | Rating, dual listbox, image tiles (radio group), payment method selector, account switcher, dependent/async selects, quick-create |
@@ -353,7 +353,7 @@ Javaabu currently uses the JTK (JavaScript Thaana Keyboard) approach for typing 
 - **R13.6** Must work with:
   - Caret position and selection replacement (typing over a selection, mid-string inserts).
   - Undo/redo (native undo stack preserved as far as browsers allow).
-  - Controlled and uncontrolled inputs, and `react-hook-form`.
+  - Controlled and uncontrolled inputs,.
   - Modifier keys and shortcuts (Ctrl/Cmd combos pass through untouched).
   - **Mobile/Android** soft keyboards (implement via `beforeinput`/`input` events, not only `keydown`, since Android reports keyCode 229).
   - IME composition events (don't interfere with an OS-level Thaana keyboard; if the user already types Thaana natively, pass it through).

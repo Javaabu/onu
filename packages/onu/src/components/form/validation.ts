@@ -1,36 +1,12 @@
 import { toArray } from "../../lib/utils"
 import { toDotNotation, type FormErrors } from "./form-context"
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null
-}
-
 /** Flattens errors to `[name, messages]` pairs, dropping empty entries. */
 export function errorEntries(errors: FormErrors | null | undefined): [string, string[]][] {
   if (!errors) return []
   return Object.entries(errors)
     .map(([name, messages]) => [name, toArray(messages).filter(Boolean)] as [string, string[]])
     .filter(([, messages]) => messages.length > 0)
-}
-
-/**
- * Flattens react-hook-form's nested `formState.errors` into dot-notation keys
- * (`items.0.name`).
- */
-export function flattenFieldErrors(errors: unknown, prefix = "", out: FormErrors = {}): FormErrors {
-  if (!isRecord(errors)) return out
-  for (const [key, value] of Object.entries(errors)) {
-    if (!isRecord(value) || key === "ref") continue
-    const name = prefix ? `${prefix}.${key}` : key
-    if (typeof value.message === "string" && value.message) {
-      out[name] = [value.message]
-    } else if (isRecord(value.types)) {
-      const messages = Object.values(value.types).flatMap((m) => (typeof m === "string" ? [m] : []))
-      if (messages.length) out[name] = messages
-    }
-    flattenFieldErrors(value, name, out)
-  }
-  return out
 }
 
 type Focusable = HTMLElement & { name?: string; disabled?: boolean }

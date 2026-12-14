@@ -1,7 +1,6 @@
 import * as React from "react"
 import { screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { useForm } from "react-hook-form"
 import { describe, expect, it } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
@@ -108,33 +107,6 @@ describe("ConditionalDisplay", () => {
       </ConditionalDisplay>,
     )
     expect(screen.queryByText("Gone")).toBeNull()
-  })
-
-  it("watches a react-hook-form field", async () => {
-    function RHF() {
-      const { register, control } = useForm<{ has_vehicle: boolean; plate: string }>({
-        defaultValues: { has_vehicle: false, plate: "" },
-      })
-      return (
-        <form>
-          <label>
-            <input type="checkbox" {...register("has_vehicle")} />
-            Has vehicle
-          </label>
-          <ConditionalDisplay control={control} name="has_vehicle">
-            <label>
-              Plate
-              <input {...register("plate")} />
-            </label>
-          </ConditionalDisplay>
-        </form>
-      )
-    }
-    const user = userEvent.setup()
-    renderWithOnu(<RHF />)
-    expect(screen.getByLabelText("Plate")).toBeDisabled()
-    await user.click(screen.getByLabelText("Has vehicle"))
-    expect(screen.getByLabelText("Plate")).toBeEnabled()
   })
 
   it.each(directions)("is accessible in %s", async (dir) => {

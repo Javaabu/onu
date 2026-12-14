@@ -8,10 +8,9 @@ Shows/hides or enables/disables part of a form depending on another field's valu
 ```tsx
 import { ConditionalDisplay } from "@javaabu/onu"
 
-// react-hook-form: pass control + name and the value is watched for you
-<ConditionalDisplay control={control} name="applicant_type" when="company">
+<ConditionalDisplay value={type} when="company">
   <FormField label="Company name" name="company_name">
-    <TextInput {...register("company_name")} />
+    <TextInput />
   </FormField>
 </ConditionalDisplay>
 
@@ -19,7 +18,7 @@ import { ConditionalDisplay } from "@javaabu/onu"
 <ConditionalDisplay value={type} when={["company", "ngo"]}>…</ConditionalDisplay>
 
 // Enable instead of show
-<ConditionalDisplay control={control} name="has_vehicle" action="enable">…</ConditionalDisplay>
+<ConditionalDisplay value={hasVehicle} action="enable">…</ConditionalDisplay>
 ```
 
 ## Matching
@@ -43,18 +42,12 @@ import { ConditionalDisplay } from "@javaabu/onu"
 | Prop      | Type                                        | Default   | Description                                          |
 | --------- | ------------------------------------------- | --------- | ---------------------------------------------------- |
 | `value`   | `unknown`                                   |           | Value to test                                        |
-| `control` | `Control`                                   |           | react-hook-form control (with `name`)                |
-| `name`    | `FieldPath`                                 |           | Field to watch (needs `control` or a `FormProvider`) |
 | `when`    | `value \| value[] \| (value) => boolean`    | non-empty | Condition                                            |
 | `not`     | `boolean`                                   | `false`   | Invert                                               |
 | `action`  | `'show' \| 'hide' \| 'enable' \| 'disable'` | `'show'`  | What a match does                                    |
 | `unmount` | `boolean`                                   | `false`   | Unmount hidden children instead of hiding them       |
 
 The wrapper is a `<fieldset>` with `display: contents`, `data-slot="conditional-display"` and `data-state="enabled|disabled|hidden"`. `matchesCondition()` and `resolveConditional()` are exported.
-
-:::info react-hook-form
-A natively disabled fieldset stops the browser from submitting the fields. react-hook-form reads values from its own state, so also skip hidden fields in your schema (e.g. zod `.optional()` with a refinement on the controlling field) or use `shouldUnregister`.
-:::
 
 ## Accessibility
 

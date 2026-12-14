@@ -8,8 +8,6 @@ import {
   AuthShell as AuthCard,
   type CardProps,
   FieldErrors,
-  Form,
-  type FormValues,
   useFieldErrors,
   useFormDisabled,
   type FormErrors,
@@ -17,6 +15,7 @@ import {
   SubmitButton,
 } from "@javaabu/onu"
 
+import { SampleForm as Form, type SampleValues as FormValues } from "../../../components/sample-form"
 import * as React from "react"
 
 /**

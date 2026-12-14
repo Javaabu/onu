@@ -11,24 +11,48 @@ export class SampleFieldError extends Error {
   }
 }
 
-export function SampleForm({ onSubmit, onError, errors, ...props }: FormProps) {
+export type SampleValues = Record<string, FormDataEntryValue | FormDataEntryValue[]>
+export function sampleValues(form: HTMLFormElement): SampleValues {
+  const data = new FormData(form)
+  return Object.fromEntries(
+    Array.from(new Set(data.keys()), (key) => {
+      const values = data.getAll(key)
+      return [key, values.length === 1 ? values[0] : values]
+    }),
+  )
+}
+type SampleProps = Omit<FormProps, "onSubmit"> & {
+  onSubmit?: (values: SampleValues) => unknown
+  onSuccess?: () => void
+}
+export function SampleForm({ onSubmit, onSuccess, processing, errors, ...props }: SampleProps) {
   const [fields, setFields] = useState<FormErrors>({})
+  const [saving, setSaving] = useState(false)
   const displayed = useMemo(() => ({ ...fields, ...errors }), [fields, errors])
   return (
     <Form
       {...props}
       errors={displayed}
+      processing={processing || saving}
       onSubmit={
         onSubmit &&
-        ((values, event) => {
+        (async (event) => {
+          event.preventDefault()
+          if (saving || processing) return
+          const values = sampleValues(event.currentTarget)
+          setSaving(true)
           setFields({})
-          return onSubmit(values, event)
+          try {
+            await onSubmit(values)
+            onSuccess?.()
+          } catch (error) {
+            if (error instanceof SampleFieldError) setFields(error.fields)
+            else throw error
+          } finally {
+            setSaving(false)
+          }
         })
       }
-      onError={(failure) => {
-        if (failure instanceof SampleFieldError) setFields(failure.fields)
-        onError?.(failure)
-      }}
     />
   )
 }

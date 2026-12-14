@@ -21,7 +21,7 @@ function serialize(value: Exclude<HiddenInputValue, readonly string[]>): string 
 
 /**
  * A hidden form value. Inside a `FormField` it takes the field's `id` and
- * `name`, so it works with server errors and `react-hook-form` like any other
+ * `name`, so it works with server errors like any other
  * control.
  */
 export function HiddenInput({ value, ...props }: HiddenInputProps) {

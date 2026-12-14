@@ -126,13 +126,14 @@ Error messages for one field, each with an error icon.
 
 ```tsx
 <FieldErrors errors={["The name field is required."]} />
-<FieldErrors errors={errors.name} firstOnly />
+<FieldErrors name="name" firstOnly />
 ```
 
 #### FieldErrors props
 
 | Prop        | Type                         | Default | Description                                     |
 | ----------- | ---------------------------- | ------- | ----------------------------------------------- |
+| `name` | `string` | | Read messages by field name from the nearest form scope. |
 | `errors`    | `string \| string[] \| null` |         | Messages to show; empty strings are skipped     |
 | `firstOnly` | `boolean`                    | `false` | Show only the first message                     |
 | `className` | `string`                     |         | Container classes (destructive text by default) |

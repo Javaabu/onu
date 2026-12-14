@@ -1,7 +1,6 @@
 import * as React from "react"
 import { screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { useFieldArray, useForm } from "react-hook-form"
 import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
@@ -139,53 +138,5 @@ describe("RepeatingGroup (plain array)", () => {
     expect(screen.getByRole("button", { name: "އައިޓަމެއް އިތުރުކުރޭ" })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "އައިޓަމް 1 ނައްތާލާ" })).toBeInTheDocument()
     await expectNoA11yViolations()
-  })
-})
-
-describe("RepeatingGroup with react-hook-form useFieldArray", () => {
-  function Rhf({ onValues }: { onValues: (v: unknown) => void }) {
-    const form = useForm<{ items: { name: string; qty: number }[] }>({
-      defaultValues: { items: [{ name: "Tuna", qty: 2 }] },
-    })
-    const { fields, append, remove, move } = useFieldArray({ control: form.control, name: "items" })
-    return (
-      <form onSubmit={form.handleSubmit(onValues)}>
-        <RepeatingGroup
-          items={fields}
-          onAdd={() => append({ name: "", qty: 1 })}
-          onRemove={remove}
-          onMove={move}
-          name="items"
-          nameFormat="dot"
-          max={3}
-        >
-          {({ index, name }) => (
-            <FormField label={`Item ${index + 1} name`}>
-              <TextInput {...form.register(name("name") as `items.${number}.name`)} />
-            </FormField>
-          )}
-        </RepeatingGroup>
-        <button type="submit">Submit</button>
-      </form>
-    )
-  }
-
-  it("adds, edits, moves and removes rows through useFieldArray", async () => {
-    const onValues = vi.fn()
-    renderWithOnu(<Rhf onValues={onValues} />)
-    await userEvent.click(screen.getByRole("button", { name: "Add item" }))
-    await waitFor(() => expect(screen.getByLabelText("Item 2 name")).toHaveFocus())
-    await userEvent.type(screen.getByLabelText("Item 2 name"), "Rihaakuru")
-    await userEvent.click(screen.getByRole("button", { name: "Move item 2 up" }))
-    await userEvent.click(screen.getByRole("button", { name: "Add item" }))
-    await userEvent.click(screen.getByRole("button", { name: "Remove item 3" }))
-    await userEvent.click(screen.getByRole("button", { name: "Submit" }))
-    await waitFor(() => expect(onValues).toHaveBeenCalled())
-    expect(onValues.mock.calls[0]![0]).toEqual({
-      items: [
-        { name: "Rihaakuru", qty: 1 },
-        { name: "Tuna", qty: 2 },
-      ],
-    })
   })
 })

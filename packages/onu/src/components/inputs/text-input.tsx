@@ -40,7 +40,7 @@ type InputProps = Omit<
 
 /**
  * Sets the value the way typing does (a native input event), so `onChange`,
- * controlled state and react-hook-form see it. Same as `setNativeValue` in
+ * controlled state see it. Same as `setNativeValue` in
  * `_shared`, which TextInput doesn't import to keep its bundle small.
  */
 function typeValue(el: HTMLInputElement, value: string) {

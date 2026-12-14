@@ -24,12 +24,24 @@ function EditPage({
 }) {
   const [initial, setInitial] = React.useState(saved)
   const [values, setValues] = React.useState(saved)
+  const [processing, setProcessing] = React.useState(false)
+  const [status, setStatus] = React.useState<SaveBarProps["status"]>("idle")
   const changes = describeChanges(initial, values, labels)
   return (
     <Form
-      onSubmit={async (v) => {
-        await onSubmit(v)
-        setInitial(values)
+      processing={processing}
+      onSubmit={async (event) => {
+        event.preventDefault()
+        setProcessing(true)
+        try {
+          await onSubmit(values)
+          setInitial(values)
+          setStatus("success")
+        } catch {
+          setStatus("error")
+        } finally {
+          setProcessing(false)
+        }
       }}
     >
       <FormField label="Email" name="email">
@@ -39,7 +51,13 @@ function EditPage({
         <TextInput value={values.role} onChange={(e) => setValues({ ...values, role: e.target.value })} />
       </FormField>
       <a href="/users">All users</a>
-      <SaveBar changes={changes} onDiscard={() => setValues(initial)} successMessage="User saved" {...bar} />
+      <SaveBar
+        status={status}
+        changes={changes}
+        onDiscard={() => setValues(initial)}
+        successMessage="User saved"
+        {...bar}
+      />
     </Form>
   )
 }

@@ -142,7 +142,6 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-easy-crop": "^6.2.4",
-    "react-hook-form": "^7.89.0",
     "recharts": "^3.10.1",
     "shiki": "^4.5.0",
     "signature_pad": "^5.1.4",
@@ -207,7 +206,6 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-easy-crop": "^6.2.4",
-    "react-hook-form": "^7.89.0",
     "recharts": "^3.10.1",
     "shadcn": "^4.23.0",
     "shiki": "^4.5.0",
@@ -397,6 +395,12 @@
       "path": "dist/index.js",
       "import": "{ FormField, TextInput }",
       "limit": "17.5 kB"
+    },
+    {
+      "name": "core (Form + FormScope)",
+      "path": "dist/index.js",
+      "import": "{ Form, FormScope }",
+      "limit": "13 kB"
     },
     {
       "name": "core (Modal)",

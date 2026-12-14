@@ -1,3 +1,4 @@
+import { SampleForm as Form } from "../../components/sample-form"
 import {
   Badge,
   Button,
@@ -10,7 +11,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  Form,
   FormField,
   FormGroup,
   Icon,
