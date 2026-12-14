@@ -3,6 +3,8 @@ title: Displaying form errors
 sidebar_position: 12
 ---
 
+See [Form component responsibilities](./form-component-boundaries) for how Onu and React Forms share form interactions.
+
 Inertia owns the request. Pass each field its message and pass the submit button the current processing state. The Onu adapter in `@javaabu/forms` does this wiring automatically.
 
 ```tsx

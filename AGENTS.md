@@ -41,4 +41,4 @@ pnpm e2e:chromium                          # Playwright (a11y with axe, visual)
 - Docs pages need a `## Props` table and a `## Accessibility` section (or a front-matter opt-out with a reason). Adding or renaming a docs page changes `llms.txt`; nothing to regenerate by hand.
 - Don't reformat files you aren't changing. Generated files (`tokens.css`, `packages/*/docs`, `llms*.txt`) come from their scripts.
 
-Onu is display only. Components take errors, processing and values as props; wiring them to a form is `@javaabu/forms`' job.
+**Design-only does not mean stateless.** Follow the [architecture decision](docs/guides/design-system-boundary.md). Onu owns rendering, accessible interactions and transient UI state. Accept resolved data and capabilities and report user intent through callbacks. Collection changes, model binding, validation lookup, request payloads, submission and transport belong to the application or `@javaabu/forms`. Never import the form library into Onu.

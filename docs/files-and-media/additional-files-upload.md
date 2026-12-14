@@ -3,28 +3,36 @@ title: AdditionalFilesUpload
 sidebar_position: 6
 ---
 
-Manages a record's attachments on an edit page: existing files can be removed (and restored before saving), and new files can be added, each with an optional display name and description.
+Displays existing and newly picked attachments. The owner supplies the current selection, resolves capacity and handles each action. For a form that manages this state and submits nested fields, use the React Forms integration.
 
 ```tsx
-import { AdditionalFilesUpload, type AdditionalFilesValue } from "@javaabu/onu"
-
-const [value, setValue] = React.useState<AdditionalFilesValue>({ removed: [], added: [] })
+import { AdditionalFilesUpload } from "@javaabu/forms/onu"
 
 <AdditionalFilesUpload
+  name="attachments"
   label="Attachments"
   existing={[{ id: 11, name: "Lease agreement.pdf", url: "/media/11", size: 482_000 }]}
-  value={value}
-  onValueChange={setValue}
   maxFiles={6}
   thaana
 />
 ```
 
-`value.removed` holds the ids of existing files to delete and `value.added` the new files as `{ key, file, name, description }`.
+## Controlled Onu component
 
-## Plain form submits
+For custom layouts, pass the actions from `useAttachments` or supply your own callbacks. The Onu component renders the picker and metadata fields. The caller serializes the chosen files and removal ids on submission.
 
-Set `name` to also render native fields: `name[removed][]` (hidden ids), `name[added][0][file]` (a hidden file input holding the file), `name[added][0][name]` and `name[added][0][description]`. Laravel reads these as nested arrays.
+```tsx
+import { AdditionalFilesUpload } from "@javaabu/onu"
+import { useAttachments } from "@javaabu/forms"
+
+function AttachmentEditor() {
+  const existing = [{ id: 11, name: "Lease agreement.pdf" }]
+  const { total, ...actions } = useAttachments({ name: "attachments", existing, maxFiles: 6 })
+  return <AdditionalFilesUpload label={`Attachments (${total})`} existing={existing} {...actions} />
+}
+```
+
+`value.removed` holds the ids of existing files marked for deletion. Each entry of `value.added` contains `{ key, file, name, description }`. Keep each key stable across edits. Onu disables each action whose handler is missing, including the picker when `onAddFiles` is absent. Without `onUpdateAdded`, the text fields are read-only.
 
 ## Props
 
@@ -34,16 +42,17 @@ Supports the [shared field props](../form-scaffolding/form-field) including `lab
 | ------------------------------------------ | --------------------------------------- | ------- | --------------------------------------------------------------- |
 | `existing`                                 | `ExistingAttachment[]`                  | `[]`    | `{ id, name, url?, size?, type?, thumbnailUrl?, description? }` |
 | `value`                                    | `AdditionalFilesValue`                  |         | Controlled value                                                |
-| `defaultValue`                             | `AdditionalFilesValue`                  |         | Initial value                                                   |
-| `onValueChange`                                 | `(value) => void`                       |         | Called on every change                                          |
+| `onAddFiles` | `(files: File[]) => void` | | Accepted picks |
+| `onToggleRemoved` | `(id: string \| number) => void` | | Mark or restore a saved attachment |
+| `onRemoveAdded` | `(key: string) => void` | | Remove a new attachment |
+| `onUpdateAdded` | `(key, patch) => void` | | Report a display name or description edit |
 | `withName`                                 | `boolean`                               | `true`  | Ask for a display name per new file                             |
 | `withDescription`                          | `boolean`                               | `true`  | Ask for a description per new file                              |
 | `thaana`                                   | `boolean \| ThaanaOptions`              |         | Thaana typing in the name and description fields                |
 | `accept`, `maxSize`, `minSize`, `onReject` |                                         |         | Validation                                                      |
-| `maxFiles`                                 | `number`                                |         | Most attachments in total (kept + new)                          |
-| `required`                                 | `boolean`                               | `false` | Require at least one kept or newly added attachment             |
+| `remaining` | `number` | | Available slots for picks and restorations |
+| `required` | `boolean` | `false` | Resolved requirement for the native picker |
 | `disabled`                                 | `boolean`                               |         | Disable all actions                                             |
-| `name`                                     | `string`                                |         | Prefix for native form fields                                   |
 | `classNames`                               | `{ list, item, fields, picker, empty }` |         | Classes for each part                                           |
 | `aria-label`                               | `string`                                |         | Picker name, defaults to the field label or translated action   |
 

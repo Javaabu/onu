@@ -1,5 +1,5 @@
 import * as React from "react"
-import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
+import { act, fireEvent, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
@@ -7,7 +7,7 @@ import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test
 import { FormField } from "../form/form-field"
 import { FileIcon } from "./file-icon"
 import { defaultUploadValue, FileInput, type FileInputEntry, type FileInputProps } from "./file-input"
-import { UploadError, type UploadContext } from "./file-utils"
+import type { UploadContext } from "./file-utils"
 import { UploadProgress } from "./upload-progress"
 import { useUploadQueue } from "./use-files"
 
@@ -363,7 +363,7 @@ describe("FileInput appearance=dropzone", () => {
     expect(onReject).toHaveBeenCalledWith([expect.objectContaining({ code: "too-many-files" })])
     // The limit is reached: picking stops until a file is removed.
     expect(input(container)).toBeDisabled()
-    await act(async () => calls[0]!.resolve({ id: 9 }))
+    await act(async () => calls[0]!.resolve(9))
     expect(container.querySelector<HTMLInputElement>("input[name='files[]']")?.value).toBe("9")
     expect(input(container)).not.toHaveAttribute("name")
     await userEvent.click(screen.getByRole("button", { name: "Remove a.pdf" }))
@@ -483,8 +483,8 @@ describe("FileInput value with stored files", () => {
     expect(upload).toHaveBeenCalledTimes(2)
     // Both finish in the same tick: both are added.
     await act(async () => {
-      calls[0]!.resolve({ id: 31 })
-      calls[1]!.resolve({ data: { id: 32 } })
+      calls[0]!.resolve(31)
+      calls[1]!.resolve(32)
     })
     expect(onValueChange).toHaveBeenLastCalledWith([
       permit,
@@ -493,7 +493,7 @@ describe("FileInput value with stored files", () => {
         name: "slip.pdf",
         size: 2048,
         type: "application/pdf",
-        response: { id: 31 },
+        response: 31,
       }),
       expect.objectContaining({ id: "32", name: "form.pdf" }),
     ])
@@ -607,7 +607,7 @@ describe("FileInput uploads", () => {
     expect(upload).toHaveBeenCalledTimes(1)
     expect(screen.getByText("Uploading 1 file…")).toBeInTheDocument()
     expect(input(container)).toBeDisabled()
-    await act(async () => calls[0]!.resolve({ id: 12 }))
+    await act(async () => calls[0]!.resolve(12))
     expect(onValueChange).toHaveBeenLastCalledWith([permit, expect.objectContaining({ id: "12", name: "a.pdf" })])
     expect(hiddenValues(container, "documents[]")).toEqual(["11", "12"])
     expect(screen.getByText("2 files uploaded")).toBeInTheDocument()
@@ -660,6 +660,7 @@ describe("FileInput uploads", () => {
           aria-label="Transfer slip"
           name="slip"
           upload={upload}
+          getValue={(result) => (result as { data: { id: number } }).data.id}
           onUploaded={onUploaded}
           onItemsChange={onItemsChange}
         />
@@ -687,7 +688,7 @@ describe("FileInput uploads", () => {
     expect(input(container)).not.toBeDisabled()
     await user().upload(input(container), file("slip-2.pdf"))
     expect(screen.getByText("slip.pdf")).toBeInTheDocument()
-    await act(async () => calls[1]!.resolve({ id: 43 }))
+    await act(async () => calls[1]!.resolve({ data: { id: 43 } }))
     expect(screen.queryByText("slip.pdf")).not.toBeInTheDocument()
     expect(hiddenValues(container, "slip")).toEqual(["43"])
   })
@@ -709,52 +710,19 @@ describe("FileInput uploads", () => {
     expect(screen.getByText("a.pdf removed")).toBeInTheDocument()
   })
 
-  it("shows Laravel errors and calls onError", async () => {
+  it("shows uploader errors and calls onError", async () => {
     const { upload, calls } = controllableUploader()
     const onError = vi.fn()
     const { container } = renderWithOnu(<FileInput aria-label="Doc" upload={upload} onError={onError} />)
     await user().upload(input(container), file("a.pdf"))
-    await act(async () => calls[0]!.reject(new UploadError("The file must be a PDF.", 422)))
+    await act(async () => calls[0]!.reject(new Error("The file must be a PDF.")))
     expect(screen.getByText("The file must be a PDF.")).toBeInTheDocument()
-    expect(onError).toHaveBeenCalledWith(expect.objectContaining({ status: "error" }), expect.any(UploadError))
+    expect(onError).toHaveBeenCalledWith(expect.objectContaining({ status: "error" }), expect.any(Error))
     // Another file replaces the failed one.
     await user().upload(input(container), file("b.pdf"))
     expect(screen.queryByText("The file must be a PDF.")).not.toBeInTheDocument()
     await act(async () => calls[1]!.reject("weird"))
     expect(screen.getAllByText("Upload failed").length).toBe(1)
-  })
-
-  it("uses the built-in XHR uploader for a url", async () => {
-    const sent: { url: string; headers: Record<string, string> }[] = []
-    class Xhr {
-      upload = {}
-      headers: Record<string, string> = {}
-      url = ""
-      status = 200
-      responseText = '{"id":"abc"}'
-      onload?: () => void
-      open(_m: string, url: string) {
-        this.url = url
-      }
-      setRequestHeader(k: string, v: string) {
-        this.headers[k] = v
-      }
-      send() {
-        sent.push({ url: this.url, headers: this.headers })
-        setTimeout(() => this.onload?.(), 0)
-      }
-      abort() {}
-    }
-    vi.stubGlobal("XMLHttpRequest", Xhr)
-    const { container } = renderWithOnu(
-      <FormField label="Photo" name="photo_id">
-        <FileInput url="/api/uploads" uploadOptions={{ headers: { "X-CSRF-TOKEN": "t" } }} />
-      </FormField>,
-    )
-    await user().upload(input(container), file("p.pdf"))
-    await waitFor(() => expect(screen.getByText("Uploaded")).toBeInTheDocument())
-    expect(sent[0]).toMatchObject({ url: "/api/uploads", headers: { "X-CSRF-TOKEN": "t" } })
-    expect(container.querySelector<HTMLInputElement>("input[name=photo_id]")?.value).toBe("abc")
   })
 
   it("uses getValue and multiple hidden inputs", async () => {
@@ -789,15 +757,16 @@ describe("FileInput uploads", () => {
     expect(hiddenValues(container, "permit")).toEqual(["11"])
     await user().upload(input(container), file("new.pdf"))
     expect(screen.getByRole("list", { name: "Uploads" })).toHaveClass("uploads")
-    await act(async () => calls[0]!.resolve({ id: 13 }))
+    await act(async () => calls[0]!.resolve(13))
     // Single mode: a finished upload replaces the value.
     expect(onValueChange).toHaveBeenLastCalledWith([expect.objectContaining({ id: "13", name: "new.pdf" })])
   })
 
-  it("reads ids from common response shapes", () => {
-    expect(defaultUploadValue({ id: 1 })).toBe("1")
-    expect(defaultUploadValue({ uuid: "u" })).toBe("u")
-    expect(defaultUploadValue({ data: { id: 5 } })).toBe("5")
+  it("accepts scalar ids and leaves object interpretation to the caller", () => {
+    expect(defaultUploadValue({ id: 1 })).toBeUndefined()
+    expect(defaultUploadValue({ uuid: "u" })).toBeUndefined()
+    expect(defaultUploadValue({ data: { id: 5 } })).toBeUndefined()
+    expect(defaultUploadValue(5)).toBe("5")
     expect(defaultUploadValue("x")).toBe("x")
     expect(defaultUploadValue(null)).toBeUndefined()
     expect(defaultUploadValue(true)).toBeUndefined()

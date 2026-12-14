@@ -42,12 +42,12 @@ Addons sit at the inline start and end, so they swap sides in RTL.
 <TextInput label="Email" name="email" type="email" startAddon={<Icon name="mail" />} error={errors.email} required />
 
 <TextInput type="url" placeholder="example.mv" />
-<TextInput type="url" urlProtocol={false} placeholder="/news/ferry-schedule" />
+<TextInput inputMode="url" dir="ltr" placeholder="/news/ferry-schedule" />
 ```
 
 For a sign-in form, pass `autoComplete="username"` to the email field so password managers pair it with the password field.
 
-A URL without a scheme gets `urlProtocol` (default `https://`) when the user leaves the field: `javaabu.com` becomes `https://javaabu.com`. The value is set the way a user would type it (a native input event), so `onChange`, controlled state all see it. `urlProtocol={false}` keeps the value as typed, e.g. for site-relative paths. The same rule is exported as `normalizeUrl(value, protocol?)`.
+Onu preserves the URL when the user leaves the field. Apply `normalizeUrl(value, protocol?)` in your own handler if needed. For site-relative paths, use a text field with `inputMode="url"` to avoid the browser’s absolute URL restriction.
 
 ## Props
 
@@ -62,7 +62,6 @@ A URL without a scheme gets `urlProtocol` (default `https://`) when the user lea
 | `thaana`       | `boolean \| ThaanaOptions`              | `false` | Type Thaana from a Latin keyboard (not for email and URL) |
 | `thaanaToggle` | `boolean`                               | `false` | Show a Thaana/Latin toggle button                         |
 | `size` | `"sm" \| "default" \| "lg"` | `"default"` | Field height: 28, 32 or 40 px |
-| `urlProtocol`  | `string \| false`                       | `"https://"` | `type="url"`: added on blur when the scheme is missing; `false` turns it off |
 | `startAddon`   | `ReactNode`                             |         | Content before the input                                  |
 | `endAddon`     | `ReactNode`                             |         | Content after the input                                   |
 | `classNames`   | `{ field, label, control, help, error, root, input, startAddon, endAddon }` |         | Classes for each part                                     |

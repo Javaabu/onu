@@ -3,70 +3,92 @@ title: RepeatingGroup
 sidebar_position: 10
 ---
 
-A list of repeated rows of fields (line items, family members, contact numbers) with **Add**, **Remove** and **Move up / Move down**. It works with a plain array in state, enforces `min` / `max`, and builds field names like `items[0][name]`.
+`RepeatingGroup` displays the rows you supply. Pass callbacks for the actions you want to offer. You decide which rows exist, how to change them, and when to allow each action. Onu handles the layout, buttons, disclosure state, focus and screen reader announcements.
 
-## With a plain array
+For model binding, old input, nested field names and Laravel errors, use the integrated `RepeatingGroup` from `@javaabu/forms` with the Onu adapter. The example below uses the Onu component directly.
+
+## Displaying an application's rows
+
+This example keeps the collection in the parent. Each row has a stable ID so an edit or move preserves the input's focus and the row's open state.
 
 ```tsx
+import { useRef, useState } from "react"
 import { RepeatingGroup, TextInput } from "@javaabu/onu"
 
-const [members, setMembers] = useState([{ name: "" }])
+export function FamilyMembers() {
+  const nextId = useRef(2)
+  const [members, setMembers] = useState([{ id: 1, name: "Aminath" }])
 
-<RepeatingGroup
-  label="Family members"
-  name="members"
-  value={members}
-  onValueChange={setMembers}
-  createItem={() => ({ name: "" })}
-  max={5}
->
-  {({ item, index, name }) => (
-    <TextInput label="Name" name={name("name")} error={errors[`members.${index}.name`]}
-        value={item.name}
-        onChange={(e) => setMembers((m) => m.map((x, i) => (i === index ? { ...x, name: e.target.value } : x)))}
-      />
-  )}
-</RepeatingGroup>
+  return (
+    <RepeatingGroup
+      label="Family members"
+      items={members}
+      limitsText={`${members.length} / 5`}
+      canAdd={members.length < 5}
+      canRemove={members.length > 1}
+      onAdd={() => setMembers([...members, { id: nextId.current++, name: "" }])}
+      onRemove={(index) => setMembers(members.filter((_, i) => i !== index))}
+      onMove={(from, to) => {
+        const next = members.slice()
+        next.splice(from, 1)
+        next.splice(to, 0, members[from]!)
+        setMembers(next)
+      }}
+      collapsible
+    >
+      {({ item, index }) => (
+        <TextInput
+          label="Name"
+          name={`members[${index}][name]`}
+          value={item.name}
+          onChange={(event) => {
+            const name = event.target.value
+            setMembers(members.map((row) => (row.id === item.id ? { ...row, name } : row)))
+          }}
+        />
+      )}
+    </RepeatingGroup>
+  )
+}
 ```
+
+To offer duplication, pass `onDuplicate(index)` and `canDuplicate`. The caller selects which values to copy, assigns a fresh key and inserts the new row. If both Add and Duplicate share a limit, pass the same boolean to `canAdd` and `canDuplicate`.
 
 ## Props
 
-| Prop          | Type                                                      | Default        | Description                                |
-| ------------- | --------------------------------------------------------- | -------------- | ------------------------------------------ |
-| `children`    | `({ item, index, name, remove, canRemove }) => ReactNode` |                | Renders one row's fields                   |
-| `items`       | `T[]`                                                     |                | Externally managed rows       |
-| `value`       | `T[]`                                                     |                | Rows of a plain controlled array           |
-| `defaultValue` | `T[]` | | Initial rows of a plain uncontrolled array |
-| `onValueChange`    | `(value: T[]) => void`                                    |                | Plain array updates (add, remove, reorder) |
-| `createItem`  | `() => T`                                                 |                | New row for plain arrays                   |
-| `onAdd`       | `() => void`                                              |                | Add handler     |
-| `onRemove`    | `(index) => void`                                         |                | Remove handler  |
-| `onMove`      | `(from, to) => void`                                      |                | Reorder handler   |
-| `reorderable` | `boolean`                                                 | auto           | Show Move up / Move down                   |
-| `min` / `max` | `number`                                                  | `0` / `∞`      | Limits; Remove / Add disable at the limit  |
-| `name`        | `string`                                                  | `items`        | Base field name                            |
-| `nameFormat`  | `'bracket' \| 'dot'`                                      | `bracket`      | Name style                                 |
-| `getKey`      | `(item, index) => Key`                                    | `item.id`      | Row key                                    |
-| `label`       | `ReactNode`                                               |                | Group title (names the group)              |
-| `itemLabel`   | `(index, item) => ReactNode`                              | "Item {n}"     | Row title; `null` hides it                 |
-| `addLabel`    | `ReactNode`                                               | "Add item"     | Add button text                            |
-| `emptyText`   | `ReactNode`                                               | "No items yet" | Shown when there are no rows               |
-| `disabled`    | `boolean`                                                 | `false`        | Disable the buttons                        |
-| `classNames`  | `{ header, list, row, rowHeader, actions, add }`          |                | Classes for each part                      |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `readonly T[]` | Required | Current rows, in display order |
+| `children` | `({ item, index }) => ReactNode` | Required | Renders a row's content |
+| `getKey` | `(item, index) => Key` | `item.id`, then index | Provide a stable unique key for insertions, removals and reordering. Use index keys only for static lists. |
+| `onAdd` | `() => void` | | Show Add |
+| `onRemove` | `(index) => void` | | Show Remove |
+| `onMove` | `(from, to) => void` | | Show Move up and Move down |
+| `onDuplicate` | `(index) => void` | | Show Duplicate |
+| `canAdd`, `canRemove`, `canDuplicate` | `boolean` | `true` | Enable or disable the corresponding action |
+| `disabled` | `boolean` | Form setting | Disable all collection actions. The caller controls the fields inside. |
+| `collapsible` | `boolean` | `false` | Toggle each row's contents from its heading |
+| `label` | `ReactNode` | | Group title and accessible name |
+| `limitsText` | `ReactNode` | | Display-only hint beside the group title |
+| `itemLabel` | `(index, item) => ReactNode` | "Item {n}" | Row title. Return `null` to hide the visible text. |
+| `addLabel` | `ReactNode` | "Add item" | Add button text |
+| `emptyText` | `ReactNode` | "No items yet" | Shown when there are no rows |
+| `classNames` | `{ header, list, row, rowHeader, actions, add }` | | Classes for each part |
+
+## Migration from the standalone array API
+
+- Replace `value`, `defaultValue`, `onValueChange` and `createItem` with `items` and explicit callbacks. An omitted callback hides its action. Use `onMove` in place of `reorderable`.
+- Resolve `min` and `max` in the collection owner. Pass the resulting capabilities and any translated `limitsText`.
+- Move `name`, `nameFormat` and the row's `name(field)` helper to the form layer. The row renderer now receives only `item` and `index`. Use `onRemove` and `canRemove` on the group for the built-in remove button.
 
 ## Accessibility
 
-- The group is `role="group"` named by `label`; rows are list items named "Item 1", "Item 2"…
-- Every button has a specific name: "Remove item 2", "Move item 3 up".
-- Focus: after **Add** it moves to the new row's first field; after **Remove** to the next row (or **Add** when the list is empty); after a move it stays on the moved row's button.
-- Each change is announced in a polite live region ("Item 3 added", "Item moved to position 1").
-- Row buttons are 44px on touch screens. Reordering uses buttons, so no drag gesture is needed.
-
-| Key                                 | Action                              |
-| ----------------------------------- | ----------------------------------- |
-| <kbd>Tab</kbd>                      | Move through fields and row buttons |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate Add / Remove / Move        |
+- Give the group a `label` or an `aria-label`. The rows are list items, and every action has a specific name such as “Move item 3 up”.
+- Use Tab to navigate and Enter or Space to activate buttons. Reordering works without dragging.
+- After the owner adds or duplicates a row, focus moves to the inserted row's first available field. Removal focuses a neighbouring row, then Add or the group when empty. Moving keeps focus on the moved row. A polite live region announces the change.
+- Collapsed rows stay mounted and their controls still submit. Native invalid events and Onu field reveal requests open the corresponding row.
+- Row buttons have 44px touch targets. On narrow containers the actions wrap underneath the fields.
 
 ## RTL and Dhivehi
 
-Row actions sit at the inline end and stack under the fields on narrow containers. All labels and announcements are translated.
+Actions sit at the inline end. Onu translates its built-in labels and announcements. Supply localized text for your own titles, limits and fields.

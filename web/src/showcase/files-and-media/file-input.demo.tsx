@@ -113,7 +113,7 @@ export default function FileInputDemo() {
       </DemoSection>
       <DemoSection
         title="Uploads on pick"
-        description="With upload or url each file uploads as soon as it is chosen. Name a file with “fail” to see an error and retry."
+        description="With an upload callback each file uploads as soon as it is chosen. Name a file with “fail” to see an error and retry."
         className="max-w-md gap-4 grid"
       >
         <FileInput
@@ -126,7 +126,7 @@ export default function FileInputDemo() {
         />
         <FileInput label="Supporting documents" name="supporting_documents" multiple upload={fakeUpload} />
       </DemoSection>
-      <DemoSection title="Built-in XHR uploader" className="max-w-md gap-4 grid">
+      <DemoSection title="React Forms uploader" className="max-w-md gap-4 grid">
         <pre
           dir="ltr"
           role="region"
@@ -136,10 +136,14 @@ export default function FileInputDemo() {
           tabIndex={0}
           className="text-xs p-3 overflow-x-auto rounded-lg bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
-          {`<FileInput
-  url="/api/uploads"
-  uploadOptions={{ headers: { "X-CSRF-TOKEN": token } }}
-/>`}
+          {`import { createXhrUploader } from "@javaabu/forms"
+
+const upload = createXhrUploader({
+  url: "/api/uploads",
+  headers: { "X-CSRF-TOKEN": token },
+})
+
+<FileInput upload={upload} getValue={(result) => (result as { id: string }).id} />`}
         </pre>
       </DemoSection>
       <DemoSection title="Drop zone: collect only, paste anywhere" className="max-w-xl gap-4 grid">

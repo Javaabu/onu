@@ -27,10 +27,12 @@ Short rules for AI coding assistants (and people) writing UI with Onu. They sit 
 
 # Forms
 
+- Follow the [design system boundary](./design-system-boundary). For integrated Laravel forms use `@javaabu/forms` with its Onu adapter. Supply data and action callbacks when using Onu directly.
+
 - Pass `label`, `name`, `help` and `error` directly to Onu controls. Use `fieldLabel` for a separate heading when `label` is the caption on a checkbox or switch. Reserve explicit `FormField` for custom controls and adapters. Bracket names such as `items[0][name]` are supported. `FormField` wires the label, help, errors and ARIA. Don't hand-write `<label>`, error text or `aria-describedby`.
 - Pass messages to each control’s `error` prop and busy state to `SubmitButton processing`. The Onu adapter in `@javaabu/forms` does this wiring automatically.
 - Submit with `SubmitButton` (spinner, no double submit), not a plain `Button type="submit"`.
-- Email and URL fields are `TextInput type="email"` / `type="url"` (LTR, the right keyboard and autofill; URLs get `https://` on blur). For everything else pick the specific input: `PasswordInput`, `PhoneInput`, `NumberInput`, `DatePicker`, `AsyncSelect` (caller-supplied options), `FileInput` (`url` for instant uploads), and so on, rather than `TextInput type="…"`.
+- Email and URL fields are `TextInput type="email"` / `type="url"` (LTR, the right keyboard and autofill, values left as entered). For everything else pick the specific input: `PasswordInput`, `PhoneInput`, `NumberInput`, `DatePicker`, `AsyncSelect` (caller-supplied options), `FileInput` (`upload` callback for instant uploads), and so on, rather than `TextInput type="…"`.
 - Edit pages get `SaveBar`; index pages get `ListingPage` (or `DataTable` with `useListingState`).
 
 # Dhivehi, Thaana and RTL

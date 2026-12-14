@@ -1,5 +1,4 @@
-import * as React from "react"
-import { act, screen } from "@testing-library/react"
+import { fireEvent, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
@@ -19,9 +18,20 @@ const existing: ExistingAttachment[] = [
 ]
 
 describe("AdditionalFilesUpload", () => {
-  it("labels the picker and counts new attachments towards the required field", async () => {
+  const empty: AdditionalFilesValue = { added: [], removed: [] }
+
+  it("reports accepted picks without changing the owner's list or creating submission fields", async () => {
+    const onAddFiles = vi.fn()
     const { container } = renderWithOnu(
-      <AdditionalFilesUpload label="Documents" name="docs" id="docs" help="PDF only." error="Missing." required />,
+      <AdditionalFilesUpload
+        label="Documents"
+        id="docs"
+        help="PDF only."
+        error="Missing."
+        required
+        value={empty}
+        onAddFiles={onAddFiles}
+      />,
     )
     const input = picker(container)
     expect(container.querySelectorAll("#docs")).toHaveLength(1)
@@ -29,92 +39,87 @@ describe("AdditionalFilesUpload", () => {
     expect(input).toHaveAccessibleName("Documents")
     expect(input).toHaveAccessibleDescription("0 attachments PDF only. Missing.")
     expect(input).toHaveAttribute("required")
-    await user().upload(input, file("lease.pdf"))
-    expect(input).not.toHaveAttribute("required")
-    expect(screen.getByLabelText("Display name")).toHaveAttribute("name", "docs[added][0][name]")
-    expect(screen.getByLabelText("Description")).not.toHaveAttribute("aria-invalid")
-    await user().click(screen.getByRole("button", { name: "Remove lease.pdf" }))
-    expect(input).toHaveAttribute("required")
+    const lease = file("lease.pdf")
+    await user().upload(input, lease)
+    expect(onAddFiles).toHaveBeenCalledWith([lease])
+    expect(screen.getByText("No attachments yet")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toBeEmptyDOMElement()
   })
 
-  it("lists existing attachments with open and remove/restore", async () => {
-    const onChange = vi.fn()
-    const { container } = renderWithOnu(
-      <AdditionalFilesUpload existing={existing} onValueChange={onChange} name="files" />,
-    )
+  it("announces a committed removal and restoration, keeping focus on the same action", async () => {
+    const onToggleRemoved = vi.fn()
+    const props = { existing, onToggleRemoved }
+    const { container, rerender } = renderWithOnu(<AdditionalFilesUpload {...props} value={empty} />)
     expect(screen.getByRole("list", { name: "Attachments" })).toBeInTheDocument()
     expect(screen.getByText("Signed copy")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Open Lease agreement.pdf" })).toHaveAttribute("href", "/files/1")
-    vi.useFakeTimers({ shouldAdvanceTime: true })
     await user().click(screen.getByRole("button", { name: "Remove Lease agreement.pdf" }))
-    act(() => vi.runAllTimers())
-    vi.useRealTimers()
-    expect(onChange).toHaveBeenLastCalledWith({ removed: [1], added: [] })
+    expect(onToggleRemoved).toHaveBeenCalledWith(1)
+    expect(screen.queryByText("Will be removed")).not.toBeInTheDocument()
+    rerender(<AdditionalFilesUpload {...props} value={{ removed: [1], added: [] }} />)
     expect(screen.getByText("Will be removed")).toBeInTheDocument()
     expect(screen.getByRole("status")).toHaveTextContent("Lease agreement.pdf will be removed when you save")
     const restore = screen.getByRole("button", { name: "Restore Lease agreement.pdf" })
     expect(restore).toHaveFocus()
-    expect(container.querySelector<HTMLInputElement>("input[name='files[removed][]']")?.value).toBe("1")
+    expect(container.querySelector("input[type=hidden]")).toBeNull()
     await user().click(restore)
-    expect(onChange).toHaveBeenLastCalledWith({ removed: [], added: [] })
+    expect(onToggleRemoved).toHaveBeenCalledTimes(2)
+    rerender(<AdditionalFilesUpload {...props} value={empty} />)
     expect(screen.getByRole("status")).toHaveTextContent("Lease agreement.pdf restored")
     await expectNoA11yViolations()
   })
 
-  it("adds new files with a name and description (Thaana-capable)", async () => {
-    const onChange = vi.fn()
-    const { container } = renderWithOnu(
-      <AdditionalFilesUpload onValueChange={onChange} thaana name="docs" aria-label="Add supporting documents" />,
-    )
-    expect(screen.getByText("No attachments yet")).toBeInTheDocument()
-    await user().upload(screen.getByLabelText("Add supporting documents"), [file("id-card.pdf"), file("photo.pdf")])
-    expect(screen.getByRole("status")).toHaveTextContent("2 files added")
-    const names = screen.getAllByLabelText("Display name")
-    expect(names[0]).toHaveValue("id-card")
-    expect(names[0]).toHaveAttribute("lang", "dv")
-    expect(names[0]).toHaveAttribute("name", "docs[added][0][name]")
-    await user().type(screen.getAllByLabelText("Description")[0]!, "x")
-    const last = onChange.mock.calls.at(-1)![0] as AdditionalFilesValue
-    expect(last.added[0]!.description).not.toBe("")
-    expect(container.querySelector("input[type=file][name='docs[added][1][file]']")).toBeInTheDocument()
-    expect(screen.getByText("2 attachments")).toBeInTheDocument()
-    await user().click(screen.getByRole("button", { name: "Remove photo.pdf" }))
+  it("reports edits by stable key and returns focus after a removal", async () => {
+    const props = { onAddFiles: vi.fn(), onRemoveAdded: vi.fn(), onUpdateAdded: vi.fn(), thaana: true }
+    const { container, rerender } = renderWithOnu(<AdditionalFilesUpload {...props} value={empty} />)
+    const item = { key: "lease", file: file("lease.pdf"), name: "Lease", description: "" }
+    rerender(<AdditionalFilesUpload {...props} value={{ removed: [], added: [item] }} />)
+    expect(screen.getByRole("status")).toHaveTextContent("1 file added")
+    const name = screen.getByLabelText("Display name")
+    expect(name).toHaveValue("Lease")
+    expect(name).toHaveAttribute("lang", "dv")
+    expect(name).not.toHaveAttribute("name")
+    fireEvent.change(name, { target: { value: "New lease" } })
+    fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Signed" } })
+    expect(props.onUpdateAdded).toHaveBeenCalledWith("lease", { name: "New lease" })
+    expect(props.onUpdateAdded).toHaveBeenCalledWith("lease", { description: "Signed" })
+    await user().click(screen.getByRole("button", { name: "Remove lease.pdf" }))
+    expect(props.onRemoveAdded).toHaveBeenCalledWith("lease")
+    rerender(<AdditionalFilesUpload {...props} value={empty} />)
     expect(picker(container)).toHaveFocus()
-    expect(screen.getByRole("status")).toHaveTextContent("photo.pdf removed")
+    expect(screen.getByRole("status")).toHaveTextContent("lease.pdf removed")
   })
 
-  it("is controlled, respects maxFiles and can hide the fields", async () => {
-    function Controlled() {
-      const [value, setValue] = React.useState<AdditionalFilesValue>({ removed: [2], added: [] })
-      return (
-        <AdditionalFilesUpload
-          existing={existing}
-          value={value}
-          onValueChange={setValue}
-          maxFiles={2}
-          withName={false}
-          withDescription={false}
-          classNames={{ list: "list-x", picker: "picker-x" }}
-        />
-      )
-    }
-    const { container } = renderWithOnu(<Controlled />)
+  it("leaves focus alone when the owner resets the collection", () => {
+    const item = { key: "new", file: file("new.pdf"), name: "New", description: "" }
+    const onAddFiles = vi.fn()
+    const { container, rerender } = renderWithOnu(
+      <AdditionalFilesUpload value={{ removed: [], added: [item] }} onAddFiles={onAddFiles} />,
+    )
+    rerender(<AdditionalFilesUpload value={empty} onAddFiles={onAddFiles} />)
+    expect(picker(container)).not.toHaveFocus()
+  })
+
+  it("uses the owner's remaining capacity for new files and restorations", async () => {
+    const props = { existing, onAddFiles: vi.fn(), onToggleRemoved: vi.fn(), value: { removed: [2], added: [] } }
+    const { container, rerender } = renderWithOnu(<AdditionalFilesUpload {...props} remaining={1} />)
     expect(screen.getByText("1 of 2")).toBeInTheDocument()
-    expect(container.querySelector(".list-x")).toBeInTheDocument()
-    await user().upload(picker(container), [file("a.pdf"), file("b.pdf")])
-    expect(screen.getByText("2 of 2")).toBeInTheDocument()
-    expect(screen.queryByLabelText("Display name")).not.toBeInTheDocument()
+    const first = file("a.pdf")
+    await user().upload(picker(container), [first, file("b.pdf")])
+    expect(props.onAddFiles).toHaveBeenCalledWith([first])
+    rerender(<AdditionalFilesUpload {...props} remaining={0} />)
     expect(picker(container)).toBeDisabled()
-    expect(screen.getByText("b.pdf was not added: only 2 files are allowed.")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Restore Site photo.jpg" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Remove Lease agreement.pdf" })).toBeEnabled()
   })
 
   it("disables every action when disabled", () => {
-    renderWithOnu(<AdditionalFilesUpload existing={existing} disabled />)
+    renderWithOnu(<AdditionalFilesUpload existing={existing} value={empty} disabled />)
     expect(screen.getByRole("button", { name: "Remove Lease agreement.pdf" })).toBeDisabled()
   })
 
   it.each(directions)("renders Dhivehi strings in %s", async (dir) => {
-    renderWithOnu(<AdditionalFilesUpload existing={existing} />, { locale: "dv", dir })
+    renderWithOnu(<AdditionalFilesUpload existing={existing} value={empty} />, { locale: "dv", dir })
     expect(screen.getByRole("list", { name: "އެޓޭޗްމަންޓްތައް" })).toBeInTheDocument()
     expect(screen.getByText("ފައިލުތައް އިތުރުކުރޭ")).toBeInTheDocument()
     await expectNoA11yViolations()

@@ -11,11 +11,9 @@ import { FormField, useFormField } from "../form/form-field"
 import { TextInput } from "../inputs/text-input"
 import { FileRow } from "./_file-row"
 import { FileInput, type FileInputProps } from "./file-input"
-import { syncInputFiles } from "./file-utils"
 import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
-import { useControllableState } from "../../hooks/use-controllable-state"
 import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ file: en_file })
@@ -53,44 +51,38 @@ export interface AdditionalFilesUploadProps
     Pick<FileInputProps, "accept" | "maxSize" | "minSize" | "onReject"> {
   /** Attachments already saved on the record. */
   existing?: ExistingAttachment[]
-  value?: AdditionalFilesValue
-  defaultValue?: AdditionalFilesValue
-  onValueChange?: (value: AdditionalFilesValue) => void
-  /** Ask for a display name per new file (defaults to the file name). Default `true`. */
+  value: AdditionalFilesValue
+  onToggleRemoved?: (id: ExistingAttachment["id"]) => void
+  onAddFiles?: (files: File[]) => void
+  onRemoveAdded?: (key: string) => void
+  onUpdateAdded?: (key: string, patch: Partial<Pick<NewAttachment, "name" | "description">>) => void
+  /** Ask for a display name per new file. Default `true`. */
   withName?: boolean
   /** Ask for a description per new file. Default `true`. */
   withDescription?: boolean
   /** Thaana typing in the name and description fields. */
   thaana?: ThaanaProp
-  /** Most attachments in total (existing that are kept + new). */
-  maxFiles?: number
+  /** Available slots for new or restored attachments, resolved by the owner. */
+  remaining?: number
   required?: boolean
   disabled?: boolean
-  /**
-   * Prefix for native form fields, so a plain form submit works:
-   * `name[removed][]`, `name[added][0][file]`, `name[added][0][name]`, `name[added][0][description]`.
-   */
-  name?: string
   /** Accessible label for the picker. */
   "aria-label"?: string
   classNames?: { list?: string; item?: string; fields?: string; picker?: string; empty?: string }
 }
 
-const EMPTY: AdditionalFilesValue = { removed: [], added: [] }
 const NO_FILES: File[] = []
-let nextKey = 0
 
-/**
- * Manages a record's attachments: keeps existing ones (each can be removed and restored)
- * and adds new files, each with an optional display name and description.
- */
+/** Displays the supplied attachments and reports picker, removal and editing actions. */
 export const AdditionalFilesUpload = /* @__PURE__ */ withFormField(AdditionalFilesUploadControl)
 
 function AdditionalFilesUploadControl({
   existing = [],
-  value,
-  defaultValue,
-  onValueChange,
+  value: state,
+  onToggleRemoved,
+  onAddFiles,
+  onRemoveAdded,
+  onUpdateAdded,
   withName = true,
   withDescription = true,
   thaana,
@@ -98,9 +90,8 @@ function AdditionalFilesUploadControl({
   maxSize,
   minSize,
   onReject,
-  maxFiles,
+  remaining,
   disabled: disabledProp,
-  name: nameProp,
   required: requiredProp,
   id,
   "aria-label": ariaLabel,
@@ -110,56 +101,39 @@ function AdditionalFilesUploadControl({
 }: AdditionalFilesUploadProps) {
   const { t } = useI18n()
   const field = useFormField()
-  const name = nameProp ?? field?.name
   const disabled = disabledProp ?? field?.disabled
   const required = requiredProp ?? field?.required
-  const [state, setState] = useControllableState<AdditionalFilesValue>(value, defaultValue ?? EMPTY, onValueChange)
   const pickerRef = React.useRef<HTMLInputElement>(null)
-  const rootRef = React.useRef<HTMLDivElement>(null)
-  const [announcement, setAnnouncement] = React.useState("")
+  const pendingRemoval = React.useRef<string | null>(null)
+  const statusRef = React.useRef<HTMLDivElement>(null)
   const kept = existing.filter((a) => !state.removed.includes(a.id)).length
   const total = kept + state.added.length
-  const remaining = maxFiles !== undefined ? Math.max(0, maxFiles - total) : undefined
+  const previous = React.useRef(state)
 
-  const focusLater = (selector: string) => {
-    setTimeout(() => rootRef.current?.querySelector<HTMLElement>(selector)?.focus(), 0)
-  }
-
-  const toggleRemoved = (attachment: ExistingAttachment) => {
-    const removed = state.removed.includes(attachment.id)
-    setState({
-      ...state,
-      removed: removed ? state.removed.filter((id) => id !== attachment.id) : [...state.removed, attachment.id],
-    })
-    setAnnouncement(t(removed ? "file.restoredFile" : "file.markedForRemoval", { name: attachment.name }))
-    focusLater(`[data-attachment="${CSS.escape(String(attachment.id))}"] [data-action]`)
-  }
-
-  const addFiles = (files: File[]) => {
-    const allowed = remaining !== undefined ? files.slice(0, remaining) : files
-    if (!allowed.length) return
-    const added = allowed.map<NewAttachment>((file) => ({
-      key: `new-${++nextKey}`,
-      file,
-      name: file.name.replace(/\.[^.]+$/, ""),
-      description: "",
-    }))
-    setState({ ...state, added: [...state.added, ...added] })
-    setAnnouncement(t("file.filesAdded", { count: added.length }))
-  }
-
-  const updateAdded = (key: string, patch: Partial<NewAttachment>) =>
-    setState({ ...state, added: state.added.map((a) => (a.key === key ? { ...a, ...patch } : a)) })
-
-  const removeAdded = (item: NewAttachment) => {
-    setState({ ...state, added: state.added.filter((a) => a.key !== item.key) })
-    setAnnouncement(t("file.removedFile", { name: item.file.name }))
-    pickerRef.current?.focus()
-  }
+  // Announce the committed result, including when the owner accepts only some picks.
+  React.useEffect(() => {
+    const before = previous.current
+    previous.current = state
+    if (before === state) return
+    const toggled = existing.find((item) => before.removed.includes(item.id) !== state.removed.includes(item.id))
+    if (toggled) {
+      const removed = state.removed.includes(toggled.id)
+      statusRef.current?.replaceChildren(
+        t(removed ? "file.markedForRemoval" : "file.restoredFile", { name: toggled.name }),
+      )
+    } else if (state.added.length > before.added.length) {
+      statusRef.current?.replaceChildren(t("file.filesAdded", { count: state.added.length - before.added.length }))
+    } else if (state.added.length < before.added.length) {
+      const removed = before.added.find((item) => !state.added.some((next) => next.key === item.key))
+      if (removed) statusRef.current?.replaceChildren(t("file.removedFile", { name: removed.file.name }))
+      if (removed?.key === pendingRemoval.current && document.activeElement === document.body)
+        pickerRef.current?.focus()
+      pendingRemoval.current = null
+    }
+  }, [existing, state, t])
 
   return (
     <div
-      ref={rootRef}
       id={field ? undefined : id}
       data-slot="additional-files-upload"
       className={cn("gap-3 @container/attachments grid w-full", className)}
@@ -210,21 +184,18 @@ function AdditionalFilesUploadControl({
                       variant="ghost"
                       size="icon-sm"
                       data-action
-                      disabled={disabled}
+                      disabled={disabled || !onToggleRemoved || (removed && remaining === 0)}
                       aria-label={t(removed ? "file.restoreFile" : "file.removeFile", { name: attachment.name })}
-                      onClick={() => toggleRemoved(attachment)}
+                      onClick={() => onToggleRemoved?.(attachment.id)}
                     >
                       <Icon name={removed ? "restore" : "trash"} />
                     </Button>
-                    {removed && name ? (
-                      <input type="hidden" disabled={disabled} name={`${name}[removed][]`} value={attachment.id} />
-                    ) : null}
                   </>
                 }
               />
             )
           })}
-          {state.added.map((item, index) => (
+          {state.added.map((item) => (
             <FileRow
               key={item.key}
               name={item.file.name}
@@ -237,25 +208,17 @@ function AdditionalFilesUploadControl({
                   type="button"
                   variant="ghost"
                   size="icon-sm"
-                  disabled={disabled}
+                  disabled={disabled || !onRemoveAdded}
                   aria-label={t("file.removeFile", { name: item.file.name })}
-                  onClick={() => removeAdded(item)}
+                  onClick={() => {
+                    pendingRemoval.current = item.key
+                    onRemoveAdded?.(item.key)
+                  }}
                 >
                   <Icon name="close" />
                 </Button>
               }
             >
-              {name ? (
-                <input
-                  type="file"
-                  hidden
-                  disabled={disabled}
-                  tabIndex={-1}
-                  aria-hidden
-                  name={`${name}[added][${index}][file]`}
-                  ref={(el) => syncInputFiles(el, [item.file])}
-                />
-              ) : null}
               {withName || withDescription ? (
                 <div className={cn("gap-2 mt-1 @md/attachments:grid-cols-2 grid", classNames?.fields)}>
                   {withName ? (
@@ -263,8 +226,8 @@ function AdditionalFilesUploadControl({
                       <TextInput
                         value={item.name}
                         thaana={thaana}
-                        name={name ? `${name}[added][${index}][name]` : undefined}
-                        onChange={(e) => updateAdded(item.key, { name: e.target.value })}
+                        readOnly={!onUpdateAdded}
+                        onChange={(e) => onUpdateAdded?.(item.key, { name: e.target.value })}
                       />
                     </FormField>
                   ) : null}
@@ -273,8 +236,8 @@ function AdditionalFilesUploadControl({
                       <TextInput
                         value={item.description}
                         thaana={thaana}
-                        name={name ? `${name}[added][${index}][description]` : undefined}
-                        onChange={(e) => updateAdded(item.key, { description: e.target.value })}
+                        readOnly={!onUpdateAdded}
+                        onChange={(e) => onUpdateAdded?.(item.key, { description: e.target.value })}
                       />
                     </FormField>
                   ) : null}
@@ -290,31 +253,29 @@ function AdditionalFilesUploadControl({
       <FileInput
         ref={pickerRef}
         name=""
-        required={required && total === 0}
+        required={required}
         append
         value={NO_FILES}
-        onFilesAdded={addFiles}
+        onFilesAdded={onAddFiles}
         onReject={onReject}
         accept={accept}
         maxSize={maxSize}
         minSize={minSize}
-        maxFiles={maxFiles}
+        maxFiles={remaining !== undefined ? total + remaining : undefined}
         countOffset={total}
         disabled={disabled}
-        pickDisabled={remaining === 0}
+        pickDisabled={!onAddFiles || remaining === 0}
         showList={false}
         aria-label={ariaLabel ?? (field?.labelId ? undefined : t("file.addFiles"))}
         buttonLabel={t("file.addFiles")}
         summary={
-          maxFiles !== undefined
-            ? t("file.countOfMax", { count: total, max: maxFiles })
+          remaining !== undefined
+            ? t("file.countOfMax", { count: total, max: total + remaining })
             : t("file.attachmentCount", { count: total })
         }
         className={classNames?.picker}
       />
-      <div role="status" aria-live="polite" className="sr-only">
-        {announcement}
-      </div>
+      <div ref={statusRef} role="status" aria-live="polite" className="sr-only" />
     </div>
   )
 }

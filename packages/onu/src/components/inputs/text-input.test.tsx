@@ -228,18 +228,18 @@ describe("TextInput type=email and type=url", () => {
     await expectNoA11yViolations()
   })
 
-  it("gives a //host URL the protocol on blur, and leaves an unsafe scheme for validation", () => {
+  it("preserves URLs for the consuming form to normalise and validate", () => {
     renderWithOnu(<TextInput type="url" aria-label="Website" />)
     const input = screen.getByRole<HTMLInputElement>("textbox", { name: "Website" })
-    fireEvent.change(input, { target: { value: "  //cdn.example.mv/a " } })
+    fireEvent.change(input, { target: { value: "//cdn.example.mv/a" } })
     fireEvent.blur(input)
-    expect(input.value).toBe("https://cdn.example.mv/a")
+    expect(input.value).toBe("//cdn.example.mv/a")
     fireEvent.change(input, { target: { value: "javascript:alert(1)" } })
     fireEvent.blur(input)
     expect(input.value).toBe("javascript:alert(1)")
   })
 
-  it("is a URL field that adds https:// on blur (uncontrolled)", async () => {
+  it("passes blur through without changing the URL (uncontrolled)", async () => {
     const onBlur = vi.fn()
     renderWithOnu(<TextInput type="url" aria-label="Website" onBlur={onBlur} startAddon={<Icon name="link" />} />)
     const input = screen.getByRole("textbox", { name: "Website" })
@@ -249,7 +249,7 @@ describe("TextInput type=email and type=url", () => {
     expect(input).toHaveAttribute("dir", "ltr")
     await userEvent.type(input, "gov.mv")
     await userEvent.tab()
-    expect(input).toHaveValue("https://gov.mv")
+    expect(input).toHaveValue("gov.mv")
     expect(onBlur).toHaveBeenCalled()
     await expectNoA11yViolations()
   })
@@ -267,13 +267,13 @@ describe("TextInput type=email and type=url", () => {
     renderWithOnu(<Controlled />)
     await userEvent.type(screen.getByRole("textbox"), "javaabu.com")
     await userEvent.tab()
-    expect(screen.getByText("https://javaabu.com")).toBeInTheDocument()
+    expect(screen.getByText("javaabu.com")).toBeInTheDocument()
   })
 
-  it("keeps the URL as typed with urlProtocol={false}, and other types never change", async () => {
+  it("keeps the URL as typed, and other types never change", async () => {
     renderWithOnu(
       <>
-        <TextInput type="url" aria-label="Path" urlProtocol={false} />
+        <TextInput type="url" aria-label="Path" />
         <TextInput aria-label="Name" />
       </>,
     )

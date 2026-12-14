@@ -32,6 +32,7 @@ export default function TwoFactorPage() {
   const tr = useTr()
   const navigate = useNavigate()
   const [mode, setMode] = React.useState<"code" | "recovery">("code")
+  const codeRef = React.useRef<HTMLInputElement>(null)
   const [code, setCode] = React.useState("")
   const [left, restart] = useCooldown(RESEND_AFTER)
   const [resending, setResending] = React.useState(false)
@@ -110,7 +111,14 @@ export default function TwoFactorPage() {
               required
               help={tr(`Demo code: ${DEMO_CODE}`, `ޑެމޯ ކޯޑު: ${DEMO_CODE}`)}
             >
-              <OtpInput value={code} onValueChange={setCode} groupSize={3} autoSubmit autoComplete="one-time-code" />
+              <OtpInput
+                value={code}
+                onValueChange={setCode}
+                groupSize={3}
+                ref={codeRef}
+                onComplete={() => codeRef.current?.form?.requestSubmit()}
+                autoComplete="one-time-code"
+              />
             </FormField>
           ) : (
             <FormField

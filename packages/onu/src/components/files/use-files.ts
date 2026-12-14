@@ -3,14 +3,12 @@
 import * as React from "react"
 
 import {
-  createXhrUploader,
   formatFileSize,
   isAbortError,
   type FileRejection,
   type FileSizeUnit,
   type FileValidationOptions,
   type UploadFn,
-  type XhrUploadOptions,
 } from "./file-utils"
 import { registerEnglish } from "../../i18n/english"
 import { file as en_file } from "../../locales/en/file"
@@ -117,10 +115,6 @@ export interface UploadItem<R = unknown> {
 export interface UploadSource<R = unknown> {
   /** Your own uploader: `(file, { onProgress, signal }) => Promise<response>`. */
   upload?: UploadFn<R>
-  /** Or a URL for the built-in XHR uploader. */
-  url?: string
-  /** Options for the built-in uploader: `headers` (e.g. CSRF token), `fieldName`, `data`, `method`, `withCredentials`. */
-  uploadOptions?: Omit<XhrUploadOptions, "url">
 }
 
 export interface UseUploadQueueOptions<R = unknown> extends UploadSource<R> {
@@ -139,17 +133,12 @@ let nextId = 0
  * and remove. Used by `FileInput`; usable on its own.
  */
 export function useUploadQueue<R = unknown>(options: UseUploadQueueOptions<R>) {
-  const { upload, url, uploadOptions, onUploaded, onError, onItemsChange } = options
+  const { upload: uploader, onUploaded, onError, onItemsChange } = options
   const { t } = useI18n()
   const [items, setItems] = React.useState<UploadItem<R>[]>([])
   const [announcement, setAnnouncement] = React.useState("")
   const controllers = React.useRef(new Map<string, AbortController>())
   const itemsRef = React.useRef(items)
-
-  const uploader = React.useMemo<UploadFn<R> | undefined>(
-    () => upload ?? (url ? (createXhrUploader({ url, ...uploadOptions }) as UploadFn<R>) : undefined),
-    [upload, url, uploadOptions],
-  )
 
   const changed = React.useEffectEvent((next: UploadItem<R>[]) => onItemsChange?.(next))
   // Latest callbacks for async upload results (updated after render, read later in promise callbacks).

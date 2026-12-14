@@ -388,12 +388,14 @@ Javaabu currently uses the JTK (JavaScript Thaana Keyboard) approach for typing 
 
 ## 16. Framework integration
 
+- **R16.0** Follow the [design system boundary decision](docs/guides/design-system-boundary.md). Design-only does not mean stateless. Onu owns interaction mechanics, local control state and accessibility. Applications and React Forms own form data, collection mutations, binding, validation paths, submission and transport. A repeating group receives rows, stable keys, capabilities and action callbacks. Fields remain mounted while collapsed.
+
 - **R16.1** Framework-agnostic React: works in Vite SPA, Laravel + Inertia (React), and Next.js.
 - **R16.2** Link-rendering components (Link button, Breadcrumbs, Side navigation, Pagination, Nav tabs, Conditional link, …) accept a pluggable link component via `OnuProvider` (`linkComponent={InertiaLink}`) or `asChild`.
 - **R16.3** Field errors and validation summaries display a supplied field map, including nested dot and bracket names. Applications or `@javaabu/forms` handle request failures.
 - **R16.4** Pagination accepts page, perPage, total and lastPage. Listing state is controlled or held in memory.
 - **R16.5** AsyncSelect delegates data access to loadOptions(query, { page, signal }). It supports debounced and cancellable search, minimum length, selected labels, multiple selection, keyboard navigation, paging and translated loading, empty and error states.
-- **R16.6** CSRF and auth are the consumer's concern; components never perform network requests without a consumer-supplied URL/fetcher.
+- **R16.6** Consumers supply file upload and option-loading callbacks and own endpoints, headers, authentication, CSRF and response parsing. Onu displays pending, error and progress states.
 - **R16.7** *(Removed.)* Onu does not ship provider-branded components (eFaas sign-in button, eFaas logos). Apps pass their own single sign-on button inside `AuthShell`, following the provider's branding guidelines.
 - **R16.8** *(Removed.)* Onu does not ship a payment method selector or BML logos. Apps build the choice from `RadioGroup` (`variant="card"`) with the gateway's own assets.
 - **R16.9** **Maps default to Google Maps.**

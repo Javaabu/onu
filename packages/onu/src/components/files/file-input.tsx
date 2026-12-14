@@ -62,15 +62,9 @@ const isLocalFile = (entry: FileInputEntry<unknown>): entry is File =>
 const NO_ENTRIES: FileInputEntry<never>[] = []
 const NO_FILES: File[] = []
 
-/** Reads an id from common response shapes: `{ id }`, `{ data: { id } }`, `{ uuid }`. */
+/** Use a scalar identifier directly. The caller interprets structured responses with `getValue`. */
 export function defaultUploadValue(response: unknown): string | undefined {
-  if (response === null || response === undefined) return undefined
-  if (typeof response === "string" || typeof response === "number") return String(response)
-  if (typeof response !== "object") return undefined
-  const r = response as { id?: unknown; uuid?: unknown; data?: unknown }
-  const id = r.id ?? r.uuid
-  if (typeof id === "string" || typeof id === "number") return String(id)
-  return r.data !== undefined ? defaultUploadValue(r.data) : undefined
+  return typeof response === "string" || typeof response === "number" ? String(response) : undefined
 }
 
 const hasFiles = (data: DataTransfer | null | undefined) => Array.from(data?.types ?? []).includes("Files")
@@ -134,7 +128,7 @@ export interface FileInputProps<R = unknown>
   pickDisabled?: boolean
   /** Files already counted towards `maxFiles` outside this input (e.g. saved attachments). */
   countOffset?: number
-  /** With an uploader: gets the id from an upload response. Default: `id`, `uuid` or `data.id`. */
+  /** With an uploader: gets the id from an upload response. Defaults to a string or number returned by the uploader. */
   getValue?: (response: R) => string | number | null | undefined
   onUploaded?: (item: UploadItem<R>) => void
   onError?: (item: UploadItem<R>, error: unknown) => void
@@ -163,7 +157,7 @@ export interface FileInputProps<R = unknown>
  * A file field built on a native `<input type="file">` that covers its trigger, so clicking,
  * tapping and the keyboard (Enter/Space) work natively. Takes dropped and pasted files, validates
  * type, size and count, lists the files with remove buttons, and keeps the input's `files` in sync
- * for plain form submits. With `upload` or `url` each file uploads as soon as it is added, with a
+ * for plain form submits. With `upload` each file uploads as soon as it is added, with a
  * progress list, and finished uploads are submitted as ids in hidden inputs.
  * `appearance="dropzone"` shows a large drop area instead of the compact trigger.
  */
@@ -177,8 +171,6 @@ function FileInputControl<R = unknown>({
   onFilesAdded,
   onReject,
   upload,
-  url,
-  uploadOptions,
   getValue,
   onUploaded,
   onError,
@@ -255,7 +247,7 @@ function FileInputControl<R = unknown>({
     setEntries(multiple ? [...entriesRef.current, entry] : [entry])
   }
 
-  const queue = useUploadQueue<R>({ upload, url, uploadOptions, onUploaded: handleUploaded, onError, onItemsChange })
+  const queue = useUploadQueue<R>({ upload, onUploaded: handleUploaded, onError, onItemsChange })
   const uploads = queue.canUpload
   const { items: queueItems, remove: removeQueued } = queue
   // Whether a pick adds to the files (otherwise it replaces the picked files).

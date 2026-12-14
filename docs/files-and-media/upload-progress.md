@@ -3,12 +3,15 @@ title: UploadProgress
 sidebar_position: 4
 ---
 
-A list of uploads, each with its name, size, progress bar, status (waiting, uploading, uploaded, failed, cancelled) and cancel / retry / remove buttons. Pair it with `useUploadQueue`, or render your own states. [`FileInput`](./file-input#uploads) renders it for you when given `upload` or `url`.
+A list of uploads, each with its name, size, progress bar, status (waiting, uploading, uploaded, failed, cancelled) and cancel / retry / remove buttons. Pair it with `useUploadQueue`, or render your own states. [`FileInput`](./file-input#uploads) renders it for you when given `upload`.
 
 ```tsx
 import { UploadProgress, useUploadQueue } from "@javaabu/onu"
 
-const queue = useUploadQueue({ url: "/api/uploads", uploadOptions: { headers } })
+import { createXhrUploader } from "@javaabu/forms"
+
+const upload = createXhrUploader({ url: "/api/uploads", headers })
+const queue = useUploadQueue({ upload })
 
 <input type="file" multiple onChange={(e) => queue.add(Array.from(e.target.files ?? []))} />
 <UploadProgress
@@ -43,7 +46,7 @@ A single row is available as `UploadProgressItem`:
 
 `UploadProgressItem` takes `name`, `size`, `type`, `file` (for a thumbnail), `progress`, `status`, `error`, `onCancel`, `onRetry`, `onRemove` and `classNames`.
 
-`useUploadQueue({ upload | url, uploadOptions, onUploaded, onError, onItemsChange })` returns `{ items, add, cancel, retry, remove, clear, announcement, canUpload }`.
+`useUploadQueue({ upload, onUploaded, onError, onItemsChange })` returns `{ items, add, cancel, retry, remove, clear, announcement, canUpload }`.
 
 ## Accessibility
 

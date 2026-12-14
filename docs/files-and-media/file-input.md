@@ -3,7 +3,7 @@ title: FileInput
 sidebar_position: 1
 ---
 
-A file field built on a native `<input type="file">` that covers its trigger, so clicking, tapping and the keyboard (<kbd>Enter</kbd>/<kbd>Space</kbd>) all work natively. It takes dropped and pasted files, validates type, size and count with translated messages, lists the files with remove buttons, and keeps the input's `files` in sync so a plain form submit sends what the user sees. Give it `upload` or `url` and each file uploads as soon as it is added, with a progress list. `appearance="dropzone"` shows a large drop area instead of the compact trigger.
+A file field built on a native `<input type="file">` that covers its trigger, so clicking, tapping and the keyboard (<kbd>Enter</kbd>/<kbd>Space</kbd>) all work natively. It takes dropped and pasted files, validates type, size and count with translated messages, lists the files with remove buttons, and keeps the input's `files` in sync so a plain form submit sends what the user sees. Give it an `upload` callback and each file uploads as soon as it is added, with a progress list. `appearance="dropzone"` shows a large drop area instead of the compact trigger.
 
 ```tsx
 import { FileInput } from "@javaabu/onu"
@@ -53,8 +53,6 @@ const [files, setFiles] = React.useState<File[]>([])
   name="photos"
   appearance="dropzone"
   multiple
-  url="/api/uploads"
-  uploadOptions={{ headers: { "X-CSRF-TOKEN": token } }}
   accept="image/*,.pdf"
   maxFiles={6}
   maxSize={8 * 1024 * 1024}
@@ -74,15 +72,21 @@ Files pasted while the field has focus are added (handy for screenshots). With `
 
 ## Uploads
 
-With `upload` or `url`, each file uploads as soon as it is added, with a progress bar per file, cancel, retry and remove. When an upload succeeds its id is written to a hidden input, so the surrounding form submits ids instead of files (the usual "temporary upload" pattern in Laravel apps); the file input itself then has no `name`. The text next to the button counts uploads ("Uploading 2 files…", "3 files uploaded"). Without `multiple`, a new file replaces the current one once it has uploaded.
+With an `upload` callback, each file uploads as soon as it is added, with a progress bar per file, cancel, retry and remove. When an upload succeeds its id is written to a hidden input, so the surrounding form submits ids instead of files (the usual "temporary upload" pattern in Laravel apps); the file input itself then has no `name`. The text next to the button counts uploads ("Uploading 2 files…", "3 files uploaded"). Without `multiple`, a new file replaces the current one once it has uploaded.
 
 ```tsx
-// Built-in XHR uploader (XHR is the only browser API that reports upload progress)
+import { createXhrUploader } from "@javaabu/forms"
+
+const upload = createXhrUploader({
+  url: "/api/uploads",
+  headers: { "X-CSRF-TOKEN": csrfToken },
+})
+
 <FileInput
   label="Transfer slip"
   name="slip_id"
-  url="/api/uploads"
-  uploadOptions={{ headers: { "X-CSRF-TOKEN": csrfToken }, fieldName: "file" }}
+  upload={upload}
+  getValue={(result) => (result as { id: string }).id}
   accept="image/*,.pdf"
   maxSize={5 * 1024 * 1024}
 />
@@ -98,17 +102,15 @@ Or bring your own uploader (axios, Inertia, S3 pre-signed URLs, …):
       signal,
       onUploadProgress: (e) => onProgress(Math.round((e.loaded / (e.total ?? 1)) * 100)),
     })
-    return data
+    return data.id
   }}
   onUploaded={(item) => console.log(item.response)}
 />
 ```
 
-### Built-in uploader
+### Upload results
 
-`url` uses `xhrUpload` / `createXhrUploader`: it posts `FormData` with the file under `fieldName` (default `file`) plus `data`, sends `Accept: application/json` and `X-Requested-With: XMLHttpRequest`, and resolves with the parsed JSON. Non-2xx responses reject with an `UploadError` carrying the HTTP status, status text and raw response. The file shows the thrown error’s message, or a translated fallback if the upload throws a value other than an `Error` or its message is empty. For Laravel validation messages on upload, use `@javaabu/forms`. CSRF and auth are the app's concern (pass headers or `withCredentials`).
-
-The hidden input's value comes from `getValue(response)`, or by default from `id`, `uuid` or `data.id` (`defaultUploadValue`, exported). A response without an id is shown as uploaded but not added to the value.
+The caller owns the request, credentials and response shape. Pass an uploader returning a string or numeric file id, or supply `getValue(response)` to extract an id from a structured result. Without an id the upload is displayed as complete but contributes no value. Failures display the thrown error’s message or a translated fallback. Convert any server validation response to a user-facing message in the caller.
 
 `useUploadQueue(options)` exposes the same upload logic (`items`, `add`, `cancel`, `retry`, `remove`, `clear`, `announcement`) for custom layouts, with [`UploadProgress`](./upload-progress) for the list. Uploads still running when the component unmounts are aborted.
 
@@ -119,7 +121,7 @@ Pass the files already saved on the record as `defaultValue` (or `value` with `o
 ```tsx
 const [documents, setDocuments] = useState<FileInputEntry[]>(application.documents)
 
-<FileInput label="Supporting documents" name="documents" appearance="dropzone" multiple url="/api/uploads" value={documents} onValueChange={setDocuments} />
+<FileInput label="Supporting documents" name="documents" appearance="dropzone" multiple upload={upload} getValue={(result) => (result as { id: string }).id} value={documents} onValueChange={setDocuments} />
 ```
 
 - **With an uploader**, a finished upload is added to the value as `{ id, name, size, type, file, response }`. Uploads still in progress are not in the value. Removing a finished upload, or the parent dropping it from `value`, removes it from the list. Without `multiple`, a finished upload replaces the value.
@@ -160,7 +162,7 @@ Supports the [shared field props](../form-scaffolding/form-field) including `lab
 | `description`                            | `ReactNode`                                                                                       |             | `dropzone`: hint under the title, also the input's description                      |
 | `icon`                                   | `ReactNode`                                                                                       |             | `dropzone`: icon element (default: upload icon)                                     |
 | `pasteFromDocument`                      | `boolean`                                                                                         | `false`     | Accept files pasted anywhere on the page                                            |
-| `upload` / `url` / `uploadOptions`       |                                                                                                   |             | Uploader (see [Built-in uploader](#built-in-uploader))                              |
+| `upload` | `UploadFn` | | Consumer-provided uploader, see [Uploads](#uploads) |
 | `getValue`                               | `(response) => string \| number \| null \| undefined`                                             |             | Id of a finished upload (default `defaultUploadValue`)                              |
 | `onUploaded`, `onError`, `onItemsChange` |                                                                                                   |             | Upload callbacks                                                                    |
 | `name`                                   | `string`                                                                                          |             | Field name: the input's files, and hidden inputs for stored ids (`name[]` multiple) |

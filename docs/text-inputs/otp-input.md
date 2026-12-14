@@ -3,16 +3,24 @@ title: OtpInput
 sidebar_position: 15
 ---
 
-A one-time code input built on shadcn's `input-otp`. It shows one slot per character, uses the numeric keyboard on phones, sets `autocomplete="one-time-code"` so iOS and Android offer the code from SMS, accepts pasted codes (spaces and dashes are removed), and can submit its form when the code is complete.
+A one-time code input built on shadcn's `input-otp`. It shows one slot per character, uses the numeric keyboard on phones, sets `autocomplete="one-time-code"` so iOS and Android offer the code from SMS, accepts pasted codes (spaces and dashes are removed), and calls `onComplete` with the finished code. The application decides whether to submit.
 
 ```tsx
+import { useRef } from "react"
 import { OtpInput } from "@javaabu/onu"
 
-<form onSubmit={verify}>
-  <OtpInput label="Verification code" help="Sent by SMS to +960 777-1234" value={code} onValueChange={setCode} autoSubmit />
-</form>
+function VerifyCode() {
+  const form = useRef<HTMLFormElement>(null)
+  return (
+    <form ref={form} method="post" action="/verify">
+      <OtpInput name="code" label="Verification code" onComplete={() => form.current?.requestSubmit()} />
+    </form>
+  )
+}
+```
 
-<OtpInput length={4} size="lg" onComplete={(code) => verify(code)} />
+```tsx
+<OtpInput length={4} size="lg" onComplete={(code) => checkVoucher(code)} />
 <OtpInput groupSize={3} />                    // 123–456
 <OtpInput length={8} groupSize={4} alphanumeric />
 ```
@@ -33,7 +41,6 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `defaultValue`  | `string`                           | `""`        | Initial value                             |
 | `onValueChange` | `(value: string) => void`          |             | Called on every change                    |
 | `onComplete`    | `(code: string) => void`           |             | Called when every slot is filled          |
-| `autoSubmit`    | `boolean`                          | `false`     | Submit the surrounding form when complete |
 | `alphanumeric`  | `boolean`                          | `false`     | Allow letters (uses the text keyboard)    |
 | `size`          | `"sm" \| "default" \| "lg"`        | `"default"` | Slot size                                 |
 | `classNames`    | `{ root, group, slot, separator }` |             | Classes for each part                     |

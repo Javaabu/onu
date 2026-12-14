@@ -8,7 +8,6 @@ import { cn } from "../../lib/utils"
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "../../ui/input-otp"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { type InputFieldProps, withFormField } from "../form/with-form-field"
-import { useMergedRef } from "../../hooks/use-merged-ref"
 import { registerEnglish } from "../../i18n/english"
 import { input as en_input } from "../../locales/en/input"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -44,8 +43,6 @@ export interface OtpInputProps
   onValueChange?: (value: string) => void
   /** Called once every slot is filled (including after a paste). */
   onComplete?: (code: string) => void
-  /** Submit the surrounding form when the code is complete. */
-  autoSubmit?: boolean
   /** Allow letters as well as digits. Default `false` (digits only, numeric keyboard). */
   alphanumeric?: boolean
   classNames?: { root?: string; group?: string; slot?: string; separator?: string }
@@ -59,7 +56,7 @@ export function cleanOtpPaste(text: string) {
 /**
  * One-time code input (shadcn `input-otp`): one slot per character, the
  * numeric keyboard on phones, `autocomplete="one-time-code"` so SMS codes are
- * offered, paste support, and an optional auto-submit when complete.
+ * offered, paste support, and a completion callback.
  */
 export const OtpInput = /* @__PURE__ */ withFormField(OtpInputControl)
 
@@ -70,7 +67,6 @@ function OtpInputControl({
   defaultValue = "",
   onValueChange,
   onComplete,
-  autoSubmit = false,
   alphanumeric = false,
   size,
   className,
@@ -79,8 +75,6 @@ function OtpInputControl({
   ...props
 }: OtpInputProps) {
   const { t } = useI18n()
-  const local = React.useRef<HTMLInputElement>(null)
-  const merged = useMergedRef(local, ref)
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const field = useFormField()
   const control = useFormFieldControl(props)
@@ -95,7 +89,7 @@ function OtpInputControl({
     <div dir="ltr" data-slot="otp-input" className={cn("w-fit", classNames?.root, className)}>
       <InputOTP
         {...control}
-        ref={merged}
+        ref={ref}
         aria-label={label}
         value={value}
         onChange={setValue}
@@ -104,13 +98,7 @@ function OtpInputControl({
         inputMode={alphanumeric ? "text" : "numeric"}
         autoComplete="one-time-code"
         pasteTransformer={cleanOtpPaste}
-        onComplete={(code: string) => {
-          onComplete?.(code)
-          if (autoSubmit) {
-            const form = local.current?.form
-            if (form) form.requestSubmit()
-          }
-        }}
+        onComplete={onComplete}
         containerClassName="gap-2"
         dir="ltr"
       >

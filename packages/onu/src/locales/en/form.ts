@@ -32,6 +32,8 @@ export const form = {
   autosaveSavedAgo: "Saved :time",
   autosaveError: "Couldn’t save changes",
   // Repeating group
+  duplicateItem: "Duplicate item :index",
+  itemDuplicated: "Copy added at position :index",
   addItem: "Add item",
   itemLabel: "Item :index",
   removeItem: "Remove item :index",
@@ -41,8 +43,6 @@ export const form = {
   itemRemoved: "Item :index removed",
   itemMoved: "Item moved to position :index",
   noItems: "No items yet",
-  maxItems: "Up to 1 item|Up to :count items",
-  minItems: "At least 1 item|At least :count items",
   // Inline edit
   edit: "Edit :label",
   editValue: "Edit :label: :value",

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { act, fireEvent, screen } from "@testing-library/react"
+import { act, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeAll, describe, expect, it, vi } from "vitest"
 
@@ -62,23 +62,18 @@ describe("OtpInput", () => {
     expect(onComplete).toHaveBeenCalledWith("482913")
   })
 
-  it("auto-submits the surrounding form when complete", async () => {
+  it("reports completion without submitting the surrounding form", async () => {
+    const onComplete = vi.fn()
     const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault())
-    const submit = vi.spyOn(HTMLFormElement.prototype, "requestSubmit").mockImplementation(function (
-      this: HTMLFormElement,
-    ) {
-      fireEvent.submit(this)
-    })
     renderWithOnu(
       <form onSubmit={onSubmit}>
-        <OtpInput aria-label="Code" length={4} autoSubmit name="code" />
+        <OtpInput aria-label="Code" length={4} name="code" onComplete={onComplete} />
       </form>,
     )
     await userEvent.click(getInput())
     await userEvent.keyboard("9876")
-    expect(submit).toHaveBeenCalled()
-    expect(onSubmit).toHaveBeenCalled()
-    submit.mockRestore()
+    expect(onComplete).toHaveBeenCalledWith("9876")
+    expect(onSubmit).not.toHaveBeenCalled()
   })
 
   it("groups slots, allows letters and is controlled", async () => {

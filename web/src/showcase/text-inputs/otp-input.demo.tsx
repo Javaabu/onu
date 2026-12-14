@@ -7,33 +7,23 @@ export const meta = {
   title: "OTP input",
   group: "Text inputs",
   order: 14,
-  description: "One-time codes: numeric keyboard, SMS autofill, paste, auto-submit.",
+  description: "One-time codes: numeric keyboard, SMS autofill, paste and completion.",
 }
 
 export default function OtpInputDemo() {
-  const [code, setCode] = React.useState("")
-  const [verified, setVerified] = React.useState<string | null>(null)
+  const [completed, setCompleted] = React.useState<string | null>(null)
   return (
     <DemoPage>
       <DemoSection
         title="Verify your phone"
-        description="Paste “482 913” or type six digits; the form submits itself."
+        description="Paste “482 913” or type six digits; the page receives the complete code."
         className="gap-4 grid"
       >
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            setVerified(code)
-          }}
-        >
-          <OtpInput
-            label="Verification code"
-            help={verified ? `Submitted ${verified}` : "Sent by SMS to +960 777-1234"}
-            value={code}
-            onValueChange={setCode}
-            autoSubmit
-          />
-        </form>
+        <OtpInput
+          label="Verification code"
+          help={completed ? `Last completed code: ${completed}` : "Sent by SMS to +960 777-1234"}
+          onComplete={setCompleted}
+        />
       </DemoSection>
       <DemoSection title="Variants" className="gap-4 grid">
         <OtpInput label="Grouped (3–3)" groupSize={3} />

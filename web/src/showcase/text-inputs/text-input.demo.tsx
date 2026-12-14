@@ -49,16 +49,16 @@ export default function TextInputDemo() {
       </DemoSection>
       <DemoSection
         title="URL"
-        description='type="url": type “javaabu.com” and leave the field to get https://. Always LTR.'
+        description='type="url": URL keyboard on phones, always LTR. The form decides how to format the address.'
         className="max-w-md gap-4 grid"
       >
         <TextInput label="Website" type="url" placeholder="example.mv" />
         <TextInput label="ވެބްސައިޓް" type="url" startAddon={<Icon name="link" />} defaultValue="https://gov.mv" />
         <TextInput
           label="Internal link"
-          help="No protocol is added (urlProtocol={false})."
-          type="url"
-          urlProtocol={false}
+          help="Use a text field for site-relative paths."
+          inputMode="url"
+          dir="ltr"
           placeholder="/news/ferry-schedule"
         />
         <TextInput

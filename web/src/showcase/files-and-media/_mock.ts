@@ -38,7 +38,7 @@ export const islandPhotos = [
 ]
 
 /**
- * A pretend upload: reports progress in steps and resolves with a Laravel-style resource.
+ * A pretend upload: reports progress in steps and resolves with a file id.
  * Files with "fail" in the name are rejected with a validation message.
  */
 export const fakeUpload: UploadFn = (file, { onProgress, signal }) =>
@@ -50,7 +50,7 @@ export const fakeUpload: UploadFn = (file, { onProgress, signal }) =>
       if (progress >= 100) {
         clearInterval(timer)
         if (/fail/i.test(file.name)) reject(new Error("The file could not be scanned. Please try another file."))
-        else resolve({ data: { id: Math.round(Math.random() * 10000), name: file.name } })
+        else resolve(Math.round(Math.random() * 10000))
       }
     }, 250)
     signal.addEventListener("abort", () => {

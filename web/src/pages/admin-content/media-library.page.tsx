@@ -38,7 +38,7 @@ const fakeUpload: UploadFn = (file, { onProgress, signal }) =>
       if (progress >= 100) {
         clearInterval(timer)
         if (/fail/i.test(file.name)) reject(new Error("The file could not be scanned. Please try another file."))
-        else resolve({ id: `up-${Date.now()}-${file.name}` })
+        else resolve(`up-${Date.now()}-${file.name}`)
       }
     }, 200)
     signal.addEventListener("abort", () => {

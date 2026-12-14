@@ -516,7 +516,7 @@ export function documentUrl(doc: { name: string; kind: "image" | "pdf" }, hue = 
 }
 
 /**
- * A pretend upload with progress that resolves with a Laravel-style resource.
+ * A pretend upload with progress that resolves with a file id.
  * Files with "fail" in the name are rejected.
  */
 export const fakeUpload: UploadFn = (file, { onProgress, signal }) =>
@@ -528,7 +528,7 @@ export const fakeUpload: UploadFn = (file, { onProgress, signal }) =>
       if (progress >= 100) {
         clearInterval(timer)
         if (/fail/i.test(file.name)) reject(new Error("The file could not be scanned. Please try another file."))
-        else resolve({ data: { id: Math.round(Math.random() * 100000), name: file.name } })
+        else resolve(Math.round(Math.random() * 100000))
       }
     }, 200)
     signal.addEventListener("abort", () => {
