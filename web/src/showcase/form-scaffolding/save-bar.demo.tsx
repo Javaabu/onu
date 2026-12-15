@@ -15,7 +15,7 @@ export const meta = {
   group: "Form scaffolding",
   order: 13,
   description:
-    "The edit-page save bar: plain-words change list, Save/Discard, sticky side panel on desktop, fixed bar on phones, unsaved-changes guard.",
+    "The edit-page save bar: plain-words change list, Save/Discard, sticky side panel on desktop, fixed bar on phones.",
 }
 
 const initial = {
@@ -51,7 +51,7 @@ export default function SaveBarDemo() {
     <DemoPage>
       <DemoSection
         title="Edit user"
-        description="Change a field. Use an email ending in @taken.mv to see the error path. Try the link below with unsaved changes."
+        description="Change a field. Use an email ending in @taken.mv to see the error path."
         className="grid"
       >
         <Form
@@ -86,11 +86,6 @@ export default function SaveBarDemo() {
                   </FormField>
                 </FormGroup>
               </Fieldset>
-              <p className="text-sm">
-                <a className="text-primary underline" href="#/components/form-scaffolding/form">
-                  Go to another page
-                </a>
-              </p>
             </div>
             <SaveBar changes={changes} onDiscard={() => setValues(saved)} successMessage="User saved" />
           </div>

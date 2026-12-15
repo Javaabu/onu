@@ -1,5 +1,5 @@
 import * as React from "react"
-import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
+import { act, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -9,7 +9,6 @@ import { Form } from "./form"
 import { FormField } from "./form-field"
 import { describeChanges, formatChangeValue, SaveBar, type SaveBarProps } from "./save-bar"
 import { SubmitButton } from "./submit-button"
-import { useUnsavedChangesGuard } from "./unsaved-changes-guard"
 
 const saved = { email: "jane@example.mv", role: "Viewer" }
 const labels = { email: "Email", role: "Role" }
@@ -63,6 +62,18 @@ function EditPage({
 }
 
 describe("SaveBar", () => {
+  it("leaves navigation to the application even with pending edits", async () => {
+    renderWithOnu(<EditPage />)
+    await userEvent.type(screen.getByLabelText("Role"), "!")
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(true)
+    const visit = vi.fn((event: MouseEvent) => event.preventDefault())
+    const link = screen.getByRole("link", { name: "All users" })
+    link.addEventListener("click", visit)
+    await userEvent.click(link)
+    expect(visit).toHaveBeenCalledOnce()
+    expect(screen.queryByRole("alertdialog")).toBeNull()
+  })
+
   it("Save is disabled until something changes", async () => {
     renderWithOnu(<EditPage />)
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled()
@@ -131,51 +142,6 @@ describe("SaveBar", () => {
     expect(screen.getByText("Your changes were not saved. Please try again.")).toBeInTheDocument()
   })
 
-  it("asks before following a link with unsaved changes; staying keeps the user on the page", async () => {
-    const navigated = vi.fn((e: MouseEvent) => e.preventDefault())
-    renderWithOnu(<EditPage />)
-    const link = screen.getByRole("link", { name: "All users" })
-    link.addEventListener("click", navigated)
-    await userEvent.type(screen.getByLabelText("Role"), "!")
-    await userEvent.click(link)
-    expect(navigated).not.toHaveBeenCalled()
-    const dialog = await screen.findByRole("alertdialog")
-    expect(dialog).toHaveTextContent("You have unsaved changes. Leave anyway?")
-    await userEvent.click(within(dialog).getByRole("button", { name: "Stay on page" }))
-    expect(navigated).not.toHaveBeenCalled()
-    await userEvent.click(link)
-    await userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Leave" }))
-    expect(navigated).toHaveBeenCalledTimes(1)
-  })
-
-  it("closing the tab triggers the browser warning only while there are unsaved changes", async () => {
-    renderWithOnu(<EditPage />)
-    const clean = new Event("beforeunload", { cancelable: true })
-    window.dispatchEvent(clean)
-    expect(clean.defaultPrevented).toBe(false)
-    await userEvent.type(screen.getByLabelText("Role"), "!")
-    const dirty = new Event("beforeunload", { cancelable: true })
-    window.dispatchEvent(dirty)
-    expect(dirty.defaultPrevented).toBe(true)
-    await userEvent.click(screen.getByRole("button", { name: "Discard" }))
-    const discarded = new Event("beforeunload", { cancelable: true })
-    window.dispatchEvent(discarded)
-    expect(discarded.defaultPrevented).toBe(false)
-  })
-
-  it("no warning once the changes are saved", async () => {
-    const navigated = vi.fn((e: MouseEvent) => e.preventDefault())
-    renderWithOnu(<EditPage />)
-    const link = screen.getByRole("link", { name: "All users" })
-    link.addEventListener("click", navigated)
-    await userEvent.type(screen.getByLabelText("Role"), "!")
-    await userEvent.click(screen.getByRole("button", { name: "Save" }))
-    await screen.findByText("User saved")
-    await userEvent.click(link)
-    expect(navigated).toHaveBeenCalled()
-    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
-  })
-
   it("is a sticky side panel on desktop and a fixed bottom bar on phones", () => {
     const { container, rerender } = renderWithOnu(<SaveBar />)
     const bar = () => container.querySelector("[data-slot=save-bar]")!
@@ -229,7 +195,7 @@ describe("SaveBar", () => {
     expect(screen.queryByText("Unsaved changes")).not.toBeInTheDocument()
     rerender(<SaveBar layout="bottom" title="Profile changes" />)
     expect(screen.getByRole("heading", { name: "No changes yet" })).toBeInTheDocument()
-    rerender(<SaveBar layout="bottom" changes={[{ field: "Name", value: "Ali" }]} guard={false} />)
+    rerender(<SaveBar layout="bottom" changes={[{ field: "Name", value: "Ali" }]} />)
     expect(screen.getByRole("heading", { name: "Unsaved changes" })).toBeInTheDocument()
   })
 
@@ -249,14 +215,14 @@ describe("SaveBar", () => {
       if (fail) throw new Error("x")
     })
     const { rerender } = renderWithOnu(
-      <SaveBar changes={[{ field: "Name", description: <em>custom</em> }]} onSave={onSave} guard={false} />,
+      <SaveBar changes={[{ field: "Name", description: <em>custom</em> }]} onSave={onSave} />,
     )
     expect(screen.getByText("custom")).toBeInTheDocument()
     await userEvent.click(screen.getByRole("button", { name: "Save" }))
     expect(await screen.findByRole("alert")).toHaveTextContent("Your changes were not saved")
     fail = false
     await userEvent.click(screen.getByRole("button", { name: "Save" }))
-    rerender(<SaveBar changes={[]} onSave={onSave} guard={false} />)
+    rerender(<SaveBar changes={[]} onSave={onSave} />)
     expect(screen.getByText("Changes saved")).toBeInTheDocument()
   })
 
@@ -269,7 +235,7 @@ describe("SaveBar", () => {
   })
 
   it.each(directions)("speaks Dhivehi (%s)", async (dir) => {
-    renderWithOnu(<SaveBar changes={[{ field: "އީމެއިލް", value: "jane@new.com" }]} guard={false} />, {
+    renderWithOnu(<SaveBar changes={[{ field: "އީމެއިލް", value: "jane@new.com" }]} />, {
       locale: "dv",
       dir,
     })
@@ -320,139 +286,6 @@ describe("save bar helpers", () => {
     expect(describeChanges(before, after, { name: "Name", age: "Age" }, { age: (v) => v + 1 })).toEqual([
       { key: "age", field: "Age", value: 32 },
     ])
-  })
-})
-
-describe("useUnsavedChangesGuard", () => {
-  function Guarded({ dirty, onLeave }: { dirty: boolean; onLeave: (ok: boolean) => void }) {
-    const { confirmLeave, guard, dialog } = useUnsavedChangesGuard(dirty, { interceptLinks: false })
-    return (
-      <>
-        <button type="button" onClick={() => void confirmLeave().then(onLeave)}>
-          Go
-        </button>
-        <button type="button" onClick={() => guard(() => onLeave(true))}>
-          Guarded
-        </button>
-        <a href="/elsewhere">elsewhere</a>
-        {dialog}
-      </>
-    )
-  }
-
-  it("resolves straight away when clean", async () => {
-    const onLeave = vi.fn()
-    renderWithOnu(<Guarded dirty={false} onLeave={onLeave} />)
-    await userEvent.click(screen.getByRole("button", { name: "Go" }))
-    await waitFor(() => expect(onLeave).toHaveBeenCalledWith(true))
-  })
-
-  it("asks when dirty; Escape means stay, and focus returns", async () => {
-    const onLeave = vi.fn()
-    renderWithOnu(<Guarded dirty onLeave={onLeave} />)
-    const go = screen.getByRole("button", { name: "Go" })
-    await userEvent.click(go)
-    await screen.findByRole("alertdialog")
-    await userEvent.keyboard("{Escape}")
-    await waitFor(() => expect(onLeave).toHaveBeenCalledWith(false))
-    await waitFor(() => expect(go).toHaveFocus())
-    await userEvent.click(screen.getByRole("button", { name: "Guarded" }))
-    await userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Leave" }))
-    await waitFor(() => expect(onLeave).toHaveBeenCalledWith(true))
-  })
-
-  it("lets modified clicks, new tabs, downloads, other origins and in-page anchors through", async () => {
-    function Links() {
-      const { dialog } = useUnsavedChangesGuard(true)
-      return (
-        <>
-          <a href="/a">plain</a>
-          <a href="/b" target="_blank">
-            tab
-          </a>
-          <a href="/c" download>
-            dl
-          </a>
-          <a href="https://example.com/x">ext</a>
-          <a href="#section">anchor</a>
-          <a href="#/pages/users">route</a>
-          <a href="#!/pages/roles">bang route</a>
-          <div data-unsaved-guard-ignore="">
-            <a href="/d">ignored</a>
-          </div>
-          {dialog}
-        </>
-      )
-    }
-    renderWithOnu(<Links />)
-    const prevent = (e: Event) => e.preventDefault()
-    document.addEventListener("click", prevent)
-    for (const name of ["tab", "dl", "ext", "anchor", "ignored"]) {
-      fireEvent.click(screen.getByRole("link", { name }))
-      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
-    }
-    fireEvent.click(screen.getByRole("link", { name: "plain" }), { ctrlKey: true })
-    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole("link", { name: "plain" }))
-    expect(await screen.findByRole("alertdialog")).toBeInTheDocument()
-    document.removeEventListener("click", prevent)
-  })
-
-  it.each(["route", "bang route"])("treats hash-router links (%s) as navigation", async (name) => {
-    function Links() {
-      const { dialog } = useUnsavedChangesGuard(true)
-      return (
-        <>
-          <a href="#/pages/users">route</a>
-          <a href="#!/pages/roles">bang route</a>
-          {dialog}
-        </>
-      )
-    }
-    renderWithOnu(<Links />)
-    fireEvent.click(screen.getByRole("link", { name }))
-    expect(await screen.findByRole("alertdialog")).toBeInTheDocument()
-  })
-
-  /** A stand-in for the Navigation API (jsdom has none). */
-  function fakeNavigation() {
-    const navigation = Object.assign(new EventTarget(), { traverseTo: vi.fn(() => ({ finished: Promise.resolve() })) })
-    Object.defineProperty(window, "navigation", { value: navigation, configurable: true })
-    const traverse = (url: string, key = "k1") => {
-      const event = Object.assign(new Event("navigate", { cancelable: true }), {
-        navigationType: "traverse",
-        destination: { url, key },
-      })
-      navigation.dispatchEvent(event)
-      return event
-    }
-    return { navigation, traverse, restore: () => delete (window as { navigation?: unknown }).navigation }
-  }
-
-  it("asks before Back leaves the page, and completes the move on Leave", async () => {
-    const { navigation, traverse, restore } = fakeNavigation()
-    renderWithOnu(<Guarded dirty onLeave={() => {}} />)
-    const back = traverse("/list")
-    expect(back.defaultPrevented).toBe(true)
-    const dialog = await screen.findByRole("alertdialog")
-    await userEvent.click(within(dialog).getByRole("button", { name: "Stay on page" }))
-    expect(navigation.traverseTo).not.toHaveBeenCalled()
-    traverse("#/pages/users", "k2")
-    await userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Leave" }))
-    expect(navigation.traverseTo).toHaveBeenCalledWith("k2")
-    // The repeated move goes through.
-    expect(traverse("/list").defaultPrevented).toBe(false)
-    restore()
-  })
-
-  it("lets Back between in-page anchors, and Back while clean, through", () => {
-    const { traverse, restore } = fakeNavigation()
-    const { rerender } = renderWithOnu(<Guarded dirty onLeave={() => {}} />)
-    expect(traverse(`${window.location.pathname}#details`).defaultPrevented).toBe(false)
-    rerender(<Guarded dirty={false} onLeave={() => {}} />)
-    expect(traverse("/list").defaultPrevented).toBe(false)
-    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
-    restore()
   })
 })
 

@@ -473,9 +473,9 @@
     "import": "@javaabu/onu",
     "figmaUrl": null
   },
-  "form-scaffolding/unsaved-changes-guard": {
-    "title": "useUnsavedChangesGuard",
-    "component": null,
+  "form-scaffolding/unsaved-changes-dialog": {
+    "title": "UnsavedChangesDialog",
+    "component": "UnsavedChangesDialog",
     "import": "@javaabu/onu",
     "figmaUrl": null
   },

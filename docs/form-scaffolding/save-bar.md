@@ -3,7 +3,7 @@ title: SaveBar
 sidebar_position: 13
 ---
 
-The save bar for edit pages, and a floating Save button for long forms. It lists each change in plain words, keeps **Save** disabled until something changed, has a **Discard** button, is a sticky side panel on desktop and a bar fixed to the bottom on phones, and warns before leaving with unsaved changes.
+The save bar for edit pages, and a floating Save button for long forms. It lists each change in plain words, keeps **Save** disabled until something changed, has a **Discard** button, is a sticky side panel on desktop and a bar fixed to the bottom on phones.
 
 ```tsx
 import { Form, SaveBar, describeChanges } from "@javaabu/onu"
@@ -25,7 +25,7 @@ const changes = describeChanges(saved, values, { email: "Email", role: "Role" })
 - **Saving**: inside a [`Form`](./form) the Save button submits it and shows the state passed to `saving` (spinner, no double clicks). Outside a form, pass `form="form-id"`, or `onSave` to save yourself.
 - **On success**: the success message appears; the list empties once your saved values update.
 - **On error**: "Your changes were not saved. Please try again." Pass each message to its field.
-- **Leaving**: while there are unsaved changes, closing or reloading the tab shows the browser's "Leave site?" prompt, and clicking an in-app link (including hash-router links such as `#/users`) or pressing the browser's Back button asks "You have unsaved changes. Leave anyway?". Nothing is asked once changes are saved or discarded. For programmatic visits, use [`useUnsavedChangesGuard`](./unsaved-changes-guard).
+- **Leaving** is handled by the application. React Forms provides navigation protection with its Onu [confirmation dialog](./unsaved-changes-dialog).
 
 ## Floating
 
@@ -39,7 +39,7 @@ On a long form without a change list (an application, a create page), `layout="f
 </Form>
 ```
 
-By default it watches the first other submit button in the same form (or in the form named by `form`). Pass `target` (a ref) to watch something else, such as a footer. It submits the form and shows the explicit `saving` state, or calls `onSave`. Without `changes` or `dirty` it is always enabled and does not guard against leaving; with them, it is disabled until something changed and guards like the full bar. It uses `IntersectionObserver`; without it the button never appears (`forceVisible` shows it regardless).
+By default it watches the first other submit button in the same form (or in the form named by `form`). Pass `target` (a ref) to watch something else, such as a footer. It submits the form and shows the explicit `saving` state, or calls `onSave`. Without `changes` or `dirty` it is always enabled; with them, it is disabled until something changed. It uses `IntersectionObserver`; without it the button never appears (`forceVisible` shows it regardless).
 
 It is full width above the bottom safe area on phones and a pill at the bottom inline end (bottom right in LTR, bottom left in RTL) from `sm`. `className` goes on its wrapper and `classNames.save` on the button. The change list, Discard and the success and error messages are not shown.
 
@@ -62,7 +62,6 @@ Compares the keys in `labels` (in that order) and returns `SaveBarChange[]`. The
 | `errorMessage`               | `ReactNode`                                        | "Your changes were not saved…" |                                                                          |
 | `title`                      | `ReactNode`                                        | "Unsaved changes"              | Panel title while there are changes; it reads "No changes yet" otherwise |
 | `saveLabel` / `discardLabel` | `ReactNode`                                        |                                | Button text                                                              |
-| `guard`                      | `boolean`                                          | `true`                         | Warn before leaving with unsaved changes                                 |
 | `layout`                     | `'responsive' \| 'side' \| 'bottom' \| 'floating'` | `responsive`                   | Force a layout, or only a floating Save button                           |
 | `target`                     | `RefObject<HTMLElement>`                           | form's submit                  | `floating`: element whose visibility is watched                          |
 | `forceVisible`               | `boolean`                                          | `false`                        | `floating`: always show                                                  |
@@ -77,9 +76,7 @@ Whenever the bar is fixed to the bottom (`layout="bottom"`, or `responsive` belo
 - An `<aside>` landmark named "Unsaved changes". The floating layout is a plain submit button (no landmark), rendered only while visible, so it never adds a hidden tab stop; it has the same busy state as the form's main button.
 - The change list and status messages are in a polite live region; errors use `role="alert"`.
 - The phone toggle has `aria-expanded`; buttons are 44px on touch screens.
-- The leave dialog is an alert dialog; focus returns to where it was when the user stays.
 
 | Key               | Action                                   |
 | ----------------- | ---------------------------------------- |
 | <kbd>Enter</kbd>  | Save (from any field, inside the `Form`) |
-| <kbd>Escape</kbd> | Stay on the page (in the leave dialog)   |

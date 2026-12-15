@@ -7,7 +7,6 @@ import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import type { ActiveDateLocale, Translate } from "../../i18n/types"
 import { Button } from "./button"
-import { useUnsavedChangesGuard } from "./unsaved-changes-guard"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"
 import { form as en_form } from "../../locales/en/form"
@@ -50,8 +49,6 @@ export interface SaveBarProps extends Omit<React.ComponentProps<"aside">, "title
   title?: React.ReactNode
   saveLabel?: React.ReactNode
   discardLabel?: React.ReactNode
-  /** Warn before leaving with unsaved changes (beforeunload + in-app links). Default `true`. */
-  guard?: boolean
   /**
    * `responsive` (default): sticky side panel from `lg`, fixed bottom bar on phones.
    * `side` / `bottom` force one layout. `floating`: only the Save button, floating at
@@ -189,8 +186,7 @@ function useOutOfView(
 /**
  * The edit-page save bar: lists each change in plain words, keeps Save
  * disabled until something changed, Discard restores, a sticky side panel on
- * desktop and a fixed bottom bar on phones, and warns before leaving with
- * unsaved changes. `layout="floating"` is just a Save button that floats
+ * desktop and a fixed bottom bar on phones. `layout="floating"` is just a Save button that floats
  * while the form's own submit button is scrolled out of view, for long forms.
  */
 export function SaveBar({
@@ -206,7 +202,6 @@ export function SaveBar({
   title,
   saveLabel,
   discardLabel,
-  guard = true,
   layout = "responsive",
   target,
   forceVisible = false,
@@ -225,7 +220,6 @@ export function SaveBar({
   const dirty = dirtyProp ?? changes.length > 0
   const saving = savingProp ?? ownSaving
   const status = statusProp ?? (onSave ? ownStatus : "idle")
-  const { dialog } = useUnsavedChangesGuard(guard && dirty && !saving, { interceptLinks: guard, beforeUnload: guard })
 
   async function save() {
     if (!onSave || saving) return
@@ -269,25 +263,22 @@ export function SaveBar({
     // Without change tracking (no `changes` or `dirty`), the form can always be saved.
     const canSave = dirtyProp ?? (changesProp ? changesProp.length > 0 : true)
     return (
-      <>
-        <span ref={anchorRef} data-slot="save-bar-anchor" className="contents">
-          {forceVisible || outOfView ? (
-            <div
-              data-slot="save-bar"
-              data-layout="floating"
-              data-dirty={dirty || undefined}
-              className={cn(
-                "inset-x-4 sm:inset-x-auto sm:end-6 fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 animate-in fade-in-0 slide-in-from-bottom-2",
-                className,
-              )}
-              {...(props as React.ComponentProps<"div">)}
-            >
-              {saveButton(!canSave, "sm:w-auto px-5 w-full rounded-full shadow-popup")}
-            </div>
-          ) : null}
-        </span>
-        {guard ? dialog : null}
-      </>
+      <span ref={anchorRef} data-slot="save-bar-anchor" className="contents">
+        {forceVisible || outOfView ? (
+          <div
+            data-slot="save-bar"
+            data-layout="floating"
+            data-dirty={dirty || undefined}
+            className={cn(
+              "inset-x-4 sm:inset-x-auto sm:end-6 fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 animate-in fade-in-0 slide-in-from-bottom-2",
+              className,
+            )}
+            {...(props as React.ComponentProps<"div">)}
+          >
+            {saveButton(!canSave, "sm:w-auto px-5 w-full rounded-full shadow-popup")}
+          </div>
+        ) : null}
+      </span>
     )
   }
 
@@ -402,7 +393,6 @@ export function SaveBar({
       {bottom || responsive ? (
         <div aria-hidden="true" data-slot="save-bar-spacer" className={cn("h-32", responsive && "lg:hidden")} />
       ) : null}
-      {guard ? dialog : null}
     </>
   )
 }

@@ -69,7 +69,6 @@ export default function CreatePage() {
           onSuccess={() => {
             const record = created.current
             if (!record) return
-            // Saved: nothing is unsaved any more, so the guard lets us leave.
             setValues(EMPTY_VALUES)
             toast.success(tr("Application created", "އެޕްލިކޭޝަން އުފެއްދިއްޖެ"), { description: record.reference })
             setTimeout(() => void navigate(showHref(record.id)), 0)
