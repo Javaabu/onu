@@ -100,8 +100,7 @@ function PlaceSearchBoxControl({
   const field = useFormField()
   const control = useFormFieldControl({ id, name, required, disabled: disabledProp })
   const disabled = control.disabled
-  const inputRef = React.useRef<HTMLInputElement>(null)
-  const { fieldProps } = useThaanaField(inputRef, thaana)
+  const { ref: inputRef, fieldProps } = useThaanaField<HTMLInputElement>(thaana)
   const { query, setQuery, results, status, reset, retry } = usePlaceSearchBox({ search, minChars, debounce })
   const [open, setOpen] = React.useState(false)
   const [active, setActive] = React.useState(-1)

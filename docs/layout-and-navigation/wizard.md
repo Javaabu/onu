@@ -25,11 +25,11 @@ import { Wizard } from "@javaabu/onu"
 />
 ```
 
-`validate` can be async. While it runs, Next shows a spinner and ignores further clicks. If it returns `false`, the step is marked "Has errors" and the wizard stays.
+Your `validate` callback can be asynchronous. Next shows a spinner while it runs. If validation returns `false`, the wizard marks the current step "Has errors" and stays there. On the last step, Finish ignores further clicks until `onComplete` settles.
 
 ## Navigation
 
-- **Next** validates the current step (`validate`, then `onValidateStep`) and moves on; on the last step it calls `onComplete`.
+- **Next** validates the current step (`validate`, then `onValidateStep`) and moves on; on the last step it calls `onComplete`. A `validate`, `onValidateStep` or `onComplete` that rejects marks the step as having errors, as a failed validation does.
 - **Back** never validates.
 - With `linear` (default), users can jump back to completed steps, and forward to the furthest unlocked step. `linear={false}` lets them jump anywhere.
 - `errorSteps={["address"]}` marks steps with server-side errors.

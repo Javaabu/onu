@@ -7,6 +7,7 @@ import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Button } from "../../ui/button"
+import { FieldValue } from "../form/_field-value"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { joinIds } from "./_choice-label"
@@ -58,8 +59,7 @@ function FilterInput({
   disabled?: boolean
   className?: string
 }) {
-  const ref = React.useRef<HTMLInputElement>(null)
-  const { fieldProps } = useThaanaField(ref, thaana)
+  const { ref, fieldProps } = useThaanaField<HTMLInputElement>(thaana)
   return (
     <div className="relative">
       <Icon
@@ -440,9 +440,7 @@ function DualListboxControl({
         </div>
         {pane("chosen")}
       </div>
-      {name
-        ? value.map((v) => <input key={v} type="hidden" name={name.endsWith("[]") ? name : `${name}[]`} value={v} />)
-        : null}
+      <FieldValue name={name} value={value} control={id} disabled={disabled} />
       {region}
     </div>
   )

@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
 
 import { cn } from "../../lib/utils"
+import { FieldValue } from "../form/_field-value"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { normalizeOptions, type ChoiceOptionInput } from "./options"
@@ -123,7 +124,7 @@ function SegmentedControlRoot({
           </ToggleGroupPrimitive.Item>
         ))}
       </ToggleGroupPrimitive.Root>
-      {name ? <input type="hidden" name={name} value={value} /> : null}
+      <FieldValue name={name} value={value} control={rootProps.id} disabled={rootProps.disabled} />
     </>
   )
 }

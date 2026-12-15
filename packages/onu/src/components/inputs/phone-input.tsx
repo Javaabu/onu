@@ -14,6 +14,7 @@ import { cn } from "../../lib/utils"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "../../ui/command"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../../ui/input-group"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
+import { FieldValue } from "../form/_field-value"
 import { useFormFieldControl } from "../form/form-field"
 import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
@@ -206,29 +207,39 @@ function PhoneInputControl({
 }: PhoneInputProps) {
   const { locale } = useI18n()
   const [value, setValue] = useControllableState<string | undefined>(valueProp, defaultValue, onValueChange)
-  const controlProps = useFormFieldControl(props)
+  // `name` goes on the submitted E.164 value, not on the formatted text box.
+  const { name, ...controlProps } = useFormFieldControl(props)
   const labels = useCountryLabels(locale.code)
 
   return (
-    <PhoneField
-      {...controlProps}
-      value={value ?? ""}
-      onChange={(next?: string) => setValue(next || undefined)}
-      defaultCountry={defaultCountry}
-      countries={countries}
-      international={international}
-      onCountryChange={onCountryChange}
-      labels={labels}
-      flags={flags}
-      addInternationalOption={allowInternational}
-      countrySelectComponent={countrySelect ? CountrySelect : NoCountrySelect}
-      countrySelectProps={{ classNames }}
-      containerComponent={Container}
-      inputComponent={InputGroupInput}
-      numberInputProps={{ className: cn("tabular-nums", classNames?.input), dir: "ltr" }}
-      autoComplete={props.autoComplete ?? "tel"}
-      inputMode="tel"
-      className={cn(classNames?.root, className)}
-    />
+    <>
+      <PhoneField
+        {...controlProps}
+        value={value ?? ""}
+        onChange={(next?: string) => setValue(next || undefined)}
+        defaultCountry={defaultCountry}
+        countries={countries}
+        international={international}
+        onCountryChange={onCountryChange}
+        labels={labels}
+        flags={flags}
+        addInternationalOption={allowInternational}
+        countrySelectComponent={countrySelect ? CountrySelect : NoCountrySelect}
+        countrySelectProps={{ classNames }}
+        containerComponent={Container}
+        inputComponent={InputGroupInput}
+        numberInputProps={{ className: cn("tabular-nums", classNames?.input), dir: "ltr" }}
+        autoComplete={props.autoComplete ?? "tel"}
+        inputMode="tel"
+        className={cn(classNames?.root, className)}
+      />
+      <FieldValue
+        name={name}
+        value={value}
+        control={controlProps.id}
+        disabled={controlProps.disabled}
+        form={props.form}
+      />
+    </>
   )
 }

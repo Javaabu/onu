@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
+import { FieldValue } from "../form/_field-value"
 import { useFormField, useFormFieldControl } from "../form/form-field"
 import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
@@ -178,7 +179,7 @@ function RatingControl({
         className={cn(ratingVariants({ size }), disabled && "opacity-50", className)}
       >
         {stars}
-        {name ? <input type="hidden" name={name} value={value} /> : null}
+        <FieldValue name={name} value={value} control={rest.id} disabled={disabled} />
       </div>
     )
   }
@@ -206,7 +207,7 @@ function RatingControl({
       )}
     >
       {stars}
-      {name ? <input type="hidden" name={name} value={value} /> : null}
+      <FieldValue name={name} value={value} control={rest.id} disabled={disabled} />
     </div>
   )
 }

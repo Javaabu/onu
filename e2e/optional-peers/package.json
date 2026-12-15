@@ -1,0 +1,19 @@
+{
+  "name": "onu-optional-peers-fixture",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@javaabu/i18n": "^0.2.0",
+    "@javaabu/onu": "file:ONU_TARBALL",
+    "next": "^16.4.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "recharts": "^3.10.1",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

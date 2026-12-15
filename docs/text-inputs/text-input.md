@@ -47,7 +47,7 @@ Addons sit at the inline start and end, so they swap sides in RTL.
 
 For a sign-in form, pass `autoComplete="username"` to the email field so password managers pair it with the password field.
 
-Onu preserves the URL when the user leaves the field. Apply `normalizeUrl(value, protocol?)` in your own handler if needed. For site-relative paths, use a text field with `inputMode="url"` to avoid the browser’s absolute URL restriction.
+Onu preserves the URL when the user leaves the field. Apply `normalizeUrl(value, protocol?)` in your own handler if needed. It treats `localhost:3000` as a host and port. For site-relative paths, use a text field with `inputMode="url"` to avoid the browser’s absolute URL restriction.
 
 ## Props
 

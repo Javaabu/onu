@@ -8,7 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group"
 import { DateCalendar } from "./date-calendar"
 import { CalendarHeader } from "./_calendar-header"
 import { PeriodGrid } from "./_period-grid"
-import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
+import { PickerShell, type PickerFieldProps } from "./_picker-shell"
 import { DEFAULT_DATE_FORMAT, formatDate, toISODate, yearBlockStart, type DateRangeValue } from "./_utils"
 import { withFormField } from "../form/with-form-field"
 import { registerEnglish } from "../../i18n/english"
@@ -114,6 +114,8 @@ function ReportingPeriodPickerControl({
   const display = value ? describe(value) : null
 
   const commit = (next: ReportingPeriod, close: () => void) => {
+    // A custom range left half-picked is abandoned; closing must not turn it into the value.
+    setPending(null)
     setValue({ ...next, from: startOfDay(next.from), to: endOfDay(next.to) })
     close()
   }
@@ -128,13 +130,11 @@ function ReportingPeriodPickerControl({
       placeholder={placeholder ?? t("date.selectPeriod")}
       panelLabel={t("date.choosePeriod")}
       announcement={display ? t("date.selected", { value: display }) : ""}
-      hidden={(name) => (
-        <>
-          <HiddenInput name={`${name}[type]`} value={value?.type ?? ""} />
-          <HiddenInput name={`${name}[from]`} value={value ? toISODate(value.from) : ""} />
-          <HiddenInput name={`${name}[to]`} value={value ? toISODate(value.to) : ""} />
-        </>
-      )}
+      submit={(name) => [
+        [`${name}[type]`, value?.type ?? ""],
+        [`${name}[from]`, value ? toISODate(value.from) : ""],
+        [`${name}[to]`, value ? toISODate(value.to) : ""],
+      ]}
       onClear={() => {
         setValue(null)
         setPending(null)
@@ -247,7 +247,6 @@ function ReportingPeriodPickerControl({
               onSelect={(range) => {
                 setPending(range)
                 if (range.from && range.to && range.from.getTime() !== range.to.getTime()) {
-                  setPending(null)
                   commit({ type: "custom", from: range.from, to: range.to }, close)
                 }
               }}

@@ -7,6 +7,7 @@ import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { Button, buttonVariants } from "../../ui/button"
 import { useFormField, useFormFieldControl } from "../form/form-field"
+import { useFocusAfterRender } from "../../hooks/use-focus-after-render"
 import { useMergedRef } from "../../hooks/use-merged-ref"
 import { FileRow } from "./_file-row"
 import type { ExistingAttachment } from "./additional-files-upload"
@@ -223,7 +224,7 @@ function FileInputControl<R = unknown>({
   const [announcement, setAnnouncement] = React.useState("")
   const [dragActive, setDragActive] = React.useState(false)
   // Focus moves back to the input after a removal, once it has re-rendered (it may have been disabled).
-  const [focusRequest, setFocusRequest] = React.useState(0)
+  const refocus = useFocusAfterRender(local)
   const options: FileValidationOptions = { accept, maxSize, minSize, maxFiles }
   const message = useRejectionMessage(options)
   const statusId = React.useId()
@@ -297,10 +298,6 @@ function FileInputControl<R = unknown>({
     syncInputFiles(local.current, uploads ? NO_FILES : entries.filter(isLocalFile))
   }, [entries, uploads])
 
-  React.useEffect(() => {
-    if (focusRequest) local.current?.focus()
-  }, [focusRequest])
-
   function setEntries(next: FileInputEntry<R>[]) {
     entriesRef.current = next
     setEntriesState(next)
@@ -360,6 +357,7 @@ function FileInputControl<R = unknown>({
       if (hasFiles(e.dataTransfer)) e.preventDefault()
     }
     const drop = (e: DragEvent) => {
+      if (!hasFiles(e.dataTransfer)) return
       const target = e.target as HTMLInputElement | null
       if (!(target?.tagName === "INPUT" && target.type === "file")) e.preventDefault()
     }
@@ -377,8 +375,6 @@ function FileInputControl<R = unknown>({
     event.dataTransfer.dropEffect = blocked ? "none" : "copy"
     if (!blocked) setDragActive(true)
   }
-
-  const refocus = () => setFocusRequest((n) => n + 1)
 
   const removeEntry = (entry: FileInputEntry<R>) => {
     setEntries(entriesRef.current.filter((e) => e !== entry))

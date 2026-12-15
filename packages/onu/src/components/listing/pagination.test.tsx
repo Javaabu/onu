@@ -61,6 +61,14 @@ describe("Pagination", () => {
     expect(onPageChange).toHaveBeenCalledWith(6)
   })
 
+  it("renders a button for any page whose owner supplies no URL", () => {
+    renderWithOnu(
+      <Pagination page={2} lastPage={3} getPageHref={(p) => (p === 1 ? "/users?tab=active&p=1" : undefined)} />,
+    )
+    expect(screen.getByRole("link", { name: "Go to previous page" })).toHaveAttribute("href", "/users?tab=active&p=1")
+    expect(screen.getByRole("button", { name: "Go to next page" })).toBeEnabled()
+  })
+
   it("renders links through the provider's link component", async () => {
     const onPageChange = vi.fn()
     renderWithOnu(

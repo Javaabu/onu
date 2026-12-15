@@ -39,7 +39,7 @@ An app that already wraps `OnuProvider` in `ThemeProvider` keeps working: `OnuPr
 | ----------------- | ----------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------- |
 | `defaultTheme`    | `"light" \| "dark" \| "system"`                       | `"system"`    | Theme when the user hasn't chosen one                                                               |
 | `forcedTheme`     | `"light" \| "dark"`                                   |               | Fix the theme: no persistence, the user's choice is ignored                                         |
-| `themeStorageKey` | `string`                                              | `"onu-theme"` | `localStorage` key for the user's choice; pass the same key to `themeScript()`                     |
+| `themeStorageKey` | `string`                                              | `"onu-theme"` | `localStorage` key for the user's choice; use `themeScript({ storageKey: themeStorageKey })`                     |
 | `theme`           | `boolean`                                             | `true`        | `false` leaves the theme to the app. Ignored when nested or inside a `ThemeProvider`                |
 | `dir`             | `"ltr" \| "rtl"`                                      | from locale   | Override the direction of Onu's components (the `@javaabu/i18n` locale's by default)               |
 | `density`         | `"compact" \| "default" \| "comfortable" \| "touch"`  | `"default"`   | Density mode                                                                                        |

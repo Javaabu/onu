@@ -8,7 +8,7 @@ import { I18nProvider } from "@javaabu/i18n/react"
 
 import { attachTranslator } from "../src/i18n/english"
 import type { ActiveDateLocale, Translate } from "../src/i18n/types"
-import { createTranslate } from "../src/i18n/use-i18n"
+import { createTranslate } from "../src/i18n/translate"
 import { dv } from "../src/locales/dv"
 import { OnuProvider, type OnuProviderProps } from "../src/providers/onu-provider"
 

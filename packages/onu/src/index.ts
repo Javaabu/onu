@@ -4,6 +4,7 @@ export * from "./icons"
 export * from "./providers/onu-provider"
 export { Locale, useLocaleCode, type LocaleProps } from "./providers/locale"
 export * from "./providers/theme-provider"
+export { themeScript, type ResolvedTheme, type Theme, type ThemeScriptOptions } from "./providers/theme-script"
 export {
   NAMESPACES,
   type Namespace,
@@ -14,7 +15,7 @@ export {
   type Translate,
   type TranslateParams,
 } from "./i18n/types"
-export { onuTranslate } from "./i18n/use-i18n"
+export { onuTranslate } from "./i18n/translate"
 export { en, dv, locales, BUILT_IN_LOCALES, type BuiltInLocaleCode } from "./locales"
 export { useIsMobile } from "./hooks/use-mobile"
 export { useMediaQuery, useCoarsePointer, useNoHover } from "./hooks/use-media-query"

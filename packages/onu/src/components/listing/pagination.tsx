@@ -57,7 +57,7 @@ export interface PaginationProps
   onPerPageChange?: (perPage: number) => void
   perPageOptions?: number[]
   /** Render pages as links. Uses `OnuProvider linkComponent` (e.g. Inertia's `Link`). */
-  getPageHref?: (page: number) => string
+  getPageHref?: (page: number) => string | undefined
   /** Show numbered page buttons (Ant-style; the current page is outlined in the brand colour). They collapse to "Page 2 of 13" on phones. Default `true`; `false` shows only Previous / Next with their labels. */
   numbered?: boolean
   /** The "Showing 26–50 of 312 users" text. Default `true`. */
@@ -116,8 +116,7 @@ export function Pagination({
 
   const hrefFor = (target: number) => {
     if (target === page) return undefined
-    if (getPageHref) return getPageHref(target)
-    return undefined
+    return getPageHref?.(target)
   }
 
   const go = (target: number) => (event: React.MouseEvent) => {

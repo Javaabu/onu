@@ -43,7 +43,12 @@ describe("Input fields", () => {
     expect(input.closest("[data-slot=form-field]")).toHaveAttribute("data-label-layout", "inline")
     expect(input.closest(".field-control")).toBeInTheDocument()
     expect(input).toHaveAccessibleDescription("Check the format. Invalid value.")
-    expect(input).toHaveAttribute("aria-required", "true")
+    if (input instanceof HTMLButtonElement) {
+      expect(input).not.toHaveAttribute("required")
+      expect(input).not.toHaveAttribute("aria-required")
+    } else {
+      expect(input).toHaveAttribute("aria-required", "true")
+    }
     expect(input).toHaveAttribute("aria-invalid", "true")
     expect(input).not.toHaveAttribute("help")
     expect(input).not.toHaveAttribute("error")

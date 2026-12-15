@@ -37,7 +37,7 @@ function delay<T>(value: T, ms = 400) {
 }
 
 export default function SearchableSelectDemo() {
-  const [atoll, setAtoll] = React.useState("")
+  const [atoll, setAtoll] = React.useState<string | null>(null)
   const [island, setIsland] = React.useState<string | null>(null)
   const [atoll2, setAtoll2] = React.useState("K")
   return (
@@ -142,7 +142,7 @@ export default function SearchableSelectDemo() {
         description="Search the islands in the selected atoll."
         className="max-w-md gap-4 grid"
       >
-        <Select label="Atoll" options={atolls} value={atoll2} onValueChange={setAtoll2} />
+        <Select label="Atoll" options={atolls} value={atoll2} onValueChange={(value) => setAtoll2(value ?? "")} />
         <AsyncSelect
           label="Islands"
           key={atoll2}

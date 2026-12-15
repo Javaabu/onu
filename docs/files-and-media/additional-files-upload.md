@@ -60,7 +60,7 @@ Supports the [shared field props](../form-scaffolding/form-field) including `lab
 
 - Each file's buttons are named with the file ("Remove Lease agreement.pdf", "Restore …").
 - Marking a file for removal shows "Will be removed" as text (not only a strike-through), announces it, and moves focus to the Restore button.
-- Removing a new file returns focus to the "Add files" picker.
+- When the owner removes the requested file, focus returns to the "Add files" picker, even if the picker was disabled because `remaining` was zero.
 
 | Key                                          | Action                                                 |
 | -------------------------------------------- | ------------------------------------------------------ |

@@ -28,7 +28,7 @@ function MyToggle() {
 }
 ```
 
-It sets `class="dark"`, `data-theme` and `color-scheme` on `<html>`, so dialogs and menus in portals follow it. In server-rendered apps, add `themeScript()` to `<head>` to apply the stored theme before the page paints: `<script dangerouslySetInnerHTML={{ __html: themeScript() }} />` (pass your `themeStorageKey` and `defaultTheme` if you changed them).
+It sets `class="dark"`, `data-theme` and `color-scheme` on `<html>`, so dialogs and menus in portals follow it. In server-rendered apps, add `themeScript()` to `<head>` to apply the stored theme before the page paints: `<script dangerouslySetInnerHTML={{ __html: themeScript() }} />`. Pass [the same options](../guides/dark-mode) to the script and provider, including `storageKey`, `defaultTheme` and `forcedTheme`.
 
 ## Props
 

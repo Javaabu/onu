@@ -18,6 +18,8 @@ Maps in the web app use Google Maps when `VITE_GOOGLE_MAPS_API_KEY` (and optiona
 
 A component is done only when it meets the [component checklist](REQUIREMENTS.md#21-component-definition-of-done): light/dark, LTR/RTL, `dv` locale, `thaana` prop for free text, tokens-only colours, responsive and touch-friendly, `className`/`classNames` overrides, `asChild` where the component renders one element an app may need to replace (links, buttons, triggers), WCAG 2.2 AA with axe tests, unit tests, a showcase demo in `web/src/showcase`, a docs page in `docs/`, and a changeset.
 
+Follow the [design system boundary](docs/guides/design-system-boundary.md). Keep rendering, keyboard interaction, focus and transient UI state in Onu. The application or React Forms owns model binding, validation, submission and transport.
+
 ## Where things go
 
 | What                 | Where                                                                                                                                       |
@@ -41,6 +43,7 @@ A component is done only when it meets the [component checklist](REQUIREMENTS.md
 - Never import `src/icons/lucide-map` in a component. `OnuProvider` loads the default set on demand, so neither a single component nor the provider ships ~250 icons. ESLint and `src/icons/icon-imports.test.ts` enforce this, and `pnpm --filter @javaabu/onu size` checks the bundle budgets.
 - Built-in strings: lines use Laravel syntax (`:param`, `one|other`, `{0} …|[1,*] …`; Dhivehi plurals say which counts each form is for, since Laravel has no Dhivehi plural rule) and reach apps as `onu::<namespace>` lines of `@javaabu/i18n`. Components get `t` from `useI18n()` (`src/i18n/use-i18n.ts`, or `useDateI18n()` when they format dates): `t("form.required")` reads `onu::form.required`, and a numeric `count` picks the plural. A module that uses `t("form.…")` registers the English namespaces it uses at the top level, e.g. `registerEnglish({ form: en_form })` with `import { form as en_form } from "../../locales/en/form"`. Never import the whole locale (`src/locales`, `locales/en/messages`) in a component, so a bundle carries only the English text of the components it uses. `src/i18n/english-registry.test.ts` checks this.
 - Portalled content (dialogs, popovers, menus, selects, tooltips, sheets, drawers) renders outside its `<Locale>`, so spread `usePortalLocale()` (`src/i18n/locale-scope.ts`) onto the content element; it gives `lang` and `dir` inside a `<Locale>` and nothing elsewhere. Read the locale code with `useI18n().localeCode`, never `translator.getLocale()`, so a `<Locale>` is respected.
+- Start a module with `"use client"` when it uses state, effects or context (its own hooks or Onu's, such as `useI18n`). The build keeps the directive only on those modules, so pure helpers (`cn`, `themeScript`, `/thaana` conversion, `/export`) stay callable from React Server Components. `src/use-client.test.ts` checks this.
 - Every `package.json` export has a `size-limit` budget (`pnpm --filter @javaabu/onu size`, run in CI). When a change grows an entry on purpose, raise its budget in the same PR and say why; keep budgets a little above the measured size.
 - Prefer shadcn/ui or an approved library from the [dependency policy](REQUIREMENTS.md#4-dependency-policy) before building from scratch. Record new dependencies in `DEPENDENCIES.md`.
 - Add a changeset: `pnpm changeset`.
@@ -58,10 +61,12 @@ The files in `packages/onu/src/ui` started as shadcn/ui's components (Radix base
 
 E2E (Playwright) runs in two tiers:
 
-- **Smoke, on pull requests.** The **E2E smoke** workflow runs `e2e/a11y.spec.ts` and `e2e/thaana.spec.ts` in Chromium, with no screenshots, when a pull request touches `packages/onu/**`, `web/**` or `e2e/**`.
+- **Smoke, on pull requests.** The **E2E smoke** workflow runs `e2e/a11y.spec.ts`, `e2e/thaana.spec.ts` and `e2e/browser.spec.ts` in Chromium, with no screenshots, when a pull request touches `packages/onu/**`, `web/**` or `e2e/**`.
 - **Full, on demand.** The **E2E** workflow (accessibility in five browsers, and Chromium screenshots) is slow, so CI runs it only when the last commit pushed to `main` starts with `e2e` (for example `e2e: new date picker`), or when you run it by hand from the Actions tab.
 
-Run either locally with `pnpm e2e:chromium`, adding the two spec files for the smoke tier.
+Run either locally with `pnpm e2e:chromium`, adding the three spec files for the smoke tier.
+
+`e2e/browser.spec.ts` covers behaviour jsdom can't show (focus after re-renders, inert modal backgrounds, `IntersectionObserver`, downloads, chart layout). Each scenario is a small page in `web/src/e2e/<name>.harness.tsx`, served at `#/e2e/<name>` and left out of the navigation and the a11y and visual runs.
 
 Server rendering has its own check. The **Server rendering** workflow builds the Next.js app in `e2e/nextjs` against the workspace copy of Onu, then checks its server HTML and hydration in English and Dhivehi, when a pull request touches `packages/onu/**` or `e2e/nextjs/**`. Run it locally with `pnpm build && pnpm --filter onu-nextjs-fixture build && pnpm --filter onu-nextjs-fixture test:ssr`.
 

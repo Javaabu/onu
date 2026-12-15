@@ -195,7 +195,7 @@ export default function MyDocumentsPage() {
             error={errors.category}
             required
             value={form.category}
-            onValueChange={(v) => setForm((f) => ({ ...f, category: v }))}
+            onValueChange={(v) => setForm((f) => ({ ...f, category: v ?? "" }))}
             placeholder={tr("Choose…", "ހޮވާ…")}
             options={CATEGORIES.map((c) => ({ value: c, label: categoryLabel[c] }))}
           />

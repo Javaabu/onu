@@ -1,3 +1,4 @@
+import * as React from "react"
 import { act, renderHook } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -143,6 +144,16 @@ describe("useListingState", () => {
     expect(onValueChange).not.toHaveBeenCalled()
     act(() => result.current.setPage(2))
     expect(onValueChange).toHaveBeenCalledWith(expect.objectContaining({ page: 2 }))
+  })
+
+  it("reports only user changes under StrictMode, even when the parent re-renders", () => {
+    const onValueChange = vi.fn()
+    const { result, rerender } = renderHook(() => useListingState({ onValueChange }), { wrapper: React.StrictMode })
+    rerender()
+    expect(onValueChange).not.toHaveBeenCalled()
+    act(() => result.current.setSearch("މާލެ"))
+    rerender()
+    expect(onValueChange).toHaveBeenCalledTimes(1)
   })
 
   it("knows empty filter values", () => {

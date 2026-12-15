@@ -6,8 +6,9 @@ import { describe, expect, it, vi } from "vitest"
 
 import "../../test/prosemirror"
 
-import { directions, expectNoA11yViolations, renderWithOnu } from "../../test/utils"
+import { directions, expectNoA11yViolations, renderWithOnu, testTranslator } from "../../test/utils"
 import { FormField } from "../components/form/form-field"
+import { dv } from "../locales/dv"
 import { formatShortcut } from "./_toolbar"
 import { WysiwygEditor, type WysiwygEditorProps } from "./wysiwyg-editor"
 
@@ -373,6 +374,23 @@ describe("WysiwygEditor", () => {
     expect(button("Text style: Paragraph")).toHaveFocus()
   })
 
+  it("keeps a tab stop on the first enabled control when the roving one is disabled", async () => {
+    const { editor } = await setup({ defaultValue: "<pre><code>const a = 1</code></pre>" })
+    act(() => {
+      editor.commands.focus("start")
+    })
+    await waitFor(() => expect(button(/Text style/)).toBeDisabled())
+    await waitFor(() => expect(button("Bold")).toHaveAttribute("tabindex", "0"))
+    const stops = toolbar().querySelectorAll("[data-toolbar-item][tabindex='0']")
+    expect(stops).toHaveLength(1)
+    act(() => {
+      editor.view.someProp("handleKeyDown", (f) =>
+        f(editor.view, new KeyboardEvent("keydown", { key: "F10", altKey: true })),
+      )
+    })
+    expect(button("Bold")).toHaveFocus()
+  })
+
   it.each(directions)("mirrors arrow keys in %s", async (dir) => {
     await setup({}, { dir })
     const first = button("Text style: Paragraph")
@@ -469,6 +487,42 @@ describe("WysiwygEditor", () => {
   it("accepts Thaana options", async () => {
     const { editor } = await setup({ thaana: { defaultEnabled: false, toggleShortcut: false } })
     expect(editor.storage.thaanaKeyboard.enabled).toBe(false)
+  })
+
+  it("keeps typed content when thaana is toggled", async () => {
+    const editors: Editor[] = []
+    const ui = (thaana: boolean) => (
+      <WysiwygEditor
+        aria-label="Story"
+        name="body"
+        defaultValue="<p>Hello</p>"
+        thaana={thaana}
+        onReady={(e) => editors.push(e)}
+      />
+    )
+    const { rerender, container } = renderWithOnu(ui(false))
+    await waitFor(() => expect(editors).toHaveLength(1))
+    act(() => {
+      editors[0]!.commands.setContent("<p>Typed text</p>", { emitUpdate: true })
+    })
+    const hidden = container.querySelector<HTMLInputElement>("input[name=body]")!
+    expect(hidden.value).toContain("Typed text")
+    rerender(ui(true))
+    await waitFor(() => expect(editors).toHaveLength(2))
+    expect(editors[1]!.getText()).toBe("Typed text")
+    expect(hidden.value).toContain("Typed text")
+  })
+
+  it("updates the placeholder when the locale changes", async () => {
+    const translator = testTranslator()
+    translator.load(dv, { locale: "dv" })
+    const { container } = renderWithOnu(<WysiwygEditor aria-label="Story" />, { translator })
+    await screen.findByRole("textbox", { name: "Story" })
+    await waitFor(() => expect(container.querySelector("[data-placeholder='Start writing…']")).toBeInTheDocument())
+    act(() => {
+      translator.setLocale("dv")
+    })
+    await waitFor(() => expect(container.querySelector("[data-placeholder='ލިޔަން ފައްޓަވާ…']")).toBeInTheDocument())
   })
 
   it("shows Dhivehi strings", async () => {

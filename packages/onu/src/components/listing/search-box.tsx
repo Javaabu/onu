@@ -66,8 +66,8 @@ function SearchBoxControl({
 }: SearchBoxProps) {
   const { t } = useI18n()
   const local = React.useRef<HTMLInputElement>(null)
-  const merged = useMergedRef(local, ref)
-  const { fieldProps } = useThaanaField(local, thaana)
+  const { ref: thaanaRef, fieldProps } = useThaanaField<HTMLInputElement>(thaana)
+  const merged = useMergedRef(local, thaanaRef, ref)
   const field = useFormField()
   const controlProps = useFormFieldControl(props)
 
@@ -135,6 +135,8 @@ function SearchBoxControl({
             size="icon-xs"
             aria-label={t("listing.clearSearchInput")}
             className="touch:size-11"
+            // Keep focus in the box: a blur here would submit the draft just before the click submits "".
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
               change("")
               if (applied !== "") submit("")

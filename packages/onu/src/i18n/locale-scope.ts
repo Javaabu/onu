@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 /** A `<Locale>` subtree: the locale its Onu components translate and format in, and its `lang` and `dir`. */

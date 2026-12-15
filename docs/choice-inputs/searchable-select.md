@@ -110,7 +110,9 @@ While `onCreate` runs the row shows "Creating…"; if it throws, the row shows "
 
 ## Dependent fields
 
-A field whose options depend on another (atoll → island): pass `parentValue`. The field is disabled until the parent has a value (the placeholder says which field to fill first) and **clears itself whenever the parent changes**: `onValueChange(null)` (or `[]` for multiple) is called. `options` can then be a map keyed by the parent value or a function of it. To load options asynchronously, supply a loader to [AsyncSelect](./async-select).
+Pass `parentValue` when one field depends on another, such as island on atoll. Until the parent has a value the field is disabled. Set `parentLabel` to tell users which field to fill first. Supply `options` as a map keyed by the parent value or a function of it.
+
+Changing the parent clears a previous selection via `onValueChange(null, null)` or `onValueChange([], [])` for multiple selections. The field keeps a value supplied together with the new parent or while waiting for the first parent value. For remote options, pass your loader to [AsyncSelect](./async-select) or use [ApiSelect in React Forms](./api-select).
 
 ```tsx
 import { SearchableSelect, Select } from '@javaabu/onu';
@@ -119,10 +121,6 @@ import { SearchableSelect, Select } from '@javaabu/onu';
 
 // Static map
 <SearchableSelect parentValue={atoll} parentLabel="an atoll" options={{ K: kaafuIslands, S: seenuIslands }} />
-
-// Loaded and cached per parent
-
-// From an API: GET /api/islands?atoll_id=K&search=…
 ```
 
 | Prop                            | Type                                                           | Default       | Description                                         |

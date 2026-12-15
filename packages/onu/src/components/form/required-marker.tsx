@@ -1,3 +1,5 @@
+"use client"
+
 import { cn } from "../../lib/utils"
 import { registerEnglish } from "../../i18n/english"
 import { common as en_common } from "../../locales/en/common"

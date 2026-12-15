@@ -14,6 +14,7 @@ Onu (`@javaabu/onu`) is Javaabu's React UI library: shadcn/ui (Radix base) and T
 | `web`                 | Docs and demo site: `src/showcase/<group>/<name>.demo.tsx`, `src/pages/<group>/<name>.page.tsx`                            |
 | `docs`                | Markdown docs, one page per component (`docs/<group>/<name>.md`)                                                           |
 | `scripts/llms.mjs`    | Builds `llms.txt`, `llms-full.txt` and `docs/*.md` for AI assistants from `docs/`                                          |
+| `scripts/boost.mjs`   | Copies the plugin skill into the package for Laravel Boost; `--check` checks each package ships its Boost files            |
 | `e2e`, `figma`        | Playwright tests and the Next.js server-rendering fixture (`e2e/nextjs`), Figma plugin                                     |
 
 ## Commands
@@ -28,6 +29,8 @@ pnpm --filter @javaabu/onu-mcp test        # MCP server tests
 pnpm build && pnpm --filter @javaabu/onu size   # build + bundle budgets
 pnpm build:web                             # docs site
 node scripts/check-docs.mjs                # every component has a docs page with Props + Accessibility
+node scripts/check-pack.mjs                # no test files in the npm tarballs
+node scripts/check-optional-peers.mjs      # an app without the optional peers still builds (after pnpm build)
 pnpm e2e:chromium                          # Playwright (a11y with axe, visual)
 ```
 

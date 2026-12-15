@@ -113,6 +113,19 @@ describe("AdditionalFilesUpload", () => {
     expect(screen.getByRole("button", { name: "Remove Lease agreement.pdf" })).toBeEnabled()
   })
 
+  it("moves focus to the picker after removing a file at maxFiles", async () => {
+    const props = { onAddFiles: vi.fn(), onRemoveAdded: vi.fn() }
+    const item = { key: "a", file: file("a.pdf"), name: "A", description: "" }
+    const { container, rerender } = renderWithOnu(
+      <AdditionalFilesUpload {...props} remaining={0} value={{ added: [item], removed: [] }} />,
+    )
+    expect(picker(container)).toBeDisabled()
+    await user().click(screen.getByRole("button", { name: "Remove a.pdf" }))
+    rerender(<AdditionalFilesUpload {...props} remaining={1} value={empty} />)
+    expect(picker(container)).toBeEnabled()
+    expect(picker(container)).toHaveFocus()
+  })
+
   it("disables every action when disabled", () => {
     renderWithOnu(<AdditionalFilesUpload existing={existing} value={empty} disabled />)
     expect(screen.getByRole("button", { name: "Remove Lease agreement.pdf" })).toBeDisabled()

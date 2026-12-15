@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 import { registerEnglish } from "../i18n/english"

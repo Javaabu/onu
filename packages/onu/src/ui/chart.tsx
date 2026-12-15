@@ -4,6 +4,7 @@
 // Onu changes are marked with "onu:" comments; keep them when re-syncing.
 
 import * as React from "react"
+import { useI18n } from "../i18n/use-i18n"
 import { cn } from "../lib/utils"
 import * as RechartsPrimitive from "recharts"
 import type { TooltipValueType } from "recharts"
@@ -133,6 +134,7 @@ function ChartTooltipContent({
     labelKey?: string
   } & Omit<RechartsPrimitive.DefaultTooltipContentProps<TooltipValueType, TooltipNameType>, "accessibilityLayer">) {
   const { config } = useChart()
+  const { translator, localeCode } = useI18n()
 
   const tooltipLabel = React.useMemo(() => {
     if (hideLabel || !payload?.length) {
@@ -226,7 +228,7 @@ function ChartTooltipContent({
                           {valueFormatter
                             ? valueFormatter(item.value as number | string, String(item.dataKey ?? item.name ?? ""))
                             : typeof item.value === "number"
-                              ? item.value.toLocaleString()
+                              ? translator.formatNumber(item.value, {}, localeCode)
                               : String(item.value)}
                         </span>
                       )}

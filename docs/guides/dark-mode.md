@@ -29,12 +29,20 @@ function MyToggle() {
 
 A nested `OnuProvider` doesn't manage the theme again. [`ThemeProvider`](../providers/theme-provider) is still exported (its key prop is `storageKey`) for the rare app that needs the theme above `OnuProvider`; an `OnuProvider` inside it leaves the theme to it.
 
-The provider sets `class="dark"`, `data-theme` and `color-scheme` on `<html>`, so dialogs and menus in portals follow it.
+The provider sets `class="dark"`, `data-theme` and `color-scheme` on `<html>`, so dialogs and menus in portals follow it. A choice made in another tab applies here too.
+
+When server-rendered, the provider hydrates with `defaultTheme` (the server can't read `localStorage`) and switches to the stored theme straight after hydration, so the markup matches and controls such as `ThemeToggle` show the stored choice.
 
 In server-rendered apps, add `themeScript()` to `<head>` to apply the stored theme before the page paints:
 
 ```tsx
 <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+```
+
+Match the script’s `defaultTheme` and `forcedTheme` to the provider. Pass `OnuProvider`’s `themeStorageKey` as `storageKey` to the script. Both the provider and script fall back to `defaultTheme` for invalid stored values.
+
+```tsx
+<script dangerouslySetInnerHTML={{ __html: themeScript({ defaultTheme: 'dark', storageKey: 'app-theme' }) }} />
 ```
 
 In your own styles use Tailwind's `dark:` variant, which Onu configures for both the class and the attribute.

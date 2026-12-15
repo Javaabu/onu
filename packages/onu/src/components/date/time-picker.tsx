@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { HiddenInput, PickerShell, type PickerFieldProps } from "./_picker-shell"
+import { PickerShell, type PickerFieldProps } from "./_picker-shell"
 import { defaultTimeFormat, formatDate, getTimeValue, toISOTime, withTime } from "./_utils"
 import { TimePanel } from "./time-panel"
 import { withFormField } from "../form/with-form-field"
@@ -60,7 +60,7 @@ function TimePickerControl({
       placeholder={placeholder ?? t("date.selectTime")}
       panelLabel={t("date.chooseTime")}
       announcement={display ? t("date.selected", { value: display }) : ""}
-      hidden={(name) => <HiddenInput name={name} value={value ? toISOTime(value) : ""} />}
+      submit={(name) => [[name, value ? toISOTime(value) : ""]]}
       onClear={() => setValue(null)}
     >
       <TimePanel

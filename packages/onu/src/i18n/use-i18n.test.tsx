@@ -9,7 +9,8 @@ import { messages as en } from "../locales/en/messages"
 import { onuLines } from "../locales/lines"
 import { attachTranslator, registerEnglish } from "./english"
 import { NAMESPACES } from "./types"
-import { createTranslate, useI18n } from "./use-i18n"
+import { createTranslate } from "./translate"
+import { useI18n } from "./use-i18n"
 import { useDateI18n } from "./use-date-i18n"
 
 registerEnglish({ common: en.common, listing: en.listing, form: en.form, date: en.date })

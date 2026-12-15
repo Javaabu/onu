@@ -1,6 +1,6 @@
 import { screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test/utils"
 import { TextInput } from "../inputs/text-input"
@@ -114,5 +114,19 @@ describe("validation helpers", () => {
     document.getElementById("box")!.hidden = false
     await waitFor(() => expect(input).toHaveFocus())
     document.body.innerHTML = ""
+  })
+})
+
+describe("ValidationSummary ref", () => {
+  it("attaches a forwarded ref once and calls its React 19 cleanup", () => {
+    const cleanup = vi.fn()
+    const ref = vi.fn(() => cleanup)
+    const { rerender, unmount } = renderWithOnu(<ValidationSummary errors={errors} ref={ref} />)
+    rerender(<ValidationSummary errors={errors} ref={ref} className="x" />)
+    expect(ref).toHaveBeenCalledTimes(1)
+    expect(ref).toHaveBeenCalledWith(screen.getByRole("alert"))
+    unmount()
+    expect(cleanup).toHaveBeenCalledTimes(1)
+    expect(ref).toHaveBeenCalledTimes(1)
   })
 })

@@ -339,7 +339,7 @@ export default function ImportPage() {
                               `މިސާލު: ${csv.rows[0]?.[csv.headers.indexOf(h)] ?? ""}`,
                             )}
                             value={mapping[h] ?? "skip"}
-                            onValueChange={(v) => setMapping((m) => ({ ...m, [h]: v }))}
+                            onValueChange={(v) => setMapping((m) => ({ ...m, [h]: v ?? "skip" }))}
                             options={[
                               { value: "skip", label: tr("Don't import", "އިމްޕޯޓް ނުކުރާ") },
                               ...(Object.keys(fieldLabels) as FieldKey[]).map((f) => ({

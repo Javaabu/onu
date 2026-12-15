@@ -19,6 +19,7 @@ import {
 
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
+import { FieldValue } from "../form/_field-value"
 import { useFormFieldControl } from "../form/form-field"
 import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { PickerSurface } from "./_picker-surface"
@@ -105,7 +106,13 @@ function ColorPickerControl({
     if (v) onValueChange?.(v)
   })
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange)
-  const { name, required: _required, ...control } = useFormFieldControl({ ...props, name: nameProp })
+  // Native button triggers cannot carry required or aria-required.
+  const {
+    name,
+    required: _required,
+    "aria-required": _ariaRequired,
+    ...control
+  } = useFormFieldControl({ ...props, name: nameProp })
   const hex = toHex(value)
   const color = React.useMemo(() => parseColor(hex ?? "#1f7a4d").toFormat("hsb"), [hex])
   const label = hex ? hex.toUpperCase() : (placeholder ?? t("input.noColour"))
@@ -193,9 +200,7 @@ function ColorPickerControl({
           ) : null}
         </PickerSurface>
       </AriaColorPicker>
-      {name ? (
-        <input type="hidden" name={name} disabled={control.disabled} form={control.form} value={hex ?? ""} />
-      ) : null}
+      <FieldValue name={name} value={hex} control={control.id} disabled={control.disabled} form={control.form} />
     </I18nProvider>
   )
 }

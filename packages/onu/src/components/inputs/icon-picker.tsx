@@ -9,6 +9,7 @@ import { Icon } from "../../icons/icon"
 import { useIconContext, type IconSource } from "../../icons/icon-context"
 import { cn } from "../../lib/utils"
 import { NativeSelect, NativeSelectOption } from "../../ui/native-select"
+import { FieldValue } from "../form/_field-value"
 import { useFormFieldControl } from "../form/form-field"
 import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import { PickerSurface } from "./_picker-surface"
@@ -120,7 +121,13 @@ function IconPickerControl({
   const { dir } = useI18n()
   const [value, setValue] = useControllableState<string | null>(valueProp, defaultValue, onValueChange)
   const [open, setOpenState] = useControllableState(openProp, defaultOpen, onOpenChange)
-  const { name, required: _required, ...control } = useFormFieldControl({ ...props, name: nameProp })
+  // Native button triggers cannot carry required or aria-required.
+  const {
+    name,
+    required: _required,
+    "aria-required": _ariaRequired,
+    ...control
+  } = useFormFieldControl({ ...props, name: nameProp })
   const sets = useIconSets(setsProp)
   const [setKey, setSetKey] = React.useState("all")
   const [loaded, setLoaded] = React.useState<Record<string, string[]>>({})
@@ -425,9 +432,7 @@ function IconPickerControl({
           <p className="text-sm text-center text-muted-foreground">{t("input.noIcons")}</p>
         ) : null}
       </PickerSurface>
-      {name ? (
-        <input type="hidden" name={name} disabled={control.disabled} form={control.form} value={value ?? ""} />
-      ) : null}
+      <FieldValue name={name} value={value} control={control.id} disabled={control.disabled} form={control.form} />
     </>
   )
 }

@@ -37,7 +37,7 @@ For Laravel paginator responses, use `paginatorProps(response)` from `@javaabu/f
 | `onPageChange`    | `(page) => void`                                     |                     |                                       |
 | `onPerPageChange` | `(perPage) => void`                                  |                     | Shows the rows-per-page select        |
 | `perPageOptions`  | `number[]`                                           | `[10, 25, 50, 100]` |                                       |
-| `getPageHref`     | `(page) => string`                                   |                     | Render pages as links                 |
+| `getPageHref`     | `(page) => string \| undefined`                       |                     | Return a URL for a link or `undefined` for a button                 |
 | `numbered`        | `boolean`                                            | `true`              | Numbered pages                        |
 | `showSummary`     | `boolean`                                            | `true`              | The "Showing …" text                  |
 | `noun`            | `{ one, other }`                                     | records             |                                       |
@@ -45,7 +45,7 @@ For Laravel paginator responses, use `paginatorProps(response)` from `@javaabu/f
 | `size`            | `"default" \| "sm"`                                  |                     | `paginationVariants`                  |
 | `classNames`      | `{ summary, controls, perPage, pages, button }`      |                     |                                       |
 
-Helpers: `normalizePagination(response)` and `getPageItems(page, lastPage)`.
+`getPageItems(page, lastPage)` returns the visible page numbers and gaps.
 
 ## Accessibility
 

@@ -22,6 +22,21 @@ function typeThaana(el: HTMLElement, data: string) {
 }
 
 describe("TagsInput", () => {
+  it("is required natively only while there are no tags", async () => {
+    const { container } = renderWithOnu(
+      <form>
+        <FormField label="Tags" name="tags" required>
+          <TagsInput />
+        </FormField>
+      </form>,
+    )
+    const form = container.querySelector("form")!
+    expect(form.checkValidity()).toBe(false)
+    await userEvent.type(screen.getByRole("combobox", { name: /Tags/ }), "one{Enter}")
+    expect(form.checkValidity()).toBe(true)
+    expect(screen.getByRole("combobox", { name: /Tags/ })).toHaveAttribute("aria-required", "true")
+  })
+
   it("adds tags with Enter and comma, and announces them", async () => {
     const onValueChange = vi.fn()
     const { container } = renderWithOnu(<TagsInput aria-label="Tags" onValueChange={onValueChange} />)
@@ -119,6 +134,42 @@ describe("TagsInput", () => {
     await userEvent.type(input, "x")
     await userEvent.keyboard("{Escape}")
     expect(input).toHaveAttribute("aria-expanded", "false")
+  })
+
+  it("never adds a disabled suggestion, and arrow keys skip it", async () => {
+    const { container } = renderWithOnu(
+      <TagsInput
+        aria-label="Tags"
+        suggestions={[
+          "Maafushi",
+          { value: "Malé", disabled: true },
+          "Mahibadhoo",
+          { value: "Madifushi", disabled: true },
+        ]}
+      />,
+    )
+    const input = screen.getByRole("combobox")
+    await userEvent.type(input, "ma")
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}")
+    expect(input).toHaveAttribute("aria-activedescendant", screen.getByRole("option", { name: "Mahibadhoo" }).id)
+    await userEvent.keyboard("{ArrowDown}")
+    expect(input).toHaveAttribute("aria-activedescendant", screen.getByRole("option", { name: "Maafushi" }).id)
+    await userEvent.keyboard("{ArrowUp}")
+    expect(input).toHaveAttribute("aria-activedescendant", screen.getByRole("option", { name: "Mahibadhoo" }).id)
+    await userEvent.keyboard("{Enter}")
+    expect(tagTexts(container)).toEqual(["Mahibadhoo"])
+  })
+
+  it("does not add a disabled suggestion with Enter", async () => {
+    const { container } = renderWithOnu(
+      <TagsInput aria-label="Tags" suggestions={[{ value: "Malé", disabled: true }]} />,
+    )
+    const input = screen.getByRole("combobox")
+    await userEvent.type(input, "ma{ArrowDown}")
+    expect(input).not.toHaveAttribute("aria-activedescendant")
+    // Enter adds what was typed, not the disabled suggestion.
+    await userEvent.keyboard("{Enter}")
+    expect(tagTexts(container)).toEqual(["ma"])
   })
 
   it("loads async suggestions", async () => {

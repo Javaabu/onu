@@ -38,19 +38,24 @@ The locale comes from [`@javaabu/i18n`](https://github.com/Javaabu/i18n), which 
 
 ```tsx
 // app.tsx
+import { useEffect } from 'react';
+import { usePage } from '@inertiajs/react';
 import { load, setLocale, subscribe, syncDocument } from '@javaabu/i18n';
 import dv from '@javaabu/onu/locales/dv';
 
 load(dv, { locale: 'dv' });
 subscribe(syncDocument);
 
-// in the layout, when the shared `locale` prop changes
-React.useEffect(() => setLocale(usePage().props.locale), [usePage().props.locale]);
+// Call usePageLocale() in the shared layout.
+export function usePageLocale() {
+    const { locale } = usePage<{ locale: string }>().props;
+    useEffect(() => setLocale(locale), [locale]);
+}
 ```
 
 # Next.js App Router
 
-Every Onu component file is marked `"use client"`, so Server Components can render Onu components directly, as long as every prop is serialisable (strings, numbers, elements). Anything that takes a function (`onSubmit`, `onChange`, `linkComponent`) belongs in a `"use client"` file.
+Every Onu module that needs the browser (state, effects, context) is marked `"use client"`, so Server Components can render Onu components directly, as long as every prop is serialisable (strings, numbers, elements). Anything that takes a function (`onSubmit`, `onChange`, `linkComponent`) belongs in a `"use client"` file. Server Components can call pure helpers such as `cn`, `themeScript`, the `/thaana` conversion functions (`transliterate`, `containsThaana`) and the `/export` builders (`toCsv`).
 
 Put `I18nProvider`, `OnuProvider` (which manages the theme too) and `TooltipProvider` in a client component, and render the layout's `<html lang dir>` on the server so right-to-left pages are correct in the first HTML. On the server, a module-level translator would be shared by every request, so give each render tree its own [`@javaabu/i18n`](https://github.com/Javaabu/i18n) translator, with Onu's Dhivehi lines loaded so the server renders Dhivehi:
 
@@ -78,27 +83,20 @@ export function Providers({ locale, children }) {
 }
 ```
 
-Because the package is a client module, `themeScript()` can't be called from a Server Component. Render it from a small client component instead, which puts the script in the server-rendered HTML:
-
-```tsx
-// components/theme-script.tsx
-'use client';
-
-import { themeScript } from '@javaabu/onu';
-
-export function ThemeScript() {
-    return <script dangerouslySetInnerHTML={{ __html: themeScript() }} suppressHydrationWarning />;
-}
-```
+Call `themeScript()` in the layout's `<head>` to apply the stored theme before the first paint:
 
 ```tsx
 // app/layout.tsx (a Server Component)
+import { themeScript } from '@javaabu/onu';
+import { cookies } from 'next/headers';
+import { Providers } from '@/components/providers';
+
 export default async function RootLayout({ children }) {
     const locale = (await cookies()).get('locale')?.value === 'dv' ? 'dv' : 'en';
     return (
         <html lang={locale} dir={locale === 'dv' ? 'rtl' : 'ltr'} suppressHydrationWarning>
             <head>
-                <ThemeScript />
+                <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
             </head>
             <body>
                 <Providers locale={locale}>{children}</Providers>

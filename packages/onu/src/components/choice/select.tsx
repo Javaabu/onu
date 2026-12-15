@@ -18,7 +18,7 @@ import { useFormField, useFormFieldControl } from "../form/form-field"
 import { withFormField, type InputFieldProps } from "../form/with-form-field"
 import { useMergedRef } from "../../hooks/use-merged-ref"
 import { joinIds } from "./_choice-label"
-import { groupOptions, normalizeOptions, type ChoiceOptionInput } from "./options"
+import { groupOptions, normalizeOptions, type ChoiceOption, type ChoiceOptionInput } from "./options"
 import { registerEnglish } from "../../i18n/english"
 import { choice as en_choice } from "../../locales/en/choice"
 import { useControllableState } from "../../hooks/use-controllable-state"
@@ -29,7 +29,19 @@ registerEnglish({ choice: en_choice })
 type RootProps = React.ComponentProps<typeof SelectPrimitive.Root>
 type TriggerProps = Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "dir" | "children" | "ref">
 
-export interface SelectProps extends InputFieldProps, Omit<RootProps, "children">, Omit<TriggerProps, keyof RootProps> {
+export interface SelectProps
+  extends
+    InputFieldProps,
+    Omit<RootProps, "children" | "value" | "defaultValue" | "onValueChange">,
+    Omit<TriggerProps, keyof RootProps> {
+  /** Selected value, or `null` for none. */
+  value?: string | null
+  defaultValue?: string | null
+  /**
+   * Called with the new value (`null` when cleared) and its option from
+   * `options` (`null` when cleared, or with `SelectItem` children).
+   */
+  onValueChange?: (value: string | null, option: ChoiceOption | null) => void
   /** Options as an array. Alternatively pass `SelectItem` / `SelectGroup` children. */
   options?: ReadonlyArray<ChoiceOptionInput>
   /** Text shown when nothing is selected. */
@@ -114,7 +126,13 @@ function SelectControl({
   const { t } = useI18n()
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const mergedRef = useMergedRef(triggerRef, ref)
-  const [value, setValue] = useControllableState<string>(valueProp, defaultValue ?? "", onValueChange)
+  const items = normalizeOptions(options)
+  const [value, setValue] = useControllableState<string | null, [ChoiceOption | null]>(
+    valueProp,
+    defaultValue ?? null,
+    onValueChange,
+  )
+  const select = (next: string | null) => setValue(next, (next !== null && items.find((o) => o.value === next)) || null)
   const field = useFormField()
   const control = useFormFieldControl({
     ...triggerRest,
@@ -125,8 +143,9 @@ function SelectControl({
   const { name: fieldName, disabled, required, ...triggerProps } = control
 
   const rootProps = {
-    value,
-    onValueChange: setValue,
+    // Radix shows the placeholder for "".
+    value: value ?? "",
+    onValueChange: (next: string) => select(next || null),
     open,
     defaultOpen,
     onOpenChange,
@@ -142,8 +161,7 @@ function SelectControl({
     return <SelectRoot {...rootProps}>{field ? wireTrigger(children, triggerProps) : children}</SelectRoot>
   }
 
-  const items = normalizeOptions(options)
-  const showClear = clearable && !required && !disabled && value !== ""
+  const showClear = clearable && !required && !disabled && value !== null
 
   return (
     <SelectRoot {...rootProps}>
@@ -169,7 +187,7 @@ function SelectControl({
             data-slot="select-clear"
             aria-label={t("choice.clearSelection")}
             onClick={() => {
-              setValue("")
+              select(null)
               triggerRef.current?.focus()
             }}
             className={cn(

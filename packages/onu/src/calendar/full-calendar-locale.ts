@@ -3,7 +3,7 @@ import { format, type Locale as DateFnsLocale } from "date-fns"
 import { translator as sharedTranslator, type Translator } from "@javaabu/i18n"
 import { getDateFnsLocale } from "@javaabu/i18n/date-fns"
 
-import { createTranslate } from "../i18n/use-i18n"
+import { createTranslate } from "../i18n/translate"
 import { registerEnglish } from "../i18n/english"
 import { date as en_date } from "../locales/en/date"
 

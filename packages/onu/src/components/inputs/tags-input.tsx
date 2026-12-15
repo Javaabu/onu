@@ -7,6 +7,7 @@ import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import { useThaanaField, type ThaanaProp } from "../../thaana/use-thaana-field"
 import { Badge } from "../../ui/badge"
+import { FieldValue } from "../form/_field-value"
 import { useFormFieldControl } from "../form/form-field"
 import { type InputFieldProps, withFormField } from "../form/with-form-field"
 import {
@@ -83,11 +84,17 @@ function TagsInputControl({
   const { t } = useI18n()
   const local = React.useRef<HTMLInputElement>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
-  const merged = useMergedRef(local, ref)
   const [tags, setTags] = useControllableState(valueProp, defaultValue, onValueChange)
   const [text, setText] = React.useState("")
   const [announce, setAnnounce] = React.useState<string | null>(null)
-  const { fieldProps, active: thaanaActive, enabled: thaanaOn, toggle } = useThaanaField(local, thaana)
+  const {
+    ref: thaanaRef,
+    fieldProps,
+    active: thaanaActive,
+    enabled: thaanaOn,
+    toggle,
+  } = useThaanaField<HTMLInputElement>(thaana)
+  const merged = useMergedRef(local, thaanaRef, ref)
   const { name, ...control } = useFormFieldControl({ ...props, disabled: disabledProp })
   const disabled = !!control.disabled
   const full = max !== undefined && tags.length >= max
@@ -128,10 +135,10 @@ function TagsInputControl({
     local.current?.focus()
   }
 
-  const combobox = useComboboxState(items.length)
+  const combobox = useComboboxState(items.length, { isDisabled: (i) => !!items[i]?.disabled })
   const pick = (index: number) => {
     const option = items[index]
-    if (!option) return
+    if (!option || option.disabled) return
     add([option.value])
     setText("")
     combobox.setActive(-1)
@@ -203,8 +210,9 @@ function TagsInputControl({
             {...combobox.inputProps(combobox.open && !full && suggestionsShown(items.length, loading, error))}
             {...fieldProps}
             disabled={disabled}
-            required={control.required && !tags.length}
             readOnly={readOnly}
+            // The text box is always emptied into tags, so it is only natively required while there are none.
+            required={!!control.required && tags.length === 0}
             placeholder={tags.length ? undefined : placeholder}
             aria-describedby={
               [control["aria-describedby"], full ? `${combobox.listId}-max` : null].filter(Boolean).join(" ") ||
@@ -256,18 +264,7 @@ function TagsInputControl({
             )}
           />
           {thaanaActive && thaanaToggle ? <ThaanaToggle enabled={thaanaOn} onToggle={toggle} /> : null}
-          {name
-            ? tags.map((tag, i) => (
-                <input
-                  key={`${i}-${tag}`}
-                  type="hidden"
-                  name={`${name}[]`}
-                  disabled={disabled}
-                  form={control.form}
-                  value={tag}
-                />
-              ))
-            : null}
+          <FieldValue name={name} value={tags} control={control.id} disabled={disabled} form={control.form} />
           {full ? (
             <span id={`${combobox.listId}-max`} className="sr-only">
               {t("input.tagLimit", { count: max })}

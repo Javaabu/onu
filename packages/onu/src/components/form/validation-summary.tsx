@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useMergedRef } from "../../hooks/use-merged-ref"
 import { Icon } from "../../icons/icon"
 import { cn } from "../../lib/utils"
 import type { FormErrors } from "./form-context"
@@ -45,6 +46,7 @@ export function ValidationSummary({
 }: ValidationSummaryProps) {
   const { t } = useI18n()
   const local = React.useRef<HTMLDivElement>(null)
+  const mergedRef = useMergedRef(local, ref)
   const titleId = React.useId()
   const entries = errorEntries(errors)
   const count = entries.reduce((sum, [, messages]) => sum + messages.length, 0)
@@ -68,11 +70,7 @@ export function ValidationSummary({
 
   return (
     <div
-      ref={(node) => {
-        local.current = node
-        if (typeof ref === "function") ref(node)
-        else if (ref) ref.current = node
-      }}
+      ref={mergedRef}
       data-slot="validation-summary"
       role="alert"
       tabIndex={-1}

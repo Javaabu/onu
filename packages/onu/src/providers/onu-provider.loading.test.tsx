@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react"
+import { act, render, screen, waitFor } from "@testing-library/react"
 import { SearchIcon } from "lucide-react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -43,6 +43,40 @@ describe("OnuProvider locales", () => {
     expect(mod.translator.__("onu::form.optional")).toBe("(optional)")
     // Namespaces of components not in use stay out.
     expect(mod.translator.has("onu::map.map")).toBe(false)
+  })
+
+  it("updates fallback text when the app retries a failed Dhivehi load", async () => {
+    const mod = await load()
+    const Text = textOf(mod)
+    await import("../components/form/label")
+    const offline = new Error("offline")
+    const log = vi.spyOn(console, "error").mockImplementation(() => {})
+    try {
+      let connected = false
+      const translator = mod.createTranslator({
+        locale: "dv",
+        fallback: "en",
+        loader: async (locale) => {
+          if (locale !== "dv") return null
+          if (!connected) throw offline
+          return import("../locales/dv")
+        },
+      })
+      await expect(translator.ready()).rejects.toBe(offline)
+      render(
+        <mod.I18nProvider translator={translator}>
+          <mod.OnuProvider>
+            <Text k="form.optional" />
+          </mod.OnuProvider>
+        </mod.I18nProvider>,
+      )
+      expect(screen.getByText("(optional)")).toBeInTheDocument()
+      connected = true
+      await act(() => translator.loadLocale("dv"))
+      expect(document.body.textContent).toMatch(/[ހ-޿]/)
+    } finally {
+      log.mockRestore()
+    }
   })
 
   it("loads Dhivehi through an @javaabu/i18n loader, in RTL from the first render", async () => {

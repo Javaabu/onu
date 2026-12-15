@@ -1,7 +1,8 @@
+"use client"
+
 import * as React from "react"
 
-export type Theme = "light" | "dark" | "system"
-export type ResolvedTheme = "light" | "dark"
+import type { ResolvedTheme, Theme } from "./theme-script"
 
 export interface ThemeContextValue {
   theme: Theme
