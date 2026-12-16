@@ -71,6 +71,6 @@ See the [DatePicker keyboard table](./date-picker#accessibility); in every view,
 - With `events`, each day's accessible name includes its event count, so the dots (hidden from screen readers) aren't the only signal.
 - With `readOnly`, the clicked day's event list is a polite live region, so it is read out when it changes. <kbd>Enter</kbd> or <kbd>Space</kbd> on a day lists its events.
 
-## RTL and Dhivehi
+## Direction and locale
 
 Arrow keys follow visual order in RTL; chevrons mirror; month and weekday names come from the locale.

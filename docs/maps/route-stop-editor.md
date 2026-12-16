@@ -31,7 +31,7 @@ Use `fieldLabel` for the visible heading and `label` for the accessible name of 
 | `max`                                         | `number`                            |         | Maximum stops                |
 | `addOnMapClick`                               | `boolean`                           | `true`  | Clicking the map adds a stop |
 | `showPath`                                    | `boolean`                           | `true`  | Connect stops with a line    |
-| `thaana`                                      | `boolean \| ThaanaOptions`          |         | Thaana typing in stop names  |
+| `thaana`                                      | `ThaanaProp`          |         | [Thaana](../guides/thaana) typing in stop names |
 | `disabled`, `tone`, `center`, `zoom`, `label` |                                     |         | Without `center`/`zoom`, fits the stops |
 | `className`, `classNames`                     | `{ root, map, list, item, footer }` |         | Overrides                    |
 

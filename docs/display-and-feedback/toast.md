@@ -43,6 +43,6 @@ All other [sonner `Toaster` props](https://sonner.emilkowal.ski/toaster) are pas
 | <kbd>Alt</kbd>+<kbd>T</kbd> | Focus the toasts (sonner) |
 | <kbd>Tab</kbd>              | Move to a toast's action  |
 
-## RTL and Dhivehi
+## Direction and locale
 
-`dir` comes from `OnuProvider`, so `bottom-end` is bottom-left in RTL and swipe-to-dismiss follows. In Dhivehi toasts use the Thaana font.
+`dir` comes from `OnuProvider`, so `bottom-end` is bottom-left in RTL and swipe-to-dismiss follows.

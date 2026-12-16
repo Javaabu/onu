@@ -50,6 +50,6 @@ Other `<input>` props go to the (visually hidden) file input; `ref` points at it
 | ----------------------------------- | ------------------------- |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Choose, replace or remove |
 
-## RTL and Dhivehi
+## Direction and locale
 
 Buttons follow the reading direction; strings come from `onu::file` lines.

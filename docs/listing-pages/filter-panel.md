@@ -88,7 +88,7 @@ While `processing` is true, `SubmitButton` shows a spinner, sets `aria-busy` and
 | `select`     | Checkboxes for short lists; a searchable list (shadcn `Popover` + `Command`) for long ones or `searchable`. `multiple: false` picks one | `string[]` (or `string`) |
 | `date-range` | A "Date" select when `fields` has several dates, then From / To pickers (shadcn `Calendar`)                                             | `{ field?, from?, to? }` |
 | `boolean`    | Any / Yes / No select                                                                                                                   | `"1"` \| `"0"`           |
-| `text`       | A text box (`thaana` supported)                                                                                                         | `string`                 |
+| `text`       | A text box ([Thaana keyboard](../guides/thaana))                                                                                                         | `string`                 |
 | `trashed`    | Hide / Include / Only                                                                                                                   | `"with"` \| `"only"`     |
 | `custom`     | Your `render({ value, onValueChange, id, labelId, definition })`                                                                             | anything                 |
 
@@ -122,6 +122,6 @@ The panel is a `dialog` named "Filters"; each filter's control is labelled by it
 | <kbd>Escape</kbd> | Close without applying                   |
 | <kbd>Tab</kbd>    | Move through the filters and the buttons |
 
-## RTL and Thaana
+## Direction
 
-The panel and the bottom sheet mirror in RTL; the calendar follows the locale's week start and month names. Text filters accept `thaana: true`.
+The panel and the bottom sheet mirror in RTL; the calendar follows the locale's week start and month names.

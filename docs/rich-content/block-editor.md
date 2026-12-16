@@ -50,7 +50,7 @@ Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `err
 | `placeholder`   | `string`                          | "Type “/” for blocks" | Placeholder on empty paragraphs              |
 | `blockTypes`    | `BlockTypeId[]`                   | all                   | Blocks in the "/" and "+" menus              |
 | `toolbar`       | `ToolbarItem[] \| false`          | `BLOCK_TOOLBAR`       | Formatting toolbar                           |
-| `thaana`        | `boolean \| ThaanaOptions`        | `false`               | Type Thaana from a Latin keyboard            |
+| `thaana`        | `ThaanaProp`        | `false`               | [Thaana](../guides/thaana) keyboard |
 | `onImageUpload` | `(file: File) => Promise<string>` |                       | Enables image upload                         |
 | `readOnly`      | `boolean`                         | `false`               | No editing, handles or toolbar               |
 | `disabled`      | `boolean`                         | `false`               | Disable editing                              |
@@ -61,9 +61,9 @@ Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `err
 
 Also `autofocus`, `immediatelyRender` and `onReady`, as on [`WysiwygEditor`](./wysiwyg-editor). `ref` points at the root.
 
-## RTL and Thaana
+## Direction
 
-The gutter with the handles sits at the inline start, so it is on the right in RTL. Every text block and table cell gets `dir="auto"`; lists, quotes and tables take the direction of their first strong character (updated as you type), so bullets, the quote border and the first table column sit on the right of Dhivehi text. Table cells align to their logical start. With `thaana`, typing Latin keys writes Thaana and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> switches back.
+The gutter with the handles sits at the inline start, so it is on the right in RTL. Every text block and table cell gets `dir="auto"`; lists, quotes and tables take the direction of their first strong character (updated as you type), so bullets, the quote border and the first table column sit on the right of Dhivehi text. Table cells align to their logical start.
 
 ## Accessibility
 

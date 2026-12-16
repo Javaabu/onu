@@ -3,7 +3,7 @@ title: HijriDate
 sidebar_position: 6
 ---
 
-Shows a date in the Umm al-Qura Hijri calendar, e.g. "23 Ramadan 1447 AH" (R12.5). Maths come from `@internationalized/date` (`IslamicUmalquraCalendar`); month names are translated, including Dhivehi (ރަމަޟާން).
+Shows a date in the Umm al-Qura Hijri calendar, e.g. "23 Ramadan 1447 AH" (R12.5). Maths come from `@internationalized/date` (`IslamicUmalquraCalendar`); month names are translated.
 
 ```tsx
 import { HijriDate } from "@javaabu/onu"
@@ -31,6 +31,6 @@ Other `<time>` props pass through.
 
 Renders a `<time>` element whose `datetime` is the ISO Gregorian date, so machines and assistive tech get an unambiguous value.
 
-## RTL and Dhivehi
+## Locale
 
 In `dv`: "23 ރަމަޟާން 1447 ހ". Digits stay Western (R12.6).

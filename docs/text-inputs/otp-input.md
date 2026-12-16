@@ -47,9 +47,9 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 
 Other `<input>` props (`name`, `disabled`, `aria-*`) go to the underlying input, and `ref` points at it. Also exported: `cleanOtpPaste(text)`.
 
-## RTL and Thaana
+## Direction
 
-The slots are always left-to-right, so codes read the same as in the SMS. No `thaana` prop.
+The slots are always left-to-right, so codes read the same as in the SMS.
 
 ## Accessibility
 

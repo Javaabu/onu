@@ -65,6 +65,6 @@ The root is a `region` with `aria-roledescription="carousel"`; slides are groups
 | <kbd>ArrowLeft</kbd>  | Previous slide (next in RTL) |
 | <kbd>Tab</kbd>        | Move to the buttons and dots |
 
-## RTL and Dhivehi
+## Direction and locale
 
 Embla gets `direction: "rtl"` from the `@javaabu/i18n` locale (or `OnuProvider dir`), so slides lay out and swipe right-to-left, arrow keys follow the visual order, and the prev/next icons mirror. Labels come from the locale.

@@ -49,9 +49,9 @@ Use [`TextInput`](./text-input) props such as `size` and `prepend` for presentat
 
 Also exported: `maskSecret(value, visibleChars?, maskLength?, maskChar?)`.
 
-## RTL and Thaana
+## Direction
 
-Masked, it is always `dir="ltr"`. With `masked={false}` the value keeps the page direction unless you pass `dir` (for example `dir="ltr"` for URLs). Monospace unless `mono={false}`. No `thaana` prop: the value is not editable.
+Masked, it is always `dir="ltr"`. With `masked={false}` the value keeps the page direction unless you pass `dir` (for example `dir="ltr"` for URLs). Monospace unless `mono={false}`.
 
 ## Accessibility
 

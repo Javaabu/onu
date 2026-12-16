@@ -49,6 +49,6 @@ Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `err
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Upload/change or remove |
 | <kbd>Escape</kbd>                   | Cancel the crop dialog  |
 
-## RTL and Dhivehi
+## Direction and locale
 
 Initials work with Thaana names ("އަޙްމަދު ނާޒިމް" → "އަނާ"). The layout mirrors in RTL.

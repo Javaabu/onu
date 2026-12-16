@@ -30,7 +30,7 @@ Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `err
 | `islands`                             | `AddressIsland[]`                                                                             |           | Island options                                    |
 | `pin`                                 | `boolean`                                                                                     | `false`   | Map pin picker                                    |
 | `search`                              | `boolean \| PlaceSearch`                                                                      | `false`   | Place search for the pin                          |
-| `thaana`                              | `boolean \| ThaanaOptions`                                                                    |           | Thaana typing in road, house and free-text island |
+| `thaana`                              | `ThaanaProp`                                                                    |           | [Thaana](../guides/thaana) typing in road, house and free-text island |
 | `required`, `disabled`                | `boolean`                                                                                     |           | Atoll and island required; disables the fieldset  |
 | `errors`                              | `Partial<Record<"atoll" \| "island" \| "road" \| "house" \| "location", string \| string[]>>` |           | Errors per part                                   |
 | `legend`                              | `ReactNode \| null`                                                                           | "Address" | Group heading (`null` hides it visually)          |
@@ -41,6 +41,6 @@ Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `err
 
 A `fieldset` with a `legend`; every field is a labelled `FormField` with error wiring. Selects are native, so they work with every keyboard and screen reader and open the platform picker on phones.
 
-## RTL and Thaana
+## Locale
 
-Atoll and island labels follow the locale (e.g. "ކ. މާލޭ އަތޮޅު"). Set `thaana` to type road and house names in Thaana.
+Atoll and island labels follow the locale (e.g. "ކ. މާލޭ އަތޮޅު").

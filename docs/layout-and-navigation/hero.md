@@ -67,6 +67,6 @@ Other `<section>` props go to the root. `heroVariants` is exported.
 - Background images are decorative by default; give `alt` when the photo carries information.
 - Text sizes are mostly `rem`, so they follow browser zoom (WCAG 1.4.4), and long headings wrap with `text-wrap: balance`.
 
-## RTL and Dhivehi
+## Direction and locale
 
 Alignment, padding and the media column use logical properties: the text starts on the right and the media is on the left in RTL. With `lang="dv"` the fluid headings get a taller line height so Thaana fili are not clipped.

@@ -80,7 +80,7 @@ The child element becomes the tile and the tile content is placed inside it.
 
 The grid uses container queries: one column in narrow containers, two from 28rem, and three or four on wide ones, so it also works in sidebars and narrow cards.
 
-## RTL and Dhivehi
+## Direction and locale
 
 The icon sits at the inline end and the delta keeps its sign before the number. String values use `dir="auto"`.
 

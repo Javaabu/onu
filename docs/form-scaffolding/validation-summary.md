@@ -40,6 +40,6 @@ Renders nothing when there are no errors and no message.
 | <kbd>Tab</kbd>   | Move between error links     |
 | <kbd>Enter</kbd> | Focus the field for the link |
 
-## RTL and Dhivehi
+## Locale
 
 The heading is pluralised in both locales ("މި ފޯމުގައި 2 މައްސަލަ ވޭ"). The list indents from the inline start.

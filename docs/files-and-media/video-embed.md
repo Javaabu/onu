@@ -36,6 +36,6 @@ The play button is named "Play video: {title}". After it is pressed, the iframe 
 | ----------------------------------- | ------------- |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Load and play |
 
-## RTL and Dhivehi
+## Direction and locale
 
 The title overlay sits at the inline start and is isolated with `<bdi>`.

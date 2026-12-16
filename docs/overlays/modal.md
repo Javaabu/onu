@@ -120,4 +120,4 @@ Other props (e.g. `onEscapeKeyDown`, `onInteractOutside`) go to Radix `Dialog.Co
 
 ## RTL
 
-The panel, header close button and footer actions use logical properties, so they mirror in RTL. Titles and body text follow the page direction; Thaana fields inside use `thaana` as usual.
+The panel, header close button and footer actions use logical properties, so they mirror in RTL. Titles and body text follow the page direction.

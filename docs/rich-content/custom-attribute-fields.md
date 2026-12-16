@@ -43,7 +43,7 @@ export const Example = (
 
 Options are strings or `{ value, label, disabled? }`.
 
-Field keys: `name`, `label`, `type`, `options`, `required`, `help`, `placeholder`, `disabled`, `defaultValue`, `min`, `max`, `step`, `maxLength`, `thaana`, `fullWidth`.
+Field keys: `name`, `label`, `type`, `options`, `required`, `help`, `placeholder`, `disabled`, `defaultValue`, `min`, `max`, `step`, `maxLength`, [`thaana`](../guides/thaana), `fullWidth`.
 
 ## Errors
 
@@ -68,6 +68,6 @@ Pass errors keyed by field name, through the `errors` prop:
 | `disabled`     | `boolean`               | `false`      | Disable every field                      |
 | `classNames`   | `{ field, control }`    |              | Classes for each field and control       |
 
-## RTL, Thaana and accessibility
+## Direction and accessibility
 
 Every field is a [`FormField`](../form-scaffolding/form-field): labelled, with help and errors wired through `aria-describedby`, `aria-invalid` and `aria-required`. Radio and checkbox groups are labelled by the field label. Latin-only types (email, URL, phone, number, colour) stay LTR; text fields use `dir="auto"` or Thaana. Two-column layouts stack in narrow containers, and choice targets are 44px on touch screens.

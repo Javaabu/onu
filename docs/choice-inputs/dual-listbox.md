@@ -3,7 +3,7 @@ title: Dual listbox
 sidebar_position: 7
 ---
 
-Two lists, "Available" and "Selected", with buttons to move items between them. Useful for permissions and assignments. Each list has its own filter field (with `thaana` support) and stacks vertically in narrow containers (container query).
+Two lists, "Available" and "Selected", with buttons to move items between them. Useful for permissions and assignments. Each list has its own filter field and stacks vertically in narrow containers (container query).
 
 ```tsx
 import { DualListbox } from "@javaabu/onu"
@@ -29,7 +29,7 @@ Pass `label`, `help` and `error` directly to render a [form field](../form-scaff
 | `onValueChange`                    | `(values, options) => void`                      |                          |                             |
 | `availableLabel` / `selectedLabel` | `string`                                         | "Available" / "Selected" | List headings               |
 | `searchable`                       | `boolean`                                        | `true`                   | Filter fields               |
-| `thaana`                           | `ThaanaProp`                                     |                          | Thaana in the filter fields |
+| `thaana`                           | `ThaanaProp`                                     |                          | [Thaana](../guides/thaana) in the filter fields |
 | `name`                             | `string`                                         |                          | Submits `name[]`            |
 | `disabled`                         | `boolean`                                        |                          |                             |
 | `classNames`                       | `{ pane, heading, search, list, item, actions }` |                          |                             |

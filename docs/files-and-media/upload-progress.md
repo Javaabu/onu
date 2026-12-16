@@ -57,6 +57,6 @@ The list is labelled "Uploads"; each progress bar is named and exposes its value
 | <kbd>Tab</kbd>                      | Move between buttons    |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Cancel, retry or remove |
 
-## RTL and Dhivehi
+## Direction and locale
 
 Progress bars fill from the inline start; names are isolated with `<bdi>`.

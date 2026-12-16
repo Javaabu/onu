@@ -59,6 +59,6 @@ Actions are named with the file ("Preview Council gazette.pdf", "Download …").
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Preview, download, remove |
 | <kbd>Escape</kbd>                   | Close the preview         |
 
-## RTL and Dhivehi
+## Direction and locale
 
 Thaana file names are isolated with `<bdi>` so extensions stay in the right place.

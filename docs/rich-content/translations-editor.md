@@ -3,7 +3,7 @@ title: Translations editor
 sidebar_position: 5
 ---
 
-Edit translation keys side by side in English and Dhivehi (or any languages). The Dhivehi column types Thaana from a Latin keyboard. Search keys and text, show only keys with missing translations, and save each cell inline.
+Edit translation keys side by side in English and Dhivehi (or any languages). Search keys and text, show only keys with missing translations, and save each cell inline.
 
 :::info
 Part of the `@javaabu/onu/editor` entry; install its packages from [Peer dependencies per entry](../installation-and-setup#peer-dependencies-per-entry).
@@ -41,7 +41,7 @@ Rows that match "Missing only" stay visible while you type their translation, un
 | `saveOnBlur`         | `boolean`                                                  | `true`           | Save when a changed cell loses focus |
 | `defaultMissingOnly` | `boolean`                                                  | `false`          | Start with the missing filter on     |
 | `defaultSearch`      | `string`                                                   | `""`             | Initial search                       |
-| `thaana`             | `boolean \| ThaanaOptions`                                 | `true`           | Thaana options for Thaana columns    |
+| `thaana`             | `ThaanaProp`                                 | `true`           | Keyboard options for [Thaana](../guides/thaana) columns |
 | `readOnly`           | `boolean`                                                  | `false`          | View only                            |
 | `classNames`         | `{ toolbar, list, row, key, cell }`                        |                  | Classes for each part                |
 

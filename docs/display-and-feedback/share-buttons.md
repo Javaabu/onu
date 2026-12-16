@@ -42,6 +42,6 @@ Onu's icon sets (Lucide, FontAwesome Free solid) don't include brand logos, so n
 - Network links are named "Share on Facebook", etc., and open in a new tab (email opens the mail app).
 - "Link copied" is announced in a polite live region.
 
-## RTL and Dhivehi
+## Direction and locale
 
 Labels are translated; the order follows the page direction.

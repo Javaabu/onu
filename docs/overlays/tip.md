@@ -57,6 +57,6 @@ Tapping elsewhere or pressing <kbd>Escape</kbd> closes it.
 | <kbd>Tab</kbd>    | Focus the trigger to show |
 | <kbd>Escape</kbd> | Hide                      |
 
-## RTL and Dhivehi
+## Direction and locale
 
 The "More information" label is translated, and `side="start"` / `"end"` follow the reading direction.

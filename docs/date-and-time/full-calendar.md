@@ -3,7 +3,7 @@ title: FullCalendar
 sidebar_position: 13
 ---
 
-A full calendar with **month**, **week**, **day** and **agenda** views, built on [FullCalendar](https://fullcalendar.io) v6 using only its MIT "standard" plugins (`daygrid`, `timegrid`, `list`, `interaction`; R4.3). It has Onu's own responsive toolbar, a theme made from Onu tokens (light and dark), RTL and a Dhivehi locale. It lives in a separate entry so the main bundle stays small.
+A full calendar with **month**, **week**, **day** and **agenda** views, built on [FullCalendar](https://fullcalendar.io) v6 using only its MIT "standard" plugins (`daygrid`, `timegrid`, `list`, `interaction`; R4.3). It has Onu's own responsive toolbar, a theme made from Onu tokens (light and dark) and RTL support. It lives in a separate entry so the main bundle stays small.
 
 ```bash
 pnpm add @fullcalendar/core @fullcalendar/react @fullcalendar/daygrid @fullcalendar/timegrid @fullcalendar/list @fullcalendar/interaction
@@ -65,7 +65,3 @@ const events: CalendarEvent[] = [
 - The toolbar buttons are labelled ("Previous", "Today", "Next"); the view switch is a labelled radio group; the title is a heading announced politely when the range changes.
 - With `onEventClick`, events are focusable and open with <kbd>Enter</kbd>. Day numbers are links to the day view.
 - Drag and resize are pointer gestures; offer an edit form as the keyboard alternative (R3.27). Creating by clicking a day also needs a button alternative in your page (e.g. "New event").
-
-## RTL and Dhivehi
-
-In Dhivehi (the `@javaabu/i18n` locale `dv`) the calendar runs right to left with Dhivehi buttons, month and weekday names, and މކ/މފ times.

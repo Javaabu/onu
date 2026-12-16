@@ -3,7 +3,7 @@ title: TagsInput
 sidebar_position: 21
 ---
 
-A chips input for keywords, topics and similar lists. <kbd>Enter</kbd> or a comma adds the typed tag, <kbd>Backspace</kbd> in an empty field removes the last one, and pasting a comma- or newline-separated list adds every item. Suggestions (static or async), a maximum and Thaana typing are supported. Built on shadcn's `Badge` and Onu's suggestion list.
+A chips input for keywords, topics and similar lists. <kbd>Enter</kbd> or a comma adds the typed tag, <kbd>Backspace</kbd> in an empty field removes the last one, and pasting a comma- or newline-separated list adds every item. You can suggest tags and limit the number of entries. Built on shadcn's `Badge` and Onu's suggestion list.
 
 ```tsx
 import { TagsInput } from "@javaabu/onu"
@@ -12,7 +12,6 @@ const [tags, setTags] = useState<string[]>([])
 
 <TagsInput label="Topics" name="topics" value={tags} onValueChange={setTags} suggestions={["Transport", "Tourism", "Health"]} />
 
-<TagsInput thaana thaanaToggle />
 <TagsInput max={3} />
 <TagsInput transform={(t) => (t.trim().length >= 2 ? t.trim().toUpperCase() : null)} />
 ```
@@ -33,16 +32,16 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `allowDuplicates` | `boolean`                                              | `false`          | Allow the same tag twice                   |
 | `delimiters`      | `string[]`                                             | `[",", "Enter"]` | Keys / characters that add a tag           |
 | `transform`       | `(tag) => string \| null`                              | trim             | Normalise or reject (`null`) a tag         |
-| `thaana`          | `boolean \| ThaanaOptions`                             | `false`          | Type Thaana from a Latin keyboard          |
+| `thaana`          | `ThaanaProp`                             | `false`          | [Thaana](../guides/thaana) keyboard |
 | `thaanaToggle`    | `boolean`                                              | `false`          | Show the Thaana/Latin toggle               |
 | `debounce`        | `number`                                               | `300`            | Async suggestion debounce                  |
 | `classNames`      | `{ root, tag, input, list, option }`                   |                  | Classes for each part                      |
 
 Other `<input>` props go to the text field, and `ref` points at it.
 
-## RTL and Thaana
+## Delimiters and direction
 
-With `thaana`, the field types Thaana (`dir="rtl"`, `lang="dv"`). Whenever the delimiters include a comma, the Thaana comma `،` also adds a tag. Each chip uses `dir="auto"`, so mixed Dhivehi and English tags display correctly.
+Whenever the delimiters include a comma, the Thaana comma `،` also adds a tag. Each chip uses `dir="auto"`, so mixed Dhivehi and English tags display correctly.
 
 ## Accessibility
 

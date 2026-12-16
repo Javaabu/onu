@@ -3,13 +3,12 @@ title: Searchable select
 sidebar_position: 2
 ---
 
-A select with a search field: a field that opens a searchable list (shadcn Popover + Command; a bottom sheet on phones). Matching uses `Intl.Collator`, so "male" finds "Malé", and Thaana vowel signs are respected. The search field accepts [`thaana`](../guides/dhivehi#typing-thaana).
+A select with a search field: a field that opens a searchable list (shadcn Popover + Command; a bottom sheet on phones). Matching uses `Intl.Collator`, so "male" finds "Malé", and Thaana vowel signs are respected.
 
 ```tsx
 import { SearchableSelect } from '@javaabu/onu';
 
 <SearchableSelect name="island" label="Island" help="Search by name." options={islands} placeholder="Select an island" clearable />
-<SearchableSelect options={dhivehiIslands} thaana />
 <SearchableSelect options={islands} multiple defaultValue={['male']} />
 <SearchableSelect options={categories} onCreate={createCategory} />
 <SearchableSelect options={islandsByAtoll} parentValue={atoll} parentLabel="an atoll" />
@@ -42,7 +41,7 @@ Pass `label`, `help` and `error` directly to render a [form field](../form-scaff
 | `value` / `defaultValue`                | `string \| null` (`string[]` when multiple)                                               |                    | Selected value(s)                                         |
 | `onValueChange`                         | `(value, option) => void`                                                                 |                    | Called with the value(s) and option(s)                    |
 | `placeholder` / `searchPlaceholder`     | `string`                                                                                  | from locale        |                                                           |
-| `thaana`                                | `boolean \| ThaanaOptions`                                                                |                    | Thaana keyboard in the search field                       |
+| `thaana`                                | `ThaanaProp`                                                                |                    | [Thaana](../guides/thaana) keyboard in the search field |
 | `clearable`                             | `boolean`                                                                                 | `multiple`         | Clear button; hidden on required fields                   |
 | `filter`                                | `(option, query) => boolean`                                                              |                    | Replace the collator matching                             |
 | `emptyText`                             | `string`                                                                                  | "No results for …" |                                                           |

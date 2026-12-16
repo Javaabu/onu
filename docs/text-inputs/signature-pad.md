@@ -34,7 +34,7 @@ Use `fieldLabel` for the visible heading and `label` for the accessible name of 
 | `allowTyped`                            | `boolean`                           | `true`          | Offer "Type your name"                                        |
 | `mode` / `defaultMode`                  | `"draw" \| "type"`                  | `"draw"`        | Controlled or initial mode                                    |
 | `onModeChange`                          | `(mode: "draw" \| "type") => void`  |                 | Called when the user switches modes                           |
-| `thaana`                                | `boolean \| ThaanaOptions`          |                 | Thaana typing for the typed name                              |
+| `thaana`                                | `ThaanaProp`          |                 | [Thaana](../guides/thaana) typing for the typed name |
 | `name`                                  | `string`                            |                 | Submit the data URL via a hidden input                        |
 | `label`                                 | `string`                            |                 | Accessible name of the group                                  |
 | `classNames`                            | `{ canvas, toolbar, typed }`        |                 | Classes for each part                                         |
@@ -44,10 +44,6 @@ Also exported: `renderTypedSignature(text, options?)`.
 :::info
 The ink is black by default, so the exported image reads on a white document in either theme. In dark mode the canvas is shown inverted (with the hue turned back), so dark ink appears light on screen while the saved image keeps the real colours. A saved signature passed as `defaultValue` is drawn again when the canvas resizes.
 :::
-
-## RTL and Thaana
-
-The pad works the same in both directions. The typed name accepts `thaana`, so Dhivehi names can be typed from a Latin keyboard.
 
 ## Accessibility
 

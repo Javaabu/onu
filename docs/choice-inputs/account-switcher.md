@@ -28,7 +28,7 @@ import { AccountSwitcher } from "@javaabu/onu"
 | `value` / `defaultValue` | `string`                             | first       | Active account id                                       |
 | `onValueChange`          | `(id, account) => void`              |             |                                                         |
 | `searchable`             | `boolean \| "auto"`                  | `"auto"`    | Search field; `auto` = more than 5 accounts             |
-| `thaana`                 | `ThaanaProp`                         |             | Thaana in the search field                              |
+| `thaana`                 | `ThaanaProp`                         |             | [Thaana](../guides/thaana) in the search field |
 | `footer`                 | `ReactNode`                          |             | Below the list                                          |
 | `size`                   | `"default" \| "lg"`                  | `"default"` |                                                         |
 | `sheet`                  | `boolean`                            | `true`      | Bottom sheet on phones (searchable mode)                |

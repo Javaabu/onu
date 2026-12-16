@@ -56,6 +56,6 @@ Every control has a label; the captions button appears when `tracks` are given (
 | <kbd>F</kbd>                                 | Full screen         |
 | <kbd>C</kbd>                                 | Captions            |
 
-## RTL and Dhivehi
+## Direction and locale
 
-The control bar stays left-to-right in RTL, so the timeline and the seek keys match the media's time direction. Labels are registered with Media Chrome for the active locale (Dhivehi included) from `onu::file` lines. Media Chrome's language setting is global, so all players on a page share the active locale.
+The control bar stays left-to-right in RTL, so the timeline and the seek keys match the media's time direction. Labels are registered with Media Chrome for the active locale from `onu::file` lines. Media Chrome's language setting is global, so all players on a page share the active locale.

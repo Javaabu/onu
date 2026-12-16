@@ -34,9 +34,9 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 
 Other `<input>` props (`placeholder`, `disabled`, `autoComplete`, …) go to the number input, and `ref` points at it.
 
-## RTL and Thaana
+## Direction
 
-The whole field, country picker included, is forced `dir="ltr"` (R11.7). No `thaana` prop. Country names come from `Intl.DisplayNames` in the active locale, falling back to English.
+The whole field, country picker included, is forced `dir="ltr"` (R11.7). Country names come from `Intl.DisplayNames` in the active locale, falling back to English.
 
 ## Accessibility
 

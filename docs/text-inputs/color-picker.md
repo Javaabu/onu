@@ -33,9 +33,9 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 
 Other `<button>` props (`disabled`, `aria-*`) go to the trigger. Also exported: `toHex(value)`, which converts supported values such as hex, RGB and HSL to lowercase `#rrggbb` and returns `null` if parsing fails.
 
-## RTL and Thaana
+## Direction
 
-The hex value is always left-to-right; React Aria follows the active locale for slider direction. No `thaana` prop.
+The hex value is always left-to-right; React Aria follows the active locale for slider direction.
 
 ## Accessibility
 

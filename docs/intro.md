@@ -10,7 +10,7 @@ sidebar_position: 1.0
 It is built on [shadcn/ui](https://ui.shadcn.com) and [Tailwind CSS](https://tailwindcss.com), and adds what Javaabu projects need out of the box:
 
 - every component works right-to-left, with Dhivehi strings, dates and fonts built in;
-- every free-text field can type Thaana from a Latin keyboard;
+- every free-text field can [type Thaana](./guides/thaana) from a Latin keyboard;
 - one CSS variable, `--onu-primary`, re-themes the whole library;
 - dark mode, density modes (compact to touch) and responsive, touch-friendly components;
 - WCAG 2.2 AA accessibility;

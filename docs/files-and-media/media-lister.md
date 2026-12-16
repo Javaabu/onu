@@ -33,7 +33,7 @@ Without `onSearchChange`, `items` are filtered by name locally. For paged APIs p
 | `view` / `defaultView` / `onViewChange`             | `"grid" \| "list"`                                 | `"grid"`         | View mode                                                  |
 | `search` / `defaultSearch` / `onSearchChange`       | `string`                                           |                  | Search text; pass `onSearchChange` to search on the server |
 | `hideSearch`                                        | `boolean`                                          | `false`          | Hide the search box                                        |
-| `searchThaana`                                      | `boolean \| ThaanaOptions`                         |                  | Thaana typing in the search box                            |
+| `searchThaana`                                      | `ThaanaProp`                         |                  | [Thaana](../guides/thaana) typing in the search box |
 | `selectionMode`                                     | `"none" \| "single" \| "multiple"`                 | `"none"`         | Selection behaviour                                        |
 | `selected` / `defaultSelected` / `onSelectedChange` | `MediaId[]`                                        |                  | Selected ids                                               |
 | `onItemOpen`                                        | `(item) => void`                                   |                  | Item activated (in `none` mode)                            |
@@ -57,7 +57,7 @@ Without `onSearchChange`, `items` are filtered by name locally. For paged APIs p
 | <kbd>Tab</kbd>                      | Move between items and actions |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Open or (de)select an item     |
 
-## RTL and Dhivehi
+## Direction and locale
 
-The grid uses container queries (2 → 6 columns). Thaana search works with `searchThaana`; local filtering uses the active locale.
+The grid uses container queries (2 → 6 columns). Local filtering uses the active locale.
 File names take their own direction (`dir="auto"`), so a Latin name in an RTL page is cut at its own end; sizes such as "248 KB" are forced left-to-right. AttachmentPreview, FileInput and the upload lists do the same.

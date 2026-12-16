@@ -46,6 +46,4 @@ Saves `value` after it stops changing for `delay` ms. Returns `{ status, lastSav
 
 Status changes are announced in a polite live region ("Saving…", "Saved", "Couldn’t save changes"). The ticking relative time is not re-announced. Status is shown with an icon and text, not colour alone.
 
-## Dhivehi
-
-Relative time uses the active locale's date-fns locale ("3 މިނިޓު ކުރިން ސޭވްކުރެވުނު").
+Relative time uses the active locale.

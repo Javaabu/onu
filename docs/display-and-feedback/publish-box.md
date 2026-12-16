@@ -53,6 +53,6 @@ Without the `on…Change` handlers each row is read-only (a status badge, an ico
 - Every control is labelled; selects follow the shadcn `Select` (listbox) pattern.
 - The card has `aria-busy` while an action runs, and the busy button is disabled to prevent double submits.
 
-## RTL and Dhivehi
+## Direction and locale
 
 Labels, statuses and buttons are translated. The date field stays left-to-right.

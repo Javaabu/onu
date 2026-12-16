@@ -32,15 +32,6 @@ const [html, setHtml] = useState('<p>Hello</p>');
 
 An empty document is `""` in HTML. With `name` (or inside a `FormField` with a `name`), a hidden input carries the value for plain form posts; JSON is posted as a string, and an empty document posts `""`.
 
-## Thaana
-
-```tsx
-<WysiwygEditor thaana />
-<WysiwygEditor thaana={{ keymap: 'typewriter', defaultEnabled: false }} />
-```
-
-With `thaana`, typing goes through the [`ThaanaKeyboard`](./thaana-keyboard) extension: the toolbar gets a ދ/A toggle, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> switches mode, and the content area gets `lang="dv"` and `dir="rtl"` while Thaana is on.
-
 ## Toolbar
 
 The default toolbar is `DEFAULT_TOOLBAR`. Pass your own list, with `"|"` for separators, or `false` for none.
@@ -85,7 +76,7 @@ Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `err
 | `readOnly`          | `boolean`                         | `false`           | Show the content without editing or toolbar                                |
 | `disabled`          | `boolean`                         | `false`           | Disable editing                                                            |
 | `required`          | `boolean`                         | `false`           | Marks the field as required for assistive tech                             |
-| `thaana`            | `boolean \| ThaanaOptions`        | `false`           | Type Thaana from a Latin keyboard                                          |
+| `thaana`            | `ThaanaProp`        | `false`           | Enable the [Thaana](../guides/thaana) keyboard and toolbar toggle |
 | `toolbar`           | `ToolbarItem[] \| false`          | `DEFAULT_TOOLBAR` | Toolbar controls                                                           |
 | `headingLevels`     | `(1–6)[]`                         | `[1, 2, 3]`       | Levels in the text style menu                                              |
 | `onImageUpload`     | `(file: File) => Promise<string>` |                   | Enables image upload                                                       |

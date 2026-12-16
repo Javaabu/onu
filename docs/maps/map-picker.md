@@ -43,7 +43,7 @@ Use `fieldLabel` for the visible heading and `label` for the accessible name of 
 | `value` / `defaultValue` / `onValueChange` | `LatLng \| null`                         |                | The picked point                            |
 | `name`                                | `string`                                 | from FormField | Hidden inputs `name[lat]`, `name[lng]`      |
 | `search`                              | `boolean \| PlaceSearch`                 | `true`         | Place search                                |
-| `thaana`                              | `boolean \| ThaanaOptions`               |                | Thaana typing in the search box             |
+| `thaana`                              | `ThaanaProp`               |                | [Thaana](../guides/thaana) typing in the search box |
 | `locate`                              | `boolean`                                | `true`         | "Use my location" (when geolocation exists) |
 | `coordinates`                         | `boolean`                                | `true`         | Latitude / longitude fields                 |
 | `clearable`                           | `boolean`                                | not required   | "Clear" button                              |
@@ -62,7 +62,7 @@ Values are rounded to 6 decimals (about 10 cm).
 | `minChars`    | `number`                       | `2`     | Characters needed before searching |
 | `debounce`    | `number`                       | `300`   | Delay before searching, in ms   |
 | `placeholder` | `string`                       | from the locale | Shown when empty        |
-| `thaana`      | `ThaanaProp`                   |         | Type Thaana from a Latin keyboard |
+| `thaana`      | `ThaanaProp`                   |         | [Thaana](../guides/thaana) keyboard |
 | `disabled`    | `boolean`                      | `false` | Disable the input               |
 | `aria-label`  | `string`                       | from the locale | The input's accessible name |
 | `className`   | `string`                       |         | Added to the root               |
@@ -82,6 +82,6 @@ Values are rounded to 6 decimals (about 10 cm).
 | <kbd>+</kbd> / <kbd>-</kbd>                         | Zoom in / out (when the map has focus)          |
 | <kbd>Enter</kbd> / <kbd>Space</kbd>                 | Activate a focused marker                       |
 
-## RTL and Thaana
+## Direction
 
-Coordinate fields are always `dir="ltr"`. Set `thaana` to type Thaana place names in the search box.
+Coordinate fields are always `dir="ltr"`.

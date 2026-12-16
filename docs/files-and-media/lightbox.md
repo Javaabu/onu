@@ -62,6 +62,6 @@ The viewer is a modal dialog ("Image viewer"); slides are announced as "2 of 8";
 | <kbd>Escape</kbd>     | Close                             |
 | <kbd>Tab</kbd>        | Move between the viewer's buttons |
 
-## RTL and Dhivehi
+## Direction and locale
 
 The arrows swap sides and the keys follow the reading direction in RTL (the viewer reads the document's `dir`: set it with `@javaabu/i18n`'s `syncDocument()`). Labels come from the `onu::file` lines.

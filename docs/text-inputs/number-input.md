@@ -91,9 +91,9 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 
 Also exported: `parseLocaleNumber(text, numberLocale)`, `numberSymbols(numberLocale)` (group and decimal separators, and the locale's digits), `numberInputVariants` and the `NumberInputUnitOption`, `NumberInputFieldProps` and `NumberInputStepperProps` types.
 
-## RTL and Thaana
+## Direction
 
-Always `dir="ltr"` with tabular figures. No `thaana` prop. The unit and the stepper buttons sit at the inline start and end, so they swap sides in RTL (− at the inline start, + at the inline end); the number itself stays left-to-right.
+Always `dir="ltr"` with tabular figures. The unit and the stepper buttons sit at the inline start and end, so they swap sides in RTL (− at the inline start, + at the inline end); the number itself stays left-to-right.
 
 ## Accessibility
 

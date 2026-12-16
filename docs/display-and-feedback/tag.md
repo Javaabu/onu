@@ -48,6 +48,6 @@ Variants are exported as `tagVariants` (`variant`, `color`, `size`). Parts have 
 | <kbd>Enter</kbd> / <kbd>Space</kbd>      | Activate a clickable tag or the × button |
 | <kbd>Delete</kbd> / <kbd>Backspace</kbd> | Remove a focused clickable/link tag      |
 
-## RTL and Dhivehi
+## Direction and locale
 
-The × button sits at the inline end, so it moves to the left in RTL. Dhivehi labels use the Thaana font automatically.
+The × button sits at the inline end, so it moves to the left in RTL.

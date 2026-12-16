@@ -83,6 +83,6 @@ The panel has the same keyboard model as the picker below; <kbd>A</kbd>/<kbd>P</
 | <kbd>Enter</kbd> in a grid                      | Pick the cell and return to the steppers    |
 | <kbd>Escape</kbd>                               | Close; focus returns to the field           |
 
-## RTL and Dhivehi
+## Direction and locale
 
-In Dhivehi, AM/PM read މކ / މފ and every label is translated. The clock face is never mirrored, since clocks read the same in every script.
+AM and PM labels follow the [active locale](../guides/dhivehi). The clock face is never mirrored, since clocks read the same in every script.

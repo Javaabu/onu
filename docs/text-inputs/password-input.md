@@ -41,9 +41,9 @@ Other [`TextInput`](./text-input) props (`size`, addons, `name`, …) work too, 
 
 Also exported: `scorePassword(password): 0 | 1 | 2 | 3 | 4`.
 
-## RTL and Thaana
+## Direction
 
-Always `dir="ltr"`; no `thaana` prop (R13.3).
+Always `dir="ltr"`.
 
 ## Accessibility
 

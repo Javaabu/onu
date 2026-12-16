@@ -61,6 +61,6 @@ Variants are exported as `statusBadgeVariants` (`tone`, `size`). The root has `d
 - The text label is always present, so status never depends on colour. An icon named by a string is hidden from screen readers; if you pass your own node, hide it too.
 - Not interactive unless you render a link or button with `asChild`.
 
-## RTL and Dhivehi
+## Direction and locale
 
 Default labels are translated. The icon sits at the inline start in both directions.

@@ -11,14 +11,6 @@ import { InlineEdit } from "@javaabu/onu"
 <InlineEdit label="Name" defaultValue="Aishath Shifa" onSave={(name) => api.patch(`/users/${id}`, { name })} />
 ```
 
-## Thaana
-
-```tsx
-<InlineEdit label="ނަން" value={nameDv} onSave={saveDv} thaana />
-```
-
-With `thaana` the input types Thaana from a Latin keyboard and is `dir="rtl"` `lang="dv"`; the displayed value is marked `lang="dv"` too.
-
 ## Multiline
 
 `multiline` uses a textarea: <kbd>Enter</kbd> adds a line and <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> saves.
@@ -36,7 +28,7 @@ With `thaana` the input types Thaana from a Latin keyboard and is `dir="rtl"` `l
 | `validate`       | `(value) => string \| null`          |         | Return a message to block saving                            |
 | `placeholder`    | `string`                             | "Empty" | Shown when empty                                            |
 | `multiline`      | `boolean`                            | `false` | Use a textarea                                              |
-| `thaana`         | `boolean \| ThaanaOptions`           | `false` | Thaana keyboard                                             |
+| `thaana`         | `ThaanaProp`           | `false` | Enable [Thaana](../guides/thaana) typing and mark the displayed value with `lang="dv"` |
 | `blurBehavior`   | `'save' \| 'cancel' \| 'none'`       | `save`  | What leaving the editor does                                |
 | `renderValue`    | `(value) => ReactNode`               |         | Custom display                                              |
 | `defaultEditing` | `boolean`                            | `false` | Start in edit mode                                          |

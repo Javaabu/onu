@@ -82,6 +82,6 @@ Also exported for custom rendering: `encodeQrCode(value, level)`, `qrCodePath(mo
 | <kbd>Tab</kbd>                      | Move between the action buttons |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Download or copy                |
 
-## RTL and Dhivehi
+## Direction and locale
 
-The code itself is never mirrored. Buttons and caption follow the page direction, the value is shown with `dir="auto"`, and all labels come from `onu::file` lines in English and Dhivehi.
+The code itself is never mirrored. Buttons and caption follow the page direction, the value is shown with `dir="auto"`, and all labels come from `onu::file` lines.

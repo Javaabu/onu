@@ -41,6 +41,6 @@ Plus the shared picker field props; see [DatePicker](./date-picker#props).
 
 The kind switch is a labelled radio group (Radix `ToggleGroup`, arrow keys). Quarters and years are APG grids: arrows move, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> change the year (12 years in the yearly view), <kbd>Enter</kbd> picks; the current period has `aria-current="date"`. The custom range uses the [DatePicker keyboard model](./date-picker#accessibility).
 
-## RTL and Dhivehi
+## Direction and locale
 
 All labels are translated ("2025/26 ގެ 3 ވަނަ ކުއާޓަރ"); grids and arrows mirror in RTL.

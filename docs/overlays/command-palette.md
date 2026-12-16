@@ -3,7 +3,7 @@ title: CommandPalette
 sidebar_position: 9
 ---
 
-A <kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette for jumping to pages, records and commands from the keyboard. Built on shadcn's `Command` (cmdk) inside an Onu [`Modal`](./modal). Static groups filter instantly; an async `search` is debounced and aborts stale requests. It remembers recent choices, supports Thaana input, and announces result counts.
+A <kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette for jumping to pages, records and commands from the keyboard. Built on shadcn's `Command` (cmdk) inside an Onu [`Modal`](./modal). Static groups filter instantly; an async `search` is debounced and aborts stale requests. It remembers recent choices and announces result counts.
 
 ```tsx
 import { CommandPalette, type CommandPaletteGroup } from "@javaabu/onu"
@@ -57,7 +57,7 @@ Chosen items are remembered in `localStorage` (`recent={{ storageKey, max }}`, d
 | `minChars`                      | `number`                                            | `1`                | Minimum query length for `search`   |
 | `recent`                              | `boolean \| { storageKey?, max? }`                  | `true`             | Remember chosen items               |
 | `shortcut`                            | `string \| false`                                   | `'k'`              | Key used with ⌘ / Ctrl              |
-| `thaana`                              | `boolean \| ThaanaOptions`                          |                    | Type Thaana in the search box       |
+| `thaana`                              | `ThaanaProp`                          |                    | [Thaana](../guides/thaana) typing in the search box |
 | `placeholder`                         | `string`                                            | translated         | Search box placeholder              |
 | `label`                               | `string`                                            | "Command palette"  | Accessible name                     |
 | `emptyMessage`                        | `(query) => ReactNode`                              | "No results for …" | Empty state                         |
@@ -86,6 +86,6 @@ Chosen items are remembered in `localStorage` (`recent={{ storageKey, max }}`, d
 | <kbd>Enter</kbd>                                         | Choose                       |
 | <kbd>Escape</kbd>                                        | Close                        |
 
-## RTL and Thaana
+## Direction
 
-With `thaana`, the search box types Thaana from a Latin keyboard (with a toggle). Add Dhivehi names to `keywords` so both scripts find an item. Shortcut hints keep their Latin order in RTL.
+Add Dhivehi names to `keywords` so both scripts find an item. Shortcut hints keep their Latin order in RTL.

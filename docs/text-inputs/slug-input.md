@@ -52,9 +52,9 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 
 Other [`TextInput`](./text-input) props (`size`, addons, `name`, …) work too; `ref` points at the input. When `readOnly`, the lock button is hidden.
 
-## RTL and Thaana
+## Direction
 
-The slug and the preview are always left-to-right. No `thaana` prop: slugs are Latin.
+The slug and the preview are always left-to-right.
 
 ## Accessibility
 

@@ -105,7 +105,7 @@ All [`DataTable`](data-table) props, plus:
 | `filters`                     | `FilterDefinition[]`                             | `[]`                            | Filters for the panel and pills                                                              |
 | `searchable`                  | `boolean`                                        | `true`                          | Show the search box                                                                          |
 | `searchPlaceholder`           | `string`                                         |                                 | Placeholder of the search box                                                                |
-| `searchThaana`                | `boolean \| ThaanaOptions`                       |                                 | Type Thaana in the search box                                                                |
+| `searchThaana`                | `ThaanaProp`                       |                                 | [Thaana](../guides/thaana) typing in the search box |
 | `onExport` / `exportOptions`  | `(format) => void \| Promise` / `ExportOption[]` |                                 | Show the Export menu                                                                         |
 | `columnToggle`                | `boolean`                                        | `false`                         | Show the Columns menu                                                                        |
 | `tabs` / `tabsFilterKey`      | `TabItem[]` / `string`                           | – / `"status"`                  | [Status tabs](../layout-and-navigation/tabs#filter-tabs-above-a-listing) that set one filter |
@@ -124,6 +124,6 @@ All [`DataTable`](data-table) props, plus:
 - The Trash dot has screen reader text ("Trash has items").
 - Everything below follows the components it is built from; see their pages for keyboard support.
 
-## RTL and Dhivehi
+## Locale
 
-Everything mirrors in RTL. Pass `searchThaana` for Thaana search, and Dhivehi nouns (`{ one: "މީހާ", other: "މީހުން" }`) for the built-in sentences.
+Pass localized nouns (`{ one: "މީހާ", other: "މީހުން" }`) for the built-in sentences.

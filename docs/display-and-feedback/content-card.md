@@ -39,6 +39,6 @@ import { ContentCard } from "@javaabu/onu"
 - An `<article>` with a real heading. Only the title is a link, stretched over the card, so screen readers hear a short link name while the whole card stays clickable.
 - The focus ring wraps the whole card.
 
-## RTL and Dhivehi
+## Direction and locale
 
-Dates use the active locale (Dhivehi month names). The horizontal image sits at the inline start.
+Dates use the active locale. The horizontal image sits at the inline start.

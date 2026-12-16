@@ -76,6 +76,6 @@ Compose items yourself when values are rich:
 | <kbd>Tab</kbd>                      | Move to a copy button |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Copy the value        |
 
-## RTL and Dhivehi
+## Direction and locale
 
 Labels sit on the right in RTL. Values follow the text direction of their content.

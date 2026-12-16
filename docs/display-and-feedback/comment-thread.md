@@ -3,7 +3,7 @@ title: CommentThread
 sidebar_position: 19
 ---
 
-A discussion with nested replies. People can edit and delete their own comments, and the composer can type Thaana (`thaana` prop, R13.3). Mentions are not built in. The same component makes a flat list of internal notes (`variant="list"`, below).
+A discussion with nested replies. People can edit and delete their own comments. Mentions are not built in. The same component makes a flat list of internal notes (`variant="list"`, below).
 
 ```tsx
 import { CommentThread } from "@javaabu/onu"
@@ -54,7 +54,7 @@ If `onAdd` or `onEdit` returns a promise that rejects, the composer keeps the te
 | `variant`          | `'thread' \| 'list'`                                        | `'thread'` | Articles with nested replies, or a list of notes |
 | `composerPosition` | `'top' \| 'bottom'`                                         | `'bottom'` | Where the composer sits; `'top'` for `list`      |
 | `maxDepth`         | `number`                                                    | `3`        | Indented levels; deeper replies line up          |
-| `thaana`           | `boolean \| ThaanaOptions`                                  |            | Thaana typing in the composer (with a toggle)    |
+| `thaana`           | `ThaanaProp`                                  |            | [Thaana](../guides/thaana) typing in the composer (with a toggle) |
 | `title`            | `ReactNode \| null`                                         | "Comments" | Heading ("Notes" for `list`); `null` hides it    |
 | `labels`           | `{ title, empty, composer, submit, delete, deleteConfirm }` |            | Override the built-in strings                    |
 | `now`              | `Date`                                                      | live       | Reference time for relative dates                |
@@ -73,6 +73,6 @@ If `onAdd` or `onEdit` returns a promise that rejects, the composer keeps the te
 | <kbd>Escape</kbd>                             | Cancel a reply or edit              |
 | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>  | Switch Thaana/Latin (with `thaana`) |
 
-## RTL and Thaana
+## Direction
 
-Bodies use `dir="auto"`, so Dhivehi comments align right even on an English page. Reply lines are on the inline start. With `thaana` the composer is RTL with `lang="dv"` and the Thaana font.
+Bodies use `dir="auto"`, so Dhivehi comments align right even on an English page. Reply lines are on the inline start.

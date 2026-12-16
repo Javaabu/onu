@@ -46,7 +46,7 @@ With a `name` (directly or from the `FormField`), a hidden input posts `yyyy-MM-
 <DatePicker weekStartsOn={1} weekendDays={[0, 6]} showWeekNumber />
 ```
 
-`format` is a date-fns pattern formatted with the active locale; the default is `dd/MM/yyyy`. The week start and month/day names come from the locale (`dv` gives Dhivehi names). Friday and Saturday are styled as the weekend by default.
+`format` is a date-fns pattern formatted with the active locale; the default is `dd/MM/yyyy`. The week start and month/day names come from the locale. Friday and Saturday are styled as the weekend by default.
 
 ## Props
 
@@ -88,7 +88,7 @@ Every other picker in this group shares the field props from `required` down (`P
 <DatePicker label="Training days" name="training_days" mode="multiple" maxSelected={5} />
 ```
 
-The value is a sorted `Date[]`. The field lists up to `maxShown` dates ("5 Mar 2026, 20 Mar 2026"), then "3 dates selected". With `name`, one hidden input per date posts `name[]` (`yyyy-MM-dd`). When `maxSelected` is reached, other days are disabled until one is removed. Selected days have `aria-selected`, and the count is announced politely as it changes ("3 ތާރީޚު ހޮވިފައި" in Dhivehi).
+The value is a sorted `Date[]`. The field lists up to `maxShown` dates ("5 Mar 2026, 20 Mar 2026"), then "3 dates selected". With `name`, one hidden input per date posts `name[]` (`yyyy-MM-dd`). When `maxSelected` is reached, other days are disabled until one is removed. Selected days have `aria-selected`, and the count is announced politely as it changes.
 
 | Prop                     | Type                      | Default      | Description                              |
 | ------------------------ | ------------------------- | ------------ | ---------------------------------------- |
@@ -106,7 +106,7 @@ The value is a sorted `Date[]`. The field lists up to `maxShown` dates ("5 Mar 2
 <DatePicker label="Roster week" name="roster_week" mode="week" />
 ```
 
-The value is the first day of the week (`Date`), following the locale's week start or `weekStartsOn`. The field shows "Week 12, 2026 (15 Mar – 21 Mar)" ("2026 ގެ 11 ވަނަ ހަފްތާ" in Dhivehi); the hidden input posts the first day (`yyyy-MM-dd`). <kbd>Enter</kbd> on any day picks its week. All seven days of the selected week have `aria-selected`; week numbers are row headers.
+The value is the first day of the week (`Date`), following the locale's week start or `weekStartsOn`. The field shows "Week 12, 2026 (15 Mar – 21 Mar)"; the hidden input posts the first day (`yyyy-MM-dd`). <kbd>Enter</kbd> on any day picks its week. All seven days of the selected week have `aria-selected`; week numbers are row headers.
 
 | Prop                     | Type                                 | Default | Description           |
 | ------------------------ | ------------------------------------ | ------- | --------------------- |
@@ -127,7 +127,7 @@ The value is the first day of the week (`Date`), following the locale's week sta
 
 The value is the first day of the month (or year) as a `Date`, or `null`. Hidden inputs post `yyyy-MM` (month) or `yyyy` (year). `format` defaults to `LLLL yyyy` (or `yyyy`), and months/years outside `min`/`max` are greyed out. The day-grid props (`disabledDates`, `weekStartsOn`, `weekendDays`, `showWeekNumber`) don't apply.
 
-Months and years are APG grids with roving focus: arrows move (swapped in RTL), <kbd>Page Up</kbd>/<kbd>Page Down</kbd> change the year (12 years in the years view), <kbd>Home</kbd>/<kbd>End</kbd> go to the row start/end, <kbd>Enter</kbd> picks, <kbd>Escape</kbd> closes and returns focus. The current month/year has `aria-current="date"`; month names come from the locale (މާޗު 2026 in Dhivehi).
+Months and years are APG grids with roving focus: arrows move (swapped in RTL), <kbd>Page Up</kbd>/<kbd>Page Down</kbd> change the year (12 years in the years view), <kbd>Home</kbd>/<kbd>End</kbd> go to the row start/end, <kbd>Enter</kbd> picks, <kbd>Escape</kbd> closes and returns focus. The current month/year has `aria-current="date"`; month names come from the locale.
 
 ## Accessibility
 
@@ -147,6 +147,6 @@ Months and years are APG grids with roving focus: arrows move (swapped in RTL), 
 | <kbd>Enter</kbd> / <kbd>Space</kbd>              | Select the highlighted day, or zoom into the highlighted cell                                             |
 | <kbd>Escape</kbd>                                | Close without changing anything; focus returns to the field                                               |
 
-## RTL and Dhivehi
+## Direction and locale
 
-In Dhivehi (the `@javaabu/i18n` locale `dv`) the calendar uses Dhivehi month and weekday names (from `@javaabu/i18n/date-fns`), and week start and hour cycle follow the locale's conventions, the header chevrons mirror, and the panel follows `dir`. Dates use Western digits (R12.6).
+The [active locale](../guides/dhivehi) sets the week start, hour cycle and calendar labels. The panel and chevrons follow the reading direction. Dates use Western digits.

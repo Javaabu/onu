@@ -29,6 +29,6 @@ import { FileIcon } from "@javaabu/onu"
 
 Decorative by default (`aria-hidden`); pass `label` when the icon is the only indication of the type.
 
-## RTL and Dhivehi
+## Direction and locale
 
 File icons are not directional and do not mirror.

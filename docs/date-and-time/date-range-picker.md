@@ -42,6 +42,6 @@ Supports the [shared field props](../form-scaffolding/form-field) including `lab
 - The reversed-range message is a `role="alert"` and is added to each trigger's description.
 - Each field has the full [DatePicker keyboard model](./date-picker#accessibility).
 
-## RTL and Dhivehi
+## Direction and locale
 
 From sits at the inline start, so it is on the right in RTL. Labels and the error are translated (ފެށޭ ތާރީޚު / ނިމޭ ތާރީޚު).

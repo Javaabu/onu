@@ -3,14 +3,13 @@ title: Autocomplete
 sidebar_position: 17
 ---
 
-A free-text input with suggestions. The typed text is the value; suggestions only help fill it in (for a fixed list of choices, use a select). Follows the [WAI-ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) with list autocomplete, and supports Thaana typing.
+A free-text input with suggestions. The typed text is the value; suggestions only help fill it in (for a fixed list of choices, use a select). Follows the [WAI-ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) with list autocomplete.
 
 ```tsx
 import { Autocomplete } from "@javaabu/onu"
 
 <Autocomplete label="City" name="city" suggestions={["Malé", "Hulhumalé", "Addu City"]} />
 
-<Autocomplete thaana suggestions={["މާލެ", "ހުޅުމާލެ", "ވިލިމާލެ"]} />
 ```
 
 ## Async suggestions
@@ -70,15 +69,15 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `defaultOpen`      | `boolean`                                                                  | `false`                  | Initial list state                                        |
 | `onOpenChange`     | `(open: boolean) => void`                                                  |                          | Called when the list opens or closes                      |
 | `renderOption`     | `(option, { active, selected }) => ReactNode`                              |                          | Custom option content                                     |
-| `thaana`           | `boolean \| ThaanaOptions`                                                 | `false`                  | Type Thaana from a Latin keyboard                         |
+| `thaana`           | `ThaanaProp`                                                 | `false`                  | [Thaana](../guides/thaana) keyboard |
 | `thaanaToggle`     | `boolean`                                                                  | `false`                  | Show the Thaana/Latin toggle                              |
 | `classNames`       | `{ root, input, prepend, append, list, option }`                      |                          | Classes for each part                                     |
 
 Other [`TextInput`](./text-input) props (addons, `name`, `disabled`, …) are passed through.
 
-## RTL and Thaana
+## Matching and direction
 
-With `thaana`, the input and the suggestion list are `dir="rtl"` and `lang="dv"`. Static lists are matched on the value, a text label and `keywords` with `Intl.Collator` in the active locale: case- and accent-insensitive for Latin ("male" finds "Malé"), while Thaana vowel signs (fili) still count. The toggle button sits at the inline end, so it flips in RTL.
+Static lists are matched on the value, a text label and `keywords` with `Intl.Collator` in the active locale: case- and accent-insensitive for Latin ("male" finds "Malé"), while Thaana vowel signs (fili) still count. The toggle button sits at the inline end, so it flips in RTL.
 
 ## Accessibility
 

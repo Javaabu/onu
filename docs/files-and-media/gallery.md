@@ -65,6 +65,6 @@ Each thumbnail is a button named by its alt text (required, R14.10) with `aria-h
 
 See [`Lightbox`](./lightbox) for keys inside the viewer.
 
-## RTL and Dhivehi
+## Layout
 
 The grid flows from the inline start; columns adapt to the container (container queries).

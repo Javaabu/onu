@@ -66,6 +66,6 @@ The **Show more** button has `aria-busy` and `aria-disabled` while loading (it k
 | <kbd>Tab</kbd>                      | Move between results and the Show more button |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Open a result or show more      |
 
-## RTL and Dhivehi
+## Direction and locale
 
 All text comes from the `listing` namespace ("އިތުރު ޚިދުމަތްތައް ދައްކާ"). Results use logical spacing, so icons sit at the inline start in both directions.

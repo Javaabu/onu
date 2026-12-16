@@ -34,6 +34,6 @@ Plus the shared picker field props; see [DatePicker](./date-picker#props).
 - The time chip is a button named "Change time, 2:30 PM". Going back to the calendar returns focus to it.
 - Calendar and steppers keep the keyboard models of [DatePicker](./date-picker#accessibility) and [TimePicker](./time-picker#accessibility). <kbd>Escape</kbd> closes from either view and returns focus to the field.
 
-## RTL and Dhivehi
+## Direction and locale
 
-Calendar, chip and steppers follow the locale and direction; Dhivehi gives Dhivehi names and މކ/މފ.
+The calendar, chip and steppers follow the [active locale](../guides/dhivehi) and reading direction.

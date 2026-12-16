@@ -9,7 +9,6 @@ The search box of an index page. Typing does nothing until the user presses <kbd
 import { SearchBox } from "@javaabu/onu"
 
 <SearchBox value={state.search} onSearch={state.setSearch} placeholder="Search users…" />
-<SearchBox thaana onSearch={setQuery} />
 ```
 
 ## Props
@@ -24,7 +23,7 @@ Pass [field props](../form-scaffolding/form-field) such as `label`, `help`, `err
 | `onValueChange` | `(value) => void`              |         | Every keystroke (draft)                    |
 | `submitOnBlur`  | `boolean`                      | `true`  | Submit when leaving the box after a change |
 | `clearable`     | `boolean`                      | `true`  | ✕ button that clears and submits           |
-| `thaana`        | `boolean \| ThaanaOptions`     |         | Type Thaana from a Latin keyboard          |
+| `thaana`        | `ThaanaProp`     |         | [Thaana](../guides/thaana) keyboard |
 | `landmark`      | `boolean`                      | `true`  | Wrap in `<form role="search">`             |
 | `classNames`    | `{ root, input, icon, clear }` |         | Classes for each part                      |
 
@@ -39,6 +38,6 @@ A `searchbox` named "Search" (or your label) inside a `search` landmark.
 | <kbd>Enter</kbd>  | Search                      |
 | <kbd>Escape</kbd> | Put back the applied search |
 
-## RTL and Thaana
+## Direction
 
-The icon and ✕ swap sides in RTL. With `thaana` the box types Thaana and sets `dir="rtl"` and `lang="dv"`.
+The icon and ✕ swap sides in RTL.

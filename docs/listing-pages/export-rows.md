@@ -93,7 +93,7 @@ Each format has its own helpers, useful for tests or for sending the file somewh
 
 The export runs from the [`ExportMenu`](export-menu), which announces "Exporting…" and "Export ready" in a polite live region and keeps `aria-busy` on the button until the file is saved or the print dialog has opened. The print frame is hidden from assistive technology (`aria-hidden`, not focusable) and removed after printing. The PDF table uses real `th scope="col"` headers.
 
-## RTL and Dhivehi
+## Direction and locale
 
 - With `dir: "rtl"` (automatic for Dhivehi through `useExportRows`), Excel sheets are right to left and the PDF document is `dir="rtl" lang="dv"`.
 - Dates use the locale's date-fns locale in the PDF ("12 މާޗު 2026"); CSV and Excel use ISO dates and real date cells. All three show the same local date and time: a `date` of `"2026-03-12"` is 12 March in every format, whatever the user's time zone. An invalid date (an Invalid `Date`, or a timestamp such as `NaN`) is left empty.

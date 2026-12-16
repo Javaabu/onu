@@ -63,7 +63,7 @@ The promise resolves `true` when confirmed and `false` when cancelled (Cancel, E
 <ConfirmDialog variant="destructive" title="Delete Kulhudhuffushi?" confirmText="Kulhudhuffushi" />
 ```
 
-The confirm button stays disabled until the text matches. If `confirmText` contains Thaana, the field types Thaana from a Latin keyboard.
+The confirm button stays disabled until the text matches. Thaana in `confirmText` automatically enables the [Thaana keyboard](../guides/thaana).
 
 ## Props
 
@@ -100,6 +100,6 @@ The confirm button stays disabled until the text matches. If `confirmText` conta
 | <kbd>Enter</kbd>  | Activate the focused button; confirm from the text field |
 | <kbd>Escape</kbd> | Cancel (not while the action is running)                 |
 
-## RTL and Dhivehi
+## Direction and locale
 
 Built-in labels use the `onu::overlay` and `onu::common` lines from @javaabu/i18n (see [Dhivehi](../guides/dhivehi)). Buttons and the icon swap sides in RTL.

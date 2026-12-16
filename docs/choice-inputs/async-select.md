@@ -26,7 +26,7 @@ Pass `label`, `help` and `error` directly to render a [form field](../form-scaff
 | placeholder / searchPlaceholder / emptyText | string | Override translated text |
 | renderOption / renderValue | ComboboxPresentationProps callbacks | Customize list rows and trigger content |
 | open / defaultOpen / onOpenChange | boolean / boolean / (open: boolean) => void | Manage disclosure |
-| thaana / size / sheet / className / classNames | ComboboxPresentationProps | Shared searchable select presentation |
+| [thaana](../guides/thaana) / size / sheet / className / classNames | ComboboxPresentationProps | Shared searchable select presentation |
 | onCreate / renderCreateDialog / onCreated | QuickCreateProps callbacks | Create an option inline or in an application dialog |
 | ref | React.Ref<HTMLButtonElement> | Trigger ref |
 

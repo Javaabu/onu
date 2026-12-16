@@ -89,6 +89,6 @@ To offer duplication, pass `onDuplicate(index)` and `canDuplicate`. The caller s
 - Collapsed rows stay mounted and their controls still submit. Native invalid events and Onu field reveal requests open the corresponding row.
 - Row buttons have 44px touch targets. On narrow containers the actions wrap underneath the fields.
 
-## RTL and Dhivehi
+## Direction and locale
 
 Actions sit at the inline end. Onu translates its built-in labels and announcements. Supply localized text for your own titles, limits and fields.

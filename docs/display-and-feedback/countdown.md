@@ -33,6 +33,6 @@ import { Countdown } from "@javaabu/onu"
 - The clock has `role="timer"` (not announced on every tick).
 - A separate polite live region announces "2 days, 3 hours, 5 minutes remaining" once per `announceEvery` seconds, and "Time's up" at the end.
 
-## RTL and Dhivehi
+## Direction and locale
 
 Unit labels are translated. Boxes follow the page direction (days first, at the inline start); the inline `00:00:00` clock always reads left to right.

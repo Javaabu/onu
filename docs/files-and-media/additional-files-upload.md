@@ -48,7 +48,7 @@ Supports the [shared field props](../form-scaffolding/form-field) including `lab
 | `onUpdateAdded` | `(key, patch) => void` | | Report a display name or description edit |
 | `withName`                                 | `boolean`                               | `true`  | Ask for a display name per new file                             |
 | `withDescription`                          | `boolean`                               | `true`  | Ask for a description per new file                              |
-| `thaana`                                   | `boolean \| ThaanaOptions`              |         | Thaana typing in the name and description fields                |
+| `thaana`                                   | `ThaanaProp`              |         | [Thaana](../guides/thaana) typing in the name and description fields |
 | `accept`, `maxSize`, `minSize`, `onReject` |                                         |         | Validation                                                      |
 | `remaining` | `number` | | Available slots for picks and restorations |
 | `required` | `boolean` | `false` | Resolved requirement for the native picker |
@@ -67,6 +67,6 @@ Supports the [shared field props](../form-scaffolding/form-field) including `lab
 | <kbd>Enter</kbd> / <kbd>Space</kbd>          | Add files, remove, restore                             |
 | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | Toggle Thaana in the text fields (when `thaana` is on) |
 
-## RTL and Dhivehi
+## Layout
 
-The name and description fields sit side by side in wide containers and stack in narrow ones (container query). With `thaana`, they type Thaana and switch to `dir="rtl"`.
+The name and description fields sit side by side in wide containers and stack in narrow ones (container query).

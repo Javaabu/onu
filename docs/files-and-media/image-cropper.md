@@ -59,6 +59,6 @@ The crop area is focusable, named "Crop area for {alt}" and described with the k
 | <kbd>+</kbd> / <kbd>-</kbd>                               | Zoom in / out                 |
 | Arrow keys / <kbd>Home</kbd> / <kbd>End</kbd> on a slider | Change zoom or rotation       |
 
-## RTL and Dhivehi
+## Direction and locale
 
 Sliders follow the reading direction; labels come from `onu::file` lines.
