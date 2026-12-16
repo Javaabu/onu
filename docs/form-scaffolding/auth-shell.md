@@ -2,6 +2,8 @@
 
 Wrap a sign-in, registration or account recovery form in a centred card. Supply the form as children and related links in the footer.
 
+For ready-made sign-in, registration and password recovery forms, see [Laravel auth forms in React Forms](https://github.com/Javaabu/react-forms/blob/main/docs/advanced-usage/auth-forms.md). Import them from `@javaabu/forms/onu`.
+
 ## Props
 
 | Prop | Type | Purpose |

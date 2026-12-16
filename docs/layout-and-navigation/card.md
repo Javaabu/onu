@@ -89,7 +89,7 @@ A form on a page, in a dialog or in a narrow column: give the card a `width` and
 </Form>
 ```
 
-`media` puts a logo or icon above the title, and `centered` centres the header without its bottom line (sign-in and verification pages; the [auth forms](../form-scaffolding/auth-forms) use it). `variant="plain"` drops the surface, the padding and the lines, for a form that sits straight on a page section.
+`media` puts a logo or icon above the title, and `centered` centres the header without its bottom line. [AuthShell](../form-scaffolding/auth-shell) uses both props for authentication pages. `variant="plain"` drops the surface, the padding and the lines, for a form that sits straight on a page section.
 
 ```tsx
 <Card width="sm" centered headingLevel={1} media={<Logo />} title="Two-factor verification" description="Enter the code we sent.">
