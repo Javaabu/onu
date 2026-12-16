@@ -373,7 +373,7 @@ export default function MenuBuilderPage() {
                         type="url"
                         value={active.href}
                         onChange={(e) => edit({ href: e.target.value })}
-                        startAddon={<Icon name="link" />}
+                        prepend={<Icon name="link" />}
                       />
                     ) : (
                       <SearchableSelect

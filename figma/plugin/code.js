@@ -3288,7 +3288,7 @@
 		name: "TextInput",
 		page: "Inputs",
 		key: "text-inputs/text-input",
-		description: "<FormField label help error required><TextInput placeholder startAddon /></FormField> from \"@javaabu/onu\". state=error sets aria-invalid and shows the error.",
+		description: "<FormField label help error required><TextInput placeholder prepend /></FormField> from \"@javaabu/onu\". state=error sets aria-invalid and shows the error.",
 		variants: {
 			state: FIELD_STATES,
 			dir: DIRS
@@ -3298,11 +3298,11 @@
 				type: "TEXT",
 				default: "Ahmed Mohamed"
 			},
-			startAddon: {
+			prepend: {
 				type: "BOOLEAN",
 				default: false
 			},
-			"startAddon glyph": {
+			"prepend glyph": {
 				type: "INSTANCE_SWAP",
 				default: "search"
 			}
@@ -3317,8 +3317,8 @@
 			const c = control(b, v.state, { h: 8 });
 			b.add(c, [b.icon("search", {
 				color: "muted-foreground",
-				prop: "startAddon glyph",
-				visibleProp: "startAddon",
+				prop: "prepend glyph",
+				visibleProp: "prepend",
 				visible: false
 			}), b.text(tr(b, "Ahmed Mohamed", "އަޙްމަދު މުޙައްމަދު"), {
 				prop: "placeholder",

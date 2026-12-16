@@ -12,8 +12,8 @@ export default function TextInputDemo() {
         <TextInput label="Disabled" disabled defaultValue="Read only value" />
       </DemoSection>
       <DemoSection title="Addons" className="max-w-md gap-4 grid">
-        <TextInput label="Search" startAddon={<Icon name="search" />} placeholder="Search records" />
-        <TextInput label="Amount" inputMode="decimal" endAddon="MVR" placeholder="0.00" />
+        <TextInput label="Search" prepend={<Icon name="search" />} placeholder="Search records" />
+        <TextInput label="Amount" inputMode="decimal" append="MVR" placeholder="0.00" />
       </DemoSection>
       <DemoSection
         title="Thaana"
@@ -31,18 +31,13 @@ export default function TextInputDemo() {
         className="max-w-md gap-4 grid"
       >
         <TextInput label="Email" help="We send the receipt here." type="email" placeholder="aishath@example.mv" />
-        <TextInput
-          label="Work email"
-          type="email"
-          startAddon={<Icon name="mail" />}
-          placeholder="ahmed.ali@javaabu.com"
-        />
+        <TextInput label="Work email" type="email" prepend={<Icon name="mail" />} placeholder="ahmed.ali@javaabu.com" />
         <TextInput
           label="އީމެއިލް"
           help="The label is Thaana, but the address is still typed LTR."
           required
           type="email"
-          startAddon={<Icon name="mail" />}
+          prepend={<Icon name="mail" />}
           defaultValue="mariyam@gov.mv"
         />
         <TextInput label="With error" error="Enter a valid email address" type="email" defaultValue="hassan@" />
@@ -53,7 +48,7 @@ export default function TextInputDemo() {
         className="max-w-md gap-4 grid"
       >
         <TextInput label="Website" type="url" placeholder="example.mv" />
-        <TextInput label="ވެބްސައިޓް" type="url" startAddon={<Icon name="link" />} defaultValue="https://gov.mv" />
+        <TextInput label="ވެބްސައިޓް" type="url" prepend={<Icon name="link" />} defaultValue="https://gov.mv" />
         <TextInput
           label="Internal link"
           help="Use a text field for site-relative paths."

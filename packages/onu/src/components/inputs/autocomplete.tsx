@@ -92,7 +92,7 @@ function AutocompleteControl({
   onOpenChange,
   renderOption,
   classNames,
-  endAddon,
+  append,
   onChange,
   onKeyDown,
   onFocus,
@@ -200,10 +200,10 @@ function AutocompleteControl({
             {...props}
             {...combobox.inputProps(listShown)}
             classNames={classNames}
-            endAddon={
-              endAddon || toggleButton ? (
+            append={
+              append || toggleButton ? (
                 <>
-                  {endAddon}
+                  {append}
                   {toggleButton}
                 </>
               ) : undefined

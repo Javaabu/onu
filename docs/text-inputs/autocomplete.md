@@ -72,7 +72,7 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `renderOption`     | `(option, { active, selected }) => ReactNode`                              |                          | Custom option content                                     |
 | `thaana`           | `boolean \| ThaanaOptions`                                                 | `false`                  | Type Thaana from a Latin keyboard                         |
 | `thaanaToggle`     | `boolean`                                                                  | `false`                  | Show the Thaana/Latin toggle                              |
-| `classNames`       | `{ root, input, startAddon, endAddon, list, option }`                      |                          | Classes for each part                                     |
+| `classNames`       | `{ root, input, prepend, append, list, option }`                      |                          | Classes for each part                                     |
 
 Other [`TextInput`](./text-input) props (addons, `name`, `disabled`, …) are passed through.
 

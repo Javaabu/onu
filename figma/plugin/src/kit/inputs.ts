@@ -193,13 +193,13 @@ export const textInput: KitComponent = {
   page: "Inputs",
   key: "text-inputs/text-input",
   description:
-    '<FormField label help error required><TextInput placeholder startAddon /></FormField> from "@javaabu/onu". state=error sets aria-invalid and shows the error.',
+    '<FormField label help error required><TextInput placeholder prepend /></FormField> from "@javaabu/onu". state=error sets aria-invalid and shows the error.',
   variants: { state: FIELD_STATES, dir: DIRS },
   props: {
     ...fieldProps,
     placeholder: { type: "TEXT", default: "Ahmed Mohamed" },
-    startAddon: { type: "BOOLEAN", default: false },
-    "startAddon glyph": { type: "INSTANCE_SWAP", default: "search" },
+    prepend: { type: "BOOLEAN", default: false },
+    "prepend glyph": { type: "INSTANCE_SWAP", default: "search" },
   },
   width: 1000,
   build(root, v, b) {
@@ -208,8 +208,8 @@ export const textInput: KitComponent = {
     b.add(c, [
       b.icon("search", {
         color: "muted-foreground",
-        prop: "startAddon glyph",
-        visibleProp: "startAddon",
+        prop: "prepend glyph",
+        visibleProp: "prepend",
         visible: false,
       }),
       b.text(tr(b, "Ahmed Mohamed", "އަޙްމަދު މުޙައްމަދު"), {

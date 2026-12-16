@@ -70,7 +70,7 @@ function PasswordInputControl({
   strength = false,
   className,
   classNames,
-  endAddon,
+  append,
   autoComplete,
   onKeyDown,
   onKeyUp,
@@ -105,9 +105,9 @@ function PasswordInputControl({
   }
 
   const end =
-    toggleable || endAddon ? (
+    toggleable || append ? (
       <>
-        {endAddon}
+        {append}
         {toggleable ? (
           <InputGroupButton
             size="icon-xs"
@@ -133,7 +133,7 @@ function PasswordInputControl({
         autoCapitalize="none"
         autoCorrect="off"
         spellCheck={false}
-        endAddon={end}
+        append={end}
         classNames={classNames}
         className={classNames?.root}
         onKeyDown={(e) => {

@@ -94,7 +94,7 @@ function SlugInputControl({
   classNames,
   onChange,
   onBlur,
-  endAddon,
+  append,
   ref,
   "aria-describedby": describedBy,
   ...props
@@ -154,9 +154,9 @@ function SlugInputControl({
           }
           onBlur?.(e)
         }}
-        endAddon={
+        append={
           <>
-            {endAddon}
+            {append}
             {props.readOnly || source === undefined ? null : (
               <InputGroupButton
                 size="icon-xs"

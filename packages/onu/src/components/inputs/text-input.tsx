@@ -21,10 +21,10 @@ export interface TextInputControlProps extends Omit<React.ComponentProps<"input"
   /** Show a Thaana/Latin toggle button when `thaana` is on (R13.5). */
   thaanaToggle?: boolean
   /** Content before the input (icon, text, button). Rendered at the inline start. */
-  startAddon?: React.ReactNode
+  prepend?: React.ReactNode
   /** Content after the input. Rendered at the inline end. */
-  endAddon?: React.ReactNode
-  classNames?: { root?: string; input?: string; startAddon?: string; endAddon?: string }
+  append?: React.ReactNode
+  classNames?: { root?: string; input?: string; prepend?: string; append?: string }
 }
 
 export interface TextInputProps extends TextInputControlProps, InputFieldProps {
@@ -34,7 +34,7 @@ export interface TextInputProps extends TextInputControlProps, InputFieldProps {
 /** The props `TextInput` passes on to the `<input>`. */
 type InputProps = Omit<
   TextInputControlProps,
-  "thaana" | "thaanaToggle" | "startAddon" | "endAddon" | "className" | "classNames" | "ref"
+  "thaana" | "thaanaToggle" | "prepend" | "append" | "className" | "classNames" | "ref"
 >
 
 /**
@@ -63,8 +63,8 @@ export const TextInput = /* @__PURE__ */ withFormField<TextInputProps>(TextInput
 function TextInputControl({
   thaana,
   thaanaToggle = false,
-  startAddon,
-  endAddon,
+  prepend,
+  append,
   size = "default",
   className,
   classNames,
@@ -84,9 +84,9 @@ function TextInputControl({
   const controlProps = useFormFieldControl(latin ? latinProps({ ...props, type }) : props)
   const showToggle = active && thaanaToggle
   const end =
-    showToggle || endAddon ? (
+    showToggle || append ? (
       <>
-        {endAddon}
+        {append}
         {showToggle ? (
           <ThaanaToggle
             enabled={enabled}
@@ -98,7 +98,7 @@ function TextInputControl({
       </>
     ) : null
 
-  if (type === "hidden" || (!startAddon && !end)) {
+  if (type === "hidden" || (!prepend && !end)) {
     return (
       <Input
         ref={merged}
@@ -115,14 +115,14 @@ function TextInputControl({
       className={cn(FIELD_SIZES[size], classNames?.root, className)}
       data-disabled={controlProps.disabled || undefined}
     >
-      {startAddon ? (
-        <InputGroupAddon align="inline-start" className={classNames?.startAddon}>
-          {startAddon}
+      {prepend ? (
+        <InputGroupAddon align="inline-start" className={classNames?.prepend}>
+          {prepend}
         </InputGroupAddon>
       ) : null}
       <InputGroupInput ref={merged} className={classNames?.input} {...fieldProps} {...controlProps} />
       {end ? (
-        <InputGroupAddon align="inline-end" className={classNames?.endAddon}>
+        <InputGroupAddon align="inline-end" className={classNames?.append}>
           {end}
         </InputGroupAddon>
       ) : null}

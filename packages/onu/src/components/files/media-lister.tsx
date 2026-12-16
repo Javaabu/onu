@@ -161,7 +161,7 @@ export function MediaLister({
             placeholder={t("file.searchMedia")}
             aria-label={t("file.searchMedia")}
             aria-controls={listId}
-            startAddon={<Icon name="search" />}
+            prepend={<Icon name="search" />}
             className="min-w-48 flex-1"
           />
         ) : null}

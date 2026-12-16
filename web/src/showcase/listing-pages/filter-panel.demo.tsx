@@ -21,7 +21,7 @@ const withCustom: FilterDefinition[] = [
       <TextInput
         id={id}
         inputMode="decimal"
-        endAddon="MVR"
+        append="MVR"
         value={(value as string) ?? ""}
         onChange={(e) => onValueChange(e.target.value)}
       />

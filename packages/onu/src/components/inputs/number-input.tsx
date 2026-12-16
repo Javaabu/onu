@@ -242,8 +242,8 @@ function NumberInputControl(allProps: NumberInputProps) {
     unitName,
     unitLabel,
     unitPosition = "end",
-    startAddon,
-    endAddon,
+    prepend,
+    append,
     classNames,
     onFocus,
     onBlur,
@@ -398,18 +398,18 @@ function NumberInputControl(allProps: NumberInputProps) {
   const startUnit = unitPosition === "start" ? unitAddon : null
   const endUnit = unitPosition === "end" ? unitAddon : null
   const start =
-    decrementButton || startAddon || startUnit ? (
+    decrementButton || prepend || startUnit ? (
       <>
         {decrementButton}
-        {startAddon}
+        {prepend}
         {startUnit}
       </>
     ) : undefined
   const end =
-    endUnit || endAddon || incrementButton ? (
+    endUnit || append || incrementButton ? (
       <>
         {endUnit}
-        {endAddon}
+        {append}
         {incrementButton}
       </>
     ) : undefined
@@ -468,8 +468,8 @@ function NumberInputControl(allProps: NumberInputProps) {
         }}
         {...props}
         data-size={stepper ? size : undefined}
-        startAddon={start}
-        endAddon={end}
+        prepend={start}
+        append={end}
         name=""
         dir="ltr"
         className={cn("tabular-nums", stepper && [numberInputVariants({ size }), "touch:h-12"], props.className)}

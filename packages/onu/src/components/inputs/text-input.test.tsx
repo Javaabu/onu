@@ -45,7 +45,7 @@ describe("TextInput", () => {
         type="email"
         label="Email"
         required
-        startAddon="@"
+        prepend="@"
         help="Receipt address."
         error={["Invalid.", "Try again."]}
         classNames={{ field: "field-x", label: "label-x", input: "input-x" }}
@@ -116,7 +116,7 @@ describe("TextInput", () => {
     renderWithOnu(
       <>
         <TextInput aria-label="a" ref={ref} />
-        <TextInput aria-label="b" ref={cb} startAddon="@" />
+        <TextInput aria-label="b" ref={cb} prepend="@" />
       </>,
     )
     expect(ref.current).toBeInstanceOf(HTMLInputElement)
@@ -127,9 +127,9 @@ describe("TextInput", () => {
     const { container } = renderWithOnu(
       <TextInput
         aria-label="Price"
-        startAddon={<Icon name="search" />}
-        endAddon="MVR"
-        classNames={{ root: "root-x", input: "input-x", startAddon: "start-x", endAddon: "end-x" }}
+        prepend={<Icon name="search" />}
+        append="MVR"
+        classNames={{ root: "root-x", input: "input-x", prepend: "start-x", append: "end-x" }}
       />,
     )
     expect(container.querySelector("[data-slot=input-group]")).toHaveClass("root-x")
@@ -145,7 +145,7 @@ describe("TextInput", () => {
   })
 
   it("keeps hidden fields bare even with addons", () => {
-    const { container } = renderWithOnu(<TextInput type="hidden" label="Key" startAddon="@" endAddon="MVR" />)
+    const { container } = renderWithOnu(<TextInput type="hidden" label="Key" prepend="@" append="MVR" />)
     expect(container.querySelector("input")).toBeInTheDocument()
     expect(container).toHaveTextContent("")
   })
@@ -196,7 +196,7 @@ describe("TextInput", () => {
 
   it("keeps typing Thaana when an end addon replaces the input node", () => {
     const { rerender } = renderWithOnu(<TextInput aria-label="Name" thaana />)
-    rerender(<TextInput aria-label="Name" thaana endAddon="MVR" />)
+    rerender(<TextInput aria-label="Name" thaana append="MVR" />)
     const input = screen.getByRole("textbox")
     typeThaana(input, "ahmadu")
     expect(input).toHaveValue("ަހމަދު")
@@ -217,7 +217,7 @@ describe("TextInput", () => {
   it("is wired to a FormField", () => {
     renderWithOnu(
       <FormField label="Email" name="email" error="Invalid" required>
-        <TextInput type="email" startAddon="@" />
+        <TextInput type="email" prepend="@" />
       </FormField>,
     )
     const input = screen.getByLabelText(/Email/)
@@ -297,7 +297,7 @@ describe("TextInput type=email and type=url", () => {
 
   it("passes blur through without changing the URL (uncontrolled)", async () => {
     const onBlur = vi.fn()
-    renderWithOnu(<TextInput type="url" aria-label="Website" onBlur={onBlur} startAddon={<Icon name="link" />} />)
+    renderWithOnu(<TextInput type="url" aria-label="Website" onBlur={onBlur} prepend={<Icon name="link" />} />)
     const input = screen.getByRole("textbox", { name: "Website" })
     expect(input).toHaveAttribute("type", "url")
     expect(input).toHaveAttribute("inputmode", "url")

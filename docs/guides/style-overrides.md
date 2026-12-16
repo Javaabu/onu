@@ -19,7 +19,7 @@ Compound components take a `classNames` object with one entry per part:
 
 ```tsx
 <FormField label="Name" classNames={{ label: 'font-semibold', help: 'italic' }}>…</FormField>
-<TextInput startAddon="@" classNames={{ root: 'bg-muted', input: 'font-mono' }} />
+<TextInput prepend="@" classNames={{ root: 'bg-muted', input: 'font-mono' }} />
 ```
 
 # Variants

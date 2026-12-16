@@ -28,18 +28,18 @@ Set `thaana` to type Thaana from a Latin keyboard on a text or search field. Oth
 ## Addons
 
 ```tsx
-<TextInput startAddon={<Icon name="search" />} placeholder="Search" />
-<TextInput endAddon="MVR" inputMode="decimal" />
+<TextInput prepend={<Icon name="search" />} placeholder="Search" />
+<TextInput append="MVR" inputMode="decimal" />
 ```
 
-Addons sit at the inline start and end, so they swap sides in RTL.
+Use `prepend` for content before the input and `append` for content after it. In RTL, `prepend` appears on the right and `append` on the left.
 
 ## Email and URL
 
 `type="email"` and `type="url"` set the matching keyboard on phones (`inputMode`), browser autofill (`autoComplete="email"` / `"url"`), turn off auto-capitalisation, autocorrect and spell check, and keep the input left-to-right even on a Dhivehi page (R11.7). Any of those attributes you pass yourself wins, except `dir`, which is always `ltr`. `thaana` and `thaanaToggle` are ignored for these types: addresses are Latin.
 
 ```tsx
-<TextInput label="Email" name="email" type="email" startAddon={<Icon name="mail" />} error={errors.email} required />
+<TextInput label="Email" name="email" type="email" prepend={<Icon name="mail" />} error={errors.email} required />
 
 <TextInput type="url" placeholder="https://example.mv" />
 <TextInput inputMode="url" dir="ltr" placeholder="/news/ferry-schedule" />
@@ -62,9 +62,9 @@ Onu preserves the URL when the user leaves the field. Use `Url` from `@javaabu/f
 | `thaana`       | `boolean \| ThaanaOptions`              | `false` | Enable Thaana on text and search fields |
 | `thaanaToggle` | `boolean`                               | `false` | Show a Thaana/Latin toggle button                         |
 | `size` | `"sm" \| "default" \| "lg"` | `"default"` | Field height: 28, 32 or 40 px |
-| `startAddon`   | `ReactNode`                             |         | Content before the input                                  |
-| `endAddon`     | `ReactNode`                             |         | Content after the input                                   |
-| `classNames`   | `{ field, label, control, help, error, root, input, startAddon, endAddon }` |         | Classes for each part                                     |
+| `prepend`   | `ReactNode`                             |         | Content before the input                                  |
+| `append`     | `ReactNode`                             |         | Content after the input                                   |
+| `classNames`   | `{ field, label, control, help, error, root, input, prepend, append }` |         | Classes for each part                                     |
 | `className`    | `string`                                |         | Classes for the input (or the group when addons are used) |
 
 Use `fieldClassName` and `fieldClassNames` to style the [FormField](../form-scaffolding/form-field) wrapper and its parts. `fieldLabel` overrides `label`.

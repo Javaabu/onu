@@ -216,7 +216,7 @@ export function DocsSidebar() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter"
           aria-label="Filter the menu"
-          startAddon={<Icon name="filter" />}
+          prepend={<Icon name="filter" />}
           className="bg-shell-field group-data-[collapsible=icon]:hidden"
         />
       }

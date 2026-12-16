@@ -81,7 +81,7 @@ export default function RepeatingGroupDemo() {
                 name={`items[${index}][price]`}
                 inputMode="decimal"
                 dir="ltr"
-                endAddon="MVR"
+                append="MVR"
                 value={item.price}
                 onChange={(e) => update(setItems, index, { price: e.target.value })}
               />

@@ -185,9 +185,7 @@ describe("SensitiveInput masked={false}", () => {
   })
 
   it("does not copy when disabled and keeps extra addons", () => {
-    renderWithOnu(
-      <SensitiveInput masked={false} aria-label="Reference" value="x" disabled endAddon={<span>MV</span>} />,
-    )
+    renderWithOnu(<SensitiveInput masked={false} aria-label="Reference" value="x" disabled append={<span>MV</span>} />)
     expect(screen.getByRole("button", { name: "Copy" })).toBeDisabled()
     expect(screen.getByText("MV")).toBeInTheDocument()
   })

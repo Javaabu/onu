@@ -86,8 +86,8 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `size`                    | `"sm" \| "default" \| "lg"`                                                      | `"default"`        | Field height: 28, 32 or 40 px                              |
 | `repeatDelay`             | `number`                                                                         | `400`              | ms before press-and-hold starts repeating (with `stepper`) |
 | `repeatInterval`          | `number`                                                                         | `80`               | ms between repeats (with `stepper`)                        |
-| `startAddon` / `endAddon` | `ReactNode`                                                                      |                    | Your own addons; the unit sits between them and the number |
-| `classNames`              | `{ root, input, startAddon, endAddon, unit, unitTrigger, decrement, increment }` |                    | Classes for each part                                      |
+| `prepend` / `append` | `ReactNode`                                                                      |                    | Your own addons; the unit sits between them and the number |
+| `classNames`              | `{ root, input, prepend, append, unit, unitTrigger, decrement, increment }` |                    | Classes for each part                                      |
 
 Also exported: `parseLocaleNumber(text, numberLocale)`, `numberSymbols(numberLocale)` (group and decimal separators, and the locale's digits), `numberInputVariants` and the `NumberInputUnitOption`, `NumberInputFieldProps` and `NumberInputStepperProps` types.
 

@@ -35,7 +35,7 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `onVisibleChange` | `(visible: boolean) => void`                             |         | Called when the button is pressed               |
 | `capsLockWarning` | `boolean`                                                | `true`  | Warn when Caps Lock is on                       |
 | `strength`        | `boolean \| (pw: string) => 0–4`                         | `false` | Show a strength meter, optionally with a scorer |
-| `classNames`      | `{ wrapper, root, input, startAddon, endAddon, capsLock, strength }` |         | Classes for each part                           |
+| `classNames`      | `{ wrapper, root, input, prepend, append, capsLock, strength }` |         | Classes for each part                           |
 
 Other [`TextInput`](./text-input) props (`size`, addons, `name`, …) work too, except `type`, `thaana` and `thaanaToggle`, and `ref` points at the input. `className` goes on the wrapper.
 

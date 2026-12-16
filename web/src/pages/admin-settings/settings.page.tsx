@@ -454,7 +454,7 @@ export default function SettingsPage() {
                 step={5}
                 value={security.values.sessionMinutes}
                 onValueChange={(v) => security.set("sessionMinutes", v)}
-                endAddon={tr("minutes", "މިނިޓު")}
+                append={tr("minutes", "މިނިޓު")}
               />
             </FormField>
             <FormField label={tr("Minimum password length", "ޕާސްވޯޑުގެ ކުޑަ ދިގުމިން")} name="password_length">
@@ -463,7 +463,7 @@ export default function SettingsPage() {
                 max={64}
                 value={security.values.passwordLength}
                 onValueChange={(v) => security.set("passwordLength", v)}
-                endAddon={tr("characters", "އަކުރު")}
+                append={tr("characters", "އަކުރު")}
               />
             </FormField>
             <FormField label={tr("Lock account after", "އެކައުންޓް ތަޅުލާނީ")} name="lock_after">

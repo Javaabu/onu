@@ -42,10 +42,10 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `copyable`         | `boolean`                               | `true`  | Show the copy button                                   |
 | `onCopy`           | `(value: string) => void`               |         | Called after a successful copy                         |
 | `mono`             | `boolean`                               | `true`  | Use the monospace font                                 |
-| `endAddon`         | `ReactNode`                             |         | Extra content before the buttons                       |
-| `classNames`       | `{ root, input, startAddon, endAddon }` |         | Classes for each part                                  |
+| `append`         | `ReactNode`                             |         | Extra content before the buttons                       |
+| `classNames`       | `{ root, input, prepend, append }` |         | Classes for each part                                  |
 
-Use [`TextInput`](./text-input) props such as `size` and `startAddon` for presentation. This display is always read-only. Neither the mask nor the revealed value is submitted, even inside a named `FormField`.
+Use [`TextInput`](./text-input) props such as `size` and `prepend` for presentation. This display is always read-only. Neither the mask nor the revealed value is submitted, even inside a named `FormField`.
 
 Also exported: `maskSecret(value, visibleChars?, maskLength?, maskChar?)`.
 

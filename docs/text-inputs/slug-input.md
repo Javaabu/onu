@@ -48,7 +48,7 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `prefix`        | `string`                                    |                             | URL shown before the slug in the preview |
 | `separator`     | `string`                                    | `"-"`                       | Word separator                           |
 | `slugify`       | `(text: string) => string`                  | `toSlug`                    | Custom slug function                     |
-| `classNames`    | `{ wrapper, root, input, startAddon, endAddon, toggle, preview }` |                             | Classes for each part                    |
+| `classNames`    | `{ wrapper, root, input, prepend, append, toggle, preview }` |                             | Classes for each part                    |
 
 Other [`TextInput`](./text-input) props (`size`, addons, `name`, …) work too; `ref` points at the input. When `readOnly`, the lock button is hidden.
 

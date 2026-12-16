@@ -186,7 +186,7 @@ export function TranslationsEditor({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder={t("editor.searchTranslations")}
-            startAddon={<Icon name="search" />}
+            prepend={<Icon name="search" />}
           />
         </div>
         <div className="gap-4 text-sm flex items-center text-muted-foreground">

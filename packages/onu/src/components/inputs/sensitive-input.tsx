@@ -76,7 +76,7 @@ function SensitiveInputControl({
   onCopy,
   onFocus,
   mono = true,
-  endAddon,
+  append,
   dir,
   className,
   classNames,
@@ -99,9 +99,9 @@ function SensitiveInputControl({
           e.currentTarget.select()
           onFocus?.(e)
         }}
-        endAddon={
+        append={
           <>
-            {endAddon}
+            {append}
             {masked && revealable ? (
               <InputGroupButton
                 size="icon-xs"

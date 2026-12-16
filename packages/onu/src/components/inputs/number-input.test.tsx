@@ -396,7 +396,7 @@ describe("NumberInput units", () => {
 
   it("combines a unit with the stepper and your own addons, the unit next to the number", () => {
     const { container } = renderWithOnu(
-      <NumberInput stepper aria-label="Weight" unit="kg" endAddon={<span>max</span>} defaultValue={2} />,
+      <NumberInput stepper aria-label="Weight" unit="kg" append={<span>max</span>} defaultValue={2} />,
     )
     const end = container.querySelector("[data-slot=input-group-addon][data-align=inline-end]")!
     expect(

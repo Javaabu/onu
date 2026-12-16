@@ -104,7 +104,7 @@ describe("PasswordInput", () => {
     const ref = React.createRef<HTMLInputElement>()
     renderWithOnu(
       <FormField label="Password" name="password" error="Too short" required>
-        <PasswordInput ref={ref} endAddon={<span>!</span>} />
+        <PasswordInput ref={ref} append={<span>!</span>} />
       </FormField>,
     )
     expect(ref.current).toHaveAttribute("name", "password")

@@ -137,7 +137,7 @@ export default function LawsReaderPage() {
               thaana={lang === "dv"}
               aria-label={tr("Search within this law", "މި ޤާނޫނުގައި ހޯދާ")}
               placeholder={tr("Search within this law…", "މި ޤާނޫނުގައި ހޯދާ…")}
-              startAddon={<Icon name="search" />}
+              prepend={<Icon name="search" />}
               className="sm:max-w-xs h-8"
             />
             <span role="status" className="text-xs whitespace-nowrap text-muted-foreground">
