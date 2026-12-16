@@ -1,5 +1,5 @@
 import * as React from "react"
-import { HashRouter, Link, Navigate, Route, Routes } from "react-router"
+import { HashRouter, Link, Navigate, Route, Routes, useLocation } from "react-router"
 import { load, translator } from "@javaabu/i18n"
 import { OnuProvider, Spinner, Toaster, TooltipProvider } from "@javaabu/onu"
 import dv from "@javaabu/onu/locales/dv"
@@ -92,6 +92,13 @@ function Providers({ children }: { children: React.ReactNode }) {
   )
 }
 
+/** Preserve bookmarks to sections of the former combined button demo. */
+function LegacyButtons() {
+  const { hash, search } = useLocation()
+  const page = hash === "#link-buttons" ? "link-button" : hash === "#button-groups" ? "button-group" : "button"
+  return <Navigate replace to={{ pathname: `/components/general/${page}`, search, hash }} />
+}
+
 export default function App() {
   return (
     <SettingsProvider>
@@ -102,6 +109,7 @@ export default function App() {
               <Route path="/" element={<HomeRoute />} />
               <Route path="/components" element={<SectionIndex section={componentsSection} />} />
               <Route path="/pages" element={<SectionIndex section={pagesSection} />} />
+              <Route path="/components/form-scaffolding/button" element={<LegacyButtons />} />
               <Route path="/components/*" element={<EntryView entries={demos} />} />
               <Route path="/pages/:category" element={<BlocksPage />} />
               <Route path="/pages/*" element={<EntryView entries={pages} />} />

@@ -4,20 +4,17 @@ import * as React from "react"
 import { Slot } from "radix-ui"
 
 import { cn } from "../../lib/utils"
-import { useLinkComponent } from "../../providers/onu-provider"
-import { buttonVariants, renderIcon, type ButtonSize, type ButtonVariant, type IconProp } from "./button"
+import { AppLink } from "../display/_link"
+import { Button, type ButtonProps } from "./button"
 import { registerEnglish } from "../../i18n/english"
 import { form as en_form } from "../../locales/en/form"
 import { useI18n } from "../../i18n/use-i18n"
 
 registerEnglish({ form: en_form })
 
-export interface LinkButtonProps extends Omit<React.ComponentProps<"a">, "href"> {
+export interface LinkButtonProps
+  extends Omit<React.ComponentProps<"a">, "href">, Pick<ButtonProps, "variant" | "size" | "startIcon" | "endIcon"> {
   href: string
-  variant?: ButtonVariant
-  size?: ButtonSize
-  startIcon?: IconProp
-  endIcon?: IconProp
   /** Open in a new tab (`target="_blank"`, safe `rel`) and tell screen readers so. */
   external?: boolean
   /** Render as a non-interactive, dimmed link (`aria-disabled`, no `href`). */
@@ -35,8 +32,8 @@ export interface LinkButtonProps extends Omit<React.ComponentProps<"a">, "href">
  */
 export function LinkButton({
   href,
-  variant = "default",
-  size = "default",
+  variant,
+  size,
   startIcon,
   endIcon,
   external = false,
@@ -47,57 +44,40 @@ export function LinkButton({
   ref,
   ...props
 }: LinkButtonProps) {
-  const LinkComponent = useLinkComponent()
   const { t } = useI18n()
-  const classes = cn(buttonVariants({ variant, size }), disabled && "pointer-events-none opacity-50", className)
-  const start = renderIcon(startIcon, "inline-start")
   const newTab = external ? <span className="sr-only"> {t("form.opensInNewTab")}</span> : null
-  const end = renderIcon(endIcon ?? (external ? "external-link" : undefined), "inline-end")
-  // Spread after the caller's props: data-slot stays "button" so the touch-target rule in base.css matches.
-  const data = { "data-slot": "button", "data-variant": variant, "data-size": size }
-
+  const download = props.download != null && props.download !== false
+  const native = external || download || props.target === "_blank"
+  const Link = asChild ? Slot.Root : native ? "a" : AppLink
+  const linkProps = { ...(external && { target: "_blank", rel: "noopener noreferrer" }), ...props }
   if (disabled) {
-    const text =
-      asChild && React.isValidElement<{ children?: React.ReactNode }>(children) ? children.props.children : children
-    return (
-      <a ref={ref} role="link" aria-disabled="true" className={classes} {...props} {...data}>
-        {start}
-        {text}
-        {newTab}
-        {end}
-      </a>
-    )
+    delete linkProps.tabIndex
+    delete linkProps.onClick
+    delete linkProps.onClickCapture
   }
 
-  const link = {
-    ref,
-    href,
-    className: classes,
-    ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
-    ...props,
-    ...data,
-  }
-
-  if (asChild) {
-    return (
-      <Slot.Root {...link}>
-        {start}
-        <Slot.Slottable>{children}</Slot.Slottable>
-        {newTab}
-        {end}
-      </Slot.Root>
-    )
-  }
-
-  // createElement: the link component comes from context (Inertia/Next Link), it is not created here.
-  return React.createElement(
-    external ? "a" : LinkComponent,
-    link,
-    <>
-      {start}
-      {children}
-      {newTab}
-      {end}
-    </>,
+  return (
+    <Button
+      asChild
+      variant={variant}
+      size={size}
+      startIcon={startIcon}
+      endIcon={endIcon ?? (external ? "external-link" : undefined)}
+      className={cn(disabled && "pointer-events-none opacity-50", className)}
+    >
+      {disabled ? (
+        <a {...linkProps} ref={ref} role="link" aria-disabled="true">
+          {asChild && React.isValidElement<{ children?: React.ReactNode }>(children)
+            ? children.props.children
+            : children}
+          {newTab}
+        </a>
+      ) : (
+        <Link {...linkProps} ref={ref} href={href}>
+          {asChild ? <Slot.Slottable>{children}</Slot.Slottable> : children}
+          {newTab}
+        </Link>
+      )}
+    </Button>
   )
 }

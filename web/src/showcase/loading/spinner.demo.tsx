@@ -26,7 +26,7 @@ export default function SpinnerDemo() {
         <Spinner tone="muted" showLabel />
         <Spinner showLabel label="Fetching permits…" />
       </DemoSection>
-      <DemoSection title="In a button" description="Prevents double submits while saving.">
+      <DemoSection title="In a button" description="Disables the button while saving.">
         <Button
           disabled={saving}
           onClick={() => {

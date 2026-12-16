@@ -55,7 +55,7 @@ const filters: FilterDefinition[] = [
 
 ### Server-rendered filter forms
 
-For a classic filter bar that you render yourself (a `GET` form above a server-rendered table), end the form with a [`SubmitButton`](../form-scaffolding/submit-button) and a [`Button`](../form-scaffolding/button) (or a [`LinkButton`](../form-scaffolding/link-button) to the unfiltered URL) rather than a dedicated component. `__` is from `useTranslation()` in `@javaabu/i18n/react`, and reads Onu's `onu::` lines:
+For a classic filter bar that you render yourself (a `GET` form above a server-rendered table), end the form with a [`SubmitButton`](../form-scaffolding/submit-button) and a [`Button`](../general/button) (or a [`LinkButton`](../general/link-button) to the unfiltered URL) rather than a dedicated component. `__` is from `useTranslation()` in `@javaabu/i18n/react`, and reads Onu's `onu::` lines:
 
 ```tsx
 <form method="get" action="/users" className="gap-3 flex flex-wrap items-end">
@@ -71,7 +71,7 @@ For a classic filter bar that you render yourself (a `GET` form above a server-r
 </form>
 ```
 
-`SubmitButton` shows a spinner and `aria-busy` while `processing` and blocks double submits; `listing.filterSubmit` / `listing.filterReset` are the built-in "Filter" / "Reset" strings.
+While `processing` is true, `SubmitButton` shows a spinner, sets `aria-busy` and ignores clicks. `listing.filterSubmit` / `listing.filterReset` are the built-in "Filter" / "Reset" strings.
 
 ## Behaviour
 

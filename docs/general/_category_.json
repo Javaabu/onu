@@ -1,0 +1,11 @@
+{
+  "position": 1.302,
+  "label": "General",
+  "collapsible": true,
+  "collapsed": true,
+  "link": {
+    "type": "generated-index",
+    "slug": "/onu/_categories/general",
+    "description": "Buttons, links and groups of related actions"
+  }
+}

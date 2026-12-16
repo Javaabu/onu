@@ -1,6 +1,6 @@
 ---
 title: Button
-sidebar_position: 17
+sidebar_position: 1
 ---
 
 Onu's button: shadcn's `Button` with a `loading` state, `startIcon` / `endIcon`, and extra `success` and `warning` variants. It is styled like Ant Design's button: 32px tall at the default density, 14px regular text, 15px padding and 6px corners (from `--onu-radius`), with colour transitions and no shadow.
@@ -15,7 +15,7 @@ import { Button } from "@javaabu/onu"
 <Button loading loadingText="Saving…">Save</Button>
 ```
 
-Buttons default to `type="button"`; use [`SubmitButton`](./submit-button) (or `type="submit"`) to submit a form. The shadcn primitive is still available from `@javaabu/onu/primitives`.
+Buttons default to `type="button"`. Use [`SubmitButton`](../form-scaffolding/submit-button) to submit a form, [`LinkButton`](./link-button) to navigate and [`ButtonGroup`](./button-group) to group related actions. The shadcn primitive is still available from `@javaabu/onu/primitives`.
 
 ## Icons
 

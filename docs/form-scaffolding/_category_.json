@@ -6,6 +6,6 @@
   "link": {
     "type": "generated-index",
     "slug": "/onu/_categories/form-scaffolding",
-    "description": "Forms, fields, labels, errors and buttons"
+    "description": "Forms, fields, labels, errors and submission feedback"
   }
 }

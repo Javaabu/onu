@@ -110,6 +110,31 @@ describe("Button", () => {
     expect(link.querySelector("[data-icon-name=add]")).toBeInTheDocument()
   })
 
+  it("blocks child and parent click handlers only while loading", async () => {
+    const onClick = vi.fn()
+    const onChildClick = vi.fn()
+    const onCapture = vi.fn()
+    const control = (loading: boolean) => (
+      <Button asChild loading={loading} onClick={onClick}>
+        <button type="button" onClick={onChildClick} onClickCapture={onCapture}>
+          Save
+        </button>
+      </Button>
+    )
+    const { rerender } = renderWithOnu(control(true))
+    const button = screen.getByRole("button")
+    await userEvent.click(button)
+    expect(onChildClick).not.toHaveBeenCalled()
+    expect(onCapture).not.toHaveBeenCalled()
+    expect(onClick).not.toHaveBeenCalled()
+
+    rerender(control(false))
+    await userEvent.click(button)
+    expect(onChildClick).toHaveBeenCalledOnce()
+    expect(onCapture).toHaveBeenCalledOnce()
+    expect(onClick).toHaveBeenCalledOnce()
+  })
+
   it("forwards refs and respects disabled", () => {
     const ref = React.createRef<HTMLButtonElement>()
     renderWithOnu(
@@ -171,6 +196,35 @@ describe("LinkButton", () => {
     const link = screen.getByRole("link")
     expect(link).not.toHaveAttribute("href")
     expect(link).toHaveAttribute("aria-disabled", "true")
+  })
+
+  it("ignores programmatic clicks and removes disabled links from the tab order", () => {
+    const onClick = vi.fn()
+    renderWithOnu(
+      <LinkButton href="/x" disabled tabIndex={0} onClick={onClick} onClickCapture={onClick}>
+        Closed
+      </LinkButton>,
+    )
+    const link = screen.getByRole("link")
+    link.click()
+    expect(onClick).not.toHaveBeenCalled()
+    expect(link).not.toHaveAttribute("tabindex")
+  })
+
+  it("uses Button styles and both icons on a real anchor", () => {
+    const ref = React.createRef<HTMLAnchorElement>()
+    renderWithOnu(
+      <LinkButton ref={ref} href="/next" variant="success" size="sm" startIcon="add" endIcon="arrow-right">
+        Next
+      </LinkButton>,
+    )
+    const link = screen.getByRole("link", { name: "Next" })
+    expect(link).toBe(ref.current)
+    expect(link).not.toHaveAttribute("type")
+    expect(link).toHaveAttribute("data-size", "sm")
+    expect(link).toHaveClass("bg-success", "h-7")
+    expect(link.firstElementChild).toHaveAttribute("data-icon", "inline-start")
+    expect(link.lastElementChild).toHaveAttribute("data-icon", "inline-end")
   })
 
   it("translates the new-tab hint in Dhivehi", () => {

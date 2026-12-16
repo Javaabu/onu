@@ -80,7 +80,7 @@ export function Button({
   className,
   children,
   disabled,
-  onClick,
+  onClickCapture,
   type,
   ...props
 }: ButtonProps) {
@@ -97,18 +97,22 @@ export function Button({
     renderIcon(startIcon, "inline-start")
   )
   const end = renderIcon(endIcon, "inline-end")
-  // With asChild the loading text goes inside the child, which stays the rendered element.
-  const label =
-    loading && loadingText !== undefined
-      ? asChild && React.isValidElement<{ children?: React.ReactNode }>(children)
-        ? React.cloneElement(children, undefined, loadingText)
-        : loadingText
-      : children
+  const blocked = loading || disabled
+  const data = { "data-slot": "button", "data-variant": variant, "data-size": size }
+  const showLoadingText = loading && loadingText !== undefined
+  let label = showLoadingText ? loadingText : children
+  if (asChild && React.isValidElement<React.HTMLAttributes<HTMLElement> & typeof data>(children)) {
+    // Radix gives child props and handlers priority. Keep our styling hooks and
+    // intercept blocked clicks before the child's own handlers can run.
+    label = React.cloneElement(
+      children,
+      { ...data, ...(blocked && { onClickCapture: undefined }) },
+      showLoadingText ? loadingText : children.props.children,
+    )
+  }
 
   return (
     <Comp
-      data-variant={variant}
-      data-size={size}
       data-loading={loading || undefined}
       type={asChild ? type : (type ?? "button")}
       // Loading keeps focus on the button (aria-disabled) instead of dropping it like `disabled` does.
@@ -116,20 +120,18 @@ export function Button({
       aria-disabled={loading || undefined}
       aria-busy={loading || undefined}
       className={cn(buttonVariants({ variant, size }), loading && "cursor-progress", className)}
-      onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
-        if (loading) {
-          event.preventDefault()
-          return
-        }
-        onClick?.(event)
-      }}
+      onClickCapture={blocked ? blockClick : onClickCapture}
       {...props}
-      // Always "button", so the touch-target rule in base.css matches; callers use data-part.
-      data-slot="button"
+      {...data}
     >
       {start}
       {asChild ? <Slot.Slottable>{label}</Slot.Slottable> : label}
       {end}
     </Comp>
   )
+}
+
+function blockClick(event: React.MouseEvent) {
+  event.preventDefault()
+  event.stopPropagation()
 }

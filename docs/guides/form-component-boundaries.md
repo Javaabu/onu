@@ -40,7 +40,8 @@ React Forms gives the first name field the path `members[0][name]`. When a row m
 | Checkboxes, tags and choice controls | Current selection, chips, menus and keyboard interaction | Relationship binding, syncing and authorisation |
 | `AsyncSelect`, autocomplete and quick creation | Query drafts, cancellation, paging affordances, loading and error display | Option loaders, creation callbacks, endpoints, credentials and response mapping |
 | `ValidationSummary`, `FieldErrors` | Display supplied messages and reveal a selected field for focus | Decode failures, resolve error bags, remap errors after moves and decide when to focus |
-| `SubmitButton`, `SaveBar`, `AutosaveIndicator`, `UnsavedChangesDialog` | Spinner, action visibility, status and confirmation dialogs | Determine dirty state, save or discard changes, choose autosave timing and guard navigation |
+| [SubmitButton](../form-scaffolding/submit-button) | Render a submit button, show progress and ignore clicks while processing | Track processing state and guard against duplicate submissions |
+| `SaveBar`, `AutosaveIndicator`, `UnsavedChangesDialog` | Spinner, action visibility, status and confirmation dialogs | Determine dirty state, save or discard changes, choose autosave timing and guard navigation |
 | `Wizard`, `InlineEdit` | Step and draft navigation, keyboard actions and pending feedback | Provide validation and completion callbacks, save data and decide which transitions are allowed |
 | [RepeatingGroup](../form-scaffolding/repeating-group) | Render keyed rows, collapse panels, report actions, restore focus and announce changes | Own the array, limits, stable keys, copying policy, nested names and reset |
 | [AdditionalFilesUpload](../files-and-media/additional-files-upload) | Render attachments, report picks and edits, show removed items and move focus | Own pending additions and removals, allocate keys, resolve capacity and generate submission fields |

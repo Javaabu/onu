@@ -34,6 +34,7 @@ import { introduction, navItems, navSections } from "../registry"
 import { SiteLayout } from "./layout"
 
 const CATEGORY_ICONS: Record<string, string> = {
+  general: "grid",
   "form-scaffolding": "edit",
   "text-inputs": "text",
   "choice-inputs": "check",

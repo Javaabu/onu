@@ -68,7 +68,7 @@ describe("searchDocs", () => {
   })
 
   it("ranks an exact title word above a title that only contains it", () => {
-    expect(searchDocs(docs, "Button props")[0]?.page.path).toBe("form-scaffolding/button")
+    expect(searchDocs(docs, "Button props")[0]?.page.path).toBe("general/button")
   })
 })
 

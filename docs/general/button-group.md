@@ -1,6 +1,6 @@
 ---
 title: ButtonGroup
-sidebar_position: 19
+sidebar_position: 3
 ---
 
 Groups related buttons. By default the buttons are joined into one segmented control (shadcn's button group); `attached={false}` keeps them separate with a gap and lets them wrap.

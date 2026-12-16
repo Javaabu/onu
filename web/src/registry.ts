@@ -85,6 +85,7 @@ export const pages = collect(pageMeta, pageModules, pageSources, /\.page\.tsx$/)
 /** Navigation order: foundations, then components and sample pages in specification order. Unknown groups go last. */
 const GROUP_ORDER = [
   "Foundations",
+  "General",
   "Form scaffolding",
   "Text inputs",
   "Date and time",

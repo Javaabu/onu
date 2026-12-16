@@ -1,9 +1,11 @@
 ---
 title: LinkButton
-sidebar_position: 18
+sidebar_position: 2
 ---
 
-A link that looks like a [`Button`](./button). It renders through the `linkComponent` set on `OnuProvider`, so it navigates with Inertia, Next.js or your router (R16.2).
+A link styled like a [`Button`](./button). For ordinary navigation, it uses the `linkComponent` set on `OnuProvider` or a native anchor by default.
+
+Links with `download`, `target="_blank"` or `external` use a native anchor so the browser handles the download or new tab. With `asChild`, the child you supply controls navigation. Disabled links always render without a destination.
 
 ```tsx
 import { LinkButton, OnuProvider } from "@javaabu/onu"
@@ -15,6 +17,9 @@ import { Link } from "@inertiajs/react"
   </LinkButton>
   <LinkButton href="/users" variant="outline" startIcon="back">
     All users
+  </LinkButton>
+  <LinkButton href="/users/export" download>
+    Download users
   </LinkButton>
   <LinkButton href="https://efaas.gov.mv" external variant="link">
     eFaas
@@ -33,11 +38,11 @@ import { Link } from "@inertiajs/react"
 | `endIcon`   | `SemanticIconName \| ReactElement` |           | Icon after the label                                                             |
 | `external`  | `boolean`                          | `false`   | Plain `<a target="_blank" rel="noopener noreferrer">` with an external-link icon |
 | `disabled`  | `boolean`                          | `false`   | Dimmed, `aria-disabled`, no `href`                                               |
-| `asChild` | `boolean` |  | Render your element as the link, with the `href`, classes and icons; with `disabled` only its content is shown |
+| `asChild` | `boolean` | `false` | Render your element as the link with the `href`, classes and icons. With `disabled`, only its content is shown. |
 
-All `<a>` props are passed through; `ref` points at the anchor.
+Accepts native anchor props. The `ref` points at the anchor.
 
 ## Accessibility
 
-- It is a real link (`role="link"`), so screen readers announce it as one; use [`Button`](./button) for actions.
+- Screen readers announce a link. Use [`Button`](./button) for actions.
 - External links add "(opens in a new tab)" for screen readers (translated).

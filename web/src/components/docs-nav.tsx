@@ -73,6 +73,7 @@ const ICONS: Record<string, SidebarItem["icon"]> = {
   "date-and-time": "calendar",
   "display-and-feedback": "info",
   "files-and-media": "image",
+  general: "grid",
   "form-scaffolding": "list",
   "layout-and-navigation": "sidebar",
   "listing-pages": "table",
