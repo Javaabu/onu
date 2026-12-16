@@ -80,7 +80,7 @@ export interface SlugInputProps
 export const SlugInput = /* @__PURE__ */ withFormField(SlugInputControl)
 
 function SlugInputControl({
-  source = "",
+  source,
   value: valueProp,
   defaultValue,
   onValueChange,
@@ -110,11 +110,12 @@ function SlugInputControl({
     [slugifyProp, separator],
   )
   const initial = valueProp ?? defaultValue
-  const [auto, setAuto] = useControllableState(autoProp, defaultAuto ?? !initial, onAutoChange)
+  const [locked, setAuto] = useControllableState(autoProp, defaultAuto ?? !initial, onAutoChange)
+  const auto = source !== undefined && locked
   const [slug, setSlug] = useControllableState(valueProp, defaultValue ?? (auto ? make(source) : ""), onValueChange)
   const [announce, setAnnounce] = React.useState<string | null>(null)
 
-  const generated = make(source)
+  const generated = source === undefined ? "" : make(source)
   React.useEffect(() => {
     if (auto && generated !== slug) setSlug(generated)
   }, [auto, generated, slug, setSlug])
@@ -147,14 +148,16 @@ function SlugInputControl({
           onChange?.(e)
         }}
         onBlur={(e) => {
-          const clean = make(slug)
-          if (clean !== slug) setSlug(clean)
+          if (!props.readOnly && !auto) {
+            const clean = make(slug)
+            if (clean !== slug) setSlug(clean)
+          }
           onBlur?.(e)
         }}
         endAddon={
           <>
             {endAddon}
-            {props.readOnly ? null : (
+            {props.readOnly || source === undefined ? null : (
               <InputGroupButton
                 size="icon-xs"
                 data-part="slug-toggle"

@@ -33,7 +33,7 @@ export interface PhoneInputProps
   /** Controlled value in E.164 format, e.g. `"+9607771234"`. */
   value?: string
   defaultValue?: string
-  /** Called with the E.164 value, or `undefined` when empty or incomplete. */
+  /** Called with the international number as typed, including partial numbers, or `undefined` when empty. */
   onValueChange?: (value: string | undefined) => void
   /** Country used for numbers typed without a `+` prefix. Default `"MV"`. */
   defaultCountry?: Country

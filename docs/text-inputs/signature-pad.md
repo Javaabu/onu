@@ -32,7 +32,8 @@ Use `fieldLabel` for the visible heading and `label` for the accessible name of 
 | `minWidth` / `maxWidth`                 | `number`                            | `0.75` / `2.75` | Stroke width range                                            |
 | `disabled`                              | `boolean`                           | `false`         | Stop drawing and disable the buttons                          |
 | `allowTyped`                            | `boolean`                           | `true`          | Offer "Type your name"                                        |
-| `mode` / `defaultMode` / `onModeChange` | `"draw" \| "type"`                  | `"draw"`        | Control the mode                                              |
+| `mode` / `defaultMode`                  | `"draw" \| "type"`                  | `"draw"`        | Controlled or initial mode                                    |
+| `onModeChange`                          | `(mode: "draw" \| "type") => void`  |                 | Called when the user switches modes                           |
 | `thaana`                                | `boolean \| ThaanaOptions`          |                 | Thaana typing for the typed name                              |
 | `name`                                  | `string`                            |                 | Submit the data URL via a hidden input                        |
 | `label`                                 | `string`                            |                 | Accessible name of the group                                  |

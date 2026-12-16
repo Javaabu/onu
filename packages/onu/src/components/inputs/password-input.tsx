@@ -153,6 +153,7 @@ function PasswordInputControl({
           onChange?.(e)
         }}
         {...props}
+        thaana={false}
         aria-describedby={describedBy}
         dir="ltr"
       />

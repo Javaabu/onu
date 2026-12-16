@@ -3,7 +3,7 @@ title: Textarea
 sidebar_position: 12
 ---
 
-A multi-line text input that grows with its content, with [Thaana](../guides/dhivehi#typing-thaana) support and an optional character counter.
+A multi-line text input that grows with its content in browsers supporting `field-sizing: content`, with [Thaana](../guides/dhivehi#typing-thaana) support and an optional character counter.
 
 ```tsx
 import { Textarea } from '@javaabu/onu';
@@ -25,6 +25,8 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `autoResize`   | `boolean`                    | `true`  | Grow with the content (`field-sizing: content`)     |
 | `showCount`    | `boolean`                    | `false` | Show a character counter; uses `maxLength` when set |
 | `classNames`   | `{ root, textarea, footer }` |         | Classes for each part                               |
+
+The [Thaana controls](./text-input#thaana) require `thaana`. Disabled and read-only fields disable the toggle and keyboard shortcut.
 
 All other `<textarea>` props are passed through, and `ref` points at the `<textarea>`.
 

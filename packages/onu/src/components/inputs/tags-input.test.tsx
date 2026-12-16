@@ -22,6 +22,25 @@ function typeThaana(el: HTMLElement, data: string) {
 }
 
 describe("TagsInput", () => {
+  it("keeps read-only values intact during keyboard and paste interactions", async () => {
+    const change = vi.fn()
+    renderWithOnu(
+      <TagsInput
+        aria-label="Island"
+        defaultValue={["އައްޑޫ"]}
+        suggestions={["މާލެ"]}
+        readOnly
+        onValueChange={change}
+      />,
+    )
+    const input = screen.getByRole("combobox")
+    await userEvent.click(input)
+    await userEvent.keyboard("{Escape}{ArrowDown}{Enter}")
+    fireEvent.paste(input, { clipboardData: { getData: () => "one,two" } })
+    expect(change).not.toHaveBeenCalled()
+    expect(input).toHaveAttribute("aria-expanded", "false")
+  })
+
   it("is required natively only while there are no tags", async () => {
     const { container } = renderWithOnu(
       <form>
@@ -35,6 +54,12 @@ describe("TagsInput", () => {
     await userEvent.type(screen.getByRole("combobox", { name: /Tags/ }), "one{Enter}")
     expect(form.checkValidity()).toBe(true)
     expect(screen.getByRole("combobox", { name: /Tags/ })).toHaveAttribute("aria-required", "true")
+  })
+
+  it("does not announce a rejected controlled change", async () => {
+    renderWithOnu(<TagsInput aria-label="Tags" value={[]} onValueChange={vi.fn()} />)
+    await userEvent.type(screen.getByRole("combobox"), "ferry{Enter}")
+    expect(screen.queryByText("ferry added")).not.toBeInTheDocument()
   })
 
   it("adds tags with Enter and comma, and announces them", async () => {

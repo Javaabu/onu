@@ -16,7 +16,7 @@ export default function HiddenInputDemo() {
     <DemoPage>
       <DemoSection
         title="Submitting hidden values"
-        description="Booleans become 1/0 and arrays become name[] — the shapes Laravel expects."
+        description="Choose the submitted names and values explicitly. Repeat a name to send multiple values."
         className="max-w-md gap-4 grid"
       >
         <form
@@ -30,8 +30,9 @@ export default function HiddenInputDemo() {
           <FormField label="Island" name="island_id" hideLabel>
             <HiddenInput value={42} />
           </FormField>
-          <HiddenInput name="is_featured" value={true} />
-          <HiddenInput name="tags" value={["ferry", "transport"]} />
+          <HiddenInput name="is_featured" value="1" />
+          <HiddenInput name="tags[]" value="ferry" />
+          <HiddenInput name="tags[]" value="transport" />
           <Button type="submit" className="w-fit">
             Submit
           </Button>

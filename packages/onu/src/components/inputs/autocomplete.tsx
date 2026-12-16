@@ -105,6 +105,7 @@ function AutocompleteControl({
   const anchorRef = React.useRef<HTMLDivElement>(null)
   const merged = useMergedRef(local, ref)
   const disabled = useFormFieldControl({ disabled: props.disabled }).disabled
+  const editable = !disabled && !props.readOnly
   const [value, setValue] = useControllableState<string, [NormalizedOption | null]>(
     valueProp,
     defaultValue,
@@ -123,7 +124,7 @@ function AutocompleteControl({
   const { items, loading, error, retry } = useSuggestions({
     source: suggestions,
     query,
-    enabled: listOpen,
+    enabled: editable && listOpen,
     debounce,
     minChars: minChars ?? (isAsync ? 1 : 0),
     max: maxSuggestions,
@@ -142,8 +143,13 @@ function AutocompleteControl({
       : items
   const empty = typeof emptyMessage === "function" ? emptyMessage(query) : emptyMessage
 
-  const combobox = useComboboxState(rows.length, { open: openProp, defaultOpen, onOpenChange })
-  const open = combobox.open
+  const combobox = useComboboxState(rows.length, {
+    open: openProp,
+    defaultOpen,
+    onOpenChange,
+    isDisabled: (i) => !!rows[i]?.disabled,
+  })
+  const open = editable && combobox.open
   const setOpen = (next: boolean) => {
     if (!next) setQuery(value)
     combobox.setOpen(next)
@@ -165,7 +171,7 @@ function AutocompleteControl({
       tabIndex={-1}
       aria-label={t("choice.showOptions")}
       aria-expanded={listShown}
-      disabled={disabled}
+      disabled={!editable}
       onMouseDown={(e) => e.preventDefault()}
       onClick={() => {
         if (open) setOpen(false)
@@ -212,7 +218,7 @@ function AutocompleteControl({
             }}
             onKeyDown={(e) => {
               onKeyDown?.(e)
-              if (e.defaultPrevented) return
+              if (!editable || e.defaultPrevented || e.nativeEvent.isComposing) return
               if (combobox.onKeyDown(e, pick)) return
               if (e.key === "Escape" && value) {
                 e.preventDefault()
@@ -221,14 +227,14 @@ function AutocompleteControl({
               }
             }}
             onFocus={(e) => {
-              if (openOnFocus && !open) {
+              if (editable && openOnFocus && !open) {
                 combobox.setOpen(true)
                 combobox.setActive(autoHighlight ? 0 : -1)
               }
               onFocus?.(e)
             }}
             onBlur={(e) => {
-              setOpen(false)
+              if (editable) setOpen(false)
               onBlur?.(e)
             }}
           />

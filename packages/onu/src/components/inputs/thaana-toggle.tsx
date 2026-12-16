@@ -1,5 +1,6 @@
 "use client"
 
+import type { ThaanaKeyboardOptions } from "../../thaana/attach"
 import { LiveRegion } from "../../a11y/live-region"
 import { cn } from "../../lib/utils"
 import { registerEnglish } from "../../i18n/english"
@@ -9,6 +10,7 @@ import { useI18n } from "../../i18n/use-i18n"
 registerEnglish({ thaana: en_thaana })
 
 export interface ThaanaToggleProps extends Omit<React.ComponentProps<"button">, "onToggle"> {
+  toggleShortcut?: ThaanaKeyboardOptions["toggleShortcut"]
   enabled: boolean
   onToggle: () => void
   classNames?: { root?: string; label?: string }
@@ -19,16 +21,22 @@ export interface ThaanaToggleProps extends Omit<React.ComponentProps<"button">, 
  * that is active ("ދ" or "A"); the state is exposed with `aria-pressed`, and
  * the change is announced through a polite live region.
  */
-export function ThaanaToggle({ enabled, onToggle, className, classNames, ...props }: ThaanaToggleProps) {
+export function ThaanaToggle({
+  enabled,
+  onToggle,
+  toggleShortcut,
+  className,
+  classNames,
+  ...props
+}: ThaanaToggleProps) {
   const { t } = useI18n()
   return (
     <>
       <button
-        type="button"
         data-slot="thaana-toggle"
         aria-pressed={enabled}
         aria-label={t("thaana.toggle")}
-        title={`${t("thaana.toggle")} (Alt+Shift+T)`}
+        title={toggleShortcut === undefined ? `${t("thaana.toggle")} (Alt+Shift+T)` : t("thaana.toggle")}
         onClick={onToggle}
         onMouseDown={(e) => e.preventDefault()}
         className={cn(
@@ -39,6 +47,7 @@ export function ThaanaToggle({ enabled, onToggle, className, classNames, ...prop
           className,
         )}
         {...props}
+        type="button"
       >
         <span lang={enabled ? "dv" : "en"} aria-hidden="true" className={classNames?.label}>
           {enabled ? "ދ" : "A"}

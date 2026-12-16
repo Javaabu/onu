@@ -7,6 +7,7 @@ import { directions, expectNoA11yViolations, renderWithOnu } from "../../../test
 import { Icon } from "../../icons/icon"
 import { FormLayoutProvider } from "../form/form-context"
 import { FormField } from "../form/form-field"
+import { PasswordInput } from "./password-input"
 import { TextInput } from "./text-input"
 import { Textarea } from "./textarea"
 
@@ -135,6 +136,53 @@ describe("TextInput", () => {
     expect(screen.getByRole("textbox")).toHaveClass("input-x")
     expect(container.querySelector(".start-x")).toBeInTheDocument()
     expect(screen.getByText("MVR").closest(".end-x")).toBeInTheDocument()
+  })
+
+  it.each(["password", "tel", "number", "hidden", "EMAIL"])("ignores Thaana for %s", (type) => {
+    const { container } = renderWithOnu(<TextInput type={type} thaana thaanaToggle />)
+    expect(container.querySelector("input")).not.toHaveAttribute("data-thaana")
+    expect(screen.queryByRole("button")).not.toBeInTheDocument()
+  })
+
+  it("keeps hidden fields bare even with addons", () => {
+    const { container } = renderWithOnu(<TextInput type="hidden" label="Key" startAddon="@" endAddon="MVR" />)
+    expect(container.querySelector("input")).toBeInTheDocument()
+    expect(container).toHaveTextContent("")
+  })
+
+  it("keeps revealed passwords Latin even with shared text props", () => {
+    const shared = { thaana: true, thaanaToggle: true }
+    renderWithOnu(<PasswordInput {...shared} defaultVisible />)
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("data-thaana")
+    expect(screen.queryByRole("button", { name: /Thaana and Latin/ })).not.toBeInTheDocument()
+  })
+
+  it("locks both the keyboard and toggle for disabled and read-only fields", () => {
+    renderWithOnu(
+      <>
+        <FormField disabled label="Name">
+          <TextInput thaana thaanaToggle />
+        </FormField>
+        <Textarea readOnly label="Bio" thaana thaanaToggle />
+      </>,
+    )
+    for (const input of screen.getAllByRole("textbox")) {
+      fireEvent.keyDown(input, { code: "KeyT", altKey: true, shiftKey: true })
+      expect(input).toHaveAttribute("dir", "rtl")
+      typeThaana(input, "a")
+      expect(input).toHaveValue("")
+    }
+    for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled()
+  })
+
+  it("omits the default shortcut hint when disabled or remapped", () => {
+    renderWithOnu(
+      <>
+        <TextInput thaana={{ toggleShortcut: false }} thaanaToggle />
+        <Textarea thaana={{ toggleShortcut: { code: "KeyD" } }} thaanaToggle />
+      </>,
+    )
+    for (const button of screen.getAllByRole("button")) expect(button.title).not.toContain("Alt+Shift+T")
   })
 
   it("types Thaana with thaana on and sets dir/lang", () => {
@@ -308,6 +356,17 @@ describe("Textarea", () => {
       </>,
     )
     expect(screen.getByLabelText("b")).toHaveClass("[field-sizing:fixed]")
+  })
+
+  it("keeps bare styles with an inactive toggle and shows a zero length limit", () => {
+    renderWithOnu(
+      <>
+        <Textarea aria-label="Notes" className="extra" thaanaToggle />
+        <Textarea aria-label="Empty" maxLength={0} showCount />
+      </>,
+    )
+    expect(screen.getByLabelText("Notes")).toHaveClass("extra")
+    expect(screen.getByText("0 / 0")).toBeInTheDocument()
   })
 
   it("counts characters, with and without a limit", async () => {

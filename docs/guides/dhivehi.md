@@ -33,9 +33,9 @@ Every component that accepts free text has a `thaana` prop: text inputs, textare
 <Textarea thaana={{ keymap: 'typewriter', paste: 'transliterate' }} />
 ```
 
-With Thaana on, the field is right-to-left, `lang="dv"`, and uses the Thaana font. Users switch between Thaana and Latin with the toggle button or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>; screen readers hear "Thaana typing on/off".
+With Thaana on, the field is right-to-left, `lang="dv"`, and uses the Thaana font. Users switch between Thaana and Latin with the toggle button or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. With the toggle rendered, screen readers announce "Thaana typing on" or "Latin typing on".
 
-Inputs that must hold Latin text (email, password, URL, numbers, phone, OTP, slug, colour) do not offer it.
+`TextInput` supports Thaana with its default type, `text` or `search`. Inputs that must hold Latin text (email, password, URL, numbers, phone, OTP, slug, colour) do not offer it.
 
 ### Keyboard layouts
 

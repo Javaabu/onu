@@ -86,7 +86,7 @@ function TagsInputControl({
   const anchorRef = React.useRef<HTMLDivElement>(null)
   const [tags, setTags] = useControllableState(valueProp, defaultValue, onValueChange)
   const [text, setText] = React.useState("")
-  const [announce, setAnnounce] = React.useState<string | null>(null)
+  const [announcement, setAnnouncement] = React.useState<{ tags: string[]; message: string } | null>(null)
   const {
     ref: thaanaRef,
     fieldProps,
@@ -97,13 +97,14 @@ function TagsInputControl({
   const merged = useMergedRef(local, thaanaRef, ref)
   const { name, ...control } = useFormFieldControl({ ...props, disabled: disabledProp })
   const disabled = !!control.disabled
+  const editable = !disabled && !readOnly
   const full = max !== undefined && tags.length >= max
   const [listOpen, setListOpen] = React.useState(false)
 
   const { items, loading, error, retry } = useSuggestions({
     source: suggestions,
     query: text,
-    enabled: listOpen && !full,
+    enabled: editable && listOpen && !full,
     debounce,
     minChars: typeof suggestions === "function" ? 1 : 0,
     exclude: allowDuplicates ? undefined : tags,
@@ -122,7 +123,7 @@ function TagsInputControl({
     }
     if (added.length) {
       setTags(next)
-      setAnnounce(t("input.tagAdded", { tag: added.join(", ") }))
+      setAnnouncement({ tags: next, message: t("input.tagAdded", { tag: added.join(", ") }) })
     }
     return added.length > 0
   }
@@ -130,8 +131,9 @@ function TagsInputControl({
   const remove = (index: number) => {
     const tag = tags[index]
     if (tag === undefined) return
-    setTags(tags.filter((_, i) => i !== index))
-    setAnnounce(t("input.tagRemoved", { tag }))
+    const next = tags.filter((_, i) => i !== index)
+    setTags(next)
+    setAnnouncement({ tags: next, message: t("input.tagRemoved", { tag }) })
     local.current?.focus()
   }
 
@@ -186,7 +188,7 @@ function TagsInputControl({
                   className={cn("h-6 gap-0.5 pe-0.5 text-sm font-normal max-w-full", classNames?.tag)}
                 >
                   <span className="truncate">{tag}</span>
-                  {!disabled && !readOnly ? (
+                  {editable ? (
                     <button
                       type="button"
                       tabIndex={-1}
@@ -207,7 +209,9 @@ function TagsInputControl({
             autoComplete="off"
             enterKeyHint="enter"
             {...control}
-            {...combobox.inputProps(combobox.open && !full && suggestionsShown(items.length, loading, error))}
+            {...combobox.inputProps(
+              editable && combobox.open && !full && suggestionsShown(items.length, loading, error),
+            )}
             {...fieldProps}
             disabled={disabled}
             readOnly={readOnly}
@@ -232,7 +236,7 @@ function TagsInputControl({
             }}
             onKeyDown={(e) => {
               onKeyDown?.(e)
-              if (e.defaultPrevented || e.nativeEvent.isComposing) return
+              if (!editable || e.defaultPrevented || e.nativeEvent.isComposing) return
               if (combobox.onKeyDown(e, pick)) return
               if (delimiters.includes(e.key) || (e.key === "," && delimiters.includes(","))) {
                 if (text.trim()) {
@@ -241,13 +245,14 @@ function TagsInputControl({
                 } else if (e.key !== "Enter") e.preventDefault()
                 return
               }
-              if (e.key === "Backspace" && !text && tags.length && !readOnly) {
+              if (e.key === "Backspace" && !text && tags.length) {
                 e.preventDefault()
                 remove(tags.length - 1)
               }
             }}
             onPaste={(e) => {
               onPaste?.(e)
+              if (!editable) return
               const pasted = e.clipboardData.getData("text")
               if (!e.defaultPrevented && splitter.test(pasted)) {
                 e.preventDefault()
@@ -263,17 +268,30 @@ function TagsInputControl({
               classNames?.input,
             )}
           />
-          {thaanaActive && thaanaToggle ? <ThaanaToggle enabled={thaanaOn} onToggle={toggle} /> : null}
+          {thaanaActive && thaanaToggle ? (
+            <ThaanaToggle
+              enabled={thaanaOn}
+              onToggle={toggle}
+              disabled={!editable}
+              toggleShortcut={typeof thaana === "object" ? thaana.toggleShortcut : undefined}
+            />
+          ) : null}
           <FieldValue name={name} value={tags} control={control.id} disabled={disabled} form={control.form} />
           {full ? (
             <span id={`${combobox.listId}-max`} className="sr-only">
               {t("input.tagLimit", { count: max })}
             </span>
           ) : null}
-          <LiveRegion>{announce}</LiveRegion>
+          <LiveRegion>
+            {announcement &&
+            announcement.tags.length === tags.length &&
+            announcement.tags.every((tag, i) => tag === tags[i])
+              ? announcement.message
+              : null}
+          </LiveRegion>
         </div>
       }
-      open={combobox.open && !full}
+      open={editable && combobox.open && !full}
       onOpenChange={combobox.setOpen}
       items={items}
       loading={loading}

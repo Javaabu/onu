@@ -55,7 +55,7 @@ export function withFormField<P extends object>(
     // Test presence, not truthiness: error={errors.name} must never remount an uncontrolled input.
     if (
       parent ||
-      (skipHidden && rest.type === "hidden") ||
+      (skipHidden && rest.type?.toLowerCase() === "hidden") ||
       !("fieldLabel" in props || (!preserveLabel && "label" in props) || "help" in props || "error" in props)
     ) {
       return control

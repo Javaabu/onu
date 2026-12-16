@@ -3,7 +3,7 @@ title: IconPicker
 sidebar_position: 19
 ---
 
-An icon picker with search and a virtualised grid ([TanStack Virtual](https://tanstack.com/virtual)), so thousands of icons stay fast. It lists every Lucide icon plus any icon sources registered on `OnuProvider` (Iconify collections, FontAwesome), remembers recently used icons, and returns a portable id such as `lucide:house`, `tabler:home` or `fa:regular:house` that [`DynamicIcon`](../guides/icons) renders (R6.7).
+An icon picker with search and a virtualised grid ([TanStack Virtual](https://tanstack.com/virtual)), so thousands of icons stay fast. It lists every Lucide icon plus sources registered on `OnuProvider` that implement `list` (Iconify collections, FontAwesome), remembers recently used icons, and returns a portable id such as `lucide:house`, `tabler:home` or `fa:regular:house` that [`DynamicIcon`](../guides/icons) renders (R6.7).
 
 ```tsx
 import { DynamicIcon, IconPicker } from "@javaabu/onu"
@@ -17,13 +17,16 @@ const [icon, setIcon] = useState<string | null>("lucide:ship")
 
 ## More icon sets
 
-Register sources once on the provider; the picker shows a set filter when there is more than one.
+Register sources once on the provider. The picker shows a set filter when there is more than one source.
 
 ```tsx
+import { OnuProvider } from "@javaabu/onu"
 import tabler from "@iconify-json/tabler/icons.json"
 import { iconifySource } from "@javaabu/onu/icons/iconify"
 
 <OnuProvider iconSources={[iconifySource({ collections: [tabler] })]}>
+  <IconPicker label="Menu icon" name="icon" />
+</OnuProvider>
 ```
 
 Restrict a picker to some sets with `sets={["lucide"]}`.

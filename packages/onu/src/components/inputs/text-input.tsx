@@ -16,7 +16,7 @@ const FIELD_SIZES = { sm: "h-7 text-xs", default: "h-8", lg: "h-10 text-base" } 
 export interface TextInputControlProps extends Omit<React.ComponentProps<"input">, "size"> {
   /** Field height, shared with `NumberInput` and `Select`. Default `default`. */
   size?: keyof typeof FIELD_SIZES
-  /** Type Thaana from a Latin keyboard (R13.3). `true` or keyboard options. Ignored for `type="email"` and `type="url"`. */
+  /** Type Thaana from a Latin keyboard (R13.3). `true` or keyboard options. Only available on text and search fields. */
   thaana?: ThaanaProp
   /** Show a Thaana/Latin toggle button when `thaana` is on (R13.5). */
   thaanaToggle?: boolean
@@ -71,26 +71,34 @@ function TextInputControl({
   ref,
   ...props
 }: TextInputControlProps) {
-  const latin = props.type === "email" || props.type === "url"
+  const type = props.type?.toLowerCase() || "text"
+  const latin = type === "email" || type === "url"
   const {
     ref: thaanaRef,
     fieldProps,
     active,
     enabled,
     toggle,
-  } = useThaanaField<HTMLInputElement>(latin ? undefined : thaana)
+  } = useThaanaField<HTMLInputElement>(type === "text" || type === "search" ? thaana : undefined)
   const merged = useMergedRef(thaanaRef, ref)
-  const controlProps = useFormFieldControl(latin ? latinProps(props) : props)
+  const controlProps = useFormFieldControl(latin ? latinProps({ ...props, type }) : props)
   const showToggle = active && thaanaToggle
   const end =
     showToggle || endAddon ? (
       <>
         {endAddon}
-        {showToggle ? <ThaanaToggle enabled={enabled} onToggle={toggle} /> : null}
+        {showToggle ? (
+          <ThaanaToggle
+            enabled={enabled}
+            onToggle={toggle}
+            disabled={controlProps.disabled || props.readOnly}
+            toggleShortcut={typeof thaana === "object" ? thaana.toggleShortcut : undefined}
+          />
+        ) : null}
       </>
     ) : null
 
-  if (!startAddon && !end) {
+  if (type === "hidden" || (!startAddon && !end)) {
     return (
       <Input
         ref={merged}

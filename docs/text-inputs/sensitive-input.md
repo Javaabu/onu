@@ -3,7 +3,7 @@ title: SensitiveInput
 sidebar_position: 4
 ---
 
-A read-only display for a secret such as an API key or client secret. It shows only the last few characters (`••••••••7342`), with buttons to reveal the value and to copy it. While masked, the full value is never in the DOM, and the number of dots is fixed so the length is not leaked.
+A read-only display for a secret such as an API key or client secret. It shows only the last few characters (`••••••••7342`), with buttons to reveal the value and to copy it. The masked input contains a fixed number of dots and a suffix. Values no longer than `visibleChars` show only dots.
 
 ```tsx
 import { SensitiveInput } from "@javaabu/onu"
@@ -45,7 +45,7 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `endAddon`         | `ReactNode`                             |         | Extra content before the buttons                       |
 | `classNames`       | `{ root, input, startAddon, endAddon }` |         | Classes for each part                                  |
 
-Other [`TextInput`](./text-input) props (`size`, `startAddon`, `name`, …) work too. The input is always `readOnly`.
+Use [`TextInput`](./text-input) props such as `size` and `startAddon` for presentation. This display is always read-only. Neither the mask nor the revealed value is submitted, even inside a named `FormField`.
 
 Also exported: `maskSecret(value, visibleChars?, maskLength?, maskChar?)`.
 

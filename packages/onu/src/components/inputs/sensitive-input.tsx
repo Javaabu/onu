@@ -74,6 +74,7 @@ function SensitiveInputControl({
   revealable = true,
   copyable = true,
   onCopy,
+  onFocus,
   mono = true,
   endAddon,
   dir,
@@ -94,7 +95,10 @@ function SensitiveInputControl({
         value={shown ? value : maskSecret(value, visibleChars, maskLength)}
         className={cn(masked && mono && "font-mono", className)}
         classNames={{ ...classNames, input: cn(masked && "tracking-wide", mono && "font-mono", classNames?.input) }}
-        onFocus={(e) => e.currentTarget.select()}
+        onFocus={(e) => {
+          e.currentTarget.select()
+          onFocus?.(e)
+        }}
         endAddon={
           <>
             {endAddon}
@@ -119,6 +123,8 @@ function SensitiveInputControl({
           </>
         }
         {...props}
+        // Suppress inherited field names so revealing a secret never changes FormData.
+        name=""
         data-revealed={(masked && revealed) || undefined}
         autoComplete="off"
         spellCheck={false}

@@ -329,7 +329,13 @@ export function CommandPalette({
               {...fieldProps}
             />
             {loading ? <Icon name="loading" className="size-4 animate-spin shrink-0 text-muted-foreground" /> : null}
-            {thaanaActive ? <ThaanaToggle enabled={thaanaEnabled} onToggle={toggle} /> : null}
+            {thaanaActive ? (
+              <ThaanaToggle
+                enabled={thaanaEnabled}
+                onToggle={toggle}
+                toggleShortcut={typeof thaana === "object" ? thaana.toggleShortcut : undefined}
+              />
+            ) : null}
             <Button
               variant="ghost"
               size="icon-sm"

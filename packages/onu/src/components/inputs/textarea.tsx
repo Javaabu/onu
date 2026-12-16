@@ -40,13 +40,14 @@ function TextareaControl({
   const [typed, setTyped] = React.useState(() => String(props.defaultValue ?? "").length)
   const count = props.value !== undefined ? String(props.value).length : typed
 
+  const showToggle = active && thaanaToggle
   const textarea = (
     <BaseTextarea
       ref={merged}
       className={cn(
         !autoResize && "[field-sizing:fixed]",
         classNames?.textarea,
-        !showCount && !thaanaToggle && className,
+        !showCount && !showToggle && className,
       )}
       onChange={(e) => {
         setTyped(e.target.value.length)
@@ -57,17 +58,25 @@ function TextareaControl({
     />
   )
 
-  const showToggle = active && thaanaToggle
   if (!showCount && !showToggle) return textarea
 
   return (
     <div data-slot="textarea-wrapper" className={cn("gap-1 grid", classNames?.root, className)}>
       {textarea}
       <div className={cn("gap-2 text-xs flex items-center justify-between text-muted-foreground", classNames?.footer)}>
-        {showToggle ? <ThaanaToggle enabled={enabled} onToggle={toggle} /> : <span />}
+        {showToggle ? (
+          <ThaanaToggle
+            enabled={enabled}
+            onToggle={toggle}
+            disabled={controlProps.disabled || props.readOnly}
+            toggleShortcut={typeof thaana === "object" ? thaana.toggleShortcut : undefined}
+          />
+        ) : (
+          <span />
+        )}
         {showCount ? (
           <span data-numeric dir="ltr" aria-live="polite" className="tabular-nums">
-            {props.maxLength ? `${count} / ${props.maxLength}` : count}
+            {props.maxLength !== undefined ? `${count} / ${props.maxLength}` : count}
           </span>
         ) : null}
       </div>

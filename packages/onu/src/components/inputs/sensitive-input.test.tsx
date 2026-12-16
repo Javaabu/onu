@@ -28,6 +28,23 @@ describe("SensitiveInput", () => {
   })
   afterEach(() => vi.useRealTimers())
 
+  it("keeps both the mask and the revealed secret out of form data", async () => {
+    const onFocus = vi.fn()
+    const { container } = renderWithOnu(
+      <form>
+        <FormField name="token" label="Token">
+          <SensitiveInput value={KEY} onFocus={onFocus} />
+        </FormField>
+      </form>,
+    )
+    const form = container.querySelector("form")!
+    await userEvent.click(screen.getByRole("textbox"))
+    expect(onFocus).toHaveBeenCalledOnce()
+    expect([...new FormData(form)]).toEqual([])
+    await userEvent.click(screen.getByRole("button", { name: "Show value" }))
+    expect([...new FormData(form)]).toEqual([])
+  })
+
   it("masks the secret and reveals it on demand", async () => {
     const onRevealedChange = vi.fn()
     renderWithOnu(<SensitiveInput aria-label="API key" value={KEY} onRevealedChange={onRevealedChange} />)

@@ -9,15 +9,16 @@ import { HiddenInput } from "./hidden-input"
 vi.setConfig({ testTimeout: 30_000 })
 
 describe("HiddenInput", () => {
-  it("serializes values", () => {
+  it("preserves caller-supplied names and values", () => {
     const { container } = renderWithOnu(
       <form>
         <HiddenInput name="a" value="x" />
         <HiddenInput name="b" value={3} />
-        <HiddenInput name="c" value={true} />
-        <HiddenInput name="d" value={false} />
+        <HiddenInput name="c" value="1" />
+        <HiddenInput name="d" value="0" />
         <HiddenInput name="e" value={null} />
-        <HiddenInput name="tags" value={["one", "two"]} />
+        <HiddenInput name="tags" value="މާލެ" />
+        <HiddenInput name="tags" value="two" />
       </form>,
     )
     const data = new FormData(container.querySelector("form")!)
@@ -26,7 +27,7 @@ describe("HiddenInput", () => {
     expect(data.get("c")).toBe("1")
     expect(data.get("d")).toBe("0")
     expect(data.get("e")).toBe("")
-    expect(data.getAll("tags[]")).toEqual(["one", "two"])
+    expect(data.getAll("tags")).toEqual(["މާލެ", "two"])
   })
 
   it("takes id and name from a FormField", () => {
@@ -40,14 +41,5 @@ describe("HiddenInput", () => {
     expect(input).toHaveAttribute("name", "record_id")
     expect(input).toHaveAttribute("id", "rec")
     expect(ref.current).toBe(input)
-  })
-
-  it("names array values from a FormField", () => {
-    const { container } = renderWithOnu(
-      <FormField label="Ids" name="ids[]">
-        <HiddenInput value={["1"]} />
-      </FormField>,
-    )
-    expect(container.querySelector("input[type=hidden]")).toHaveAttribute("name", "ids[]")
   })
 })

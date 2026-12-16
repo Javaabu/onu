@@ -3,37 +3,35 @@ title: HiddenInput
 sidebar_position: 11
 ---
 
-A hidden form value. Inside a [`FormField`](../form-scaffolding/form-field) it takes the field's `id` and `name`. Pass messages to the field with its `error` prop.
+Render one native hidden input with a resolved value. Inside a [FormField](../form-scaffolding/form-field), it inherits the field's `id`, `name` and disabled state.
 
 ```tsx
 import { HiddenInput } from "@javaabu/onu"
 
 <HiddenInput name="island_id" value={42} />
-<HiddenInput name="is_featured" value={true} />        // submits "1"
-<HiddenInput name="tags" value={["ferry", "transport"]} /> // submits tags[]=ferry&tags[]=transport
-
-<FormField label="Location" name="location_id" hideLabel>
-  <HiddenInput value={locationId} />
-</FormField>
+<HiddenInput name="is_featured" value="0" />
+<HiddenInput name="tags[]" value="ferry" />
+<HiddenInput name="tags[]" value="transport" />
 ```
 
-## Values
+## Migrating booleans and arrays
 
-| Value                | Submitted as                         |
-| -------------------- | ------------------------------------ |
-| `string` / `number`  | As text                              |
-| `true` / `false`     | `"1"` / `"0"` |
-| `null` / `undefined` | `""`                                 |
-| `string[]`           | One input per item, named `name[]`   |
+Use `Hidden` from `@javaabu/forms` for model binding, old input, scoped names and array expansion. It follows Blade and renders `true` as `"1"` and `false` as `""`. To preserve the previous Onu encoding of false, pass `value={featured ? "1" : "0"}` explicitly.
+
+```tsx
+import { Hidden } from "@javaabu/forms"
+
+<Hidden name="tags" value={["ferry", "transport"]} />
+```
 
 ## Props
 
-| Prop    | Type                                              | Description                      |
-| ------- | ------------------------------------------------- | -------------------------------- |
-| `value` | `string \| number \| boolean \| null \| string[]` | Value to submit                  |
-| `name`  | `string`                                          | Field name (or from `FormField`) |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `value` | `string \| number \| null` | Null or omitted values submit an empty string |
+| `name` | `string` | Exact native field name, optionally inherited |
 
-`id`, `form`, `disabled` and `ref` are passed to the `<input type="hidden">`.
+Native input props including `id`, `form`, `disabled` and `ref` pass through.
 
 ## Accessibility
 

@@ -3,7 +3,7 @@ title: PhoneInput
 sidebar_position: 9
 ---
 
-An international phone number input built on [`react-phone-number-input`](https://gitlab.com/catamphetamine/react-phone-number-input) (libphonenumber). It formats the number as you type, defaults to the Maldives (+960), has a searchable country picker built from Onu's `Popover` and `Command`, and returns an [E.164](https://en.wikipedia.org/wiki/E.164) value such as `+9607771234`. With a `name` (or inside a `FormField`), the form submits that E.164 value, not the formatted text.
+An international phone number input built on [`react-phone-number-input`](https://gitlab.com/catamphetamine/react-phone-number-input) (libphonenumber). It formats the number as you type, defaults to the Maldives (+960), has a searchable country picker built from Onu's `Popover` and `Command`, and returns an [E.164](https://en.wikipedia.org/wiki/E.164) value such as `+9607771234`. With an explicit or inherited `name`, the form submits the unformatted value. While the user types, it can be a partial number beginning with `+`. Clearing the input reports `undefined` and submits an empty string.
 
 ```tsx
 import { PhoneInput } from "@javaabu/onu"
@@ -23,13 +23,13 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | -------------------- | ------------------------------------------------- | ------- | ------------------------------------------------------ |
 | `value`              | `string`                                          |         | Controlled E.164 value                                 |
 | `defaultValue`       | `string`                                          |         | Initial E.164 value                                    |
-| `onValueChange`      | `(value?: string) => void`                        |         | Called with the E.164 value, or `undefined` when empty |
-| `defaultCountry`     | `Country`                                         | `"MV"`  | Country for numbers typed without `+`                  |
-| `countries`          | `Country[]`                                       | all     | Limit the country list                                 |
+| `onValueChange`      | `(value: string \| undefined) => void`                        |         | Current digits with `+`, or `undefined` when empty |
+| `defaultCountry`     | `PhoneCountry`                                         | `"MV"`  | Country for numbers typed without `+`                  |
+| `countries`          | `PhoneCountry[]`                                       | all     | Limit the country list                                 |
 | `countrySelect`      | `boolean`                                         | `true`  | Show the country picker                                |
 | `allowInternational` | `boolean`                                         | `false` | Add an "International" choice                          |
 | `international`      | `boolean`                                         |         | Always use the international format (`+960 777 1234`)  |
-| `onCountryChange`    | `(country?: Country) => void`                     |         | Called when the country changes                        |
+| `onCountryChange`    | `(country?: PhoneCountry) => void`                     |         | Called when the country changes                        |
 | `classNames`         | `{ root, input, countryTrigger, countryContent }` |         | Classes for each part                                  |
 
 Other `<input>` props (`placeholder`, `disabled`, `autoComplete`, …) go to the number input, and `ref` points at it.

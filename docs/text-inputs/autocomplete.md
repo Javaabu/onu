@@ -21,6 +21,7 @@ Pass a function to search a server. It is called with the query and an `AbortSig
 <Autocomplete
   suggestions={async (query, { signal }) => {
     const res = await fetch(`/api/jobs?search=${encodeURIComponent(query)}`, { signal })
+    if (!res.ok) throw new Error(res.statusText)
     const { data } = await res.json()
     return data.map((job) => ({ value: job.title, description: job.department }))
   }}
@@ -32,7 +33,7 @@ Options are strings or `{ value, label?, description?, disabled?, keywords? }`, 
 
 ## Editable select
 
-`showToggleButton` adds a chevron button that opens the full list (not just the matches for the current text). `showCustomOption` puts "Use “…”" first when the typed text matches no suggestion exactly, and `autoHighlight` highlights the first row as the list opens or filters, so Enter picks it (or keeps the typed text). `emptyMessage` is shown when nothing matches, instead of closing the list.
+`showToggleButton` adds a chevron button that opens the list with an empty query. Use `minChars={0}` for an async source that can return initial suggestions. `showCustomOption` puts "Use “…”" first when the typed text matches no suggestion exactly, and `autoHighlight` highlights the first row as the list opens or filters, so Enter picks it (or keeps the typed text). `emptyMessage` is shown when nothing matches, instead of closing the list.
 
 Together they make a field where people pick from a list or type their own value. Picking an option writes its `value`; to write the label of `ChoiceOption`s instead, map it into `value`.
 

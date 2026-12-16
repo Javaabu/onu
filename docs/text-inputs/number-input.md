@@ -57,7 +57,7 @@ A stepper always holds a number: `min` defaults to `0`, `defaultValue` to `min`,
 
 ## Form submission
 
-With a `name` (or inside a `FormField` with `name`), the raw number is submitted through a hidden input, so `1,234.5` is posted as `1234.5`. The visible input has no name.
+With a `name` (or inside a `FormField` with `name`), the raw number is submitted through a hidden input, so `1,234.5` is posted as `1234.5`. The visible input contributes no formatted text to the submission. The `form` attribute associates both the number and its selected unit with an external form. With `readOnly`, both values stay fixed and submit normally. With `disabled`, both are omitted.
 
 ## Props
 
@@ -68,7 +68,7 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `value`                   | `number \| null` (`number` with `stepper`)                                       |                    | Controlled value (`null` is empty)                         |
 | `defaultValue`            | `number \| null` (`number` with `stepper`)                                       | `null` / `min`     | Initial value                                              |
 | `onValueChange`           | `(value: number \| null) => void` (`number` with `stepper`)                      |                    | Called as the user types or steps                          |
-| `min` / `max`             | `number`                                                                         | `0` with `stepper` | Limits (applied on blur and when stepping)                 |
+| `min` / `max`             | `number`                                                                         | `min` is `0` with `stepper` | Limits (applied on blur and when stepping)                 |
 | `step`                    | `number`                                                                         | `1`                | Arrow key and stepper button step                          |
 | `largeStep`               | `number`                                                                         | `step × 10`        | Page Up/Down and Shift+Arrow step                          |
 | `formatOptions`           | `Intl.NumberFormatOptions`                                                       |                    | Display format                                             |

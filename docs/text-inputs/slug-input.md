@@ -16,6 +16,8 @@ const [title, setTitle] = useState("")
 
 When the user types the slug by hand it is normalised as they type: a space (or any other word break) becomes the `separator`, and a trailing one is dropped on blur.
 
+The application chooses the source. Omit `source` for manual editing without a lock button. Pass an empty string for an empty title that should still drive automatic generation.
+
 On an edit page, pass the saved slug as `defaultValue` (or `value`). It then starts unlocked, so editing the title does not change a published URL until the user locks it again.
 
 ## Thaana titles
@@ -36,7 +38,7 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 
 | Prop            | Type                                        | Default                     | Description                              |
 | --------------- | ------------------------------------------- | --------------------------- | ---------------------------------------- |
-| `source`        | `string`                                    | `""`                        | Text to generate from                    |
+| `source`        | `string`                                    | omitted                        | Text to generate from                    |
 | `value`         | `string`                                    |                             | Controlled slug                          |
 | `defaultValue`  | `string`                                    |                             | Initial slug                             |
 | `onValueChange` | `(slug: string) => void`                    |                             | Called when the slug changes             |

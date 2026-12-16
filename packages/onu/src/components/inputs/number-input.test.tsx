@@ -343,6 +343,31 @@ describe("NumberInput units", () => {
     expect(screen.getByText("MVR")).toHaveClass("u-x")
   })
 
+  it("keeps read-only values and units unchanged and includes both in an external form", async () => {
+    const onValueChange = vi.fn()
+    const { container } = renderWithOnu(
+      <>
+        <form id="measurement" />
+        <NumberInput
+          aria-label="Distance"
+          name="distance"
+          form="measurement"
+          defaultValue={5}
+          min={10}
+          readOnly
+          onValueChange={onValueChange}
+          unitName="unit"
+          units={[{ value: "km", label: "km" }]}
+        />
+      </>,
+    )
+    expect(screen.getByRole("combobox", { name: "Unit" })).toBeDisabled()
+    await userEvent.click(screen.getByRole("spinbutton"))
+    await userEvent.tab()
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(Object.fromEntries(new FormData(container.querySelector("form")!))).toEqual({ distance: "5", unit: "km" })
+  })
+
   it("renders a unit select and reports changes", async () => {
     const onUnitChange = vi.fn()
     const { container } = renderWithOnu(

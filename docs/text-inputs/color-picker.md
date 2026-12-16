@@ -31,7 +31,7 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `open` / `defaultOpen` / `onOpenChange` |                                                     |                          | Control the panel                       |
 | `classNames`                            | `{ trigger, panel, area, slider, field, swatches }` |                          | Classes for each part                   |
 
-Other `<button>` props (`disabled`, `aria-*`) go to the trigger. Also exported: `toHex(value)`, which normalises any CSS colour string to `#rrggbb`.
+Other `<button>` props (`disabled`, `aria-*`) go to the trigger. Also exported: `toHex(value)`, which converts supported values such as hex, RGB and HSL to lowercase `#rrggbb` and returns `null` if parsing fails.
 
 ## RTL and Thaana
 

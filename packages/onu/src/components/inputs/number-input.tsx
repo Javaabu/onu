@@ -317,6 +317,7 @@ function NumberInputControl(allProps: NumberInputProps) {
     latest.current = value
   }, [value])
   const change = (delta: number) => {
+    if (disabled || props.readOnly) return false
     const next = stepFrom(latest.current ?? min ?? 0, delta)
     if (next === latest.current) return false
     latest.current = next
@@ -365,10 +366,11 @@ function NumberInputControl(allProps: NumberInputProps) {
   }
 
   const unitAddon = units?.length ? (
-    <Select value={selectedUnit} onValueChange={setSelectedUnit} name={unitName} disabled={disabled}>
+    <Select value={selectedUnit} onValueChange={setSelectedUnit} name={unitName} form={props.form} disabled={disabled}>
       <SelectTrigger
         size="sm"
         data-slot="unit-select"
+        disabled={props.readOnly}
         aria-label={unitLabel ?? t("input.unit")}
         className={cn(
           "h-7 gap-1 px-2 text-sm font-normal border-0 bg-transparent text-foreground shadow-none dark:bg-transparent",
@@ -429,7 +431,7 @@ function NumberInputControl(allProps: NumberInputProps) {
           onFocus?.(e)
         }}
         onBlur={(e) => {
-          if (draft !== null) {
+          if (draft !== null && !props.readOnly && !disabled) {
             const parsed = fromText(draft)
             const n = typeof parsed === "number" ? parsed : parsed === null ? null : value
             commit(n !== null && clampOnBlur ? clamp(n, min, max) : n)

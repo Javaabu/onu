@@ -61,6 +61,15 @@ describe("SlugInput", () => {
     )
   }
 
+  it("never requests a rewrite of an externally supplied slug without a source", () => {
+    const change = vi.fn()
+    const { rerender } = renderWithOnu(<SlugInput aria-label="Slug" value="" onValueChange={change} />)
+    rerender(<SlugInput aria-label="Slug" value="existing-URL" readOnly onValueChange={change} />)
+    fireEvent.blur(screen.getByRole("textbox"))
+    expect(change).not.toHaveBeenCalled()
+    expect(screen.queryByRole("button")).not.toBeInTheDocument()
+  })
+
   it("follows the source while locked and shows a URL preview", async () => {
     renderWithOnu(<Form />)
     await userEvent.type(screen.getByLabelText("Title"), "Ferry Schedule Update")

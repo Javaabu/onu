@@ -29,6 +29,11 @@ describe("OtpInput", () => {
     await expectNoA11yViolations()
   })
 
+  it("keeps small slots at least 44px on touch devices", () => {
+    const { container } = renderWithOnu(<OtpInput size="sm" />)
+    expect(container.querySelector("[data-slot=input-otp-slot]")).toHaveClass("touch:size-11")
+  })
+
   it("keeps its translated name with help and errors but no label", () => {
     renderWithOnu(<OtpInput help="Check your phone." error="Try again." />)
     expect(getInput()).toHaveAccessibleName("One-time code")

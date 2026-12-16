@@ -38,6 +38,19 @@ describe("suggestion helpers", () => {
 })
 
 describe("Autocomplete", () => {
+  it("keeps read-only values intact during keyboard and paste interactions", async () => {
+    const change = vi.fn()
+    renderWithOnu(
+      <Autocomplete aria-label="Island" defaultValue={"މާލެ"} suggestions={["މާލެ"]} readOnly onValueChange={change} />,
+    )
+    const input = screen.getByRole("combobox")
+    await userEvent.click(input)
+    await userEvent.keyboard("{Escape}{ArrowDown}{Enter}")
+    fireEvent.paste(input, { clipboardData: { getData: () => "one,two" } })
+    expect(change).not.toHaveBeenCalled()
+    expect(input).toHaveAttribute("aria-expanded", "false")
+  })
+
   it("is a combobox that filters a static list as you type", async () => {
     const onValueChange = vi.fn()
     renderWithOnu(<Autocomplete aria-label="Island" suggestions={ISLANDS} onValueChange={onValueChange} />)
@@ -219,6 +232,13 @@ describe("Autocomplete", () => {
     expect(onValueChange).toHaveBeenLastCalledWith("add", null)
     await userEvent.keyboard("{ArrowDown}{Enter}")
     expect(onValueChange).toHaveBeenLastCalledWith("Addu City", { value: "Addu City", label: "Addu City" })
+  })
+
+  it("skips disabled suggestions when navigating", async () => {
+    renderWithOnu(<Autocomplete aria-label="Island" suggestions={[{ value: "Malé", disabled: true }, "Addu"]} />)
+    const input = screen.getByRole("combobox")
+    await userEvent.type(input, "{ArrowDown}{Enter}")
+    expect(input).toHaveValue("Addu")
   })
 
   it("does not pick a disabled suggestion with Enter", async () => {

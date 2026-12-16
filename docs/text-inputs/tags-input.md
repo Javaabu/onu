@@ -17,7 +17,7 @@ const [tags, setTags] = useState<string[]>([])
 <TagsInput transform={(t) => (t.trim().length >= 2 ? t.trim().toUpperCase() : null)} />
 ```
 
-With a `name`, each tag is submitted as `name[]`.
+With a `name`, each committed tag is submitted as `name[]`. An empty list submits nothing. Text still being edited stays out of the submission.
 
 ## Props
 
@@ -28,7 +28,7 @@ Supports [field props](../form-scaffolding/form-field) including `label`, `help`
 | `value`           | `string[]`                                             |                  | Controlled tags                            |
 | `defaultValue`    | `string[]`                                             | `[]`             | Initial tags                               |
 | `onValueChange`   | `(tags: string[]) => void`                             |                  | Called when tags change                    |
-| `suggestions`     | `SuggestionOption[] \| async (query, { signal }) => …` |                  | Suggestions; tags already added are hidden |
+| `suggestions`     | `SuggestionOption[] \| async (query, { signal }) => …` |                  | Existing tags are hidden unless duplicates are allowed |
 | `max`             | `number`                                               |                  | Maximum number of tags                     |
 | `allowDuplicates` | `boolean`                                              | `false`          | Allow the same tag twice                   |
 | `delimiters`      | `string[]`                                             | `[",", "Enter"]` | Keys / characters that add a tag           |
@@ -42,7 +42,7 @@ Other `<input>` props go to the text field, and `ref` points at it.
 
 ## RTL and Thaana
 
-With `thaana`, the field types Thaana (`dir="rtl"`, `lang="dv"`), and the Thaana comma `،` also adds a tag. Each chip uses `dir="auto"`, so mixed Dhivehi and English tags display correctly.
+With `thaana`, the field types Thaana (`dir="rtl"`, `lang="dv"`). Whenever the delimiters include a comma, the Thaana comma `،` also adds a tag. Each chip uses `dir="auto"`, so mixed Dhivehi and English tags display correctly.
 
 ## Accessibility
 

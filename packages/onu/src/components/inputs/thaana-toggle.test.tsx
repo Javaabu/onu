@@ -25,7 +25,7 @@ function Controlled({ onToggle }: { onToggle?: (enabled: boolean) => void }) {
 
 describe("ThaanaToggle", () => {
   it("shows the active mode and exposes it with aria-pressed", () => {
-    const { rerender } = renderWithOnu(<ThaanaToggle enabled onToggle={() => {}} />)
+    const { rerender } = renderWithOnu(<ThaanaToggle type="submit" enabled onToggle={() => {}} />)
     expect(button()).toHaveAttribute("aria-pressed", "true")
     expect(button()).toHaveTextContent("ދ")
     expect(button().querySelector("span")).toHaveAttribute("lang", "dv")

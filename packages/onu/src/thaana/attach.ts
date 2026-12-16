@@ -117,8 +117,10 @@ export function attachThaanaKeyboard(el: ThaanaTarget, options: ThaanaKeyboardOp
     }
   }
 
+  const locked = () => isTextControl(el) && (el.disabled || el.readOnly)
+
   const onBeforeInput = (event: InputEvent) => {
-    if (!enabled || inserting || event.isComposing) return
+    if (!enabled || inserting || event.isComposing || locked()) return
     const { inputType, data } = event
 
     if (inputType === "insertText" && data) {
@@ -146,7 +148,8 @@ export function attachThaanaKeyboard(el: ThaanaTarget, options: ThaanaKeyboardOp
   const onCompositionEnd = (event: CompositionEvent) => {
     const start = compositionStart
     compositionStart = null
-    if (!enabled || !event.data || !isLatinKeyboardText(event.data) || !isTextControl(el) || start === null) return
+    if (!enabled || locked() || !event.data || !isLatinKeyboardText(event.data) || !isTextControl(el) || start === null)
+      return
     const converted = transliterate(event.data, keymap)
     if (converted === event.data) return
     // The composed word is already in the field; swap it for its Thaana form.
@@ -154,7 +157,7 @@ export function attachThaanaKeyboard(el: ThaanaTarget, options: ThaanaKeyboardOp
   }
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!shortcut || event.code !== shortcut.code) return
+    if (!shortcut || event.code !== shortcut.code || locked()) return
     if (
       !!shortcut.altKey !== event.altKey ||
       !!shortcut.shiftKey !== event.shiftKey ||

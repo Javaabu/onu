@@ -18,7 +18,7 @@ registerEnglish({ input: en_input })
 export const otpSlotVariants = cva("", {
   variants: {
     size: {
-      sm: "size-8 text-sm",
+      sm: "size-8 text-sm touch:size-11",
       default: "size-10 text-base touch:size-11",
       lg: "size-12 text-xl touch:size-12",
     },

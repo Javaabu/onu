@@ -3,7 +3,7 @@ title: QrCodeScanner
 sidebar_position: 22
 ---
 
-A QR code scanner. It opens the camera with `getUserMedia`, decodes frames with the browser's `BarcodeDetector`, and loads the [`barcode-detector`](https://github.com/Sec-ant/barcode-detector) polyfill (ZXing in WebAssembly) only where the native API is missing (R8.2). It shows clear states for the permission prompt, a blocked camera, no camera and unsupported browsers, has a torch toggle when the camera supports one, and always offers manual entry. The camera stops when a code is found (unless `continuous`) and when the component unmounts.
+A QR code scanner. It opens the camera with `getUserMedia`, decodes frames with the browser's `BarcodeDetector`, and loads the [`barcode-detector`](https://github.com/Sec-ant/barcode-detector) polyfill (ZXing in WebAssembly) only where the native API is missing (R8.2). It shows clear states for the permission prompt, a blocked camera, no camera and unsupported browsers, has a torch toggle when the camera supports one, and offers manual entry by default. The camera stops when a code is found (unless `continuous`) and when the component unmounts.
 
 It is exported from the media entry point, and needs these optional peer dependencies:
 
@@ -64,7 +64,7 @@ Controls follow the page direction; the manual entry field is left-to-right beca
 - The status message is a `status` live region; problems use `role="alert"`.
 - Scanned codes are announced ("Code scanned: …").
 - The torch is a toggle button with `aria-pressed`; all buttons are 44px on touch screens.
-- Manual entry is always available, so the component works without a camera.
+- Keep `manualEntry` enabled so people can enter a code without a camera.
 
 | Key                                 | Action                                    |
 | ----------------------------------- | ----------------------------------------- |
